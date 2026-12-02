@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/OPERATIONS.md sha256:8b8f580c2f08 -->
+<!-- translated-from: docs/deploy/OPERATIONS.md sha256:8432f59acd40 -->
 
 # Daily use and maintenance
 
@@ -264,7 +264,7 @@ The **File name template** sets the new file name; the extension stays the same.
 - When a placeholder outside square brackets has no value, the file is skipped with the reason "Missing field".
 - Placeholders use only confirmed metadata; metadata waiting for confirmation isn't used. Characters that Windows doesn't allow in names are replaced with `_`.
 - Templates can't contain a drive letter, start with a separator, or contain `.` or `..`. File name templates can't contain directory separators; put levels in the directory template.
-- When you confirm a run, Peach remembers both templates for that source and fills them in the next time you choose it. After a cloud download is imported, Peach organizes that video with the templates remembered for its source. Sources without remembered templates aren't organized, and PikPak cloud downloads aren't organized automatically either. qBittorrent downloads keep their original paths; see [Local download](../guide/LOCAL_DOWNLOAD.md).
+- When you confirm a run, Peach remembers both templates for that source and fills them in the next time you choose it.
 
 ### Preview and run
 

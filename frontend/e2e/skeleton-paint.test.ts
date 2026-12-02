@@ -7,7 +7,7 @@ import { launch, layout, requiredEnv, VIEWPORTS } from './harness.ts';
 const routes = ['/', '/?browse=folders', '/jav', '/jav?tab=discover', '/jav?tab=releases', '/jav?tab=wants', '/follow', '/subscriptions', '/settings/maintenance/repairs', '/performers', '/creators', '/studios', '/agencies', '/series', '/tags',
   '/performers/演示艺人', '/creators/演示创作者', '/studios/演示厂牌', '/series/演示系列', '/agencies/演示事务所', '/tags/演示标签',
   '/stats', '/taste', '/data-cleanup', '/tasks', '/duplicates', '/quality-goals', '/playlists', '/review', '/sources',
-  '/settings/library', '/settings/subscriptions', '/settings/downloads', '/settings/network', '/settings/maintenance', '/settings/diagnostics',
+  '/settings/library', '/settings/subscriptions', '/settings/network', '/settings/maintenance', '/settings/diagnostics',
   '/unseen', '/watch-later', '/flagged', '/junk-files', '/trash', '/assets/1', '/posts/1', '/works/EXM-001'];
 
 /** 两块骨架条之间至少留 1px，否则圆角贴在一起看着就是压住了；被设了 overflow 的父框纵向截掉的条同样算。

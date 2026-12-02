@@ -7,7 +7,6 @@ import { appSettingsStore, javLayout, storeJavLayout, JAV_LAYOUTS, cardRatio, gr
 import { wireHorizontalScroller } from '../../ui-kit/scroll';
 import { javContentSkeleton, javFacetTiersHtml, javTagPlaceholdersHtml, JAV_CATALOG_TIERS, JAV_PAGE_BODY, JAV_RECOMMENDATION_GRID, JAV_TAG_STRIP_SKELETON } from '../../jav-skeleton';
 import { discoveryCast } from '../components/cast-popover';
-import { CloudDownloadDialog, type DownloadPrefill } from '../activity/cloud-download-dialog';
 import { Note } from '../components/note';
 import { QueryErrorNote } from '../components/query-error-note';
 import { EmptyState } from '../components/empty-state';
@@ -18,7 +17,7 @@ import { busyProps, useAction } from '../settings/use-action';
 import { controlDiscoveryMetadata, DISCOVERY_METADATA_KEY, discoveryKey, fetchDiscoveries, fetchDiscoveryMetadata, javTab, metadataInterval, useJavAddress, writeJavQuery,
   type Discovery, type DiscoveryMetadataJob, type DiscoveryScope } from './jav';
 import { queryClient } from '../query';
-import { DiscoveryCard, resourcePrefill } from './discovery-card';
+import { DiscoveryCard } from './discovery-card';
 import type { DiscoveryPerson } from './discovery-faces';
 import { Releases } from './jav-releases';
 import { OnlineCatalog } from './online-catalog';
@@ -57,7 +56,6 @@ const MetadataRefreshGlyph = spriteGlyph('refresh-cw');
 export function JavPage({ tab, readOnly, navigate, receipt }: {
   tab: string; readOnly: boolean; navigate(path: string): void; receipt: Receipt;
 }) {
-  const [download, setDownload] = useState<DownloadPrefill | null>(null);
   const shown = useJavAddress();
   const params = new URLSearchParams(shown.search);
   const own = useRef('');
@@ -66,12 +64,11 @@ export function JavPage({ tab, readOnly, navigate, receipt }: {
   const setText = (value: string) => writeJavQuery({ q: value });
   return <JavSelectionProvider key={tab} readOnly={readOnly} receipt={receipt} dock={tab !== 'wants'}><div className={JAV_PAGE_BODY}>
     {tab === 'releases'
-      ? <Releases readOnly={readOnly} receipt={receipt} resource={setDownload} query={text.trim()} navigate={navigate} clearText={() => setText('')} />
+      ? <Releases readOnly={readOnly} receipt={receipt} query={text.trim()} navigate={navigate} clearText={() => setText('')} />
       : tab === 'discover'
-      ? <Discover readOnly={readOnly} receipt={receipt} resource={setDownload} query={text.trim()} navigate={navigate} clearText={() => setText('')} />
+      ? <Discover readOnly={readOnly} receipt={receipt} query={text.trim()} navigate={navigate} clearText={() => setText('')} />
       : tab === 'online' ? <OnlineCatalog navigate={navigate} query={text.trim()} />
       : <WantList readOnly={readOnly} toast={receipt} query={text.trim()} clearQuery={() => setText('')} />}
-    <CloudDownloadDialog prefill={download} close={() => setDownload(null)} receipt={receipt} />
   </div></JavSelectionProvider>;
 }
 
@@ -83,8 +80,8 @@ function discoverPeople(work: Discovery): (DiscoveryPerson & { avatar_code?: str
   return discoveryCast(work.performer_refs, work.performers).map(person => ({ ...person, avatar_code: work.code }));
 }
 
-function Discover({ readOnly, receipt, resource, query, navigate, clearText }: {
-  readOnly: boolean; receipt(message: string): void; resource(work: DownloadPrefill): void; query: string;
+function Discover({ readOnly, receipt, query, navigate, clearText }: {
+  readOnly: boolean; receipt(message: string): void; query: string;
   navigate(path: string): void; clearText(): void;
 }) {
   const params = new URLSearchParams(location.search);
@@ -332,7 +329,7 @@ function Discover({ readOnly, receipt, resource, query, navigate, clearText }: {
         code: <ColumnFilterPopover id="discover-column-code" label={t('catalog:shared.code')} active={!!code}>{codeMenu}</ColumnFilterPopover>,
       } }} javImage={settings.value.javImage} readOnly={readOnly} navigate={navigate}
       onTag={toggleTag} onSort={(key, dir) => { if (key !== 'random') setSort(key, dir) }}
-      wanting={item => action.busy === String(item.id)} onWant={want} onResource={item => resource(resourcePrefill(item))} />
+      wanting={item => action.busy === String(item.id)} onWant={want} />
       {!waiting ? <DataTableFooter label={t('catalog:javTabs.discover')} total={items.length}
         pagination={{ pageIndex: listPage, pageSize: listPosition.pageSize }} onChange={changeListPosition} scrollTarget={tableTop}
         stickyHeader={() => section.current?.querySelector<HTMLElement>('[data-filter-frame]') ?? null}
@@ -346,7 +343,6 @@ function Discover({ readOnly, receipt, resource, query, navigate, clearText }: {
         return <DiscoveryCard key={item.id} item={item} layout={layout} javImage={settings.value.javImage} readOnly={readOnly}
           navigate={navigate} tag={tag} onTag={setTag} wanting={action.busy === String(item.id)}
           onWant={() => want(item)}
-          onResource={() => resource(resourcePrefill(item))}
           badge={<button data-jav-taste-score="" type="button" title={scoreDetails} aria-label={t('catalog:javScore.badgeLabel', { score: recommendation.score, label: recommendation.label })}
             className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring">
             <Chip color={recommendation.color}>{recommendation.label}</Chip>

@@ -19,7 +19,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from peach import feed_followup, feeds, web_entity, web_feeds, web_settings, web_state  # noqa: E402
-from peach import web_jav_browser_performer as performer  # noqa: E402
 from peach.http import HttpResponse  # noqa: E402
 from peach.web_contract import WebContract  # noqa: E402
 from peach.task_outcomes import part  # noqa: E402
@@ -2079,87 +2078,6 @@ class FeedFollowByNameTest(FeedFollowByNameFixture):
         with self.assertRaises(ValueError):
             self._follow(["../Kn01"])
         self.assertEqual(self._sources(), [])
-
-
-class PerformerPageFollowTest(FeedFollowByNameFixture):
-    """用户脚本女优页上的「订阅新作」：先按页面地址里的站内编号认人，只有名字的页去 JavDB 确认。"""
-
-    JAVDB = "https://javdb.com/actors/Kn01"
-    DMM = "https://video.dmm.co.jp/av/list/?actress=1061586"
-    MISSAV = "https://missav.ws/dm127/cn/actresses/" + "%E7%80%AC%E6%88%B8%E7%92%B0%E5%A5%88"
-
-    def _status(self, url, names=()):
-        return performer.performer_status(self.contract, None, url, names)
-
-    def _page_follow(self, url, enabled=True, names=()):
-        return performer.follow_performer(self.contract, None,
-                                          {"source_url": url, "enabled": enabled, "names": list(names)})
-
-    def test_the_page_address_names_the_site_id_or_the_name(self):
-        self.assertEqual(performer.performer_page(self.JAVDB, ["瀬戸環奈, 瀨戶環奈"]),
-                         {"site": "javdb", "javdb": "Kn01", "dmm": "", "names": ["瀬戸環奈", "瀨戶環奈"]})
-        for url in (self.DMM, "https://www.dmm.co.jp/digital/videoa/-/list/=/article=actress/id=1061586/"):
-            with self.subTest(url=url):
-                self.assertEqual(performer.performer_page(url)["dmm"], "1061586")
-        self.assertEqual(performer.performer_page(
-            "https://missav.ws/cn/actresses/" + "%E6%A3%AE%E6%B2%A2%E3%81%8B%E3%81%AA%EF%BC%88%E9%A3%AF%E5%B2%A1%E3%81%8B%E3%81%AA%E3%81%93%EF%BC%89")["names"],
-                         ["森沢かな", "飯岡かなこ"])
-        for url in ("https://javdb.com/v/WM9m8", "https://video.dmm.co.jp/av/list/?actress=abc",
-                    "https://missav.ws/cn/ssis-057", "https://example.com/actors/Kn01", "http://javdb.com/actors/Kn01"):
-            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "不是支持的女优页"):
-                performer.performer_page(url)
-
-    def test_a_held_javdb_id_names_her_and_switches_her_subscription(self):
-        held = self._performer("瀬戸かんな", ["Kn01"])
-        status = self._status(self.JAVDB, ["瀬戸環奈"])
-        self.assertEqual((status["name"], status["entity_id"], status["following"]), ("瀬戸かんな", held, False))
-        self.assertTrue(self._page_follow(self.JAVDB)["following"])
-        self._settled()
-        self.assertFalse(self._page_follow(self.JAVDB, enabled=False)["following"])
-
-    def test_an_unknown_javdb_page_creates_her_from_the_page_name_and_binds_the_id(self):
-        status = self._page_follow(self.JAVDB, names=["瀬戸環奈, 瀨戶環奈"])
-        self.assertEqual((status["name"], status["following"]), ("瀬戸環奈", True))
-        _row, refs = self._entity(status["entity_id"])
-        self.assertEqual([ref["external_id"] for ref in refs], ["Kn01"])
-        self._settled()
-
-    def test_an_unknown_dmm_page_asks_dmm_for_her_name_and_subscribes_her_catalogue(self):
-        with patch.object(performer, "_dmm_name", return_value="森日向子") as asked, \
-                patch.object(web_feeds, "fetch_new_sources"):
-            status = self._page_follow(self.DMM)
-        asked.assert_called_once()
-        self.assertEqual((status["name"], status["following"]), ("森日向子", True))
-        [source] = [row for row in self._sources() if row["entity_id"] == status["entity_id"]]
-        self.assertEqual(source["url"], feeds.dmm_actress_url("1061586"))
-        # 再来一次就按编号认出她，不再问 DMM。
-        with patch.object(performer, "_dmm_name") as again:
-            self.assertEqual(self._status(self.DMM)["entity_id"], status["entity_id"])
-        again.assert_not_called()
-
-    def test_a_name_only_page_follows_her_once_javdb_confirms_one_person(self):
-        status = self._page_follow(self.MISSAV)
-        self.assertEqual((status["name"], status["following"]), ("瀬戸環奈", True))
-        _row, refs = self._entity(status["entity_id"])
-        self.assertEqual([ref["external_id"] for ref in refs], ["Kn01", "Kn02"])
-        self._settled()
-
-    def test_a_name_only_page_refuses_when_javdb_has_two_people_or_cannot_search(self):
-        for page, reason in ((TWINS_PAGE, "没能确认是同一位女优"), (LOGIN_PAGE, "登入页")):
-            with self.subTest(reason=reason):
-                self._serve(self.search, page)
-                with self.assertRaisesRegex(ValueError, reason):
-                    self._page_follow(self.MISSAV)
-        self.assertEqual(self._sources(), [])
-        self.assertEqual((self._status(self.MISSAV)["entity_id"], self._status(self.MISSAV)["name"]),
-                         (None, "瀬戸環奈"))
-
-    def test_a_known_name_with_an_id_is_followed_without_searching(self):
-        self._serve(self.search, LOGIN_PAGE)
-        held = self._performer("瀬戸環奈", ["Kn01"])
-        self.assertEqual(self._page_follow(self.MISSAV)["entity_id"], held)
-        self.assertTrue(all(request.url != self.search for request in self.transport.requests))
-        self._settled()
 
 
 class JavDiscoveryTest(FeedWebFixture):

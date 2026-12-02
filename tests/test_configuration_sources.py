@@ -82,10 +82,10 @@ class ConfigurationIsolationTests(unittest.TestCase):
         from unittest.mock import Mock
         from peach import routes_configuration as routes
 
-        for failed in ("tunnel", "automatic_updates", "push_discovery", "downloads"):
+        for failed in ("tunnel", "automatic_updates", "push_discovery"):
             with self.subTest(failed=failed), ExitStack() as stack:
                 state = SimpleNamespace(sync=None, tunnel=Mock(), automatic_updates=Mock(),
-                                        downloads=object(), push_discovery=SimpleNamespace(declared_roots={}))
+                                        push_discovery=SimpleNamespace(declared_roots={}))
                 state.tunnel.snapshot.return_value = object()
                 state.automatic_updates.snapshot.return_value = {"state": "idle"}
                 if failed in ("tunnel", "automatic_updates"):
@@ -98,15 +98,13 @@ class ConfigurationIsolationTests(unittest.TestCase):
                 stack.enter_context(patch.object(routes, "tunnel_payload", return_value={"state": "idle"}))
                 stack.enter_context(patch.object(routes, "api_token_payload", return_value={"rotatable": False}))
                 stack.enter_context(patch.object(routes, "certificate_payload", return_value=None))
-                for key, module, name in (("push_discovery", routes, "push_discovery_payload"),
-                                          ("downloads", routes.web_downloads, "settings_payload")):
-                    stack.enter_context(patch.object(module, name, side_effect=OSError("private-detail"))
-                                        if key == failed else patch.object(module, name, return_value={"ok": True}))
+                stack.enter_context(patch.object(routes, "push_discovery_payload", side_effect=OSError("private-detail"))
+                                    if failed == "push_discovery" else patch.object(routes, "push_discovery_payload", return_value={"ok": True}))
                 stack.enter_context(patch.object(routes.error_reporting, "event"))
                 result = routes.read_configuration(request)
                 self.assertEqual(list(result["section_errors"]), [failed])
                 self.assertEqual(result["port"], 8900)
-                for key in {"tunnel", "automatic_updates", "push_discovery", "downloads"} - {failed}:
+                for key in {"tunnel", "automatic_updates", "push_discovery"} - {failed}:
                     self.assertIn(key, result)
 
     def test_settings_can_read_startup_separately_without_probing_it_in_the_main_snapshot(self):

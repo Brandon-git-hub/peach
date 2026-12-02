@@ -1,6 +1,6 @@
 # API 参考
 
-这份文档写给要调用或新增 `/api/*` 端点的贡献者：请求怎么认证、失败时返回什么、列表怎么分页，以及按领域分组的主要端点。页面地址见 [页面地址](ROUTES.md)；用户脚本怎么用见 [浏览器添加 JAV](../guide/JAV_BROWSER.md)。
+这份文档写给要调用或新增 `/api/*` 端点的贡献者：请求怎么认证、失败时返回什么、列表怎么分页，以及按领域分组的主要端点。页面地址见 [页面地址](ROUTES.md)。
 
 端点没有逐个列全，完整清单以代码为准：
 
@@ -20,7 +20,6 @@
 | 写入端 | 设备是只读副本或处在冲突状态时，写 [ledger](GLOSSARY.md) 的 `POST` 被拒；只因要带请求体才用 `POST` 的只读端点登记在 `READ_ONLY_POST_ROUTES`，照常放行 | `409`，`{"error": "ledger read-only", ...}` |
 | 启动迁移 | 服务启动时迁移数据库期间，`/api/*` 与媒体路由不读数据库；`/healthz`、`/api/client-updates` 与反馈接口照常回应 | `503`，`message_code` 为 `api.ledger.migrating`，带 `Retry-After` |
 | AI 接口 | `/api/ai-library/*` 拒绝公网来源与代理转发；局域网设备须先登录，非回环地址提交 API Key 须走 HTTPS | `403` |
-| 用户脚本 | `/api/jav-browser*` 用配对时生成的专用令牌，放在 `Authorization: Bearer <令牌>`；不授予配置、账号或数据库写入权限 | `401` |
 
 `PEACH_TOKEN` 或 `--token` 指定的口令、会话 Cookie 与访问模式的关系见 [安全说明](../../SECURITY.zh-CN.md)。新增写端点时，不写数据库的 `POST` 记得登记进 `READ_ONLY_POST_ROUTES`，否则只读副本上的按钮会直接得到 409。
 
@@ -135,44 +134,11 @@
 | POST | `/api/follow/tag` | 给关注条目增删或恢复标签 |
 | GET、POST | `/api/feeds`、`/api/feeds/source` | 订阅源 |
 | GET、POST | `/api/wants` | 「想要」清单 |
-| GET | `/api/wants/magnets` | 为「想要」的作品查磁力 |
-| GET | `/api/jav/detail`、`/api/jav/resources`、`/api/jav/reviews` | 库外作品详情、资源与评论 |
+| GET | `/api/jav/detail`、`/api/jav/reviews` | 库外作品详情与评论 |
 | GET | `/api/jav/releases`、`/api/jav/discoveries`、`/api/jav/catalog` | 新作、探索、在线目录 |
-| GET | `/api/resources/search` | 按番号搜资源 |
-| GET、POST | `/api/downloads` | 下载任务列表与提交 |
-| POST | `/api/downloads/postprocess` | 重试入库后的整理 |
 
-- `/api/wants/magnets` 与 `/api/jav/resources` 接受 `retry_source`：只能是上次返回的可重试来源之一，返回合并后的资源和失败状态。`/api/jav/detail` 的 `part=preview` 只刷新预告，`part=metadata&refresh=1` 只刷新资料。
 - `POST /api/follow/tag` 接受 `id`、`operation`（`add`、`remove`、`restore`）和 `tag`，返回当前条目及其作品组。`remove` 保存单条隐藏，`restore` 撤销来源标签的隐藏。标签名 1 至 80 个字符，不含逗号或控制字符；每条内容最多 100 个手动标签。内容响应带 `custom_tags` 和 `blocked_tags`，来源资料保留原词。
-
-### 用户脚本
-
-用户脚本端点都用专用令牌（见上文「认证与权限」），返回带 `Cache-Control: no-store`。
-
-| 方法 | 路径 | 用途 |
-| --- | --- | --- |
-| GET | `/api/jav-browser` | 单个番号的状态 |
-| POST | `/api/jav-browser` | 加入下载队列 |
-| GET | `/api/jav-browser/identify` | 批量查询页面上番号的 Peach 状态 |
-| GET | `/api/jav-browser/active` | 进行中与最近结束的任务 |
-| POST | `/api/jav-browser/dismiss` | 确认已结束的任务 |
-| POST | `/api/jav-browser/postprocess` | 重试这个番号失败的整理 |
-| POST | `/api/jav-browser/want` | 登记进「想要」 |
-| GET、POST | `/api/jav-browser/performer` | 认出女优页对应的人物，开关她的「订阅新作」 |
-| GET | `/api/jav-browser/updates` | 运行版本、发行版与脚本版本快照 |
-| POST | `/api/jav-browser/errors` | 写入脚本的请求失败记录 |
-| GET、POST | `/api/configuration/jav-browser` | 本机配对设置（本机管理） |
-
-- **加入**：只校验本机配置并保存队列，网盘能力探测与提交在后台进行，状态查询不等远端提交。状态里可选的 `download` 只投影任务状态、标签、当前阶段 `phase`、下载进度、整理状态与更新时间；下载进度取后台最近一次网盘对账，阶段取任务里程碑。连接异常时保留最近一次确认的阶段，没要求整理的显示跳过。
-- **自动重试**：等待期间状态带 `retry_at`（ISO-8601 UTC）、`retry_attempt`、`retry_limit`，任务仍算进行中；用尽后带 `retry_exhausted: true`，保留失败与手动入口。重试规则见 [浏览器添加 JAV](../guide/JAV_BROWSER.md)。
-- **无资源**：直连来源都答复了仍没有可下载的磁力才记为无资源；有来源没查成时资源搜索接口用 `unfetched_sources` 列出它们。
-- **进行中列表**：`active` 不需要番号，一次返回所有进行中的任务，含浏览器队列里排队或搜索中的番号，以及各入口提交、带番号、仍在下载或整理的下载任务。最近 10 分钟内结束的任务带终态留在列表里；由浏览器添加的结束后一直保留到在脚本里确认，别处提交的只留 10 分钟。结束项带 `ended_key`（任务编号或番号加结束时间）与 `dismissed`，确认过的仍列 10 分钟。每项与单个状态同一结构，最多 200 项。没生成下载任务的「未找到资源」与搜索失败也保留到确认。
-- **确认**：`{"keys": [...]}` 逐条确认 `ended_key`，`{"all": true}` 确认此刻之前结束的全部结果，返回新的任务列表。确认只记已读，不影响进行中的任务；任务再次结束时按新的结束时间重新列出。已读记录存在本机状态目录的 `jav-browser-ended.json`，各窗口与重启后共用。
-- **想要**：`POST /api/jav-browser/want` 接收 `{"code": "..."}`，返回状态结构并带 `want: {phase, created}`。单个状态与 `identify` 带 `want`：未登记为 `null`，否则是清单上的阶段（`searching`、`unreleased`、`given_up`、`acquired`）。决策见 [ADR-0161](../adr/0161-browser-add-registers-wants.md)。
-- **重试整理**：`POST /api/jav-browser/postprocess` 接收 `{"code": "..."}`，与任务中心的「重试整理」同一入口；没有失败的整理时返回 400。
-- **女优页订阅**：`GET /api/jav-browser/performer?source_url=…&names=…` 与 `POST`（正文 `{"source_url": "…", "names": [...], "enabled": true}`）都返回 `{name, entity_id, following, avatar?}`。支持 JavDB 演员页、DMM 女优片单与 MISSAV 女优页。认人先看页面编号的持有者，再按名字认正名或唯一别名；编号无人持有时新建人物并绑上编号。只有名字时，同名不止一位、搜不到或 JavDB 冷却中返回 400 与原因。未订阅的 MISSAV 女优页另带 `selection_url`，脚本据此打开已填好艺名的订阅搜索页。规则见 [ADR-0143](../adr/0143-userscript-performer-pages-subscribe.md)。
-- **错误记录**：`POST /api/jav-browser/errors` 只收白名单字段（发生时间、事件标识、脚本版本、站点标识、番号、操作类型、耗时、HTTP 状态），不含令牌、账号、完整来源地址、页面正文或原始异常。每批最多 10 条，服务端每分钟最多收 20 条并按事件标识去重，只写本机 `errors-*.log`，随诊断报告导出。
-- **版本**：`/api/jav-browser/updates` 不需要番号，返回运行与发行版、脚本版本快照，不暴露修复明细。
+- `/api/jav/detail` 的 `part=preview` 只刷新预告，`part=metadata&refresh=1` 只刷新资料。
 
 ### 标签与复核
 
@@ -218,11 +184,8 @@
 | GET、POST | `/api/configuration/startup` | 开机启动与系统快捷方式 |
 | GET | `/api/configuration/storage` | 存储状态 |
 | POST | `/api/configuration/storage/measure`、`…/clean`、`…/policy` | 统计占用、按类别清理、保存容量保护 |
-| GET | `/api/configuration/storage/external-cache` | 只读 CloudDrive 缓存目录 |
 | POST | `/api/configuration/storage/relocate` | 迁移数据目录 |
 | GET、POST | `/api/configuration/ledger-backups`、`…/backup`、`…/restore` | 数据库备份与恢复 |
-| GET、POST | `/api/configuration/downloads/qbittorrent/check` | 检查 qBittorrent 连接 |
-| GET、POST | `/api/configuration/cloud-proxies` | CloudDrive 账号的 API 与数据代理 |
 | POST | `/api/configuration/smb/test` | 测试 SMB 共享 |
 | GET、POST | `/api/configuration/community-sharing` | 社区共享的参与状态 |
 | GET | `/api/configuration/updates` | 更新检查结果 |

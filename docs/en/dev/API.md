@@ -1,8 +1,8 @@
-<!-- translated-from: docs/dev/API.md sha256:e7034ba7e73d -->
+<!-- translated-from: docs/dev/API.md sha256:eefc0d100dbc -->
 
 # API reference
 
-This document is for contributors who call or add `/api/*` endpoints: how requests are authenticated, what failures return, how lists paginate, and the main endpoints grouped by area. For page URLs, see [Page routes](ROUTES.md). For how to use the userscript, see [Add JAV from the browser](../guide/JAV_BROWSER.md).
+This document is for contributors who call or add `/api/*` endpoints: how requests are authenticated, what failures return, how lists paginate, and the main endpoints grouped by area. For page URLs, see [Page routes](ROUTES.md).
 
 Not every endpoint is listed; the code is the authority on the complete list:
 
@@ -22,7 +22,6 @@ Not every endpoint is listed; the code is the authority on the complete list:
 | Writable side | When the device is a read-only replica or in a conflict state, `POST` requests that write the [ledger](GLOSSARY.md) are rejected; read-only endpoints that use `POST` only to carry a request body are registered in `READ_ONLY_POST_ROUTES` and are allowed as usual | `409`, `{"error": "ledger read-only", ...}` |
 | Startup migration | While the database is migrating at server startup, `/api/*` and media routes don't read the database; `/healthz`, `/api/client-updates`, and the feedback endpoints respond as usual | `503`, with `message_code` `api.ledger.migrating` and `Retry-After` |
 | AI endpoints | `/api/ai-library/*` rejects public-network origins and proxy forwarding; LAN devices must sign in first, and submitting an API key from a non-loopback address requires HTTPS | `403` |
-| Userscript | `/api/jav-browser*` uses a dedicated token generated during pairing, sent as `Authorization: Bearer <token>`; it grants no configuration, account, or database write permissions | `401` |
 
 For how the token set by `PEACH_TOKEN` or `--token`, the session cookie, and the access mode relate, see [Security](../../../SECURITY.md). When you add a write endpoint, remember to register `POST` endpoints that don't write the database in `READ_ONLY_POST_ROUTES`; otherwise, buttons on a read-only replica get a 409 directly.
 
@@ -137,44 +136,11 @@ The `library` in collection queries is the persistent `library_id`; an unknown I
 | POST | `/api/follow/tag` | Add, remove, or restore tags on followed entries |
 | GET, POST | `/api/feeds`, `/api/feeds/source` | Feeds |
 | GET, POST | `/api/wants` | "Wanted" list |
-| GET | `/api/wants/magnets` | Look up magnets for "Wanted" works |
-| GET | `/api/jav/detail`, `/api/jav/resources`, `/api/jav/reviews` | Details, resources, and reviews of works outside the library |
+| GET | `/api/jav/detail`, `/api/jav/reviews` | Details and reviews of works outside the library |
 | GET | `/api/jav/releases`, `/api/jav/discoveries`, `/api/jav/catalog` | New releases, discovery, online catalog |
-| GET | `/api/resources/search` | Search resources by code (release ID) |
-| GET, POST | `/api/downloads` | Download task list and submission |
-| POST | `/api/downloads/postprocess` | Retry organizing after import |
 
-- `/api/wants/magnets` and `/api/jav/resources` accept `retry_source`: it must be one of the retryable sources returned last time, and the response returns merged resources and failure status. In `/api/jav/detail`, `part=preview` refreshes only the trailer, and `part=metadata&refresh=1` refreshes only the metadata.
 - `POST /api/follow/tag` accepts `id`, `operation` (`add`, `remove`, `restore`), and `tag`, and returns the current entry and its work group. `remove` saves a single-entry hide, and `restore` undoes the hiding of a source tag. Tag names are 1 to 80 characters, without commas or control characters; each item has at most 100 manual tags. Content responses carry `custom_tags` and `blocked_tags`, and source metadata keeps the original terms.
-
-### Userscript
-
-Userscript endpoints all use the dedicated token (see "Authentication and permissions" above), and responses carry `Cache-Control: no-store`.
-
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/api/jav-browser` | Status of a single code |
-| POST | `/api/jav-browser` | Add to the download queue |
-| GET | `/api/jav-browser/identify` | Look up the Peach status of codes on the page in bulk |
-| GET | `/api/jav-browser/active` | Running and recently ended tasks |
-| POST | `/api/jav-browser/dismiss` | Acknowledge ended tasks |
-| POST | `/api/jav-browser/postprocess` | Retry failed organizing for this code |
-| POST | `/api/jav-browser/want` | Add to "Wanted" |
-| GET, POST | `/api/jav-browser/performer` | Identify the person behind an actress page, and toggle her "Subscribe to new releases" |
-| GET | `/api/jav-browser/updates` | Snapshot of the running version, release, and script version |
-| POST | `/api/jav-browser/errors` | Write the script's request failure records |
-| GET, POST | `/api/configuration/jav-browser` | Local pairing settings (local administration) |
-
-- **Add**: validates only the local configuration and saves the queue; cloud drive capability probing and submission happen in the background, and status queries don't wait for remote submission. The optional `download` in the status projects only the task status, labels, current stage `phase`, download progress, organizing status, and update time; download progress comes from the most recent cloud drive reconciliation in the background, and the stage comes from task milestones. When the connection fails, the last confirmed stage is kept; tasks that didn't request organizing show it as skipped.
-- **Automatic retry**: while waiting, the status carries `retry_at` (ISO-8601 UTC), `retry_attempt`, and `retry_limit`, and the task still counts as running; after retries run out, it carries `retry_exhausted: true` and keeps the failure and the manual entry point. For retry rules, see [Add JAV from the browser](../guide/JAV_BROWSER.md).
-- **No resources**: a task is recorded as having no resources only when all direct sources answered and there's still no downloadable magnet; when some sources couldn't be queried, the resource search endpoint lists them in `unfetched_sources`.
-- **Running list**: `active` needs no code and returns all running tasks at once, including codes queued or searching in the browser queue, and download tasks submitted from any entry point that carry a code and are still downloading or organizing. Tasks that ended in the last 10 minutes stay in the list with their final state; tasks added from the browser stay until acknowledged in the script, and those submitted elsewhere stay only 10 minutes. Ended items carry `ended_key` (task ID, or code plus end time) and `dismissed`; acknowledged items are still listed for 10 minutes. Each item has the same structure as a single status, at most 200 items. "No resources found" and search failures that didn't create a download task are also kept until acknowledged.
-- **Acknowledge**: `{"keys": [...]}` acknowledges `ended_key` items one by one, and `{"all": true}` acknowledges all results that ended before this moment; it returns the new task list. Acknowledging only marks results as read and doesn't affect running tasks; when a task ends again, it's listed again with the new end time. Read records are stored in `jav-browser-ended.json` in the local state directory, shared across windows and restarts.
-- **Wanted**: `POST /api/jav-browser/want` receives `{"code": "..."}` and returns the status structure with `want: {phase, created}`. A single status and `identify` carry `want`: `null` when not registered, otherwise the stage in the list (`searching`, `unreleased`, `given_up`, `acquired`). For the decision, see [ADR-0161](../../adr/0161-browser-add-registers-wants.md).
-- **Retry organizing**: `POST /api/jav-browser/postprocess` receives `{"code": "..."}` and shares the entry point with "Retry organizing after import" in Tasks; when there's no failed organizing, it returns 400.
-- **Actress page subscription**: `GET /api/jav-browser/performer?source_url=…&names=…` and `POST` (body `{"source_url": "…", "names": [...], "enabled": true}`) both return `{name, entity_id, following, avatar?}`. Supported pages are JavDB actor pages, DMM actress filmographies, and MISSAV actress pages. To identify the person, it first looks at who holds the page's ID, then matches names against canonical names or unique aliases; when no one holds the ID, it creates a new person and binds the ID. With only names, when more than one person has the same name, nothing is found, or JavDB is in cooldown, it returns 400 with the reason. Unsubscribed MISSAV actress pages also carry `selection_url`, which the script uses to open the subscription search page with the stage name filled in. For the rules, see [ADR-0143](../../adr/0143-userscript-performer-pages-subscribe.md).
-- **Error records**: `POST /api/jav-browser/errors` accepts only allowlisted fields (time of occurrence, event identifier, script version, site identifier, code, operation type, duration, HTTP status), without tokens, accounts, full source URLs, page bodies, or raw exceptions. Each batch has at most 10 entries; the server accepts at most 20 per minute, deduplicated by event identifier, writes them only to the local `errors-*.log`, and exports them with the diagnostic report.
-- **Version**: `/api/jav-browser/updates` needs no code and returns a snapshot of the running and release versions and the script version, without exposing fix details.
+- In `/api/jav/detail`, `part=preview` refreshes only the trailer, and `part=metadata&refresh=1` refreshes only the metadata.
 
 ### Tags and review
 
@@ -220,11 +186,8 @@ The following endpoints all require local administration, and write requests als
 | GET, POST | `/api/configuration/startup` | Launch at startup and system shortcuts |
 | GET | `/api/configuration/storage` | Storage status |
 | POST | `/api/configuration/storage/measure`, `…/clean`, `…/policy` | Measure usage, clean by category, save capacity protection |
-| GET | `/api/configuration/storage/external-cache` | Read-only CloudDrive cache directory |
 | POST | `/api/configuration/storage/relocate` | Move the data directory |
 | GET, POST | `/api/configuration/ledger-backups`, `…/backup`, `…/restore` | Database backup and restore |
-| GET, POST | `/api/configuration/downloads/qbittorrent/check` | Check the qBittorrent connection |
-| GET, POST | `/api/configuration/cloud-proxies` | API and data proxies for CloudDrive accounts |
 | POST | `/api/configuration/smb/test` | Test an SMB share |
 | GET, POST | `/api/configuration/community-sharing` | Participation status of community sharing |
 | GET | `/api/configuration/updates` | Update check results |

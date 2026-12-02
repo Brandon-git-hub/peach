@@ -1,10 +1,10 @@
-<!-- translated-from: docs/guide/JAV_DISCOVERY.md sha256:77ad0ef66a28 -->
+<!-- translated-from: docs/guide/JAV_DISCOVERY.md sha256:a26904244d52 -->
 
 # JAV discovery and Wanted
 
-This document is for people who use Peach. It covers the **Discover** and **Wanted** tabs in the JAV section: Discover recommends videos you might like based on your taste, and Wanted keeps track of videos you want to find and searches for resources on a schedule.
+This document is for people who use Peach. It covers the **Discover** and **Wanted** tabs in the JAV section: Discover recommends videos you might like based on your taste, and Wanted keeps track of videos you want to find.
 
-Not covered here: where taste data comes from (see [Taste](TASTE.md)), adding with one click on a site (see [Add JAV from browser](JAV_BROWSER.md)), how to configure indexers for resource search (see [Resource search configuration](RESOURCE_SEARCH.md)), and which sites metadata for each content type comes from (see [Supported sources](SOURCES.md)).
+Not covered here: where taste data comes from (see [Taste](TASTE.md)) and which sites metadata for each content type comes from (see [Supported sources](SOURCES.md)).
 
 ## Discover
 
@@ -71,28 +71,6 @@ If a refresh fails, the last successful content and its time are kept. Partial o
 
 ## Wanted
 
-The Wanted list keeps track of videos you want to find but haven't imported yet. You can add to it by entering a code manually, by clicking **Want** in the details, or automatically when adding from the browser finds no resources (see [Add JAV from browser](JAV_BROWSER.md#no-resource-found-and-automatic-magnet-switching)).
+The Wanted list keeps track of videos you want to find but haven't imported yet. You can add to it by entering a code manually or by clicking **Want** in the details.
 
-The list is divided into stages such as **Searching**, **Unreleased**, and **On hold**, and videos are marked **Imported** automatically once imported. In Searching, you can filter by **All**, **Has magnet link**, and **No magnet link**. Filters only look at saved results and don't trigger a search.
-
-### Scheduled resource search
-
-Videos in Searching that have a code are searched for resources in the background on a schedule. Progress appears in Tasks as **Wanted resource search**:
-
-- New videos released within 90 days are searched once a day. Older videos are searched once a week by default. If the last search failed because of a source error, it is tried again after 6 hours.
-- Each round searches up to 48 videos and shares the same queries, request intervals, and cache as the list cards.
-- A magnet link that matches the code and isn't a trailer counts as found and is listed in the card's resource area. You still add the download yourself on the card. If nothing is found or the search fails, the card notes the date.
-- By default, an older video moves to **On hold** after 3 consecutive searches with no resources; you can search again from the list. You can adjust the search interval for older videos and the number of attempts before giving up (or choose **Never** to keep searching) in **Settings → Feeds → Wants search**. New videos stay in Searching even if nothing is found.
-- If a source fails for 3 videos in a row or asks to try again later, the round stops, and the next search waits at least 1 hour.
-- For a Wanted entry added because adding from the browser found nothing, that search counts as one search attempt, and the scheduled interval starts from then.
-
-### Where resources come from
-
-The resource area in the Wanted list and in details for videos not in your collection uses the same query: it searches four magnet sources directly, manko.fun, JavDB, sukebei, and JavBus, plus magnet links, ED2K links, and web links from the magnet section of the JavDB video page and its first 4 pages of comments. Results are sorted by quality and version, and each resource is listed only once.
-
-- During scheduled searches, if manko.fun already has a 1080p or 2160p resource, JavDB isn't asked; sukebei and JavBus are still searched. Manual searches aren't affected.
-- If **Preferred download editions** is set in **Settings → Downloads → Cloud download**, resources are shown in that order (see [Resource search configuration](RESOURCE_SEARCH.md#set-preferred-download-versions)).
-- Long resource titles are truncated to one line; hover to see the full name. If the source didn't provide a size, **Unknown size** is shown. Copy and download use the original link.
-- If reading comments fails, the magnet section results are kept, and a message says which part wasn't fetched. **Refresh** refreshes both the magnet links and the comments.
-
-Found resources are cached locally: for 7 days for videos released less than three months ago, and for 1 year for older ones, for up to 128 videos. The expiry keeps counting after the service restarts. The source is contacted again only when the cache expires or you click **Refresh**. If a query fails, the last successful resources are kept. The cache isn't written to the collection database.
+The list is divided into stages such as **Searching**, **Unreleased**, and **On hold**, and videos are marked **Imported** automatically once imported.

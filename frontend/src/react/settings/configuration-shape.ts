@@ -1,23 +1,7 @@
 /* `/api/configuration` 一次给齐的几组分区，画好时的结构从这份数据算出，记进本机，下次整页骨架照它排。
  * 只记结构（有没有这一块、几行、哪种表单），不记高度，也不记任何值。 */
 import type { ConfigurationData } from '../bundle';
-import { CLOUD_LOCATIONS } from '../../core/media-sources';
-import type { DownloadsShape, MaintenanceShape, NetworkShape } from '../../configuration-skeleton';
-
-export function downloadsShape(data: ConfigurationData): DownloadsShape | null {
-  const state = data.downloads;
-  if (!state) return null;
-  const sources = state.media_sources ?? [];
-  return {
-    cloud: sources.some(source => CLOUD_LOCATIONS.includes(source)),
-    has115: sources.includes('115'),
-    pikpak: sources.includes('pikpak'),
-    pikpakRoots: state.pikpak_roots.length > 0,
-    pikpakLoggedIn: state.pikpak.logged_in,
-    browserLogin: state.pikpak_browser.available,
-    localDownload: true,
-  };
-}
+import type { MaintenanceShape, NetworkShape } from '../../configuration-skeleton';
 
 export function networkShape(data: ConfigurationData): NetworkShape {
   const tunnel = data.tunnel;

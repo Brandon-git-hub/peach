@@ -2,11 +2,9 @@
 from __future__ import annotations
 
 import json
-import sqlite3
 import sys
 import tempfile
 import unittest
-from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -52,7 +50,7 @@ class BackgroundIssueTests(unittest.TestCase):
         write_bridge_python(self.tools)
         write_amane_metadata(self.tools, ready=True)
         self.contract = SimpleNamespace(tools_root=self.tools, follow_scheduler=None,
-                                        feed_scheduler=None, downloads=None)
+                                        feed_scheduler=None)
         self.state = SimpleNamespace()
 
     def collect(self, config=None):
@@ -106,30 +104,6 @@ class BackgroundIssueTests(unittest.TestCase):
         self.assertEqual(self.log.collect(self.state, self.contract, config, only), [])
         config.tunnel.enabled = True
         self.assertEqual(keys(self.log.collect(self.state, self.contract, config, only)), ["tunnel"])
-
-    def test_downloads_count_tracked_tasks_waiting_out_a_transient_failure(self):
-        connection = sqlite3.connect(":memory:")
-        self.addCleanup(connection.close)
-        connection.execute("CREATE TABLE download_task(state TEXT, failure_detail TEXT)")
-        connection.executemany("INSERT INTO download_task VALUES(?, ?)", [
-            ("remote_running", "查询进度时连不上 CloudDrive2：timeout"), ("submitted", "连不上 PikPak"),
-            ("remote_running", None), ("failed", "远端拒收")])
-
-        @contextmanager
-        def read_connection():
-            yield connection
-        self.contract.downloads = SimpleNamespace(available=True)
-        self.contract.database = SimpleNamespace(read_connection=read_connection)
-        [row] = self.collect()
-        self.assertEqual((row["key"], row["title"], row["href"]),
-                         ("downloads", "2 个云下载任务对账暂时失败", "/tasks#cloudDownloads"))
-        # 界面按 code 取当前语言：英文界面拿到的是英文。
-        from peach import interface_text
-        self.assertEqual(interface_text.text(f"server:{row['title_code']}", row["title_params"], "en"),
-                         "Couldn't reconcile 2 cloud download tasks for now")
-        self.assertEqual(interface_text.text(f"server:{row['link_label_code']}", None, "en"), "View cloud downloads")
-        self.contract.downloads.available = False
-        self.assertEqual(self.collect(), [])
 
     def test_push_discovery_reports_ingest_failures_and_a_stopped_watcher_only_when_enabled(self):
         snapshot = {"enabled": True, "watch_local": True, "local_running": False,

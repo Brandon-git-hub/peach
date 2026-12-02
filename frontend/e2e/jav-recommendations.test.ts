@@ -527,9 +527,6 @@ describe('JAV 推荐与加载结构', () => {
       assert.equal(await page.locator('[data-jav-filter] [data-filter-search]').count(), 1, '发现分区的查找在筛选浮层里');
       assert.equal(await page.locator('#javLibraryHeader [data-index-search]').count(), 0, '有浮层的分区页头不再另摆筛选框');
       assert.equal(await cards.nth(1).locator('h3').evaluate(node => getComputedStyle(node).webkitLineClamp), '2');
-      const lookup = page.getByRole('button', { name: '查找资源', exact: true }).first();
-      assert.notEqual(await lookup.evaluate(node => getComputedStyle(node).backgroundColor),
-        await cards.first().getByRole('button', { name: '查找资源', exact: true }).evaluate(node => getComputedStyle(node).backgroundColor));
       const avatar = cards.first().getByRole('link', { name: '打开女优页：规范姓名', exact: true });
       assert.equal(await avatar.getAttribute('href'), '/performers/42');
       assert.equal(await avatar.locator('.ini').textContent(), '规');
@@ -547,13 +544,6 @@ describe('JAV 推荐与加载结构', () => {
         assert.notEqual(await cards.first().evaluate(node => getComputedStyle(node).boxShadow), 'none');
       }
       const source = cards.first().getByRole('link', { name: '作品来源', exact: true });
-      const buttonShape = (node: Element) => {
-        const style = getComputedStyle(node);
-        return { height: style.height, border: style.borderWidth, radius: style.borderRadius,
-          background: style.backgroundColor };
-      };
-      assert.deepEqual(await source.evaluate(buttonShape),
-        await cards.first().getByRole('button', { name: '查找资源', exact: true }).evaluate(buttonShape));
       assert.equal(await source.getAttribute('target'), '_blank');
       assert.equal(await source.locator('svg').count(), 1);
       await search.fill('DEMO-777');
@@ -569,9 +559,6 @@ describe('JAV 推荐与加载结构', () => {
       await cards.first().getByRole('button', { name: '恋足', exact: true }).click();
       await page.getByRole('button', { name: '清除筛选', exact: true }).click();
       assert.equal(await cards.count(), 3);
-      await cards.first().getByRole('button', { name: '查找资源', exact: true }).click();
-      await page.getByRole('dialog').getByRole('button', { name: '关闭资源面板', exact: true }).click();
-      await page.getByRole('dialog').waitFor({ state: 'hidden' });
       await settle(page);
       assert.equal(await page.locator('[data-jav-skeleton-cover]').count(), 0);
       await search.fill('规范姓名');

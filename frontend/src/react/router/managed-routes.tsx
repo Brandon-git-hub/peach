@@ -241,7 +241,6 @@ export const MANAGED_ROUTES: ManagedRouteTable = {
   '/settings/library': configurationRoute('/settings/library'),
   '/settings/subscriptions': configurationRoute('/settings/subscriptions'),
   '/settings/ai': configurationRoute('/settings/ai'),
-  '/settings/downloads': configurationRoute('/settings/downloads'),
   '/settings/network': configurationRoute('/settings/network'),
   '/settings/maintenance': configurationRoute('/settings/maintenance'),
   '/settings/diagnostics': configurationRoute('/settings/diagnostics'),

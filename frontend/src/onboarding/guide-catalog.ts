@@ -79,11 +79,6 @@ export const INTERFACE_CHAPTERS: GuideChapter[] = [
     page('import', t('onboarding:guideInsights.importTitle'), t('onboarding:guideInsights.importBody'), '/taste', '[data-guide-target="history-import"]'),
     page('history', t('onboarding:guideInsights.historyTitle'), t('onboarding:guideInsights.historyBody'), '/taste', byLabel('manage:tasteSources.dataSources', 'section')),
   ] },
-  { id: 'external', kind: 'interface', title: t('onboarding:guideExternal.title'), summary: t('onboarding:guideExternal.summary'), steps: [
-    page('downloads', t('onboarding:guideExternal.downloadsTitle'), t('onboarding:guideExternal.downloadsBody'), '/settings/downloads', '[data-guide-target="download"]'),
-    page('search', t('onboarding:guideExternal.searchTitle'), t('onboarding:guideExternal.searchBody'), '/settings/subscriptions', '[data-guide-target="indexers"]'),
-    page('browser', t('onboarding:shared.addJavFromBrowser'), t('onboarding:guideExternal.browserBody'), '/settings/downloads', '[data-guide-target="browser"]'),
-  ] },
   { id: 'devices', kind: 'interface', title: t('onboarding:guideDevices.title'), summary: t('onboarding:guideDevices.summary'), steps: [
     page('address', t('onboarding:guideDevices.addressTitle'), t('onboarding:guideDevices.addressBody'), '/settings/network', '[data-guide-target="port"]'),
     page('password', t('onboarding:shared.accessPassword'), t('onboarding:guideDevices.passwordBody'), '/settings/network', '[data-guide-target="access"]'),
@@ -147,12 +142,6 @@ export const SETTING_CHAPTERS: GuideChapter[] = [
     ['credentials', t('onboarding:guideSubscriptions.credentialsTitle'), t('onboarding:guideSubscriptions.credentialsBody')],
     ['follow-options', t('onboarding:guideSubscriptions.followOptionsTitle'), t('onboarding:guideSubscriptions.followOptionsBody')],
     ['entry-links', t('onboarding:guideSubscriptions.entryLinksTitle'), t('onboarding:guideSubscriptions.entryLinksBody')],
-    ['indexers', t('onboarding:guideSubscriptions.indexersTitle'), t('onboarding:guideSubscriptions.indexersBody')],
-  ], saved) },
-  { id: 'downloads', kind: 'settings', title: CONFIGURATION_SECTIONS.downloads, summary: t('onboarding:guideDownloads.summary'), steps: fields('downloads', [
-    ['download', t('onboarding:guideDownloads.downloadTitle'), t('onboarding:guideDownloads.downloadBody')],
-    ['pikpak', t('onboarding:guideDownloads.pikpakTitle'), t('onboarding:guideDownloads.pikpakBody')],
-    ['browser', t('onboarding:shared.addJavFromBrowser'), t('onboarding:guideDownloads.browserBody')],
   ], saved) },
   { id: 'network', kind: 'settings', title: CONFIGURATION_SECTIONS.network, summary: t('onboarding:guideNetwork.summary'), steps: fields('network', [
     ['port', t('onboarding:guideNetwork.portTitle'), t('onboarding:guideNetwork.portBody')],
@@ -309,10 +298,10 @@ export const GUIDE_TOPICS: GuideTopic[] = [
   { id: 'browse', kind: 'interface', title: t('onboarding:guideTopics.browseTitle'), summary: t('onboarding:guideTopics.browseSummary'), chapters: ['find-play', 'ai', 'entities', 'jav'] },
   { id: 'collect', kind: 'interface', title: t('onboarding:guideTopics.collectTitle'), summary: t('onboarding:guideTopics.collectSummary'), chapters: ['save', 'follow', 'insights'] },
   { id: 'watch', kind: 'interface', title: t('onboarding:guideTopics.watchTitle'), summary: t('onboarding:guideTopics.watchSummary'), chapters: ['viewing', 'devices'] },
-  { id: 'manage', kind: 'interface', title: t('onboarding:guideTopics.manageTitle'), summary: t('onboarding:guideTopics.manageSummary'), chapters: ['external', 'maintenance'] },
+  { id: 'manage', kind: 'interface', title: t('onboarding:guideTopics.manageTitle'), summary: t('onboarding:guideTopics.manageSummary'), chapters: ['maintenance'] },
   { id: 'experience', kind: 'settings', title: t('onboarding:guideTopics.experienceTitle'), summary: t('onboarding:guideTopics.experienceSummary'), chapters: ['appearance', 'playback', 'content'] },
   { id: 'discovery', kind: 'settings', title: t('onboarding:guideTopics.discoveryTitle'), summary: t('onboarding:guideTopics.discoverySummary'), chapters: ['search-settings', 'jav-settings', 'subscriptions'] },
-  { id: 'storage', kind: 'settings', title: t('onboarding:guideTopics.storageTitle'), summary: t('onboarding:guideTopics.storageSummary'), chapters: ['library', 'downloads'] },
+  { id: 'storage', kind: 'settings', title: t('onboarding:guideTopics.storageTitle'), summary: t('onboarding:guideTopics.storageSummary'), chapters: ['library'] },
   { id: 'system', kind: 'settings', title: t('onboarding:guideTopics.systemTitle'), summary: t('onboarding:guideTopics.systemSummary'), chapters: ['network', 'app-maintenance', 'diagnostics'] },
 ];
 export function contextualChapter(path: string): GuideChapter {

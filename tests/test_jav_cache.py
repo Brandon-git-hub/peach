@@ -33,7 +33,7 @@ class PublicationCacheTests(unittest.TestCase):
             self.assertIsNone(store.load('movie:EXM-001'))
             self.assertTrue(path.is_file())
 
-    def test_public_api_reuses_movie_comments_and_resources_after_restart(self):
+    def test_public_api_reuses_movie_comments_after_restart(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
             now = [stamp('2026-10-13')]
@@ -41,9 +41,8 @@ class PublicationCacheTests(unittest.TestCase):
             movie = {'id': 'Exact', 'number': 'EXM-001', 'release_date': '2020-01-01', 'javdb_rule': 2}
             api._cached('movie-id:EXM-001', lambda: ['Exact'])
             api._cached('movie:EXM-001:Exact', lambda: movie)
-            api._rows = Mock(side_effect=[[{'id': 'review'}], [{'hash': 'resource'}]])
+            api._rows = Mock(return_value=[{'id': 'review'}])
             self.assertEqual(api.reviews('EXM-001', 1), [{'id': 'review'}])
-            self.assertEqual(api.magnets('EXM-001'), [{'hash': 'resource'}])
             now[0] = stamp('2030-01-01')
             reader = self.api(root, now)
             reader._rows = Mock(return_value=[{'id': 'Exact', 'number': 'EXM-001'}])
@@ -51,7 +50,6 @@ class PublicationCacheTests(unittest.TestCase):
                 self.assertEqual(reader.movie('EXM-001'), movie)
                 self.assertEqual(reader.reviews('EXM-001', 1), [{'id': 'review'}])
                 self.assertEqual(cache_checked_at('reviews:'), stamp('2026-10-13'))
-                self.assertEqual(reader.magnets('EXM-001'), [{'hash': 'resource'}])
             # 番号认出的作品 id 找到就固定，重启后不再重搜。
             reader._rows.assert_not_called()
 

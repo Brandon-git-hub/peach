@@ -152,16 +152,6 @@ it('封面、标题和底部「查看版本」三处都打开同一部作品，�
   expect(props.openItem.mock.calls).toEqual([[42], [42], [42]]);
 });
 
-it('搜索资源原地打开云下载弹层，带入番号与原版本目标；无番号只提供查看版本', async () => {
-  const { host } = await open(payload([goal({ id: 42, code: 'ABC-123', reason: '中字' }), goal({ id: 43 })]));
-  const buttons = [...host.querySelectorAll('button')].filter((node) => node.textContent === '查找资源');
-  expect(buttons).toHaveLength(1);
-  await click(buttons[0]);
-  await settle();
-  const dialog = document.querySelector('[role=dialog]');
-  expect(dialog?.textContent).toContain('ABC-123 · 名称 one.mp4');
-});
-
 it('一条目标都没有时给空态，不是一片白', async () => {
   const { host } = await open(payload([]));
   expect(host.querySelector('h3')?.textContent).toBe('没有标记中的高清版目标');

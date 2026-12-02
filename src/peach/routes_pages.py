@@ -1052,7 +1052,7 @@ def ai_authorization_result(request: Request, _args=Depends(require_page_auth)):
 def settings_section_route(request: Request, section: str,
                            args: dict[str, str] = Depends(require_page_auth)):
     if section not in {"appearance", "playback", "jav", "search", "content", "library",
-                       "subscriptions", "ai", "downloads", "network", "maintenance", "diagnostics"}:
+                       "subscriptions", "ai", "network", "maintenance", "diagnostics"}:
         raise HTTPException(404, "not found")
     return index(request, args)
 

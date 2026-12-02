@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "db5ffd98-18bb-4440-885d-eda08d0a6ef1", e._sentryDebugIdIdentifier = "sentry-dbid-db5ffd98-18bb-4440-885d-eda08d0a6ef1");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "19868fdf-0f88-4d2a-ac49-aae4413d1ec7", e._sentryDebugIdIdentifier = "sentry-dbid-19868fdf-0f88-4d2a-ac49-aae4413d1ec7");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -29694,7 +29694,6 @@ var Rr = {
 }, zr = {
 	library: B("navigation:configurationSections.library"),
 	subscriptions: B("navigation:configurationSections.feeds"),
-	downloads: B("navigation:configurationSections.downloads"),
 	network: B("navigation:configurationSections.network"),
 	ai: B("navigation:configurationSections.ai"),
 	maintenance: B("navigation:configurationSections.maintenance"),
@@ -45198,7 +45197,6 @@ var t6 = {
 			["library", B("navigation:configurationSections.library")],
 			["sources", B("navigation:configurationSections.feeds")],
 			["ai", B("navigation:configurationSections.ai")],
-			["downloads", B("navigation:configurationSections.downloads")],
 			["network", B("navigation:configurationSections.network")],
 			["maintenance", B("navigation:configurationSections.maintenance")],
 			["diagnostics", B("navigation:configurationSections.diagnostics")]
@@ -60835,4 +60833,4 @@ Rt(), jF();
 var NF = document.getElementById("peach-page"), PF = NF ? MF[NF.dataset.page ?? ""] : void 0;
 NF && PF && (0, qt.createRoot)(NF).render(/* @__PURE__ */ (0, G.jsx)(E3, { children: /* @__PURE__ */ (0, G.jsx)(PF, { data: { ...NF.dataset } }) }));
 
-//# debugId=db5ffd98-18bb-4440-885d-eda08d0a6ef1
+//# debugId=19868fdf-0f88-4d2a-ac49-aae4413d1ec7

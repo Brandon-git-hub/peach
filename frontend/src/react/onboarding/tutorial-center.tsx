@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { Button } from '@/components/base/buttons/button';
-import { RiFolderLine, RiListCheck3, RiPlayCircleLine, RiRocketLine, RiRssLine, RiBarChartLine, RiDownloadCloudLine, RiSmartphoneLine, RiCheckboxCircleLine } from '@remixicon/react';
+import { RiFolderLine, RiListCheck3, RiPlayCircleLine, RiRocketLine, RiRssLine, RiBarChartLine, RiSmartphoneLine, RiCheckboxCircleLine } from '@remixicon/react';
 import { Radio } from 'react-aria-components';
 import { toast } from 'sonner';
 import { SEGMENT, SEGMENTED_TRACK, SegmentedRadioGroup } from '../components/segmented';
@@ -57,7 +57,6 @@ function GettingStarted({ go }: { go(path: string): void }) {
       {[
         { title: t('onboarding:shared.followCreators'), description: ready ? t('onboarding:gettingStarted.followReady') : sources.length ? t('onboarding:gettingStarted.followCheck') : t('onboarding:gettingStarted.followEmpty'), path: '/subscriptions', icon: RiRssLine },
         { title: t('onboarding:shared.tasteAndHistory'), description: data?.taste.history_sources ? t('onboarding:gettingStarted.historyImported', { count: data.taste.history_sources }) : t('onboarding:gettingStarted.historyEmpty'), path: '/taste', icon: RiBarChartLine },
-        { title: t('onboarding:gettingStarted.downloadsTitle'), description: t('onboarding:gettingStarted.downloadsHint'), path: '/settings/downloads', icon: RiDownloadCloudLine },
         { title: t('onboarding:gettingStarted.phoneAccess'), description: t('onboarding:gettingStarted.phoneAccessHint'), path: '/settings/network', icon: RiSmartphoneLine },
         ...(reviews ? [{ title: t('onboarding:shared.review'), description: t('onboarding:gettingStarted.reviewCount', { count: reviews }), path: '/review', icon: RiCheckboxCircleLine }] : []),
       ].map(({title, description, path, icon: Icon}) => <div key={title}><span className="peach-guide-topic-icon"><Icon aria-hidden className="size-5" /></span><div className="min-w-0 flex-1"><strong>{title}</strong><p>{description}</p></div><Button variant="ghost" size="small" aria-label={t('onboarding:gettingStarted.viewItem', { title })} onClick={() => go(path)}>{t('onboarding:shared.view')}</Button></div>)}

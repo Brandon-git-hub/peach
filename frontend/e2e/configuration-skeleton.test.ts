@@ -117,7 +117,7 @@ describe('配置页等待态', () => {
       }
     });
   }
-  /* 来源与订阅有四块另取数据的分区：整页骨架、分区骨架与读回后的终态画的是同一套结构，来源凭据的
+  /* 来源与订阅有三块另取数据的分区：整页骨架、分区骨架与读回后的终态画的是同一套结构，来源凭据的
      站点行取自静态登记，行数与终态一致。各块的位置与高度允许细小出入，不允许超过一行（40px）的位移。
      本机没有记录（冷启动）与正常再开两种都测：随配置变化的部分在冷启动时按最小结构画。 */
   for (const cold of [true, false]) it(`来源与订阅的整页骨架、分区骨架与读回的分区结构一致、位移不超过一行（${cold ? '本机没有记录' : '再次打开'}）`, { timeout: 90_000 }, async () => {
@@ -126,7 +126,7 @@ describe('配置页等待态', () => {
     let mount = () => {};
     try {
       const { page } = opened;
-      const names = ['来源凭据', '关注采集', '资源搜索', '作品资料站点'];
+      const names = ['来源凭据', '关注采集', '作品资料站点'];
       /* 骨架淡出时新旧两份 `.ui-configpage` 可能同时在：取最后挂上的那一份。 */
       const sections = () => page.locator('.ui-configpage').last().evaluate((root, names) => names.map((name) => {
         const section = root.querySelector(`[aria-label="${name}"]`);
@@ -143,7 +143,7 @@ describe('配置页等待态', () => {
       const configuration = new Promise<void>((resolve) => { mount = resolve });
       const held = new Promise<void>((resolve) => { release = resolve });
       await page.route(CONFIGURATION_ROUTE, async (route) => { await configuration; await route.continue() });
-      for (const url of ['**/api/follow/credentials', '**/api/configuration/indexers', '**/api/follow/schedule', '**/api/feeds/schedule']) {
+      for (const url of ['**/api/follow/credentials', '**/api/follow/schedule', '**/api/feeds/schedule']) {
         await page.route(url, async (route) => { await held; await route.continue() });
       }
       await page.reload({ waitUntil: 'commit' });

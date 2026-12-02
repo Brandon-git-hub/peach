@@ -9,7 +9,6 @@ import { appSettingsStore, javLayout, storeJavLayout, JAV_LAYOUTS, cardRatio, gr
 import { wireHorizontalScroller } from '../../ui-kit/scroll';
 import { javContentSkeleton, javTagPlaceholdersHtml, JAV_CATALOG_TIERS, JAV_RECOMMENDATION_GRID, JAV_TAG_STRIP_SKELETON } from '../../jav-skeleton';
 import { tierPlaceholdersHtml } from '../../catalog-filter-skeleton';
-import type { DownloadPrefill } from '../activity/cloud-download-dialog';
 import { Note } from '../components/note';
 import { QueryErrorNote } from '../components/query-error-note';
 import { CoverQueue } from '../components/cover-queue';
@@ -28,7 +27,7 @@ import { Chip } from '@/components/base/badges/chip';
 import { recommendationScore, RELEASE_SORTS, type DiscoveryDirection, type ReleaseSort } from './discovery-sorts';
 import { addWant, invalidateWants } from '../wants/wants';
 import { useAction } from '../settings/use-action';
-import { DiscoveryCard, resourcePrefill } from './discovery-card';
+import { DiscoveryCard } from './discovery-card';
 import { PerformerFacet, StudioFacet } from './jav-facets';
 import { controlReleaseMetadata, coverArrived, DISCOVERY_METADATA_KEY, fetchCoverNow, fetchDiscoveryMetadata, fetchReleases, metadataInterval,
   releaseFilters, releaseKey, releaseDateQuery, releaseColumnValues, releaseColumnSelection, setReleaseColumn, RELEASE_PAGE_SIZES,
@@ -62,8 +61,8 @@ const fetchReleaseCover = (code: string) => fetchCoverNow(code).then(result => {
   return result.has_cover;
 });
 
-export function Releases({ readOnly, receipt, resource, query, navigate, clearText }: {
-  readOnly: boolean; receipt(message: string): void; resource(work: DownloadPrefill): void; query: string;
+export function Releases({ readOnly, receipt, query, navigate, clearText }: {
+  readOnly: boolean; receipt(message: string): void; query: string;
   navigate(path: string): void; clearText(): void;
 }) {
   const [filters, setFilters] = useState<ReleaseFilters>(() => releaseFilters(location.search));
@@ -285,12 +284,12 @@ export function Releases({ readOnly, receipt, resource, query, navigate, clearTe
       studios={data?.facets.studios || []} javImage={settings.value.javImage} readOnly={readOnly} navigate={navigate}
       facets={data?.facets} onFilter={chooseValues} onRange={chooseRange}
       onTag={value => choose('tag', value)} onSort={setSort} wanting={item => action.busy === String(item.id)}
-      onWant={want} onResource={item => resource(resourcePrefill(item))} /> : null
+      onWant={want} /> : null
     : <div data-media-grid="" className={JAV_RECOMMENDATION_GRID} style={{ '--card-ratio': ratio } as CSSProperties} {...rectangle}>
       {(data?.items || []).map(item => <DiscoveryCard key={item.id} item={item} layout={layout} javImage={settings.value.javImage}
         readOnly={readOnly} navigate={navigate} tag={releaseColumnValues(filters, 'tag')} onTag={value => choose('tag', value)}
         wanting={action.busy === String(item.id)} onWant={() => want(item)}
-        onResource={() => resource(resourcePrefill(item))} badge={filters.sort === 'taste' || selectedRanges.taste ? <TasteChip value={item.taste_score} /> : undefined} />)}
+        badge={filters.sort === 'taste' || selectedRanges.taste ? <TasteChip value={item.taste_score} /> : undefined} />)}
     </div>}
     {data ? <DataTableFooter label={t('catalog:javTabs.newReleases')} total={data.total}
       pagination={{ pageIndex: filters.page - 1, pageSize: filters.size }} onChange={changePage}

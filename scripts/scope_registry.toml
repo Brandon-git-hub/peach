@@ -18,13 +18,13 @@ catalog = [
     "test_entity_link_install.py", "test_web_links.py", "test_entry_links.py", "test_feeds.py",
     "test_feeds_web.py", "test_wants_web.py", "test_link_marks.py", "test_site_icons.py",
     "test_site_logos.py", "test_public_http.py", "test_avatar_face.py", "test_brand_marks.py",
-    "test_studio_icon_variants.py", "test_push_discovery.py", "test_media_probe.py", "test_downloads*.py",
-    "test_web_downloads.py", "test_review_csv.py", "test_related.py", "test_search_suggest.py",
+    "test_studio_icon_variants.py", "test_push_discovery.py", "test_media_probe.py",
+    "test_review_csv.py", "test_related.py", "test_search_suggest.py",
     "test_subtitles.py", "test_task_runs.py", "test_followups.py", "test_task_center_integration.py",
     "test_background_issues.py", "test_studio_followup.py", "test_creator_identity_followup.py",
     "test_sample_images.py", "test_jav_code_domain.py", "test_taste_history.py", "test_taste_preferences.py",
     "test_web_ui.py", "test_web_js.py", "test_web_perf.py", "test_web_resource_sync.py",
-    "test_record_rehome.py", "test_wants.py", "test_magnet_chain.py", "test_web_orphan_records.py",
+    "test_record_rehome.py", "test_wants.py", "test_web_orphan_records.py",
     "test_web_review.py", "test_web_settings.py", "test_system_language.py",
 ]
 # 任务中心的两个文件跟着 `test_jobs.py` 走：`jobs.py` 与 `task_runs.py` 是同一条
@@ -76,7 +76,7 @@ tooling = [
     "test_reporting_*.py", "test_library_sharing.py", "test_research_archive.py",
     "test_library_diagnostics.py", "test_script_policy.py", "test_scan.py", "test_record_rehome.py",
     "test_wants.py", "test_push_discovery.py", "test_media_probe.py", "test_subtitles.py",
-    "test_onboarding.py", "test_configuration_sources.py", "test_clouddrive_proxy.py",
+    "test_onboarding.py", "test_configuration_sources.py",
     "test_folder_picker.py", "test_ledger_backups.py", "test_clear_camera_filename_codes.py",
     "test_check_public_text.py",
     "test_issue_intake.py", "test_star_history.py", "test_test_history.py",
@@ -122,7 +122,7 @@ web = [
     "test_label_maker.py", "test_dependency_policy.py", "test_desktop_settings.py", "test_dev_copy.py",
     "test_fastapi_api.py", "test_follow_assets.py", "test_follow_web.py", "test_metadata_library.py",
     "test_processing_control.py", "test_processing_traffic.py", "test_processing_inventory.py",
-    "test_clouddrive_proxy.py", "test_studio_icon_variants.py", "test_web_settings.py",
+    "test_studio_icon_variants.py", "test_web_settings.py",
     "test_web_library_shortcuts.py", "test_web_tutorial.py", "test_company_profiles.py",
 ]
 core = [
@@ -166,8 +166,6 @@ follow = [
 "src/peach/browser_transport.py" = ["catalog", "follow", "metadata"]
 "src/peach/source_browser_login.py" = ["follow", "metadata"]
 "scripts/render_star_history.py" = ["tooling"]
-"frontend/e2e/jav-userscript-contract.ts" = ["catalog", "web"]
-"web/integrations/peach-jav.user.js" = ["catalog", "web"]
 "scripts/build_macos_media.py" = ["tooling", "packaging"]
 "scripts/setup_macos_media_tools.py" = ["tooling", "packaging"]
 "scripts/smoke_macos_media.py" = ["tooling", "packaging"]
@@ -523,11 +521,6 @@ scopes = ["catalog"]
 
 [[auto_scope_prefixes]]
 prefix = "src/peach/feed_followup.py"
-scopes = ["catalog"]
-
-# 云下载的任务模型、两个客户端与生成的 protobuf 代码，测试都是 `test_downloads*.py`。
-[[auto_scope_prefixes]]
-prefix = "src/peach/downloads"
 scopes = ["catalog"]
 
 [[auto_scope_prefixes]]

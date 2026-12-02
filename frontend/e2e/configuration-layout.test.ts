@@ -37,7 +37,7 @@ describe('配置表单与行间距', () => {
     } finally { await opened.close() }
   });
   it('窄屏滚动时本页目录从吸顶配置分区下方经过', async () => {
-    const opened = await visit(browser, '/settings/downloads', { name: 'compact', width: 1050, height: 770, mobile: false });
+    const opened = await visit(browser, '/settings/maintenance', { name: 'compact', width: 1050, height: 770, mobile: false });
     const { page } = opened;
     try {
       const toc = page.getByRole('button', { name: '本页目录', exact: true });
@@ -62,7 +62,7 @@ describe('配置表单与行间距', () => {
       const opened = await visit(browser, '/settings/library', viewport);
       const { page } = opened;
       try {
-        for (const section of ['媒体库与入库', '来源与订阅', 'AI 接入', '下载渠道', '网络与访问', '应用与维护', '系统诊断']) {
+        for (const section of ['媒体库与入库', '来源与订阅', 'AI 接入', '网络与访问', '应用与维护', '系统诊断']) {
           await page.getByRole('tab', { name: section, exact: true }).click();
           await page.getByRole('heading', { name: section, exact: true, level: 2 }).waitFor();
           const toc = page.getByRole('navigation', { name: '本页目录', exact: true });
@@ -119,82 +119,10 @@ describe('配置表单与行间距', () => {
         assert.deepEqual(opened.problems, []);
       } finally { await opened.close() }
     });
-    it(`${viewport.name}：拖动下载版本不会产生横向滚动`, async () => {
-      const opened = await visit(browser, '/settings/downloads', viewport);
-      const { page } = opened;
-      try {
-        await page.emulateMedia({ reducedMotion: 'no-preference' });
-        await page.route(CONFIGURATION_ROUTE, async route => {
-          const data = await (await route.fetch()).json();
-          await route.fulfill({ json: { ...data, downloads: {
-            ...data.downloads, media_sources: ['guangya'], token_set: false,
-          } } });
-        });
-        await page.reload();
-        const order = page.getByRole('group', { name: '优先下载的版本' }).locator('[data-navigation-rows]');
-        const first = order.getByRole('group', { name: '中字', exact: true });
-        const second = order.getByRole('group', { name: '无码', exact: true });
-        await first.scrollIntoViewIfNeeded();
-        const start = await first.boundingBox();
-        const target = await second.boundingBox();
-        assert.ok(start && target);
-        const horizontalScroll = () => order.evaluate(element => {
-          const previous = element.scrollLeft;
-          element.scrollLeft = element.clientWidth;
-          const actual = element.scrollLeft;
-          element.scrollLeft = previous;
-          return actual;
-        });
-        await page.mouse.move(start.x + 18, start.y + start.height / 2);
-        await page.mouse.down();
-        try {
-          await page.mouse.move(start.x + 18 + Math.min(120, start.width / 3), target.y + target.height * 0.8);
-          assert.equal(await order.locator('[data-dragging]').count(), 1);
-          assert.ok(await order.evaluate(element => element.scrollWidth <= element.clientWidth + 1));
-          assert.equal(await horizontalScroll(), 0);
-        } finally { await page.mouse.up() }
-        assert.equal(await horizontalScroll(), 0);
-        assert.equal(await order.getByRole('group').first().getAttribute('aria-label'), '无码');
-        assert.deepEqual(opened.problems, []);
-      } finally { await opened.close() }
-    });
-    it(`${viewport.name}：云下载空检查报告不占据分隔区域`, async () => {
-      const opened = await visit(browser, '/settings/library?section=' + encodeURIComponent('下载渠道'), viewport);
-      const { page } = opened;
-      try {
-        await page.route(CONFIGURATION_ROUTE, async route => {
-          const data = await (await route.fetch()).json();
-          await route.fulfill({ json: { ...data, downloads: { ...data.downloads, media_sources: ['guangya'], token_set: false,
-            config: { ...data.downloads.config, clouddrive_address: 'http://127.0.0.1:19798' } } } });
-        });
-        await page.route('**/api/configuration/downloads/check', route => route.fulfill({ json: {
-          ok: true, address: 'http://127.0.0.1:19798', permissions: [], missing: [], root: '/', folder: null,
-          quota: null, suggested_target: null, suggested_pikpak_root: '', problems: [],
-        } }));
-        await page.reload();
-        const form = page.getByRole('form', { name: '云下载', exact: true });
-        await form.locator('[data-settings-field="token"] input').fill('fixture-clouddrive-token');
-        await form.getByRole('button', { name: '检查连接', exact: true }).click();
-        await page.locator('#toasts [data-sonner-toast][data-type=success]').filter({ hasText: 'CloudDrive2 连接检查通过' }).waitFor();
-        await settle(page);
-        assert.equal(await form.locator('dl').count(), 0);
-        assert.equal(await form.locator('.border-t').count(), 1);
-        const empty = await form.locator('div:not([aria-live])').evaluateAll(nodes => nodes.filter(node =>
-          !node.childNodes.length && node.getBoundingClientRect().height > 0).map(node => node.className));
-        assert.deepEqual(empty, []);
-        assert.ok((await layout(page)).scrollWidth <= viewport.width + 1);
-        assert.deepEqual(opened.problems, []);
-      } finally { await opened.close() }
-    });
-    it(`${viewport.name}：来源站标本地提供，帮助链接紧接文字`, async () => {
+    it(`${viewport.name}：来源站标本地提供`, async () => {
       const opened = await visit(browser, '/settings/subscriptions', viewport);
       const { page } = opened;
       try {
-        const section = page.getByRole('form', { name: '资源搜索', exact: true });
-        await section.getByText('索引器连接帮助', { exact: true }).click();
-        const link = section.getByRole('link', { name: '详细配置说明', exact: true });
-        await link.waitFor({ state: 'visible' });
-        assert.equal(await link.evaluate(node => node.parentElement?.tagName), 'P');
         const head = page.locator('b').filter({ hasText: /^F95zone$/ }).locator('..');
         const icon = head.locator('img');
         await icon.scrollIntoViewIfNeeded();
@@ -203,7 +131,6 @@ describe('配置表单与行间距', () => {
         await icon.evaluate(image => image.dispatchEvent(new Event('error')));
         await head.locator('svg').waitFor();
         assert.equal(await head.locator('img').count(), 0);
-        await section.screenshot({ path: `../build/indexer-help-${viewport.name}.png` });
         assert.deepEqual((await layout(page)).offenders, []);
         assert.deepEqual(opened.problems, []);
       } finally { await opened.close() }
@@ -234,7 +161,6 @@ describe('配置表单与行间距', () => {
       const opened = await visit(browser, '/settings/library?section=' + encodeURIComponent('这台电脑'), viewport);
       const { page } = opened;
       try {
-        await page.route('**/api/configuration/cloud-proxies', route => route.fulfill({ json: { accounts: [] } }));
         await page.route(CONFIGURATION_ROUTE, async route => {
           const data = await (await route.fetch()).json();
           await route.fulfill({ json: { ...data, editable: true, windows: true, media_sources: [
@@ -315,29 +241,6 @@ describe('配置表单与行间距', () => {
       } finally { await opened.close() }
     });
 
-    it(`${viewport.name}：PikPak 表单直接显示，登录按钮同排`, async () => {
-      const opened = await visit(browser, '/settings/library?section=' + encodeURIComponent('下载渠道'), viewport);
-      const { page } = opened;
-      try {
-        await page.route(CONFIGURATION_ROUTE, async route => {
-          const data = await (await route.fetch()).json();
-          const body = data.downloads;
-          await route.fulfill({ json: { ...data, downloads: { ...body, available: true, media_sources: ['pikpak'],
-            pikpak: { ...body.pikpak, logged_in: false },
-            pikpak_browser: { available: true, state: 'idle', message: '' } } } });
-        });
-        await page.reload();
-        const form = page.getByRole('form', { name: 'PikPak 账号', exact: true });
-        await form.getByLabel('账号', { exact: true }).waitFor();
-        assert.equal(await form.locator('details').count(), 0);
-        const password = await form.getByRole('button', { name: '登录', exact: true }).boundingBox();
-        const browserLogin = await form.getByRole('button', { name: '用浏览器登录', exact: true }).boundingBox();
-        assert.ok(password && browserLogin && Math.abs(password.y - browserLogin.y) <= 1);
-        assert.ok((await layout(page)).scrollWidth <= viewport.width + 1);
-        await form.screenshot({ path: `../build/pikpak-form-${viewport.name}.png` });
-        assert.deepEqual(opened.problems, []);
-      } finally { await opened.close() }
-    });
     it(`${viewport.name}：完全卸载行与设置卡片正文对齐`, async () => {
       const opened = await visit(browser, '/settings/library?section=' + encodeURIComponent('应用与维护'), viewport);
       const { page } = opened;

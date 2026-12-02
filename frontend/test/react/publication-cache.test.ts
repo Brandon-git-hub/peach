@@ -1,7 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { publicationFresh, publicationLifetime } from '../../src/react/publication-cache';
 import { cachedReviews, rememberReviews } from '../../src/react/jav-detail/review-cache';
-import { cachedResources, rememberResources } from '../../src/react/wants/resource-cache';
 import type { JavReviews } from '../../src/react/jav-detail/jav-detail';
 
 afterEach(() => { localStorage.clear(); vi.useRealTimers() });
@@ -33,14 +32,4 @@ it('浏览器重建分页评论时保留来源时间，失败不覆盖完整评�
   expect(cachedReviews('EXM-001', '2020-01-01')).toEqual({ pages: [page], pageParams: [1], saved: date('2026-10-13') });
   expect(cachedReviews('EXM-002', '2020-01-01')).toBeUndefined();
   expect(cachedReviews('EXM-001')).toBeUndefined();
-});
-
-it('资源刷新失败时保留成功缓存及原始更新时间', () => {
-  vi.useFakeTimers(); vi.setSystemTime(date('2026-10-13'));
-  const success = { state: 'ready' as const, items: [], error: '', checked_at: page.checked_at! };
-  rememberResources('EXM-001', success);
-  rememberResources('EXM-001', { ...success, warnings: ['来源未取得'] });
-  rememberResources('EXM-001', { ...success, cache_stale: true });
-  vi.setSystemTime(date('2036-10-13'));
-  expect(cachedResources('EXM-001', '2020-01-01')?.result).toEqual(success);
 });

@@ -29,20 +29,15 @@ class ProcessingTrafficTests(unittest.TestCase):
             locations={'mounted': ('A:\\Cloud', 'B:\\Cloud'), 'local': ('R:\\Media',)},
             media_costs={'A:\\Cloud': 'metered', 'B:\\Cloud': 'free'})
         self.db = fresh_ledger(self.root)
-        routes = patch('peach.clouddrive_proxy.connections', return_value={
-            'a:\\cloud': 'proxy', 'b:\\cloud': 'direct'})
-        routes.start()
-        self.addCleanup(routes.stop)
 
-    def test_unknown_routes_are_separate_from_confirmed_proxy_bytes(self):
-        with patch('peach.clouddrive_proxy.connections', return_value={'a:\\cloud': 'system'}):
-            traffic = ProcessingTraffic(self.config, self.db, 'metadata')
+    def test_mounted_reads_count_as_unknown_route_bytes(self):
+        traffic = ProcessingTraffic(self.config, self.db, 'metadata')
         with traffic.bind():
             record_media_read('A:\\Cloud\\a.nfo', 100)
         result = traffic.snapshot()
         self.assertEqual(result['metered_used_bytes'], 0)
         self.assertEqual(result['unknown_route_used_bytes'], 100)
-        self.assertEqual(result['sources'][0]['connection'], 'system')
+        self.assertEqual(result['sources'][0]['connection'], 'unknown')
 
     def test_media_reads_follow_each_root_and_totals_conserve_bytes(self):
         traffic = ProcessingTraffic(self.config, self.db, 'metadata')
@@ -54,7 +49,7 @@ class ProcessingTrafficTests(unittest.TestCase):
         result = traffic.snapshot()
         drives = {row['root']: row for row in result['sources'] if row.get('root')}
         self.assertEqual(drives['A:\\Cloud']['used_bytes'], 100)
-        self.assertTrue(drives['A:\\Cloud']['metered'])
+        self.assertEqual((drives['A:\\Cloud']['metered'], drives['A:\\Cloud']['connection']), (False, 'unknown'))
         self.assertEqual(drives['B:\\Cloud']['used_bytes'], 200)
         self.assertFalse(drives['B:\\Cloud']['metered'])
         self.assertEqual(drives['R:\\Media']['used_bytes'], 0)
@@ -117,7 +112,7 @@ class ProcessingTrafficTests(unittest.TestCase):
         record_download(500)
         result = traffic.snapshot()
         self.assertEqual(result['used_bytes'], 180)
-        self.assertEqual(result['metered_used_bytes'], 130)
+        self.assertEqual(result['metered_used_bytes'], 30)
         self.assertTrue(result['partial'])
 
     def test_read_only_estimate_uses_requested_stage_without_starting_a_job(self):
@@ -146,7 +141,7 @@ class ProcessingTrafficTests(unittest.TestCase):
             record_media_read('/mnt/direct/c.nfo', 25)
         result = traffic.snapshot()
         self.assertEqual(result['used_bytes'], 175)
-        self.assertEqual(result['metered_used_bytes'], 50)
+        self.assertEqual((result['metered_used_bytes'], result['unknown_route_used_bytes']), (0, 175))
 
     def test_plan_uses_scanned_workload_without_an_asset_id_parameter_list(self):
         traffic = ProcessingTraffic(self.config, self.db, 'scan')

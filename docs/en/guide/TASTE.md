@@ -1,4 +1,4 @@
-<!-- translated-from: docs/guide/TASTE.md sha256:f1324e4d3b26 -->
+<!-- translated-from: docs/guide/TASTE.md sha256:8b5279ea9d24 -->
 
 # Taste
 
@@ -74,19 +74,6 @@ Bookmarks are collected along with **Read browser history**: Chromium's `Bookmar
 - Bookmarks are a separate "Browser bookmarks" evidence type used in tag, creator, and person analysis. The same URL counts only once across sources, and bookmarks don't count toward visit counts or active time. The Taste page shows browsing counts and bookmark counts separately.
 - After a successful local read, bookmarks are updated per source: bookmarks deleted in the browser no longer count. If a read fails, the previous result is kept.
 - Time ranges are based on when a bookmark was added. Bookmarks without a valid date appear only under **All time**.
-
-## Browsing records from the userscript
-
-When you use the userscript from [Add JAV from browser](JAV_BROWSER.md), you can have Peach record which video pages and actress pages you viewed on JAV sites. These records count as browsing evidence, the same as browser history, but they aren't cleared when you clear your browser.
-
-- **The switch is in the userscript**: In the userscript settings, select "Record browsing". It is off by default. Peach itself has no switch. After you turn it off, nothing new is recorded, and what was already recorded is kept.
-- **What is recorded**: Each lookup from a video's floating card or an actress page is recorded once, with the page type (video or actress page), the code or actress page URL, the site, the URL, the performer names this computer recognized at the time, and the time. Batch lookups from the list panel, task progress, and adding downloads don't count as browsing.
-- **Deduplication**: Looking up the same video or actress page again within 30 minutes (refreshing, tracking progress) counts only once.
-- **How it is scored**: It is merged with browser history by day, taking the larger of the two for the same day. If a video isn't imported yet, the performer names in the record are used to find the actress. If this computer had no performer data at the time, the visit keeps only the code and doesn't reach the actress dimension, and it isn't backfilled when the data becomes available later. Pages for the same actress on different sites are recorded separately and merged by name when scoring.
-- **Where it is stored**: `sources/taste-history/browsing.sqlite` in the data directory, in the same directory as browser history but stored separately. The page has no way to clear it; to clear it, delete this file.
-- Recording failures are only written to the log and don't affect the script's lookup results.
-
-For the decision, see [ADR-0164](../../adr/0164-userscript-browsing-as-taste-evidence.md).
 
 ## Which websites' records count
 

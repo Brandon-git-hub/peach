@@ -154,17 +154,14 @@
     "verifyFailed": "目录执行后的账本计数或完整性核验失败",
     "applyNeedsBackup": "--apply 必须同时给 --backup",
     "unsupportedPlan": "计划格式不受支持，请使用新的批次编号冻结计划",
-    "applyUnverified": "冻结批次含 {{locations}} 来源的操作，挂载改名无法核验云端结果；PikPak 须用 --location pikpak --pikpak-webdav 经官方通道执行，其他来源用 --location 限定",
+    "applyUnverified": "冻结批次含 {{locations}} 来源的操作，挂载改名无法核验云端结果，用 --location 限定其他来源",
     "revertFilesFailed": "撤回时文件未能全部搬回，停止本批；回执里这一条标为 rollback_failed",
     "revertPathsFailed": "文件已搬回，账本路径写入失败，停止本批",
-    "revertUnverified": "撤回含 {{locations}} 来源的操作，挂载改名无法核验云端结果；PikPak 须用 --location pikpak --pikpak-webdav 经官方通道撤回",
-    "noPikpakRows": "冻结批次没有已声明的 PikPak 资源",
+    "revertUnverified": "撤回含 {{locations}} 来源的操作，挂载改名无法核验云端结果",
     "selfCheckSameName": "同名文件必须拒绝",
     "selfCheckPassed": "临时目录实证通过：封面、字幕、恢复、重名拒绝和路径边界。",
-    "pikpakWebdavHelp": "PikPak 批次经 CloudDrive 官方改名与移动执行，并以官方完整目录核验；PikPak 操作必须带它",
     "batchIdInvalid": "批次编号只能包含字母、数字、下划线与连字号",
-    "rollbackHelp": "按回执逆序撤回这一批已提交的操作；不带 --apply 只列计划",
-    "pikpakWebdavNeeds": "--pikpak-webdav 需要 --location pikpak 和明确冻结批次 --batch"
+    "rollbackHelp": "按回执逆序撤回这一批已提交的操作；不带 --apply 只列计划"
   },
   "demo_dataset": {
     "description": "生成 SFW 演示媒体库",

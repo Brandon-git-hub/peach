@@ -15,7 +15,7 @@
  * 判定原因落在标签行，底部一排动作键。 */
 import { useState, type CSSProperties } from 'react';
 import { hasSelectionModifier } from '../../selection';
-import { RiCheckboxLine, RiPlayLine, RiSearchLine, RiSparklingLine } from '@remixicon/react';
+import { RiCheckboxLine, RiPlayLine, RiSparklingLine } from '@remixicon/react';
 import { useQuery } from '@tanstack/react-query';
 
 import { LOC, fmtDur, fmtSize } from '@peach/legacy/core';
@@ -23,7 +23,6 @@ import { LOC, fmtDur, fmtSize } from '@peach/legacy/core';
 import { Button } from '@/components/base/buttons/button';
 
 import { qualityGoalsSkeleton } from '../../management-skeletons';
-import { CloudDownloadDialog, type DownloadPrefill } from '../activity/cloud-download-dialog';
 import type { QualityGoalsProps } from '../bundle';
 import { CardTags, Icon } from '../components/card-meta';
 import { EmptyState } from '../components/empty-state';
@@ -41,11 +40,10 @@ import { providerIcon } from '../components/source-label';
 import { useDense } from '../components/use-dense';
 import { useLibraryTints } from '../components/library-tint';
 import { ListLibrary } from '../catalog-grid/catalog-list-page';
-import { JavBatchResources, type BatchResourceWork } from '../jav/jav-batch-resources';
 import {
   fetchQualityGoals, previewUrl, QUALITY_GOALS_KEY, type QualityGoal,
 } from './quality-goals';
-import { joinList, t } from '../../i18n';
+import { t } from '../../i18n';
 import { useRectangleSelection } from '../components/rectangle-selection';
 import type { TableFilters } from '../components/use-table-filters';
 import { useWorkContextMenu, type WorkContextOperation } from '../components/work-context-menu';
@@ -53,31 +51,24 @@ import { useWorkContextMenu, type WorkContextOperation } from '../components/wor
 /** 判定原因按「高清 / 无水印 / 完整版」那样的分隔拆成几枚只读标签。 */
 const reasonTags = (reason: string | null) => (reason || '').split(/\s*\/\s*/).map((part) => part.trim()).filter(Boolean);
 
-function goalPrefill(item: QualityGoal, title: string): DownloadPrefill {
-  return { code: item.code!, title, origin: `asset:${item.id}`, searchReason: item.reason || '',
-    duration: item.duration, cover: previewUrl(item) };
-}
-
-function goalOperations(item: QualityGoal, picked: boolean, open: () => void, search: () => void, pick: () => void) {
+function goalOperations(item: QualityGoal, picked: boolean, open: () => void, pick: () => void) {
   const operations: WorkContextOperation[] = [
     { id: 'open', label: t('manage:hdUpgrades.viewEditions'), icon: RiPlayLine, run: open },
     { id: 'select', label: t(picked ? 'catalog:mediaActions.deselect' : 'catalog:mediaActions.select'), icon: RiCheckboxLine, run: pick },
   ];
-  if (item.code) operations.splice(1, 0, { id: 'search', label: t('manage:resourceSearch.searchTorrents'), icon: RiSearchLine, run: search });
   return operations;
 }
 
 /** 一部待升级的作品一张卡。 */
-function GoalCard({ item, openItem, searchResources, javTitleHtml, javDisplayName, srcBadge, picked, onPick, selecting }: { item: QualityGoal }
-  & Omit<QualityGoalsProps, 'toast'> & { searchResources(prefill: DownloadPrefill): void; picked: boolean; onPick(on: boolean): void;
+function GoalCard({ item, openItem, javTitleHtml, javDisplayName, srcBadge, picked, onPick, selecting }: { item: QualityGoal }
+  & Omit<QualityGoalsProps, 'toast'> & { picked: boolean; onPick(on: boolean): void;
     selecting: boolean }) {
   const menu = useWorkContextMenu();
   const dense = useDense();
   const [broken, setBroken] = useState(false);
   const open = () => openItem(item.id);
   const title = javDisplayName(item);
-  const search = () => searchResources(goalPrefill(item, title));
-  const context = { key: item.id, operations: goalOperations(item, picked, open, search, () => onPick(!picked)) };
+  const context = { key: item.id, operations: goalOperations(item, picked, open, () => onPick(!picked)) };
   const tints = useLibraryTints();
   const library = item.library_id && tints.get(item.library_id)?.color ? item.library_id : undefined;
   return (
@@ -117,18 +108,15 @@ function GoalCard({ item, openItem, searchResources, javTitleHtml, javDisplayNam
         </div>
       </div>
       <div data-jav-actions="" className="flex flex-wrap gap-2">
-        {item.code ? <Button variant="secondary" size={dense ? 'small' : 'medium'} onClick={search}>{t('manage:resourceSearch.searchTorrents')}</Button> : null}
         <Button variant="secondary" size={dense ? 'small' : 'medium'} onClick={open}>{t('manage:hdUpgrades.viewEditions')}</Button>
       </div>
     </article>
   );
 }
 
-export function QualityGoalsPage({ toast, ...props }: QualityGoalsProps) {
-  const [download, setDownload] = useState<DownloadPrefill | null>(null);
+export function QualityGoalsPage({ toast: _toast, ...props }: QualityGoalsProps) {
   const [picked, setPicked] = useState<ReadonlyMap<number, QualityGoal>>(new Map());
   const selecting = usePageSelection(() => setPicked(new Map()));
-  const [resources, setResources] = useState<BatchResourceWork[] | null>(null);
   const view = useCatalogView();
   const [filters, setFilters] = useState<TableFilters>({});
   const encoded = JSON.stringify(filters);
@@ -166,9 +154,8 @@ export function QualityGoalsPage({ toast, ...props }: QualityGoalsProps) {
       </Page>
     );
   }
-  /* 每一部都能勾，「全选」就是这一屏全部；批量查找资源只带有番号的那几部，没有番号的查不了。 */
+  /* 每一部都能勾，「全选」就是这一屏全部。 */
   const chosen = [...picked.values()];
-  const searchable = chosen.filter((item) => item.code);
   const pickAll = (on: boolean) => { if (goals.isFetching || goals.isError) return; if (on) enterPageSelection(); setPicked(current => {
     const next = new Map(current);
     for (const item of items) { if (on) next.set(item.id, item); else next.delete(item.id); }
@@ -200,7 +187,7 @@ export function QualityGoalsPage({ toast, ...props }: QualityGoalsProps) {
       {view === 'list'
         ? <QueueTable table="quality-goals" label={t('manage:hdUpgrades.summaryLabel')} items={items} selected={new Set(picked.keys())} selecting={selecting}
             contextOperations={item => goalOperations(item, picked.has(item.id), () => props.openItem(item.id),
-              () => setDownload(goalPrefill(item, props.javDisplayName(item))), () => pick(item.id, !picked.has(item.id)))}
+              () => pick(item.id, !picked.has(item.id)))}
             busy={goals.isFetching}
             filters={{ values: filters, facets: data.column_facets ?? {}, onChange: setFilters }}
             filterColumns={{
@@ -228,26 +215,18 @@ export function QualityGoalsPage({ toast, ...props }: QualityGoalsProps) {
               size: (item) => Number(item.size) > 0 ? fmtSize(Number(item.size)) : '—',
               reason: (item) => item.reason || '—',
               actions: (item) => <span className="flex gap-2">
-                {item.code ? <Button variant="secondary" size="small" onClick={() => setDownload(goalPrefill(item, props.javDisplayName(item)))}>
-                  {t('manage:resourceSearch.searchTorrents')}</Button> : null}
                 <Button variant="secondary" size="small" onClick={() => props.openItem(item.id)}>{t('manage:hdUpgrades.viewEditions')}</Button>
               </span>,
             }} />
         : !items.length ? <EmptyState icon={RiSparklingLine} title={t('shell:dataTable.empty')}>{null}</EmptyState>
         : <div data-media-grid="" data-select-mode={selecting ? '' : undefined} {...rectangle}>
-            {items.map((item) => <GoalCard key={item.id} item={item} {...props} searchResources={setDownload}
+            {items.map((item) => <GoalCard key={item.id} item={item} {...props}
               picked={picked.has(item.id)} onPick={(on) => pick(item.id, on)} selecting={selecting} />)}
           </div>}
       <SelectionDock visible={chosen.length > 0} label={t('manage:hdUpgrades.dockLabel')} count={t('manage:hdUpgrades.selectedCount', { count: chosen.length })}
         actions={[]}>
-        <Button size="small" variant="secondary" disabled={!searchable.length} onClick={() => setResources(searchable.map(item => ({
-          id: item.id, code: item.code!, title: props.javDisplayName(item), studio: item.studio, release_date: item.release_date,
-          performers: item.performers?.length ? joinList(item.performers) : undefined,
-          cover: item.has_cover || item.has_thumb ? previewUrl(item) : undefined,
-        })))}>{t('manage:resourceSearch.searchTorrents')}</Button>
         <Button size="small" variant="ghost" onClick={exitPageSelection}>{t('manage:hdUpgrades.clearSelection')}</Button>
       </SelectionDock>
-      <JavBatchResources items={resources} close={() => setResources(null)} readOnly={false} receipt={toast} />
       {goals.isError ? <QueryErrorNote titleKey="manage:hdUpgrades.loadFailed" query={goals} /> : null}
       {/* 列表只取前 200 部；总数比这多时说清楚这一页不是全部。 */}
       {Number(data.total || 0) > items.length
@@ -255,7 +234,6 @@ export function QualityGoalsPage({ toast, ...props }: QualityGoalsProps) {
             {t('manage:hdUpgrades.showingFirst', { shown: items.length.toLocaleString(), count: Number(data.total) })}
           </p>
         : null}
-      <CloudDownloadDialog prefill={download} close={() => setDownload(null)} receipt={toast} />
     </div>
   );
 }

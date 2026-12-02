@@ -65,11 +65,8 @@ from .web_entity import (
     w_entity_merge,
     w_entity_name,
 )
-from .web_downloads import (q_downloads, w_download_cancel, w_download_postprocess,
-                            w_download_submit)
-from .web_resource_search import q_resource_search
 from .web_search import q_search_recommendations
-from .web_jav_detail import q_jav_detail, q_jav_resources, q_jav_reviews, w_jav_cover
+from .web_jav_detail import q_jav_detail, q_jav_reviews, w_jav_cover
 from .web_jav_catalog import q_jav_catalog
 from .web_jav_discovery import (q_jav_discoveries, q_jav_discovery_metadata, q_jav_releases,
                                 w_jav_discovery_metadata, w_jav_release_metadata)
@@ -137,7 +134,7 @@ from .web_tasks import q_result_updates, q_tasks
 from .web_timeline_thumbnails import (
     q_media_processing, q_thumbnail_jobs, q_timeline, w_media_processing, w_thumbnail_jobs,
 )
-from .web_wants import q_wants, q_want_magnets, w_wants
+from .web_wants import q_wants, w_wants
 from .web_stats import (
     q_quality_goals,
     q_search_history,
@@ -398,11 +395,8 @@ GET_HANDLERS = {
     "/api/media-directory/trash": q_file_browser_trash,
     "/api/tasks": q_tasks,
     "/api/result-updates": q_result_updates,
-    "/api/downloads": q_downloads,
-    "/api/resources/search": q_resource_search,
     "/api/jav/detail": q_jav_detail,
     "/api/jav/reviews": q_jav_reviews,
-    "/api/jav/resources": q_jav_resources,
     "/api/jav/discoveries": q_jav_discoveries,
     "/api/jav/discoveries/metadata": q_jav_discovery_metadata,
     "/api/jav/releases": q_jav_releases,
@@ -460,7 +454,6 @@ GET_HANDLERS = {
     "/api/duplicates": q_duplicates,
     "/api/quality-goals": q_quality_goals,
     "/api/wants": q_wants,
-    "/api/wants/magnets": q_want_magnets,
     "/api/stats": _get_stats,
     "/api/tops": _get_tops,
     "/api/ads": _get_ads,
@@ -484,9 +477,6 @@ POST_HANDLERS = {
     "/api/media-processing": w_media_processing,
     "/api/folders/preview": w_folder_preview,
     "/api/folders/rule": w_folder_rule,
-    "/api/downloads": w_download_submit,
-    "/api/downloads/cancel": w_download_cancel,
-    "/api/downloads/postprocess": w_download_postprocess,
     "/api/library-processing": w_library_processing,
     "/api/thumbnail-jobs": w_thumbnail_jobs,
     "/api/scraping/settings": w_scraping_settings,
@@ -589,9 +579,9 @@ READ_ONLY_POST_ROUTES = frozenset({
 # 在只读端本来就不写。
 
 
-#: 用户在页面上点开才发的读请求：库外详情、评论与磁链、查找资源弹层、按名字搜 JavDB 演员。
+#: 用户在页面上点开才发的读请求：库外详情、评论、按名字搜 JavDB 演员。
 #: 用户主动打开的入口直接使用已保存会话。启用后备的后台来源先匿名取页。
-ACCOUNT_ROUTES = frozenset({"/api/resources/search", "/api/jav/detail", "/api/jav/reviews", "/api/jav/resources", "/api/wants/magnets",
+ACCOUNT_ROUTES = frozenset({"/api/jav/detail", "/api/jav/reviews",
                             "/api/feeds/lookup", "/api/feeds/suggest", "/api/jav/catalog"})
 
 

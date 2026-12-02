@@ -13,14 +13,13 @@ import type { ConfigurationData, ConfigurationPanel, ConfigurationProps } from '
 import { Note } from '../components/note';
 import { SortableBoardTabs } from '../components/navigation-order';
 import { CONFIGURATION_KEY, fetchConfiguration } from './configuration';
-import { DownloadGroup } from './download-settings';
 import { MaintenanceSettings } from './maintenance-settings';
 import { MediaSettings } from './media-settings';
 import { NetworkSettings } from './network-settings';
 import { SourceSettings } from './source-settings';
 import { AILibrarySettings } from './ai-library-settings';
 import { groupRoot } from './configuration-panel';
-import { downloadsShape, maintenanceShape, networkShape } from './configuration-shape';
+import { maintenanceShape, networkShape } from './configuration-shape';
 import { rememberShape } from '../../configuration-skeleton';
 import { busyProps } from './use-action';
 import { t } from '../../i18n';
@@ -73,10 +72,8 @@ function ConfigurationGroups(
   const primaryNav = useRef<HTMLDivElement>(null);
   const previous = useRef(chosen);
   useEffect(() => { setChosen(section) }, [section]);
-  /* 下载渠道、网络与访问、应用与维护随这份配置一次画齐：记下结构，下次整页骨架照它排。 */
+  /* 网络与访问、应用与维护随这份配置一次画齐：记下结构，下次整页骨架照它排。 */
   useEffect(() => {
-    const downloads = downloadsShape(data);
-    if (downloads) rememberShape('downloads', downloads);
     rememberShape('network', networkShape(data));
     rememberShape('maintenance', maintenanceShape(data));
   }, [data]);
@@ -117,7 +114,6 @@ function ConfigurationGroups(
     ...(data.editable && data.port_editable !== false ? ['media_sources'] : [])];
   const network = Boolean(data.peach_proxy || data.access || data.tunnel || (data.editable && data.port_editable !== false)
     || networkKeys.some(key => data.section_errors?.[key]));
-  const downloads = data.downloads;
   const groups: Group[] = [
     { id: 'library', title: CONFIGURATION_SECTIONS.library, body: () => <>
       {issues(['media_sources', 'library_count', 'mount_dependencies'])}
@@ -125,10 +121,6 @@ function ConfigurationGroups(
     </> },
     { id: 'sources', title: CONFIGURATION_SECTIONS.subscriptions, body: active => <SourceSettings {...group} active={active} issues={issues(['entry_links'])} /> },
     { id: 'ai', title: CONFIGURATION_SECTIONS.ai, body: active => <AILibrarySettings active={active} receipt={receipt} /> },
-    ...(downloads || data.section_errors?.downloads ? [{
-      id: 'downloads', title: CONFIGURATION_SECTIONS.downloads,
-      body: (active: boolean) => <DownloadGroup initial={downloads} receipt={receipt} active={active} issues={issues(['downloads'])} />,
-    }] : []),
     ...(network ? [{ id: 'network', title: CONFIGURATION_SECTIONS.network, body: () => <NetworkSettings {...group} issues={issues(networkKeys)} /> }] : []),
     {
       id: 'maintenance', title: CONFIGURATION_SECTIONS.maintenance,
