@@ -1,4 +1,4 @@
-<!-- translated-from: docs/guide/INTERFACE.md sha256:7ac8f26d92f7 -->
+<!-- translated-from: docs/guide/INTERFACE.md sha256:16f23589f664 -->
 
 # Interface: notifications, the guided tour, and customization
 
@@ -14,7 +14,7 @@ Notifications are grouped into **All**, **Needs attention**, **Updates**, and **
 
 | Category | What it shows | Actions on the card |
 | --- | --- | --- |
-| Needs attention | Background problems that need you, such as errors with cloud downloads, the network, media folders, source sign-in, or scheduled tasks. If devices on your local network can open Peach without a password, there is also a **Settings suggestion** | Open the related settings or page; problems that can be retried in place have **Retry now** |
+| Needs attention | Background problems that need you, such as errors with the network, media folders, source sign-in, or scheduled tasks. If devices on your local network can open Peach without a password, there is also a **Settings suggestion** | Open the related settings or page; problems that can be retried in place have **Retry now** |
 | Updates | Recent import results, results of tasks you started manually, the latest posts from sources you follow, and the result of the most recent startup diagnostics | **View video**, **View task**, **Open tasks**, **View post**, **View diagnostics** |
 | Watch | Works and follow posts you stopped partway through, and works recommended from your library's taste | **Resume** continues from where you left off; on a recommended card, click **View video** |
 
@@ -86,7 +86,7 @@ The tour window has three tabs at the top:
 
 | Tab | Contents |
 | --- | --- |
-| Get started | Connect media directories, check the first scan, and open your collection. **More ways to connect** adds Follow creators, Taste and history, Cloud download and browser add, and Phone access, plus Review when there are items to review |
+| Get started | Connect media directories, check the first scan, and open your collection. **More ways to connect** adds Follow creators, Taste and history, and Phone access, plus Review when there are items to review |
 | Interface tour | The **Get to know Peach** quick tour, a few steps covering search, navigation, work details, and preferences; the remaining chapters are grouped by topic |
 | Settings tour | **Make Peach your own** starts with appearance and navigation; the remaining settings are grouped by topic |
 
@@ -216,7 +216,7 @@ Cards and table rows on other pages, such as following, review, Wanted, and play
 
 ## Find boxes and suggestions
 
-Many list pages have their own find box that searches only within that list, for example Following, follow sources, JAV feeds, playlists, works credited to a person or studio, duplicate files, junk files, items to review, cloud downloads, and task history.
+Many list pages have their own find box that searches only within that list, for example Following, follow sources, JAV feeds, playlists, works credited to a person or studio, duplicate files, junk files, items to review, and task history.
 
 - After you type and pause briefly, the list is filtered by your search term. You don't need to click a button; press Enter to filter right away.
 - With an input method such as pinyin, filtering starts after you confirm the characters.

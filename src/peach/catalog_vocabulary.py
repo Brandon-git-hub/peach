@@ -36,12 +36,6 @@ EDITION_LABEL_CODE_PREFIX = "labels.catalogEdition."
 #: 文件名里的后期处理标记，按子串认，认到的原样当版本说明。
 PROCESSING_MARKERS = ("修复", "美颜")
 
-#: 想要清单资源（`cache/want-resources.json` 与 `/api/jav/resources`）的取值：评论区链接的 `source`，
-#: 以及 `attributes` 里的中字、高清标记。界面按 `source_code` 与属性 id 显示。中字与版次 id 同一个。
-RESOURCE_COMMENT_SOURCE = "javdb-comments"
-RESOURCE_CHINESE_SUBTITLES = CHINESE_SUBTITLES
-RESOURCE_HD = "high-definition"
-
 #: 西方身份候选 CSV（`babepedia-candidates.csv`）`verdict` 列的取值：命中、命中但要人看、站上确认没有档案、
 #: 被限流没查成。由 `scripts/match_babepedia_creators.py` 写，复核页与两个取图脚本读。
 WESTERN_IDENTITY_MATCHED = "matched"
@@ -81,27 +75,6 @@ def fetch_result(value: object) -> str:
     """日志 `result` 列的取值：旧中文值换成英文 id，其余原样。"""
     text = str(value or "")
     return _LEGACY_FETCH_RESULTS.get(text, text)
-
-
-#: 想要清单资源缓存里旧版写的中文取值。读缓存时经 `resource_item` 换成 id。
-_LEGACY_RESOURCE_SOURCES = {"JavDB 评论": RESOURCE_COMMENT_SOURCE}
-_LEGACY_RESOURCE_ATTRIBUTES = {"中字": RESOURCE_CHINESE_SUBTITLES, "高清": RESOURCE_HD}
-
-
-def _legacy_resource_value(table: dict[str, str], value: object) -> object:
-    return table.get(value, value) if isinstance(value, str) else value
-
-
-def resource_item(item: dict) -> dict:
-    """资源缓存里的一条：旧版的来源与属性中文值换成 id，其余原样。"""
-    attributes = item.get("attributes")
-    source = _legacy_resource_value(_LEGACY_RESOURCE_SOURCES, item.get("source"))
-    if isinstance(attributes, list):
-        attributes = list(dict.fromkeys(
-            _legacy_resource_value(_LEGACY_RESOURCE_ATTRIBUTES, value) for value in attributes))
-    if source == item.get("source") and attributes == item.get("attributes"):
-        return item
-    return {**item, "source": source, "attributes": attributes}
 
 
 # ---- 旧版账本取值 ----

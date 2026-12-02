@@ -68,22 +68,6 @@ def _push_discovery(state, _contract, _config) -> list[Issue]:
     return issues
 
 
-def _downloads(_state, contract, _config) -> list[Issue]:
-    service = getattr(contract, "downloads", None)
-    if service is None or not service.available:
-        return []
-    from .downloads import TRACKED_STATES
-    marks = ",".join("?" * len(TRACKED_STATES))
-    with contract.database.read_connection() as connection:
-        (count,) = connection.execute(
-            f"SELECT count(*) FROM download_task WHERE state IN ({marks}) "
-            "AND coalesce(failure_detail, '') <> ''", tuple(TRACKED_STATES)).fetchone()
-    if not count:
-        return []
-    return [Issue("downloads", "labels.backgroundIssues.downloads.title", "/tasks#cloudDownloads", "labels.backgroundIssues.downloads.link",
-                  title_params={"count": count})]
-
-
 def _scheduler(attribute: str, key: str, title: str, href: str, link_label: str, retry: str):
     def provider(_state, contract, _config) -> list[Issue]:
         scheduler = getattr(contract, attribute, None)
@@ -216,7 +200,6 @@ PROVIDERS: tuple[Provider, ...] = (
     _scheduler("feed_scheduler", "feed-schedule", "labels.backgroundIssues.feedSchedule.title",
                "/settings/subscriptions#feedScheduleSetting", "labels.backgroundIssues.feedSchedule.link", "/api/feeds/schedule/run"),
     _push_discovery,
-    _downloads,
     _automatic_updates,
     _library_sharing,
     _amane_bridge,

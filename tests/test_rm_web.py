@@ -1988,16 +1988,14 @@ class WebDataTests(unittest.TestCase):
             "/api/taste", "/api/settings", "/api/links", "/api/organize", "/api/organize/example", "/api/orphan-records",
             "/api/feeds", "/api/feeds/check", "/api/feeds/discoveries", "/api/feeds/lookup",
             "/api/feeds/schedule", "/api/feeds/suggest",
-            "/api/downloads", "/api/resources/search",
-            "/api/wants", "/api/wants/magnets",
-            "/api/jav/detail", "/api/jav/reviews", "/api/jav/resources", "/api/jav/discoveries", "/api/jav/releases",
+            "/api/wants",
+            "/api/jav/detail", "/api/jav/reviews", "/api/jav/discoveries", "/api/jav/releases",
             "/api/jav/discoveries/metadata", "/api/jav/catalog",
             "/api/result-updates",
             "/api/taste/signals",
         })
         self.assertEqual(set(rm_web.POST_HANDLERS), {
             "/api/tag-management", "/api/tag-management/preview", "/api/follow/tag",
-            "/api/downloads", "/api/downloads/cancel", "/api/downloads/postprocess",
             "/api/library-processing", "/api/thumbnail-jobs", "/api/media-repair",
             "/api/media-processing",
             "/api/scraping/settings", "/api/scraping/check", "/api/scraping/check-all",

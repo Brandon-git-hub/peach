@@ -226,13 +226,10 @@ class WebContract:
         #: 任务中心。每个后台任务的开始、进度与结束都写这一张表，`/tasks` 只读它。
         #: 只读端由 `api` 关掉写入：那边的账本是复制来的，写一行就是一处合不回去的分叉。
         self.task_runs = TaskRunStore(self.database)
-        #: 整理设置由组合根注入；垃圾检查由扫描和后处理共用领域规则。
-        self.download_organize_templates = lambda: {}
         #: 后继调度（ADR-0040）。导入 `avatar_followup` 就是它的登记动作：调度器本身
         #: 不认识任何一种后继，登记表在 `followups.REGISTRY` 里。
         from . import avatar_followup  # noqa: F401  登记补头像后继
         from . import creator_identity_followup  # noqa: F401  登记创作者身份查找后继
-        from . import download_postprocess  # noqa: F401  登记云下载后处理
         from . import feed_followup  # noqa: F401  登记新作资料采集后继
         from . import follow_creators  # noqa: F401  登记关注作者建档后继
         from . import performer_alias_followup  # noqa: F401  登记补女优别名后继
@@ -245,9 +242,6 @@ class WebContract:
         self.follow_job = self._job("PeachFollowCheckJob", "follow-check")
         self.feed_job = self._job("PeachFeedCheckJob", "feed-check")
         self.want_job = self._job("PeachWantScrapeJob", "want-scrape")
-        self.want_search_job = self._job("PeachWantSearchJob", "want-search")
-        #: 想要定时查找因来源失败停下后，下一轮最早何时起（`time.monotonic()`）；None 是没在歇。
-        self.want_search_resume_at = None
         self.follow_resolve_job = self._job("PeachFollowResolveJob", "follow-resolve")
         self.taste_refresh_job = self._job("PeachTasteRefreshJob", "taste-refresh")
         self.link_prune_job = self._job("PeachLinkPruneJob", "link-prune")
@@ -273,9 +267,6 @@ class WebContract:
         #: 定时拉取上一次派存量后继的时刻（`time.monotonic()`）；None 是本进程还没派过
         #: （`web_feeds.STOCK_INTERVAL`）。
         self.feed_stock_planned_at = None
-        #: 云下载（`downloads.DownloadService`），由 `api` 在装配时接上；没接上时
-        #: `/api/downloads` 回「云下载没有启用」。
-        self.downloads = None
         #: 批量修 MP4 头要的两件东西，由 `api` 在装配时接上：它们属于播放链路，
         #: 建在 app 那一侧，契约这边只留接口。没接上时修复端点会说清楚。
         self.header_repairs = None
@@ -523,7 +514,6 @@ class WebContract:
         self.link_check.stop()
         self.feed_job.stop()
         self.want_job.stop()
-        self.want_search_job.stop()
         self.organize_job.stop()
         self.media_repair_job.stop()
         self.amane_bridge_job.stop()

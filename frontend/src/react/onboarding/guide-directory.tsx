@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { RemixiconComponentType } from '@remixicon/react';
-import { RiArrowRightSLine, RiBookmarkLine, RiCompass3Line, RiFolderLine, RiSearchLine, RiSparklingLine, RiPlayCircleLine, RiSettings3Line, RiPaletteLine, RiRssLine, RiDatabase2Line, RiUser3Line, RiFilmLine, RiBarChartLine, RiDownloadCloudLine, RiSmartphoneLine, RiToolsLine, RiEyeLine, RiPulseLine } from '@remixicon/react';
+import { RiArrowRightSLine, RiBookmarkLine, RiCompass3Line, RiFolderLine, RiSearchLine, RiSparklingLine, RiPlayCircleLine, RiSettings3Line, RiPaletteLine, RiRssLine, RiDatabase2Line, RiUser3Line, RiFilmLine, RiBarChartLine, RiSmartphoneLine, RiToolsLine, RiEyeLine, RiPulseLine } from '@remixicon/react';
 import { Button } from '@/components/base/buttons/button';
 import { InputBase, TextField } from '@/components/base/input/input';
 import { cx } from '@/utils/cx';
@@ -19,10 +19,10 @@ const ICONS: Record<string, Glyph> = {
 const CHAPTER_ICONS: Record<string, Glyph> = {
   basics: RiCompass3Line, 'find-play': RiSearchLine, ai: RiSparklingLine, entities: RiUser3Line, jav: RiFilmLine,
   save: RiBookmarkLine, follow: RiRssLine, insights: RiBarChartLine, viewing: RiPlayCircleLine,
-  devices: RiSmartphoneLine, external: RiDownloadCloudLine, maintenance: RiToolsLine,
+  devices: RiSmartphoneLine, maintenance: RiToolsLine,
   appearance: RiPaletteLine, playback: RiPlayCircleLine, content: RiEyeLine,
   'search-settings': RiSearchLine, 'jav-settings': RiFilmLine, subscriptions: RiRssLine,
-  library: RiDatabase2Line, downloads: RiDownloadCloudLine, network: RiSmartphoneLine,
+  library: RiDatabase2Line, network: RiSmartphoneLine,
   'app-maintenance': RiToolsLine, diagnostics: RiPulseLine,
 };
 export function ChapterIcon({ chapter, className = 'size-5' }: { chapter: string; className?: string }) {

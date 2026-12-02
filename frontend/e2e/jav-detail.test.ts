@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { Browser } from 'playwright-core';
-import { launch, layout, requiredEnv, settle, VIEWPORTS, withPageDiagnostics } from './harness.ts';
+import { launch, layout, requiredEnv, settle, VIEWPORTS } from './harness.ts';
 import { JAV_DETAIL, mockJavDetail } from './jav-detail-fixture.ts';
 
 describe('库外 JAV 作品详情', () => {
@@ -60,9 +60,9 @@ describe('库外 JAV 作品详情', () => {
       await page.screenshot({ path: '../build/jav-comments-expanded.png' });
     } finally { await context.close() }
   });
-  /* 详情浮窗是 `showModal()` 开的顶层 dialog：挂在 body 上的弹层和 Toast 再大的 z-index 也压不过它，
-     看起来就是「点了没反应」。命中测试取弹层与回执自己的中心点。 */
-  it('查找资源弹层与操作回执盖在详情浮窗之上', { timeout: 60000 }, async () => {
+  /* 详情浮窗是 `showModal()` 开的顶层 dialog：挂在 body 上的 Toast 再大的 z-index 也压不过它，
+     看起来就是「点了没反应」。命中测试取回执自己的中心点。 */
+  it('操作回执盖在详情浮窗之上', { timeout: 60000 }, async () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     try {
       const page = await context.newPage();
@@ -73,54 +73,6 @@ describe('库外 JAV 作品详情', () => {
         const box = node.getBoundingClientRect();
         const target = document.elementFromPoint(box.left + box.width / 2, box.top + Math.min(24, box.height / 2));
         return { onTop: !!target && node.contains(target), inStage: !!node.closest('#stage') };
-      });
-      await page.locator('[data-jav-actions]').getByRole('button', { name: '查找资源', exact: true }).click();
-      await page.getByRole('heading', { name: '查找资源', exact: true }).waitFor();
-      assert.deepEqual(await hit('[data-modal-surface]'), { onTop: true, inStage: true }, '查找资源弹层被详情浮窗盖住');
-      /* 表单里通栏的下拉：展开的选项面板与触发框同宽，不是共用菜单的 266px。 */
-      const goal = page.locator('[data-modal-surface]').getByRole('button', { name: /优先寻找/ });
-      await goal.click();
-      const panel = page.locator('[data-trigger="Select"]');
-      await panel.waitFor();
-      const [goalBox, panelBox] = [await goal.boundingBox(), await panel.boundingBox()];
-      assert.ok(goalBox && panelBox && goalBox.width > 266 && Math.abs(goalBox.width - panelBox.width) <= 1,
-        `选项面板 ${panelBox?.width}px，触发框 ${goalBox?.width}px`);
-      await panel.getByRole('option', { name: '高清', exact: true }).click();
-      await panel.waitFor({ state: 'detached' });
-      await page.keyboard.press('Escape');
-      await page.locator('[data-modal-surface]').waitFor({ state: 'detached' });
-      await withPageDiagnostics(page, 'Escape 只关掉里层弹层', async () => {
-        assert.equal(await page.locator('#stage[open]').count(), 1, 'Escape 只关掉里层弹层');
-      });
-      /* 下拉卸掉后焦点要等下一帧才回到触发框，这一帧里焦点在 body，Escape 不经过浮窗。弹层容器里
-         这时还留着焦点范围的哨兵，最后一个子元素不是弹层。 */
-      await page.locator('[data-jav-actions]').getByRole('button', { name: '查找资源', exact: true }).click();
-      await goal.click();
-      await panel.getByRole('option', { name: '高清', exact: true }).click();
-      await panel.waitFor({ state: 'detached' });
-      await page.evaluate(() => (document.activeElement as HTMLElement).blur());
-      const layers = await page.evaluate(() => [...document.querySelectorAll('#stage > [data-react-overlays] > *')]
-        .map(node => `${node.tagName}${Object.keys((node as HTMLElement).dataset).map(key => `[${key}]`).join('')}`).join(' '));
-      await page.keyboard.press('Escape');
-      await page.locator('[data-modal-surface]').waitFor({ state: 'detached' });
-      await withPageDiagnostics(page, `焦点在 body 时 Escape 关掉了整个详情；弹层容器：${layers}`, async () => {
-        assert.equal(await page.locator('#stage[open]').count(), 1, '焦点在 body 时 Escape 关掉了整个详情');
-      });
-      /* 固定从 body 发出键盘事件，焦点恢复不能把它变成弹层内的按键。 */
-      await page.locator('[data-jav-actions]').getByRole('button', { name: '查找资源', exact: true }).click();
-      await page.getByRole('heading', { name: '查找资源', exact: true }).waitFor();
-      await page.locator('body').evaluate(node => node.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })));
-      await page.locator('[data-modal-surface]').waitFor({ state: 'detached' });
-      await withPageDiagnostics(page, '全局 Escape 只关里层弹层', async () => {
-        assert.equal(await page.locator('#stage[open]').count(), 1, '全局键盘入口关掉了整个详情');
-      });
-      /* 直接触发原生关闭请求，使焦点恢复的快慢不能绕过 cancel 分支。 */
-      await page.locator('[data-jav-actions]').getByRole('button', { name: '查找资源', exact: true }).click();
-      await page.getByRole('heading', { name: '查找资源', exact: true }).waitFor();
-      await page.locator('#stage').evaluate(node => node.dispatchEvent(new Event('cancel', { cancelable: true })));
-      await page.locator('[data-modal-surface]').waitFor({ state: 'detached' });
-      await withPageDiagnostics(page, '原生 cancel 只关里层弹层', async () => {
-        assert.equal(await page.locator('#stage[open]').count(), 1, '原生 cancel 关掉了整个详情');
       });
       await page.locator('[data-jav-actions]').getByRole('button', { name: '想要', exact: true }).click();
       await page.locator('#toasts [data-sonner-toast]').filter({ hasText: '已加入想要' }).waitFor();
@@ -169,34 +121,27 @@ describe('库外 JAV 作品详情', () => {
         assert.ok((await layout(page)).scrollWidth <= viewport.width + 1);
       } finally { await context.close() }
     });
-    it(`${viewport.name}：页面重建后评论与资源复用成功快照`, async () => {
+    it(`${viewport.name}：页面重建后评论复用成功快照`, async () => {
       const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });
       try {
         const page = await context.newPage();
         await mockJavDetail(page);
         await page.route(/\/api\/jav\/detail\?/, route => route.fulfill({ json: { ...JAV_DETAIL,
           release_date: '2020-01-01', preview_count: 0, source_image: false } }));
-        let reviews = 0, resources = 0;
+        let reviews = 0;
         const checked = new Date().toISOString();
         await page.route(/\/api\/jav\/reviews\?/, route => {
           reviews++;
           return route.fulfill({ json: { ok: true, page: 1, more: false, checked_at: checked,
             items: [{ id: 'saved', username: '示例用户', content: '已保存的评论正文', created_at: checked }] } });
         });
-        await page.route(/\/api\/jav\/resources\?/, route => {
-          resources++;
-          return route.fulfill({ json: { state: 'ready', items: [], warnings: [], error: '', checked_at: checked } });
-        });
         await page.goto(requiredEnv('PEACH_E2E_ORIGIN') + '/works/EXM-001');
         for (let visit = 0; visit < 2; visit++) {
           await page.locator('[data-jav-info] h1').waitFor();
           await page.locator('[data-jav-reviews] summary').click();
           await page.getByText('已保存的评论正文').waitFor();
-          await page.locator('[data-jav-resources] summary').click();
-          await page.locator('[data-want-magnets]').scrollIntoViewIfNeeded();
-          await page.getByText('暂未找到资源链接').waitFor();
           await settle(page, '#stage');
-          assert.deepEqual({ reviews, resources }, { reviews: 1, resources: 1 });
+          assert.equal(reviews, 1);
           assert.ok((await layout(page)).scrollWidth <= viewport.width + 1);
           if (visit === 0) await page.reload();
         }
@@ -204,7 +149,7 @@ describe('库外 JAV 作品详情', () => {
         await page.getByRole('button', { name: '刷新评论', exact: true }).click();
         await refreshed;
         await settle(page, '#stage');
-        assert.deepEqual({ reviews, resources }, { reviews: 2, resources: 1 });
+        assert.equal(reviews, 2);
         await page.route(/\/api\/jav\/reviews\?/, route => {
           reviews++;
           return route.fulfill({ json: { ok: false, page: 1, items: [], more: false, message: '来源暂时不可用' } });
@@ -398,13 +343,10 @@ describe('库外 JAV 作品详情', () => {
           assert.ok(Math.max(...heights) - Math.min(...heights) < 1, JSON.stringify({ width, heights }));
         }
         const reviewsToggle = page.locator('[data-jav-reviews] summary');
-        const resourcesToggle = page.locator('[data-jav-resources] > details > summary');
-        for (const toggle of [reviewsToggle, resourcesToggle]) {
-          assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
-          assert.equal(await toggle.locator('svg').count(), 2, '对象图标和展开箭头齐备');
-        }
+        assert.equal(await reviewsToggle.getAttribute('aria-expanded'), 'false');
+        assert.equal(await reviewsToggle.locator('svg').count(), 2, '对象图标和展开箭头齐备');
         const sourceButton = page.getByRole('link', { name: '作品来源', exact: true });
-        assert.deepEqual(await page.locator('[data-jav-actions] :is(button, a)').allTextContents(), ['作品来源', '想要', '查找资源']);
+        assert.deepEqual(await page.locator('[data-jav-actions] :is(button, a)').allTextContents(), ['作品来源', '想要']);
         assert.ok(await sourceButton.evaluate(el => parseFloat(getComputedStyle(el).borderWidth) > 0));
         const side = page.locator('[data-jav-info]');
         const before = await page.locator('#stage').boundingBox();
@@ -455,39 +397,6 @@ describe('库外 JAV 作品详情', () => {
           const values = commentFrames.map(frame => frame[field]);
           assert.ok(Math.max(...values) - Math.min(...values) < 1, `评论切换 ${field} 保持一致：${JSON.stringify(values)}`);
         }
-        await withPageDiagnostics(page, '展开作品资源列表', async () => {
-          await resourcesToggle.click();
-          await page.locator('[data-want-magnets]').scrollIntoViewIfNeeded();
-          await page.getByText('EXM-001 示例资源 1', { exact: false }).waitFor({ state: 'visible' });
-        });
-        assert.equal(await page.locator('[data-jav-resources] [data-resource-protocol]:visible').count(), 3);
-        await page.getByText('更多资源（3 条）', { exact: true }).click();
-        await page.getByText('EXM-001 示例资源 6', { exact: true }).waitFor({ state: 'visible' });
-        assert.equal(await page.locator('[data-jav-resources] [data-resource-protocol]:visible').count(), 6);
-        const resources = await page.locator('[data-jav-resources] [data-resource-protocol]:visible').evaluateAll(rows => rows.map(row => {
-          const box = row.getBoundingClientRect(), title = row.querySelector('[data-resource-main]')!.getBoundingClientRect();
-          const actions = row.querySelector('[data-resource-actions]')!.getBoundingClientRect();
-          return { width: box.width, titleWidth: title.width, titleBottom: title.bottom, actionsTop: actions.top, actionsRight: actions.right, right: box.right };
-        }));
-        assert.ok(resources.every(row => row.titleWidth >= row.width - 1 && row.actionsTop >= row.titleBottom - 1 && row.actionsRight <= row.right + 1), JSON.stringify(resources));
-        const lines = await page.locator('[data-jav-resources] [data-resource-protocol]:visible').evaluateAll(rows => rows.map(row => {
-          const style = getComputedStyle(row);
-          return { width: style.borderBottomWidth, color: style.borderBottomColor,
-            expected: getComputedStyle(row.closest('[data-want-magnets]')!).borderTopColor };
-        }));
-        assert.ok(lines.every(line => line.width === '1px' && line.color === line.expected), JSON.stringify(lines));
-        assert.ok(await page.locator('[data-jav-resources]').getByRole('button', { name: '添加下载', exact: true }).first().isDisabled());
-        assert.deepEqual(await page.locator('[data-resource-actions]').first().locator('button, a').allTextContents(), ['链接来源', '复制链接', '添加下载']);
-        assert.equal(await page.locator('[data-resource-facts]').first().getByText('high-definition', { exact: true }).count(), 0);
-        const facts = await page.locator('[data-resource-facts]').first().evaluate(node => {
-          const boxes = [...node.children].map(child => child.getBoundingClientRect());
-          return boxes.map(box => box.y);
-        });
-        assert.ok(Math.max(...facts) - Math.min(...facts) < 1, JSON.stringify(facts));
-        await resourcesToggle.click();
-        await page.locator('[data-jav-resources] [data-resource-protocol]').first().waitFor({ state: 'hidden' });
-        await resourcesToggle.click();
-        await page.locator('[data-jav-resources] [data-resource-protocol]').first().waitFor({ state: 'visible' });
         await page.getByRole('button', { name: '想要', exact: true }).click();
         await page.getByRole('button', { name: '取消想要', exact: true }).click();
         await page.getByRole('button', { name: '想要', exact: true }).waitFor({ state: 'visible' });
@@ -554,40 +463,6 @@ describe('库外 JAV 作品详情', () => {
         await page.locator('#closeStage').click();
         await page.waitForURL('**/jav?tab=discover');
       } finally { await context.close() }
-    });
-    for (const readOnly of [false, true]) it(`${viewport.name}：下载服从数据库只读状态`, { timeout: 60000 }, async () => {
-      const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });
-      try {
-        const page = await context.newPage();
-        await mockJavDetail(page);
-        await page.route('**/healthz', async route => {
-          const response = await route.fetch();
-          await route.fulfill({ json: { ...await response.json(), configurable: false, ledger_read_only: readOnly } });
-        });
-        let submitted: Record<string, unknown> | null = null;
-        await page.route(/\/api\/downloads(?:\?|$)/, route => {
-          if (route.request().method() === 'POST') {
-            submitted = route.request().postDataJSON();
-            return route.fulfill({ json: { ok: true, outcome: 'submitted', task: { id: 1 } } });
-          }
-          return route.fulfill({ json: { available: true, providers: [{ key: '115', label: '115', configured: true, target: '/fixture' }], tasks: [] } });
-        });
-        await page.goto(requiredEnv('PEACH_E2E_ORIGIN') + '/works/EXM-001');
-        assert.equal(await page.getByRole('button', { name: '想要', exact: true }).isDisabled(), readOnly);
-        await page.locator('[data-jav-resources] > details > summary').click();
-        const add = page.locator('[data-jav-resources]').getByRole('button', { name: '添加下载', exact: true }).first();
-        await add.waitFor({ state: 'visible' });
-        if (readOnly) assert.ok(await add.isDisabled());
-        else {
-          await page.waitForFunction(() => !document.querySelector<HTMLButtonElement>('[data-jav-resources] [data-resource-actions] button:last-child')?.disabled);
-          await add.click();
-          await page.getByRole('button', { name: '已添加', exact: true }).first().waitFor();
-          assert.equal(submitted?.provider, '115');
-          assert.equal(submitted?.code, 'EXM-001');
-        }
-      } finally {
-        await context.close();
-      }
     });
   }
 });

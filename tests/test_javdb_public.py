@@ -17,9 +17,9 @@ from PIL import Image
 from peach.http import HttpResponse
 from peach.javdb_public import PublicAPI, PublicSourceUnavailable, decode_image, preview_video_url, public_signature_parts
 from peach.javdb_public import PublicBudgetExceeded, PublicNotFound, PublicRequestBudget, PublicSourcePaused, actor_gender
-from peach.javdb_public import API_HOSTS, APP_HEADERS, APP_QUERY, APP_SIGNATURE, PUBLIC_API, WEB
+from peach.javdb_public import API_HOSTS, APP_HEADERS, APP_QUERY, APP_SIGNATURE, WEB
 from peach.web_jav_detail import (JAV_ACTOR_IMAGE_MAX_AGE, JAV_IMAGE_MAX_AGE, jav_image, q_jav_detail,
-                                  q_jav_reviews, q_jav_resources)
+                                  q_jav_reviews)
 from peach.web_state import WebContract
 from peach.web_router import dispatch_api_get
 from support.ledger import fresh_ledger
@@ -120,17 +120,6 @@ class PublicProtocolTests(unittest.TestCase):
         first = api.movie('EXM-001')
         with patch.object(api, '_rows', side_effect=PublicSourceUnavailable('errors.javdbPublic.unavailable')):
             self.assertEqual(api.movie('EXM-001', refresh=True)['id'], first['id'])
-
-    def test_bound_resources_do_not_resolve_the_number_to_another_work(self):
-        api = PublicAPI(sleeper=lambda _: None)
-        first = {'id': 'XeYkdb', 'number': 'MIKR-023'}
-        with patch.object(api, 'movie', return_value={'id': 'MO50k', 'number': 'MIKR-023'}) as lookup, \
-                patch.object(api, '_rows', return_value=[]) as rows:
-            self.assertEqual(api.magnets('MIKR-023', movie=first), [])
-            self.assertEqual(api.reviews('MIKR-023', 1, movie=first), [])
-        lookup.assert_not_called()
-        self.assertEqual([call.args[0] for call in rows.call_args_list],
-                         ['/v1/movies/XeYkdb/magnets', '/v1/movies/XeYkdb/reviews'])
 
     def test_javdb_preview_cache_is_bound_to_source_id_and_ignores_old_number_only_result(self):
         api = PublicAPI()
@@ -454,81 +443,6 @@ class PublicProtocolTests(unittest.TestCase):
         with api.page_reader(self.pages):
             self.assertEqual(api.movie('EXM-001')['id'], 'Exact')
 
-    def test_login_walled_resource_api_uses_the_work_page_and_recognises_an_explicit_empty_list(self):
-        from peach.javdb_public import PublicLoginRequired
-        api = self.login_walled_api()
-        detail = self.LOGIN_DETAIL.replace('短評(3)', '短評(0)') + (
-            '<div id="magnets-content">此影片暫無網友分享磁鏈, 請耐心等待。</div>')
-        with api.page_reader(lambda path: self.LOGIN_SEARCH if path.startswith('/search') else detail), \
-                patch.object(api, 'magnets', side_effect=PublicLoginRequired('errors.javdbPublic.unavailable')):
-            result = api.resources('EXM-001')
-        self.assertEqual((result['items'], result['warnings']), ([], []))
-        self.assertFalse(result['magnet_failed'])
-        self.assertFalse(result['comments_failed'])
-
-    def test_login_walled_resource_api_keeps_page_magnets_and_reports_an_unrecognised_magnet_section(self):
-        from peach.javdb_public import PublicLoginRequired
-        api = self.login_walled_api()
-        detail = self.LOGIN_DETAIL.replace('短評(3)', '短評(0)')
-        magnet = ('<div id="magnets-content"><div class="item"><a href="magnet:?xt=urn:btih:'
-                  + 'a' * 40 + '"><span class="name">EXM-001 HD</span></a><span class="meta">4 GB, 2 個文件</span>'
-                  '<span class="tag">高清</span><span class="time">2026-01-02</span></div></div>')
-        with api.page_reader(lambda path: self.LOGIN_SEARCH if path.startswith('/search') else detail + magnet), \
-                patch.object(api, 'magnets', side_effect=PublicLoginRequired('errors.javdbPublic.unavailable')):
-            result = api.resources('EXM-001')
-        self.assertEqual(result['items'][0]['info_hash'], 'a' * 40)
-        self.assertEqual(result['items'][0]['attributes'], ['high-definition'])
-        self.assertEqual(result['warnings'], [])
-        with api.page_reader(lambda path: detail), \
-                patch.object(api, 'magnets', side_effect=PublicLoginRequired('errors.javdbPublic.unavailable')):
-            failed = api.resources('EXM-001')
-        self.assertTrue(failed['magnet_failed'])
-        self.assertEqual(failed['items'], [])
-
-    def test_page_resources_reports_missing_comment_entry_without_losing_magnets(self):
-        from peach.sources.javdb import page_resources
-        detail = self.LOGIN_DETAIL + ('<div id="magnets-content"><div class="item">'
-                 '<a href="magnet:?xt=urn:btih:' + 'a' * 40 + '"><span class="name">EXM-001 HD</span></a>'
-                 '</div></div>')
-        read = Mock(return_value=detail)
-        result = page_resources('EXM-001', {'id': 'Exact'}, read, review_pages=8)
-        self.assertEqual(result['items'][0]['info_hash'], 'a' * 40)
-        self.assertFalse(result['magnet_failed'])
-        self.assertTrue(result['comments_failed'])
-        self.assertEqual(len(result['warnings']), 1)
-        read.assert_called_once_with('/v/Exact?locale=zh')
-
-    def test_page_resources_follows_comment_pages_and_preserves_partial_links(self):
-        from peach.sources.javdb import page_resources
-        detail = self.LOGIN_DETAIL.replace('class="review-tab"', 'class="review-tab" data-url="/v/Exact/reviews/1"')
-        detail += '<div id="magnets-content">此影片暫無網友分享磁鏈</div>'
-        first = ('<div class="review-items"><div class="review-item" id="review-item-1">'
-                 '<div class="content">magnet:?xt=urn:btih:' + 'b' * 40 + '</div></div></div>'
-                 '<a rel="next" href="/v/Exact/reviews/2">下一页</a>')
-        second = ('<div class="review-items"><div class="review-item" id="review-item-2">'
-                  '<div class="content">https://example.test/resource</div></div></div>')
-        for last, failed in ((second, False), ('<main>未取得评论列表</main>', True)):
-            with self.subTest(failed=failed):
-                read = Mock(side_effect=[detail, first, last])
-                result = page_resources('EXM-001', {'id': 'Exact'}, read, review_pages=8)
-                self.assertEqual([call.args[0] for call in read.call_args_list],
-                                 ['/v/Exact?locale=zh', '/v/Exact/reviews/1', '/v/Exact/reviews/2'])
-                self.assertEqual(result['comments_failed'], failed)
-                self.assertEqual(result['items'][0]['origins'],
-                                 ['https://javdb.com/v/Exact/reviews/1#review-item-1'])
-                self.assertEqual(len(result['items']), 1 if failed else 2)
-
-    def test_page_resources_stops_at_the_comment_page_budget(self):
-        from peach.sources.javdb import page_resources
-        detail = self.LOGIN_DETAIL.replace('class="review-tab"', 'class="review-tab" data-url="/v/Exact/reviews/1"')
-        detail += '<div id="magnets-content">此影片暫無網友分享磁鏈</div>'
-        read = Mock(side_effect=[detail, '<div class="review-items"></div><a rel="next" href="/v/Exact/reviews/2">下一页</a>',
-                                '<div class="review-items"></div><a rel="next" href="/v/Exact/reviews/3">下一页</a>'])
-        result = page_resources('EXM-001', {'id': 'Exact'}, read, review_pages=2)
-        self.assertEqual(read.call_count, 3)
-        self.assertFalse(result['comments_failed'])
-        self.assertEqual(result['warnings'], ['已查询前 2 页评论资源。'])
-
     def test_missing_search_result_and_cooldown_have_their_own_kinds(self):
         with self.assertRaises(PublicNotFound):
             self.api().movie('EXM-999')
@@ -838,21 +752,6 @@ class DetailProjectionTests(unittest.TestCase):
             with self.assertRaises(PublicIdentityAmbiguous):
                 jav_image(self.contract, {'code': 'EXM-001'})
 
-    def test_browser_people_projects_local_actor_rules_without_writes(self):
-        from peach.web_jav_browser_people import cached_people
-        source = {'actors': [{'name': '甲', 'gender': 0}, {'name': '乙', 'gender': 1},
-                             {'name': '丙'}, {'id': 'missing-name'}, None]}
-        with self.contract.database.read_connection() as connection:
-            before = connection.execute('SELECT COUNT(*) FROM entity').fetchone()[0]
-        with patch('peach.web_jav_browser_people._snapshots', return_value={'EXM-001': source}):
-            result = cached_people(self.contract, None, 'EXM-001,exm001')
-        self.assertEqual(result['source'], 'local-cache')
-        self.assertEqual(result['items'], {'EXM-001': [{'id': None, 'name': '甲'}, {'id': None, 'name': '丙'}]})
-        with self.contract.database.read_connection() as connection:
-            self.assertEqual(connection.execute('SELECT COUNT(*) FROM entity').fetchone()[0], before)
-        with self.assertRaises(ValueError):
-            cached_people(self.contract, None, 'invalid')
-
     def test_official_thumbnail_does_not_enable_a_javdb_cover(self):
         from peach.web_jav_detail import _artwork_fields
         for url in ('https://c0.jdbstatic.com/a.jpg', 'https://tp.spfcas.com/a.jpg?expires=100'):
@@ -1070,89 +969,6 @@ class DetailProjectionTests(unittest.TestCase):
                 jav_image(self.contract, {'code': 'EXM-001', 'image': '-1'})
             movie.assert_not_called()
 
-    def test_work_resources_ask_every_magnet_source_through_the_wants_search(self):
-        found = {'state': 'ready', 'items': [{'id': 'magnet:' + 'a' * 40, 'source': 'JavBus'}],
-                 'warnings': ['JavDB 未取得'], 'error': '', 'checked_at': None}
-        search = Mock()
-        search.query.return_value = found
-        with patch('peach.wants_magnets.search_for', return_value=search) as search_for:
-            result = q_jav_resources(self.contract, {'code': 'exm-001', 'refresh': '1'})
-        search_for.assert_called_once_with(self.contract.follow_secrets_root)
-        search.query.assert_called_once_with('EXM-001', refresh=True)
-        self.assertEqual(result['items'], found['items'])
-        # 交出去的是副本，共享缓存里那一份不跟着改。
-        result['warnings'].append('x')
-        self.assertEqual(found['warnings'], ['JavDB 未取得'])
-
-    def test_resources_normalize_and_deduplicate_valid_magnets(self):
-        fingerprint = 'a' * 40
-        rows = [{'hash': fingerprint, 'name': '示例资源', 'cnsub': True, 'hd': True,
-                 'size': '3 GB', 'files_count': 2, 'created_at': '2026-10-12'},
-                {'hash': fingerprint}, {'hash': 'invalid'}]
-        with patch('peach.web_jav_detail.PUBLIC_API.movie', return_value={'id': 'Exact'}), \
-                patch('peach.web_jav_detail.PUBLIC_API.magnets', return_value=rows) as magnets, \
-                patch('peach.web_jav_detail.PUBLIC_API.reviews', return_value=[]):
-            result = PUBLIC_API.resources('EXM-001', refresh=True)
-        magnets.assert_called_once_with('EXM-001', refresh=True, movie={'id': 'Exact'})
-        self.assertEqual(len(result['items']), 1)
-        self.assertEqual(result['items'][0]['info_hash'], fingerprint)
-        self.assertTrue(result['items'][0]['uri'].startswith('magnet:?'))
-        self.assertEqual(result['items'][0]['attributes'], ['chinese-subtitles', 'high-definition'])
-        self.assertEqual(result['source_url'], 'https://javdb.com/v/Exact')
-
-    def test_resource_sizes_are_mebibytes_written_with_units(self):
-        rows = [{'hash': 'a' * 40, 'size': 4219}, {'hash': 'b' * 40, 'size': 700},
-                {'hash': 'c' * 40, 'size': 0}, {'hash': 'd' * 40, 'size': '3 GB'}]
-        with patch('peach.web_jav_detail.PUBLIC_API.movie', return_value={'id': 'Exact'}), \
-                patch('peach.web_jav_detail.PUBLIC_API.magnets', return_value=rows), \
-                patch('peach.web_jav_detail.PUBLIC_API.reviews', return_value=[]):
-            result = PUBLIC_API.resources('EXM-001')
-        self.assertEqual([item['size'] for item in result['items']], ['4.12GB', '700MB', '', '3 GB'])
-
-    def test_resources_include_comment_ed2k_magnets_and_urls_with_origins(self):
-        digest = 'a' * 40
-        ed2k = 'ed2k://|file|www.98T.la@MIKR-096-U_1_chf3_prob4.mp4|19735225787|0936618B7ED1E5A0235FC6FBE27E104A|h=U5OZKZ4TELDTNANYLRNGQX5LCTDKAM52|/'
-        first = [{'id': n, 'content': '正文'} for n in range(9)] + [{'id': 31, 'content': '4K60:' + ed2k, 'created_at': '2026-05-15'}]
-        second = [{'id': 32, 'content': ed2k + '\nmagnet:?xt=urn:btih:' + digest + '\nhttps://example.test/download'}]
-        with patch('peach.web_jav_detail.PUBLIC_API.movie', return_value={'id': 'Exact'}), \
-                patch('peach.web_jav_detail.PUBLIC_API.magnets', return_value=[{'hash': digest, 'size': '3 GB'}]), \
-                patch('peach.web_jav_detail.PUBLIC_API.reviews', side_effect=[first, second]) as reviews:
-            result = PUBLIC_API.resources('MIKR-096', refresh=True)
-        self.assertEqual([item['protocol'] for item in result['items']], ['magnet', 'ed2k', 'url'])
-        link = result['items'][1]
-        self.assertEqual(link['uri'], ed2k)
-        self.assertEqual(link['source'], 'javdb-comments')
-        self.assertEqual(link['size'], '19,735,225,787 B')
-        self.assertEqual(link['origins'], ['https://javdb.com/v/Exact#review-item-31', 'https://javdb.com/v/Exact#review-item-32'])
-        self.assertEqual(reviews.call_count, 2)
-        self.assertEqual(result['warnings'], [])
-
-    def test_comment_failure_keeps_magnet_resources_and_reports_missing_comments(self):
-        with patch('peach.web_jav_detail.PUBLIC_API.movie', return_value={'id': 'Exact'}), \
-                patch('peach.web_jav_detail.PUBLIC_API.magnets', return_value=[{'hash': 'a' * 40}]), \
-                patch('peach.web_jav_detail.PUBLIC_API.reviews', side_effect=PublicSourceUnavailable('errors.javdbPublic.sourcePaused')):
-            result = PUBLIC_API.resources('EXM-001')
-        self.assertEqual(len(result['items']), 1)
-        self.assertEqual(result['warnings'], ['JavDB 评论区查询失败：作品资料来源暂时不可用，请稍后重试'])
-
-    def test_comment_resource_scan_has_a_page_limit(self):
-        with patch('peach.web_jav_detail.PUBLIC_API.movie', return_value={'id': 'Exact'}), \
-                patch('peach.web_jav_detail.PUBLIC_API.magnets', return_value=[]), \
-                patch('peach.web_jav_detail.PUBLIC_API.reviews', return_value=[{'content': '正文'}] * 10) as reviews:
-            result = PUBLIC_API.resources('EXM-001')
-        self.assertEqual(reviews.call_count, 8)
-        self.assertEqual(result['warnings'], ['已查询前 8 页评论资源。'])
-
-    def test_magnet_failure_keeps_comment_resources(self):
-        with patch('peach.web_jav_detail.PUBLIC_API.movie', return_value={'id': 'Exact'}), \
-                patch('peach.web_jav_detail.PUBLIC_API.magnets', side_effect=PublicSourceUnavailable('errors.javdbPublic.unavailable')), \
-                patch('peach.web_jav_detail.PUBLIC_API.reviews', return_value=[{
-                    'id': 5, 'content': 'ed2k://|file|demo.mp4|123|' + 'b' * 32 + '|/'}]):
-            result = PUBLIC_API.resources('EXM-001')
-        self.assertTrue(result['magnet_failed'])
-        self.assertEqual([item['protocol'] for item in result['items']], ['ed2k'])
-        self.assertEqual(result['warnings'], ['JavDB 磁链区查询失败：JavDB 作品资料查询失败，请稍后重试'])
-
     def test_source_avatars_and_studio_logos_preserve_each_identity(self):
         movie = {'id': 'Exact', 'actors': [
             {'id': 'Known', 'name': '甲', 'avatar_url': 'https://tp.spfcas.com/a.jpg'},
@@ -1241,15 +1057,3 @@ class DetailProjectionTests(unittest.TestCase):
             refs = q_jav_detail(self.contract, {'code': 'EXM-001'})['tag_refs']
         self.assertEqual([(ref['name'], ref['category']) for ref in refs], [
             ('戀腿癖', 'story'), ('未知类别', 'general')])
-
-    def test_javdb_failure_still_lists_the_other_magnet_sources(self):
-        from peach.magnet_chain import Fetcher, Source, _normalise
-        other = _normalise({'uri': 'magnet:?xt=urn:btih:' + 'b' * 40, 'name': 'EXM-001', 'size': '3 GB'},
-                           Source('javbus', 'JavBus'), 'EXM-001')
-        with patch('peach.web_jav_detail.PUBLIC_API.movie', side_effect=PublicSourceUnavailable('errors.javdbPublic.unavailable')), \
-                patch.object(Fetcher, 'manko', return_value=[]), patch.object(Fetcher, 'sukebei', return_value=[]), \
-                patch.object(Fetcher, 'javbus', return_value=[other]):
-            result = q_jav_resources(self.contract, {'code': 'EXM-001'})
-        self.assertEqual(result['state'], 'ready')
-        self.assertEqual([(item['source'], item['info_hash']) for item in result['items']], [('JavBus', 'b' * 40)])
-        self.assertTrue(any('JavDB' in warning for warning in result['warnings']))

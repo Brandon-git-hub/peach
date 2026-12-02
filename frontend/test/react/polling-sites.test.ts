@@ -8,7 +8,6 @@ import { exportInterval } from '../../src/react/diagnostics/scraping-export';
 import { schedulePollInterval } from '../../src/react/settings-panel/settings-data';
 import { waitForNewVersion } from '../../src/react/settings/docker-update';
 import { repairsInterval } from '../../src/react/settings/repair-center';
-import { magnetsInterval } from '../../src/react/wants/want-magnets';
 import { wantsInterval } from '../../src/react/wants/wants';
 
 type Interval = (query: never) => number | false;
@@ -17,8 +16,6 @@ const at = (interval: Interval, state: object) => interval({ state } as never);
 /** 每一处：[名字, 间隔函数, 在跑的数据, 常规间隔, 停了的数据]。 */
 const SITES: [string, Interval, object, number, object | null][] = [
   ['想要清单取资料', wantsInterval as Interval, { scraping: true }, 3000, { scraping: false }],
-  ['想要清单查资源', wantsInterval as Interval, { searching: true }, 10_000, { searching: false }],
-  ['磁链搜索', magnetsInterval as Interval, { state: 'busy' }, 3000, { state: 'ready' }],
   ['换头像候选索引', choicesInterval as Interval, { index_refreshing: true }, 1000, { index_refreshing: false }],
   ['诊断导出', exportInterval as Interval, { status: 'running' }, 1000, { status: 'complete' }],
   ['修复中心', repairsInterval as Interval, { items: [{ state: 'running' }] }, 2000, { items: [{ state: 'done' }] }],

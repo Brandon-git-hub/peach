@@ -23,7 +23,6 @@ import { cardClass } from '../components/card';
 import { queryClient } from '../query';
 import { RESTART_REDIRECT_MS } from '../restart-redirect';
 import { CloudDriveGuide } from './clouddrive-guide';
-import { CloudProxySettings } from './cloud-proxy-settings';
 import { CONFIGURATION_KEY, fetchConfiguration } from './configuration';
 import { MEDIA_PROCESSING_KEY, fetchMediaProcessing } from '../settings-panel/settings-data';
 import { ConfigurationContents } from './configuration-contents';
@@ -119,7 +118,7 @@ const fieldErrorsOf = (cause: unknown): FieldErrors | null => {
 export function MediaSettings({ data, receipt }: ConfigurationGroupProps) {
   const available = !data.section_errors?.media_sources && !data.section_errors?.library_count;
   const cloud = !!data.media_sources?.some(row => isCloudSource(row.location));
-  // 首屏骨架照这一屏的结构排：每个媒体库几个文件夹、有没有 CloudDrive 代理，自动发现开了哪几项、几条前缀。
+  // 首屏骨架照这一屏的结构排：每个媒体库几个文件夹、有没有网盘，自动发现开了哪几项、几条前缀。
   useEffect(() => {
     if (available && data.editable) {
       const counts = new Map<string, number>();
@@ -137,7 +136,6 @@ export function MediaSettings({ data, receipt }: ConfigurationGroupProps) {
       content: data.editable ? <MediaForm data={data} receipt={receipt} /> : <Note tone="neutral" title={t('settings:mediaLibraries.readOnly')}>{data.notice}</Note> },
     available && !data.editable && Boolean(data.media_sources) && { id: 'library-mounts', label: t('settings:mountStatus.title'),
       content: <MountStatus data={data} /> },
-    available && cloud && { id: 'library-cloud-proxy', label: t('settings:cloudProxy.title'), content: <CloudProxySettings receipt={receipt} /> },
     available && data.push_discovery && { id: 'library-discovery', label: t('settings:fileDiscovery.title'),
       content: <PushDiscoveryForm initial={data.push_discovery} receipt={receipt} /> },
     { id: 'library-code-patterns', label: t('settings:codePatterns.title'), content: <CodePatternSettings receipt={receipt} /> },

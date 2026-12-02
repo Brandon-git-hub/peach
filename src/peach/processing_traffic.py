@@ -86,14 +86,12 @@ class ProcessingTraffic:
         self.published_at = 0
         self.owner = threading.get_ident()
         self.rows = {}
-        from .clouddrive_proxy import connections
-        routes = connections(config)
         for location, roots in config.locations.items():
             for root in roots:
                 remote = any(value.get('transport') == 'smb' and _key(value['root']) == _key(root)
                              for value in config.storage_roots.values())
                 network = remote or location in CLOUD_LOCATIONS or cost_for(location, root, config) == 'metered'
-                connection = routes.get(_key(root), 'unknown') if network and not remote else 'direct'
+                connection = 'unknown' if network and not remote else 'direct'
                 self.rows[f'{location}:{_key(root)}'] = dict(
                     label=config.library_names.get(root) or root, root=root, location=location,
                     metered=connection == 'proxy', connection=connection, network=network,

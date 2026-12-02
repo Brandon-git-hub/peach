@@ -193,17 +193,10 @@ def stamp(moment: datetime | None = None) -> str:
 
 
 def _delete_runs(connection, where: str, params) -> int:
-    """删掉满足 `where` 的运行行：下载任务指向它们的链接先清空，状态本身保留。"""
+    """删掉满足 `where` 的运行行：旧版下载任务表里指向它们的链接先清空。"""
     connection.execute("UPDATE download_task SET postprocess_run_id=NULL WHERE postprocess_run_id IN ("
                        f"SELECT id FROM task_run WHERE {where})", params)
     return connection.execute(f"DELETE FROM task_run WHERE {where}", params).rowcount
-
-
-def _settle_cancelled_followup(connection, run_id: int) -> None:
-    row = connection.execute("SELECT task_key,followup_key FROM task_run WHERE id=?", (run_id,)).fetchone()
-    if row["task_key"] == "download-postprocess" and row["followup_key"]:
-        from .downloads import DownloadStore
-        DownloadStore.settle_cancelled_postprocess(connection, run_id)
 
 
 def _parse(value: str | None) -> datetime | None:
@@ -683,7 +676,6 @@ class TaskRunStore:
                 if action == 'cancel':
                     connection.execute("UPDATE task_run SET status='cancelled',finished_at=?,heartbeat_at=? "
                                        "WHERE id=? AND status='pending'", (moment, moment, candidate['id']))
-                    _settle_cancelled_followup(connection, candidate['id'])
                 elif action != 'pause':
                     row = candidate
                     break
@@ -752,8 +744,6 @@ class TaskRunStore:
                 f"UPDATE task_run SET {','.join(assignments)} "
                 f"WHERE id=? AND status IN ({marks})",
                 [*values, run_id])
-            if cancelled and cursor.rowcount:
-                _settle_cancelled_followup(connection, run_id)
         return cursor.rowcount > 0
 
     # -- 启动恢复与回收 ----------------------------------------------------

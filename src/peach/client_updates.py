@@ -1,8 +1,7 @@
-"""浏览器与用户脚本的本机版本快照；读取不触发外部更新检查。"""
+"""浏览器的本机版本快照；读取不触发外部更新检查。"""
 from __future__ import annotations
 
 import hashlib
-import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -32,14 +31,6 @@ def _identity(signature) -> dict:
     return {'version': __version__, 'build_id': digest.hexdigest()[:24]}
 
 
-def userscript_release() -> dict:
-    data = json.loads((PROJECT_ROOT / 'web/integrations/jav-userscript-release.json').read_text(encoding='utf-8'))
-    return {'version': data['version'], 'minimum_version': data.get('bridge_min_version', data['version']),
-            'install_url': data.get('install_url', '/integrations/peach-jav.user.js'),
-            'release_url': 'https://sleazyfork.org/zh-CN/scripts/600821'}
-
-
 def snapshot(automatic=None) -> dict:
     saved = automatic.snapshot().get('result') if automatic is not None else None
-    return {'runtime': runtime_identity(), 'release': saved or release_updates.snapshot(),
-            'userscript': userscript_release()}
+    return {'runtime': runtime_identity(), 'release': saved or release_updates.snapshot()}

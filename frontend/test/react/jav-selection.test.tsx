@@ -7,10 +7,6 @@ import type { Discovery } from '../../src/react/jav/jav';
 import { buttonNamed, click, mountRoot, settle } from './render';
 
 vi.mock('../../src/react/wants/wants', () => ({ addWant: vi.fn(), invalidateWants: vi.fn() }));
-vi.mock('../../src/react/jav/jav-batch-resources', () => ({
-  JavBatchResources: ({ items }: { items: Discovery[] | null }) =>
-    items ? <section aria-label="资源候选">{items.map(item => item.code).join(',')}</section> : null,
-}));
 // 测试配置把 `@peach/legacy/ui` 换成了一律取消的桩；加入想要要走真实的确认弹窗。
 vi.mock('@peach/legacy/ui', async (original) => ({
   ...await original<typeof import('@peach/legacy/ui')>(),
@@ -30,7 +26,7 @@ const view = (items = works, receipt = vi.fn()) =>
   <JavSelectionProvider readOnly={false} receipt={receipt}><Choices items={items} /></JavSelectionProvider>;
 const start = async () => { await act(async () => { window.dispatchEvent(new Event(JAV_SELECTION_EVENT)) }) };
 
-it('页头进入选择，Shift 连选、跨页保留，资源查找只拿所选作品', async () => {
+it('页头进入选择，Shift 连选、跨页保留', async () => {
   const { host, rerender } = await mountRoot(view());
   await start();
   await click(buttonNamed('ABC-001', host));
@@ -38,8 +34,6 @@ it('页头进入选择，Shift 连选、跨页保留，资源查找只拿所选�
   expect(host.textContent).toContain('已选 3 部');
   await rerender(view([{ ...works[0]!, title: '刷新标题' }]));
   expect(host.textContent).toContain('已选 3 部');
-  await click(buttonNamed('查找资源'));
-  expect(document.querySelector('[aria-label="资源候选"]')?.textContent).toBe('ABC-001,ABC-002,ABC-003');
   await start();
   expect(buttonNamed('ABC-001', host)?.getAttribute('aria-pressed')).toBe('false');
 });

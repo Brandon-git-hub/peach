@@ -69,7 +69,6 @@ if HAS_DEPS:
     from starlette.routing import Mount
     from peach import api as api_module
     from peach import routes_auth, routes_feedback
-    from peach import routes_jav_browser
     from peach.api import create_app
     from peach.follow_secrets import credential_store_for
     from peach.config import PeachSettings
@@ -523,7 +522,6 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         value = response.json()
         self.assertEqual(value['runtime']['version'], __version__)
         self.assertEqual(len(value['runtime']['build_id']), 24)
-        self.assertIn('minimum_version', value['userscript'])
         self.assertEqual(value['repairs']['state'], 'unavailable')
         self.assertEqual(self.db.read_bytes(), before)
 
@@ -566,15 +564,6 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(interface_text.text('server:api.ledger.migrating', None, 'en'),
                          "Updating the local database. Refresh the page when it's done.")
         self.assertEqual((await self.client.get('/api/client-updates?t=secret')).json()['ledger_migration'], {'state': 'idle'})
-
-    async def test_userscript_update_snapshot_uses_scoped_token_without_a_movie_code(self):
-        with patch.object(self.app.state.jav_browser, 'authorized', side_effect=lambda token: token == 'script-token'):
-            denied = await self.client.get('/api/jav-browser/updates?t=secret')
-            self.assertEqual(denied.status_code, 401)
-            accepted = await self.client.get('/api/jav-browser/updates', headers={'Authorization':'Bearer script-token'})
-        self.assertEqual(accepted.status_code, 200)
-        self.assertIn('userscript', accepted.json())
-        self.assertIn('no-store', accepted.headers['cache-control'])
 
     async def test_retry_activates_stopped_workers_before_dispatching_repairs(self):
         order = []
@@ -669,8 +658,6 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         python.write_bytes(b"")
         write_amane_metadata(self.root / "tools", ready=True)
         self.app.state.web_contract.tools_root = self.root / "tools"
-        # 夹具账本没有云下载那张表；云下载的判据由 test_background_issues 单独覆盖。
-        self.app.state.web_contract.downloads = None
         self.app.state.network_reachability = SimpleNamespace(
             summary=lambda: {"state": "offline"}, start=lambda: self.fail("汇总不该启动探测"))
         with patch("peach.settings_file.load_config", return_value=SimpleNamespace(present=False)):
@@ -2997,7 +2984,7 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         await self.client.post('/login', content='token=secret&next=%2F',
                                headers={'Content-Type': 'application/x-www-form-urlencoded'})
         for section in ('appearance', 'playback', 'jav', 'search', 'content', 'library',
-                        'subscriptions', 'downloads', 'network', 'maintenance'):
+                        'subscriptions', 'network', 'maintenance'):
             for method in ('GET', 'HEAD'):
                 response = await self.client.request(method, f'/settings/{section}')
                 self.assertEqual(response.status_code, 200, (section, method))
@@ -4429,7 +4416,8 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
     async def test_photo_detail_reveal_resolves_the_asset_id_on_the_server(self):
         source = self._seed_photo()
         headers = {"X-Token": "secret"}
-        with patch("peach.routes_api.reveal_path", return_value=True) as reveal:
+        with patch("peach.nas_directories.available", return_value=True), \
+                patch("peach.routes_api.reveal_path", return_value=True) as reveal:
             response = await self.client.post(
                 "/api/reveal", headers=headers,
                 json={"id": 9, "path": "C:/client-must-not-control-this"},
@@ -4455,7 +4443,8 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
     async def test_reveal_answers_within_the_deadline_when_the_drive_is_stuck(self):
         """文件所在的盘答不上：回 503 说明盘没响应，不当成文件已删，也不把请求挂住。"""
         source = self._seed_photo()
-        with stalled_mount(source), patch("peach.routes_api.reveal_path", return_value=True) as reveal:
+        with stalled_mount(source), patch("peach.nas_directories.available", return_value=True), \
+                patch("peach.routes_api.reveal_path", return_value=True) as reveal:
             started = time.monotonic()
             response = await self.client.post("/api/reveal", headers={"X-Token": "secret"}, json={"id": 9})
             seconds = time.monotonic() - started
@@ -4799,7 +4788,7 @@ class UnconfiguredMachineTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_setup_lifespan_keeps_ledger_workers_stopped(self):
         async with self.app.router.lifespan_context(self.app):
-            self.assertIsNone(self.app.state.web_contract.downloads._thread)
+            self.assertFalse(getattr(self.app.state, 'ledger_background_ready', False))
             self.assertFalse(self.app.state.follow_scheduler._started)
             self.assertFalse(self.app.state.web_contract.feed_scheduler._started)
             response = await self.client.get("http://127.0.0.1/healthz")
@@ -4848,7 +4837,7 @@ class UnconfiguredMachineTests(unittest.IsolatedAsyncioTestCase):
                 original = database.read_bytes() if database.exists() else None
                 with self.assertLogs("peach.api", level="WARNING") as captured:
                     async with self.ledger_client(database) as (app, client):
-                        self.assertIsNone(app.state.web_contract.downloads._thread)
+                        self.assertFalse(getattr(app.state, 'ledger_background_ready', False))
                         self.assertFalse(app.state.follow_scheduler._started)
                         self.assertFalse(app.state.web_contract.feed_scheduler._started)
                         self.assertEqual((await client.get("http://127.0.0.1/healthz")).status_code, 200)
@@ -4869,13 +4858,13 @@ class UnconfiguredMachineTests(unittest.IsolatedAsyncioTestCase):
         parent.mkdir(parents=True)
         database = fresh_ledger(parent)
         async with self.ledger_client(database) as (app, client):
-            self.assertIsNotNone(app.state.web_contract.downloads._thread)
+            self.assertTrue(app.state.ledger_background_ready)
             self.assertTrue(app.state.follow_scheduler._started)
             self.assertTrue(app.state.web_contract.feed_scheduler._started)
             ready = await client.get('http://127.0.0.1/healthz?ready=1')
             self.assertEqual(ready.status_code, 200)
             self.assertTrue(ready.json()['ready'])
-        self.assertIsNone(app.state.web_contract.downloads._thread)
+        self.assertFalse(getattr(app.state, 'ledger_background_ready', False))
         self.assertFalse(app.state.follow_scheduler._started)
         self.assertFalse(app.state.web_contract.feed_scheduler._started)
 
@@ -4888,7 +4877,7 @@ class UnconfiguredMachineTests(unittest.IsolatedAsyncioTestCase):
         try:
             async with self.ledger_client(database) as (app, client):
                 self.assertTrue(app.state.ledger_background_deferred)
-                self.assertIsNone(app.state.web_contract.downloads._thread)
+                self.assertFalse(getattr(app.state, 'ledger_background_ready', False))
                 ready = await client.get('http://127.0.0.1/healthz?ready=1')
                 self.assertEqual(ready.status_code, 200)
                 self.assertTrue(ready.json()['background_deferred'])
@@ -4898,7 +4887,7 @@ class UnconfiguredMachineTests(unittest.IsolatedAsyncioTestCase):
                         break
                     await asyncio.sleep(.1)
                 self.assertTrue(app.state.ledger_background_ready)
-                self.assertIsNotNone(app.state.web_contract.downloads._thread)
+                self.assertTrue(app.state.ledger_background_ready)
         finally:
             update_tasks.release(database, token)
 
@@ -4975,7 +4964,7 @@ class UnconfiguredMachineTests(unittest.IsolatedAsyncioTestCase):
         parent.mkdir(parents=True)
         database = parent / "ledger.db"
         async with self.ledger_client(database) as (app, client):
-            self.assertIsNone(app.state.web_contract.downloads._thread)
+            self.assertFalse(getattr(app.state, 'ledger_background_ready', False))
             fresh_ledger(parent)
             response = await client.get("http://127.0.0.1/healthz?ready=1")
             self.assertEqual(response.status_code, 503)
@@ -4984,7 +4973,7 @@ class UnconfiguredMachineTests(unittest.IsolatedAsyncioTestCase):
             response = await client.get("http://127.0.0.1/healthz?ready=1")
             self.assertEqual(response.status_code, 200)
             self.assertTrue(response.json()["checks"]["background"])
-            self.assertIsNotNone(app.state.web_contract.downloads._thread)
+            self.assertTrue(app.state.ledger_background_ready)
 
     async def test_shutdown_joins_the_active_aggregate_before_releasing_the_ledger(self):
         parent = self.settings.db_path.parent
@@ -5104,7 +5093,6 @@ PUBLIC_ROUTES = {
     ("GET,HEAD", "/dist/peach-pages.js"),
     ("GET,HEAD", "/dist/peach-pages.css"),
     # 用户脚本安装产物只含随仓库分发的代码与站点规则，不含配对令牌、网盘账号或账本内容。
-    ("GET", "/integrations/peach-jav.user.js"),
     # 拒绝收录的声明。爬虫没有会话，被 401 挡住等于这份声明根本没被读到。
     ("GET,HEAD", "/robots.txt"),
     # CloudDrive2 的文件通知。推送方是另一个进程，没有也不该有 Peach 的会话，所以它带的
@@ -5164,19 +5152,6 @@ class RouteAuthContractTests(unittest.TestCase):
             ("GET", routes_feedback.ENVIRONMENT_PATH): routes_feedback.require_feedback_environment,
             ("GET", routes_feedback.DIAGNOSTICS_PATH): routes_feedback.require_feedback_diagnostics,
             ("POST", routes_feedback.PATH): routes_feedback.require_feedback_submission,
-            ("GET", "/api/jav-browser"): routes_jav_browser.browser_client,
-            ("GET", "/api/jav-browser/active"): routes_jav_browser.browser_client,
-            ("GET", "/api/jav-browser/identify"): routes_jav_browser.browser_client,
-            ("GET", "/api/jav-browser/updates"): routes_jav_browser.browser_client,
-            ("GET", "/api/jav-browser/people"): routes_jav_browser.browser_client,
-            ("POST", "/api/jav-browser"): routes_jav_browser.browser_client,
-            ("POST", "/api/jav-browser/errors"): routes_jav_browser.browser_client,
-            ("POST", "/api/jav-browser/postprocess"): routes_jav_browser.browser_client,
-            ("POST", "/api/jav-browser/prioritize"): routes_jav_browser.browser_client,
-            ("GET", "/api/jav-browser/performer"): routes_jav_browser.browser_client,
-            ("POST", "/api/jav-browser/performer"): routes_jav_browser.browser_client,
-            ("POST", "/api/jav-browser/dismiss"): routes_jav_browser.browser_client,
-            ("POST", "/api/jav-browser/want"): routes_jav_browser.browser_client,
         }
         cls.routes = {(",".join(sorted(route.methods)), route.path):
                       {dependency.call for dependency in route.dependant.dependencies}

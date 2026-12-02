@@ -8,14 +8,12 @@ import { afterEach, expect, it, vi } from 'vitest';
 
 import { ActivityPage } from '../../src/react/activity/activity-page';
 import { BACKGROUND_ISSUES_URL, type BackgroundIssue } from '../../src/react/activity/background-issues';
-import { DOWNLOADS_URL } from '../../src/react/activity/downloads-panel';
 import { ErrorExcerpt } from '../../src/react/activity/error-excerpt';
 import { AnimatedNumber } from '../../src/react/components/animated-number';
 import {
   elapsedText, errorHeadline, followupDetail, hasResultProblems, isRoutine, prefetchActivity, prefetchTasks, progressLabel, progressText, summaryItems, summaryText, TASKS_URL,
 } from '../../src/react/activity/tasks';
 import type { ActivityData, TaskResourcesPayload, TaskRunPayload } from '../../src/react/activity/tasks';
-import type { DownloadsSnapshot } from '../../src/react/bundle';
 import { queryClient } from '../../src/react/query';
 
 import { buttonNamed, choose, click, mount, mountRoot, pending, settle } from './render';
@@ -75,15 +73,13 @@ const resources = (overrides: Partial<TaskResourcesPayload> = {}): TaskResources
   sampled_at: '2026-10-31T08:00:00Z', ...overrides,
 });
 
-/* 云下载段自己取 `/api/downloads`，「需要处理」自己取 `/api/background-issues`。这里的用例只数
-   任务中心的请求，那两路另答：云下载回空表、后台问题回 `issues` 当前那一份（默认没有），两段就不画。 */
-const DOWNLOADS_IDLE: DownloadsSnapshot = { available: true, providers: [], tasks: [] };
+/* 「需要处理」自己取 `/api/background-issues`。这里的用例只数任务中心的请求，那一路另答：
+   回 `issues` 当前那一份（默认没有），那一段就不画。 */
 let issues: BackgroundIssue[] = [];
 const issuePosts: string[] = [];
 afterEach(() => { issues = []; issuePosts.length = 0 });
 function stubFetch(tasks: (input: string, init?: RequestInit) => Promise<unknown>) {
   vi.stubGlobal('fetch', (input: string, init?: RequestInit) => {
-    if (input.startsWith(DOWNLOADS_URL)) return Promise.resolve({ ok: true, status: 200, json: async () => DOWNLOADS_IDLE });
     if (input.startsWith(BACKGROUND_ISSUES_URL)) return Promise.resolve({ ok: true, status: 200, json: async () => ({ issues }) });
     if (input.endsWith('/schedule/run')) {
       issuePosts.push(input);
@@ -210,21 +206,19 @@ it('任务列表尚未返回时已并行读取可选区块，主列表失败后�
   const main = pending<null>();
   const fetcher = vi.fn(async (url: string) => {
     if (url === BACKGROUND_ISSUES_URL) return { ok: true, status: 200, json: async () => ({ issues: [issue()] }) };
-    if (url.startsWith(DOWNLOADS_URL)) return { ok: true, status: 200, json: async () => DOWNLOADS_IDLE };
     await main.answer;
     return { ok: false, status: 500, json: async () => ({ message: '任务记录读取失败' }) };
   });
   vi.stubGlobal('fetch', fetcher);
   const initial = prefetchActivity(new AbortController().signal).catch(() => {});
   expect(fetcher.mock.calls.map(([url]) => url)).toEqual(expect.arrayContaining([
-    TASKS_URL, BACKGROUND_ISSUES_URL, `${DOWNLOADS_URL}?limit=20&page=1`,
+    TASKS_URL, BACKGROUND_ISSUES_URL,
   ]));
   await main.release(null);
   await initial;
   const host = await mount(page());
   expect(sections(host)).toEqual(['需要处理']);
   expect(host.textContent).toContain('读取任务中心失败');
-  expect(host.querySelector('#cloudDownloads')).toBeNull();
 });
 
 it('后台问题排在最前，每项只写是什么、从什么时候起和写明去处的链接，能原地修的另给立即重试', async () => {

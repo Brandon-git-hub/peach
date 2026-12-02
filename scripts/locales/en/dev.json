@@ -154,17 +154,14 @@
     "verifyFailed": "Database count or integrity check failed after the directory operations",
     "applyNeedsBackup": "--apply requires --backup",
     "unsupportedPlan": "Unsupported plan format; freeze a plan with a new batch ID",
-    "applyUnverified": "The frozen batch has operations on {{locations}}, where renames on the mount cannot be verified in the cloud; run PikPak through the official channel with --location pikpak --pikpak-webdav, and limit other storage with --location",
+    "applyUnverified": "The frozen batch has operations on {{locations}}, where renames on the mount cannot be verified in the cloud; limit the batch to other storage with --location",
     "revertFilesFailed": "Not all files could be moved back while reverting; stopping this batch, and this entry is marked rollback_failed in the receipt",
     "revertPathsFailed": "Files were moved back but writing database paths failed; stopping this batch",
-    "revertUnverified": "The revert has operations on {{locations}}, where renames on the mount cannot be verified in the cloud; revert PikPak through the official channel with --location pikpak --pikpak-webdav",
-    "noPikpakRows": "The frozen batch has no assets on declared PikPak storage",
+    "revertUnverified": "The revert has operations on {{locations}}, where renames on the mount cannot be verified in the cloud",
     "selfCheckSameName": "A file with the same name must be refused",
     "selfCheckPassed": "Temporary directory check passed: covers, subtitles, restore, same-name refusal and path boundaries.",
-    "pikpakWebdavHelp": "Run a PikPak batch through CloudDrive's official rename and move, verified against the official full directory listing; required for PikPak operations",
     "batchIdInvalid": "The batch ID may contain only letters, digits, underscores and hyphens",
-    "rollbackHelp": "Revert this batch's committed operations in reverse receipt order; without --apply only lists the plan",
-    "pikpakWebdavNeeds": "--pikpak-webdav requires --location pikpak and an explicit frozen batch --batch"
+    "rollbackHelp": "Revert this batch's committed operations in reverse receipt order; without --apply only lists the plan"
   },
   "demo_dataset": {
     "description": "Generate an SFW demo library",

@@ -97,8 +97,8 @@ it.each(['discover', 'releases'] as const)('%s 自动读资料失败后显示原
 });
 
 it('JAV 分区导航依次显示馆藏、想要、新作、发现、在线目录，馆藏使用目录搜索', async () => {
-  const navigate = vi.fn(), find = vi.fn();
-  const host = await mount(<JavHeader tab="library" navigate={navigate} find={find} />);
+  const navigate = vi.fn();
+  const host = await mount(<JavHeader tab="library" navigate={navigate} />);
   const tabs = [...host.querySelectorAll('[role="tab"]')];
   expect(tabs.map(tab => tab.textContent?.trim())).toEqual(['馆藏', '想要', '新作', '发现', '在线目录']);
   expect(tabs[0]?.getAttribute('aria-selected')).toBe('true');
@@ -109,13 +109,11 @@ it('JAV 分区导航依次显示馆藏、想要、新作、发现、在线目录
   expect(navigate).toHaveBeenLastCalledWith('/jav?tab=releases');
   await click(tabs[3]);
   expect(navigate).toHaveBeenLastCalledWith('/jav?tab=discover');
-  await click(buttonNamed('查找资源', host));
-  expect(find).toHaveBeenCalledOnce();
 });
 
 it('从想要分区返回馆藏时打开 JAV 目录', async () => {
   const navigate = vi.fn();
-  const host = await mount(<JavHeader tab="wants" navigate={navigate} find={vi.fn()} />);
+  const host = await mount(<JavHeader tab="wants" navigate={navigate} />);
   expect(host.querySelector('[role="tab"][aria-selected="true"]')?.textContent?.trim()).toBe('想要');
   await click(host.querySelector('[role="tab"]'));
   expect(navigate).toHaveBeenCalledWith('/?jav=1');
@@ -135,14 +133,14 @@ it('发现按范围读取，清除文字和标签恢复列表，卡片打开对�
   const before = location.pathname + location.search;
   history.replaceState(null, '', '/jav?tab=discover');
   const host = await mount(<QueryClientProvider client={queryClient}>
-    <JavPageHeader navigate={navigate} receipt={vi.fn()} />
+    <JavPageHeader navigate={navigate} />
     <JavPage tab="discover" readOnly navigate={navigate} receipt={vi.fn()} />
   </QueryClientProvider>);
   await settle();
   expect(host.querySelector('[role="tab"][aria-selected="true"]')?.textContent?.trim()).toBe('发现');
   expect(host.querySelectorAll('h2[data-page-title]')).toHaveLength(1);
   expect(host.querySelectorAll('[data-jav-card]')).toHaveLength(2);
-  expect(actionOrder(host.querySelector('[data-jav-card] [data-jav-actions]'))).toEqual(['作品来源', '想要', '查找资源']);
+  expect(actionOrder(host.querySelector('[data-jav-card] [data-jav-actions]'))).toEqual(['作品来源', '想要']);
   expect(host.querySelector('[data-jav-card] h3')?.textContent).toContain('ABC-001');
   await click(host.querySelector('[data-jav-card] [data-media-tag]'));
   expect(host.querySelectorAll('[data-jav-card]')).toHaveLength(1);

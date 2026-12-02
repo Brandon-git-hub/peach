@@ -20,11 +20,8 @@
 | [自定义元数据来源](guide/CUSTOM_SOURCES.md) | 接入自己的资料接口 |
 | [CloudDrive 配置与调优](guide/CLOUDDRIVE.md) | 挂载 115、PikPak 等网盘 |
 | [SMB 媒体来源](guide/SMB.md) | 添加 NAS 共享目录 |
-| [本地下载](guide/LOCAL_DOWNLOAD.md) | 把磁力交给 qBittorrent |
-| [资源搜索配置](guide/RESOURCE_SEARCH.md) | 配置磁力与资源索引器 |
 | [外部播放器与 VR](guide/EXTERNAL_PLAYERS.md) | 用外部播放器打开影片 |
 | [目录浏览](guide/DIRECTORY_BROWSING.md) | 按文件夹浏览馆藏 |
-| [浏览器添加 JAV](guide/JAV_BROWSER.md) | 用户脚本在资料站上直接添加作品 |
 | [JAV 发现与想要](guide/JAV_DISCOVERY.md) | 按口味推荐作品，用「想要」清单定时查资源 |
 | [界面：通知、新手教程与自定义](guide/INTERFACE.md) | 通知中心与浏览器、桌面提醒，新手教程，工具栏、导航、表格列、框选、右键菜单和查找框的用法，各项设置保存在哪里 |
 | [名册](guide/ROSTER.md) | 新建艺人、厂牌、系列、事务所和标签，按搜索或文件夹归类视频，编辑名称、别名、简介与档案图片 |
@@ -88,7 +85,6 @@
 | [运行时内部机制](dev/RUNTIME_INTERNALS.md) | 首次设置、长时任务、容量保护、升级后自动处理 |
 | [诊断实现](dev/DIAGNOSTICS_INTERNALS.md) | 诊断包格式与远程诊断的实现约束 |
 | [媒体缓存](dev/MEDIA_CACHE.md)、[时间轴预览](dev/VIDEO_PREVIEWS.md) | 远程媒体在本机怎样缓存；进度条认哪些现成的预览文件 |
-| [CloudDrive 官方 API 接入](dev/CLOUDDRIVE_API.md) | 与 CloudDrive 的接口约定 |
 | [实体事实种子](dev/SEED.md)、[演示数据集](dev/DEMO_DATASET.md) | 随包资料包；生成演示用小馆藏 |
 | [Stash 遗留数据](dev/STASH.md) | 从 Stash 迁入的数据有哪些已知问题 |
 

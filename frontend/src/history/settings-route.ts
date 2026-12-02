@@ -9,7 +9,7 @@ export const PREFERENCE_SECTIONS = {
 } as const;
 export const CONFIGURATION_SECTIONS = {
   library: t('navigation:configurationSections.library'), subscriptions: t('navigation:configurationSections.feeds'),
-  downloads: t('navigation:configurationSections.downloads'), network: t('navigation:configurationSections.network'),
+  network: t('navigation:configurationSections.network'),
   ai: t('navigation:configurationSections.ai'),
   maintenance: t('navigation:configurationSections.maintenance'), diagnostics: t('navigation:configurationSections.diagnostics'),
 } as const;
@@ -17,7 +17,7 @@ export type SettingsSectionId = keyof typeof PREFERENCE_SECTIONS | keyof typeof 
 /* 抽取前的分享链接与书签里写的是中文分区名（`?section=下载渠道`），照旧认。 */
 const LEGACY_TITLES: Readonly<Record<string, SettingsSectionId>> = {
   外观与导航: 'appearance', 浏览与播放: 'playback', 'JAV 与新作': 'jav', 搜索与推荐: 'search', 内容显示: 'content',
-  媒体库与入库: 'library', 来源与订阅: 'subscriptions', 下载渠道: 'downloads', 网络与访问: 'network',
+  媒体库与入库: 'library', 来源与订阅: 'subscriptions', 网络与访问: 'network',
   应用与维护: 'maintenance', 系统诊断: 'diagnostics',
 };
 const SECTION_TITLES: Readonly<Record<SettingsSectionId, string>> = { ...PREFERENCE_SECTIONS, ...CONFIGURATION_SECTIONS };

@@ -12,19 +12,14 @@ import { DiscoveryFaces, DiscoveryPerformerName, type DiscoveryPerson } from './
 import { SiteLabel } from '../components/source-label';
 import { useJavSelection } from './jav-selection';
 import { suppressShiftTextSelection } from '../components/row-click';
-import { COVER_STATE_TITLE, coverFetchingHtml, coverReason, coverStateAction, coverUrl } from '@peach/card-art';
+import { COVER_STATE_TITLE, coverFetchingHtml, coverReason, coverStateAction } from '@peach/card-art';
 import { ActivityMotion } from '../components/activity-motion';
-import type { DownloadPrefill } from '../activity/cloud-download-dialog';
 import { coverArrived, coverFetching, discoveryArtwork, fetchCoverNow, type Discovery } from './jav';
 import { joinList, t } from '../../i18n';
 import { useWorkContextMenu } from '../components/work-context-menu';
 import { useEntityNames } from '../use-entity-names';
 import { discoveryContext } from './discovery-context';
 import { StudioFilterLabel, StudioLibraryLink } from './jav-facets';
-
-/** 「查找资源」弹窗的预填：本机有封面用本机那张，否则用来源地址。 */
-export const resourcePrefill = (item: Discovery): DownloadPrefill =>
-  ({ ...item, cover: item.has_cover ? coverUrl(item, true) : item.cover_url, origin: `${item.asset_id ? 'asset' : 'feed'}:${item.id}` });
 
 const COVER_BOX = 'relative inline-grid place-items-center overflow-hidden rounded-2lg bg-background-tertiary-default';
 
@@ -54,12 +49,12 @@ function CoverWait({ item, readOnly }: { item: Discovery; readOnly: boolean }) {
   </div>;
 }
 
-/** 「发现」与「新作」共用的库外作品卡：封面、出演、发行日、标签与想要／查找资源。
+/** 「发现」与「新作」共用的库外作品卡：封面、出演、发行日、标签与想要。
  *  `badge` 是标签行最前面那一枚（发现分区放推荐分），没有就不占位。 */
-export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag = '', onTag, wanting, onWant, onResource, badge,
+export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag = '', onTag, wanting, onWant, badge,
   onFilterPerson, studioFilter }: {
   item: Discovery; layout: 'big' | 'small'; javImage: unknown; readOnly: boolean; navigate(path: string): void;
-  tag?: string | readonly string[]; onTag?(tag: string): void; wanting?: boolean; onWant?(): void; onResource?(): void;
+  tag?: string | readonly string[]; onTag?(tag: string): void; wanting?: boolean; onWant?(): void;
   badge?: ReactNode; onFilterPerson?(person: DiscoveryPerson): void;
   studioFilter?: { selected: boolean; onPress(): void; entityId?: number | null };
 }) {
@@ -68,8 +63,8 @@ export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag 
   const worksSelection = useJavSelection();
   const selection = item.code ? worksSelection : null;
   const context = useWorkContextMenu();
-  const menuContext = !online && onWant && onResource
-    ? discoveryContext(item, { selection, readOnly, wanting: !!wanting, navigate, onWant, onResource }) : null;
+  const menuContext = !online && onWant
+    ? discoveryContext(item, { selection, readOnly, wanting: !!wanting, navigate, onWant }) : null;
   const selected = selection?.selected.has(item.code);
   const compact = !online && Boolean(worksSelection?.dense);
   const people = discoveryCast(item.performer_refs, item.performers);
@@ -155,7 +150,6 @@ export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag 
       </ButtonLink> : null}
       {onWant ? <Button variant="ghost" size={compact ? 'small' : 'medium'} disabled={readOnly || item.wanted || !!item.asset_id} {...busyProps(!!wanting)} onClick={onWant}>
         {item.asset_id ? t('catalog:javWant.imported') : item.wanted ? t('catalog:javWant.wanted') : t('catalog:javWant.want')}</Button> : null}
-      {onResource ? <Button variant="secondary" size={compact ? 'small' : 'medium'} onClick={onResource}>{t('catalog:shared.searchTorrents')}</Button> : null}
     </div> : null}
   </article>;
 }

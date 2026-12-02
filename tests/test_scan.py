@@ -534,6 +534,7 @@ class CaseOnlyRenameTests(_ScanCase):
         self.assertEqual([row[:2] for row in self.video()], [(asset_id, r'R:\media\创作者\SUB\a.mp4')])
 
     def test_both_spellings_present_on_a_case_sensitive_disk_are_left_alone(self):
+        self.scan()
         sub = self.media / '创作者' / 'sub'
         (sub / 'A.mp4').write_bytes(b'1' * 10)
         if not (sub / 'a.mp4').exists() or (sub / 'A.mp4').samefile(sub / 'a.mp4'):

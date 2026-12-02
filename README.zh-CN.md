@@ -68,7 +68,7 @@
 - [使用帮助](https://peach.video/help/)按任务查找安装、网络访问、存储、网盘和排障说明。
 - [文档地图](docs/README.md)按读者列出仓库里的全部文档。
 - [日常使用与维护](docs/deploy/OPERATIONS.md)涵盖首次设置、扫描、播放、备份和升级，[配置参考](docs/deploy/CONFIGURATION.md)和[网络访问](docs/deploy/NETWORK_ACCESS.md)说明设置项与访问方式。
-- [支持的来源](docs/guide/SOURCES.md)、[本地下载](docs/guide/LOCAL_DOWNLOAD.md)、[AI 助手](docs/guide/AI.md)和[外部播放器](docs/guide/EXTERNAL_PLAYERS.md)说明各项功能的用法。
+- [支持的来源](docs/guide/SOURCES.md)、[AI 助手](docs/guide/AI.md)和[外部播放器](docs/guide/EXTERNAL_PLAYERS.md)说明各项功能的用法。
 - [故障排查](docs/guide/TROUBLESHOOTING.md)和[诊断与数据分享](docs/guide/DIAGNOSTICS.md)说明出问题时怎么办、反馈时如何收集信息，版本变更见[更新日志](CHANGELOG.md)。
 
 参与开发：[贡献说明](CONTRIBUTING.zh-CN.md) · [开发上手](docs/dev/DEVELOPING.md) · [测试](docs/dev/TESTING.md)

@@ -81,7 +81,7 @@ def _source_cache(handler):
         with (public_cache_scope(contract.cover_root.parent / 'jav-public') as reads,
               _jav_pages(contract) as pages, PUBLIC_API.page_reader(pages)):
             payload = handler(contract, args)
-            prefix ={'q_jav_reviews': ('reviews:',), 'q_jav_resources': ('reviews:', 'magnets:')}.get(
+            prefix ={'q_jav_reviews': ('reviews:',)}.get(
                 handler.__name__, ('movie:',))
             selected = [row for row in reads if row['key'].startswith(prefix)]
             if selected:
@@ -429,22 +429,3 @@ def _preview_fields(contract, code, source, *, refresh=False):
     ref = PreviewCache(cache_for(contract)).register(code, url, playlist=playlist,
                                                      media_type='' if playlist else 'video/mp4')
     return {'preview_video_url': f"/jav-preview/{code}/{ref}{'.m3u8' if playlist else ''}", 'preview_state': 'ready'}
-
-
-
-def q_jav_resources(contract, args) -> dict:
-    """公开资源列表；只返回候选，下载提交由既有入口接受用户选择。
-
-    与想要清单同一份查询（`wants_magnets.MagnetSearch`）：manko、JavDB、sukebei、JavBus 四个磁链来源，
-    加 JavDB 评论里的 ed2k 与网页链接。JavDB 不可用时其余来源照给；同时只查一部，其余返回 busy 由界面稍后再取。
-    """
-    from .wants_magnets import search_for
-
-    code = detail_code(args)
-    retry_source = str(args.get("retry_source") or "")
-    options = {"retry_source": retry_source} if retry_source else {}
-    with public_cache_scope(contract.cover_root.parent / 'jav-public'), _jav_pages(contract) as pages, \
-            PUBLIC_API.page_reader(pages):
-        found = search_for(contract.follow_secrets_root).query(code, refresh=args.get('refresh') == '1', **options)
-    # 查询结果是共享缓存里的那一份，交出去的是副本。
-    return {**found, "items": list(found.get("items") or []), "warnings": list(found.get("warnings") or [])}

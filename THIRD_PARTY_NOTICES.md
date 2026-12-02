@@ -12,20 +12,17 @@ Direct dependencies from `[project.dependencies]` in `pyproject.toml`.
 | --- | --- | --- | --- |
 | APScheduler | MIT | Scheduled background jobs | [agronholm/apscheduler](https://github.com/agronholm/apscheduler) |
 | beautifulsoup4 | MIT | HTML parsing for metadata sources and bookmarks | [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/) |
-| bencode2 | MIT | Decoding torrent files to compute info hashes | [trim21/bencode-py](https://github.com/trim21/bencode-py) |
 | browserexport | MIT | Reading browser history databases | [purarue/browserexport](https://github.com/purarue/browserexport) |
 | cryptography | Apache-2.0 OR BSD-3-Clause | Release signature verification, certificate parsing | [pyca/cryptography](https://github.com/pyca/cryptography) |
 | curl_cffi | MIT | HTTP transport with browser TLS fingerprints | [lexiforest/curl_cffi](https://github.com/lexiforest/curl_cffi) |
 | ebmlite | MIT | Reading MKV keyframe indexes | [MideTechnology/ebmlite](https://github.com/MideTechnology/ebmlite) |
 | fastapi | MIT | Web application framework | [fastapi/fastapi](https://github.com/fastapi/fastapi) |
 | filelock | MIT | Cross-process file locks | [tox-dev/filelock](https://github.com/tox-dev/filelock) |
-| grpcio | Apache-2.0 | gRPC client for CloudDrive2 | [grpc/grpc](https://github.com/grpc/grpc) |
 | httpx | BSD-3-Clause | HTTP client | [encode/httpx](https://github.com/encode/httpx) |
 | ifaddr | MIT | Enumerating network interface addresses | [pydron/ifaddr](https://github.com/pydron/ifaddr) |
 | itsdangerous | BSD-3-Clause | Signed browser sessions | [pallets/itsdangerous](https://github.com/pallets/itsdangerous) |
 | m3u8 | MIT | HLS playlist parsing | [globocom/m3u8](https://github.com/globocom/m3u8) |
 | pillow | MIT-CMU | Image decoding and processing | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) |
-| protobuf | BSD-3-Clause | Protocol Buffers messages for CloudDrive2 | [protocolbuffers/protobuf](https://github.com/protocolbuffers/protobuf) |
 | psutil | BSD-3-Clause | Process identity, task pause and resume, resource readings | [giampaolo/psutil](https://github.com/giampaolo/psutil) |
 | pyahocorasick | BSD-3-Clause AND Public-Domain | Multi-pattern name matching | [WojciechMula/pyahocorasick](https://github.com/WojciechMula/pyahocorasick) |
 | pydantic | MIT | Validating the bundled entity seed pack | [pydantic/pydantic](https://github.com/pydantic/pydantic) |
@@ -37,7 +34,6 @@ Direct dependencies from `[project.dependencies]` in `pyproject.toml`.
 | socksio | MIT | SOCKS proxy support | [sethmlarson/socksio](https://github.com/sethmlarson/socksio) |
 | starlette | BSD-3-Clause | ASGI toolkit under FastAPI, file and range responses | [Kludex/starlette](https://github.com/Kludex/starlette) |
 | tldextract | BSD-3-Clause | Public suffix checks | [john-kurkowski/tldextract](https://github.com/john-kurkowski/tldextract) |
-| torznab | MIT | Parsing Torznab indexer responses | [miikaoskari/torznab](https://github.com/miikaoskari/torznab) |
 | tzlocal | MIT | Host time zone name in logs | [regebro/tzlocal](https://github.com/regebro/tzlocal) |
 | uvicorn | BSD-3-Clause | ASGI server | [Kludex/uvicorn](https://github.com/Kludex/uvicorn) |
 | watchdog | Apache-2.0 | Local file system events | [gorakhargosh/watchdog](https://github.com/gorakhargosh/watchdog) |
@@ -180,7 +176,6 @@ These tools build, check or deploy Peach. They are not part of the running appli
 | seiso | MIT | Documentation checks (`dev` group) | [scarletkc/seiso](https://github.com/scarletkc/seiso) |
 | uv | Apache-2.0 OR MIT | Python environments and lock files | [astral-sh/uv](https://github.com/astral-sh/uv) |
 | setup-uv | MIT | Installing uv in CI | [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) |
-| grpcio-tools | unverified | Generating the committed CloudDrive2 message code | [grpc/grpc](https://github.com/grpc/grpc) |
 | vite | MIT | Frontend build | [vitejs/vite](https://github.com/vitejs/vite) |
 | tailwindcss | MIT | Utility CSS generation | [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) |
 | @tailwindcss/vite | MIT | Tailwind CSS Vite plugin | [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) |
@@ -230,7 +225,6 @@ Peach talks to these services or follows these formats. No code is copied from t
 | Docker Registry HTTP API | n/a (specification) | Checking for container image updates | [distribution spec](https://distribution.github.io/distribution/spec/api/) |
 | Tampermonkey GM API | n/a (specification) | Userscript storage and requests | [tampermonkey.net](https://www.tampermonkey.net/documentation.php) |
 | qBittorrent WebAPI v2 | n/a (specification) | Local downloads | [qBittorrent wiki](https://github.com/qbittorrent/qBittorrent/wiki) |
-| Torznab 1.3 | n/a (specification) | Resource indexers (Prowlarr, Jackett) | [torznab.github.io](https://torznab.github.io/spec-1.3-draft/) |
 | WebDAV (RFC 4918) | n/a (specification) | PikPak moves | [RFC 4918](https://www.rfc-editor.org/rfc/rfc4918) |
 | WebVTT | n/a (specification) | Subtitles | [W3C WebVTT](https://www.w3.org/TR/webvtt1/) |
 | Kodi, Jellyfin and Plex naming and NFO conventions | n/a (specification) | Local NFO import, multi-part and extras naming | [Kodi wiki](https://kodi.wiki/view/NFO_files/Movies) |

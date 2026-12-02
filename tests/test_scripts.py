@@ -949,30 +949,6 @@ class LibraryDirectoryTests(unittest.TestCase):
                     self.assertEqual(media.read_bytes(), b'media')
                     self.assertFalse(Path(state['temporary']).exists())
 
-    def test_provider_move_separates_same_parent_rename_and_cross_parent_move(self):
-        script = self.script
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            source, target = r'P:\old\account', r'P:\new\collection'
-            def translate(path):
-                return root.joinpath(*PureWindowsPath(path).parts[1:])
-            translate(source).mkdir(parents=True)
-            translate(target).parent.mkdir()
-            media = translate(source) / 'film.mp4'
-            media.write_bytes(b'media')
-            with mock.patch.object(script, 'translate_ledger_path', side_effect=translate):
-                pairs = script.provider_moves([(source,target)], 'P:\\')
-                self.assertEqual(pairs, [(source,r'P:\old\collection'),(r'P:\old\collection',target)])
-                for steps in (0, 1, 2):
-                    for old, new in pairs[:steps]:
-                        translate(old).rename(translate(new))
-                    with mock.patch.object(script.organize, '_rename', side_effect=lambda old,new:translate(old).rename(translate(new))):
-                        self.assertEqual(script.restore(pairs), [])
-                    self.assertEqual(media.read_bytes(), b'media')
-                translate(r'P:\old\collection').mkdir()
-                with self.assertRaises(FileExistsError):
-                    script.provider_moves([(source,target)], 'P:\\')
-
     def test_fc_short_parts_require_matching_parent_and_publisher(self):
         row = dict(code=None, studio=None, name='@fc1780822_1.mp4',
                    path=r'B:\MVP\FC2 collection\FC-1780822耐久黑田4K\@fc1780822_1.mp4')
@@ -1164,7 +1140,7 @@ class LibraryDirectoryTests(unittest.TestCase):
                     script.run_apply('rehome',root/'backup.db',100,20,location='pikpak',batch='circuit')
                 self.assertEqual(len(calls),expected)
 
-    def test_pikpak_operations_need_the_verified_channel(self):
+    def test_pikpak_operations_are_refused_and_other_locations_still_apply(self):
         script = self.script
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
@@ -1176,7 +1152,7 @@ class LibraryDirectoryTests(unittest.TestCase):
             with mock.patch.object(script, 'DATABASE_PATH', ledger), mock.patch.object(script, 'OUT', root), \
                     mock.patch.object(script, 'execute_operation') as backend, redirect_stdout(io.StringIO()):
                 for location in (None, 'pikpak'):
-                    with self.subTest(location=location), self.assertRaisesRegex(ValueError, '--pikpak-webdav'):
+                    with self.subTest(location=location), self.assertRaisesRegex(ValueError, 'pikpak'):
                         script.run_apply('rehome', root/'backup.db', 10, 20, location=location, batch='mixed')
                 backend.assert_not_called()
                 self.assertFalse((root/'backup.db').exists())
@@ -1215,49 +1191,6 @@ class LibraryDirectoryTests(unittest.TestCase):
                    mock.patch.object(script, 'root_online', return_value=True),
                    mock.patch.object(script.organize, '_rename', side_effect=rename))
         return ledger, translate, calls, operations, patches
-
-    def test_provider_rejection_is_recorded_and_skipped_on_resume(self):
-        from peach.organize_clouddrive import MoveNotExecuted
-        script = self.script
-        def reject(source):
-            raise MoveNotExecuted('errors.organizeClouddrive.moveNotExecuted')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            ledger, translate, calls, operations, patches = self._provider_batch(root, reject)
-            with patches[0], patches[1], patches[2], patches[3], patches[4], redirect_stdout(io.StringIO()):
-                script.run_apply('rehome', root/'backup1.db', 10, 20, batch='provider')
-                script.run_apply('rehome', root/'backup2.db', 10, 20, batch='provider')
-            receipt = json.loads((root/'rehome-provider-receipt.json').read_text(encoding='utf-8'))
-            self.assertEqual([f['key'] for f in receipt['failures']], [operations[0]['key']])
-            self.assertEqual([(e['key'], e['status']) for e in receipt['entries']],
-                             [(operations[0]['key'], 'restored'), (operations[1]['key'], 'committed')])
-            self.assertEqual(calls, ['src1', 'src2'])
-            self.assertEqual(translate(r'B:\src1\film.mp4').read_bytes(), b'film')
-            with closing(sqlite3.connect(ledger)) as db:
-                self.assertEqual(db.execute('SELECT path FROM asset ORDER BY id').fetchall(),
-                                 [(r'B:\src1\film.mp4',), (r'B:\dst\src2\film.mp4',)])
-
-    def test_unknown_provider_state_is_recorded_and_stops_the_batch(self):
-        script = self.script
-        def unknown(source):
-            raise script.UnconfirmedMove('移动状态未确认')
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            ledger, translate, calls, operations, patches = self._provider_batch(root, unknown)
-            with patches[0], patches[1], patches[2], patches[3], patches[4], redirect_stdout(io.StringIO()):
-                with self.assertRaises(script.UnconfirmedMove):
-                    script.run_apply('rehome', root/'backup1.db', 10, 20, batch='provider')
-                receipt = json.loads((root/'rehome-provider-receipt.json').read_text(encoding='utf-8'))
-                self.assertEqual(receipt['failures'][0]['key'], operations[0]['key'])
-                self.assertTrue(receipt['failures'][0]['unconfirmed'])
-                self.assertEqual([e['status'] for e in receipt['entries']], ['intent'])
-                self.assertEqual(calls, ['src1'])
-                script.run_apply('rehome', root/'backup2.db', 10, 20, batch='provider')
-            receipt = json.loads((root/'rehome-provider-receipt.json').read_text(encoding='utf-8'))
-            self.assertEqual([e['status'] for e in receipt['entries']], ['restored', 'committed'])
-            self.assertEqual(calls, ['src1', 'src2'])
-            with closing(sqlite3.connect(ledger)) as db:
-                self.assertEqual(db.execute('SELECT path FROM asset WHERE id=1').fetchone()[0], r'B:\src1\film.mp4')
 
     def test_committed_batch_rolls_back_in_reverse_and_reports_edited_rows(self):
         script = self.script

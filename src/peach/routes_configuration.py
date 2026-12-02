@@ -29,8 +29,7 @@ from filelock import FileLock, Timeout
 from itsdangerous import BadData, URLSafeTimedSerializer
 
 from . import (access, auth, certs, data_storage, distribution, entry_links, error_reporting, folder_picker,
-               ledger_backups, media_libraries, onboarding, push_discovery, settings_file, media_configuration, tunnel,
-               web_downloads)
+               ledger_backups, media_libraries, onboarding, push_discovery, settings_file, media_configuration, tunnel)
 from .config import REPLICATION_ENABLED
 from .jobs import JobAlreadyRunning
 from .routes_auth import (FIRST_ACCESS_DENIED_CODE, login_mode, origin_allowed, require_auth, require_authenticated_client, safe_next, same_origin,
@@ -445,7 +444,6 @@ def read_configuration(request: Request, include_startup: bool = True, _args=Dep
     _read_section(result, "automatic_updates", lambda: request.app.state.automatic_updates.snapshot())
     # 这一路已经过了 `local_only`，密钥可以给出来：用户要把它抄进 CloudDrive2。
     _read_section(result, "push_discovery", lambda: push_discovery_payload(request))
-    _read_section(result, "downloads", lambda: web_downloads.settings_payload(*_downloads(request)))
     if result.get("automatic_updates", {}).get("result"):
         result["updates"] = result["automatic_updates"]["result"]
     return result
@@ -631,185 +629,6 @@ def rotate_push_discovery_secret(request: Request, _args=Depends(require_auth)):
         return push_discovery_payload(request, request.app.state.push_discovery.rotate_secret())
     except (ValueError, OSError) as exc:
         raise HTTPException(400, error_detail(exc)) from exc
-
-
-def _downloads(request: Request):
-    """取得云下载服务，以及推送发现使用的同一份数据库路径前缀配置。"""
-    return (request.app.state.downloads,
-            getattr(request.app.state.push_discovery, "declared_roots", {}))
-
-
-@router.get("/api/configuration/cloud-proxies")
-def read_cloud_proxies(request: Request, _args=Depends(require_auth)):
-    from . import clouddrive_proxy
-    from .downloads import DownloadError
-    local_only(request)
-    try:
-        result = clouddrive_proxy.read(settings_file.load_config())
-    except DownloadError:
-        raise HTTPException(502, message_fields("api.configuration.cloudProxiesUnreadable")) from None
-    except (ValueError, OSError) as error:
-        raise HTTPException(400, error_detail(error)) from None
-    return JSONResponse(result, headers={"Cache-Control": "no-store"})
-
-
-@router.post("/api/configuration/cloud-proxies")
-def save_cloud_proxies(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    from . import clouddrive_proxy
-    from .downloads import DownloadError
-    local_only(request)
-    same_origin(request)
-    try:
-        result = clouddrive_proxy.save(settings_file.load_config(), body)
-    except clouddrive_proxy.ProxyConflict as error:
-        raise HTTPException(409, error_detail(error)) from None
-    except DownloadError:
-        raise HTTPException(502, message_fields("api.configuration.cloudProxiesUnconfirmed")) from None
-    except (ValueError, OSError) as error:
-        raise HTTPException(400, error_detail(error)) from None
-    return JSONResponse(result, headers={"Cache-Control": "no-store"})
-
-
-@router.get("/api/configuration/indexers")
-def get_indexers(request: Request, _args=Depends(require_auth)):
-    from .resource_search import Indexers
-    local_only(request)
-    try:
-        return Indexers(request.app.state.downloads.credentials).public()
-    except (ValueError, OSError):
-        raise HTTPException(400, message_fields("api.configuration.indexersUnreadable")) from None
-
-
-@router.post("/api/configuration/indexers")
-def save_indexers(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    from .resource_search import Indexers
-    local_only(request)
-    same_origin(request)
-    try:
-        return Indexers(request.app.state.downloads.credentials).save(body)
-    except ValueError as error:
-        raise HTTPException(400, error_detail(error)) from None
-    except OSError:
-        raise HTTPException(400, message_fields("api.configuration.indexersNotSaved")) from None
-
-
-@router.post("/api/configuration/downloads")
-def save_downloads(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    """地址、目标目录、等待上限与 CloudDrive2 令牌。令牌只写本机凭据文件。
-
-    有令牌时随响应回一份按已保存配置做的检查报告；115 目标目录留空时按推送发现填上。"""
-    local_only(request)
-    same_origin(request)
-    service, roots = _downloads(request)
-    try:
-        return web_downloads.save_settings(service, body, roots)
-    except (ValueError, OSError) as exc:
-        raise HTTPException(400, error_detail(exc)) from exc
-
-
-@router.get("/api/configuration/downloads/check")
-def check_saved_downloads(request: Request, _args=Depends(require_auth)):
-    """按已保存的地址、令牌与目录检查，页面打开时用。令牌只从本机凭据文件取，不经页面。"""
-    local_only(request)
-    service, _roots = _downloads(request)
-    try:
-        return web_downloads.check_clouddrive(service, {})
-    except ValueError as exc:
-        raise HTTPException(400, error_detail(exc)) from exc
-
-
-@router.post("/api/configuration/downloads/check")
-def check_downloads(request: Request, body: dict = Body(default={}), _args=Depends(require_auth)):
-    """调 CloudDrive2 的 `GetApiTokenInfo` 等只读接口：离线权限、目标目录、115 剩余配额，
-    目标目录与 PikPak 根留空时按推送发现推建议值。"""
-    local_only(request)
-    same_origin(request)
-    service, _roots = _downloads(request)
-    try:
-        return web_downloads.check_clouddrive(service, body)
-    except ValueError as exc:
-        raise HTTPException(400, error_detail(exc)) from exc
-
-
-@router.get("/api/configuration/downloads/qbittorrent/check")
-def check_saved_qbittorrent(request: Request, _args=Depends(require_auth)):
-    """按已保存的地址、账号与目录检查 qBittorrent；只登录读版本，不提交任务。"""
-    local_only(request)
-    service, roots = _downloads(request)
-    try:
-        return web_downloads.check_qbittorrent(service, {}, roots)
-    except ValueError as exc:
-        raise HTTPException(400, str(exc)) from exc
-
-
-@router.post("/api/configuration/downloads/qbittorrent/check")
-def check_qbittorrent(request: Request, body: dict = Body(default={}), _args=Depends(require_auth)):
-    """按页面上此刻填的 qBittorrent 值检查；没带的字段取已保存的值。"""
-    local_only(request)
-    same_origin(request)
-    service, roots = _downloads(request)
-    try:
-        return web_downloads.check_qbittorrent(service, body, roots)
-    except ValueError as exc:
-        raise HTTPException(400, str(exc)) from exc
-
-
-@router.post("/api/configuration/downloads/folder")
-def create_download_folder(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    """调 CloudDrive2 的 `CreateFolder` 建 115 目标目录。只在用户点「新建这个目录」时发。"""
-    local_only(request)
-    same_origin(request)
-    service, _roots = _downloads(request)
-    try:
-        return web_downloads.create_clouddrive_folder(service, body)
-    except ValueError as exc:
-        raise HTTPException(400, error_detail(exc)) from exc
-
-
-@router.post("/api/configuration/downloads/pikpak/login")
-def login_pikpak(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    service, roots = _downloads(request)
-    try:
-        return web_downloads.pikpak_login(service, body, roots)
-    except (ValueError, OSError) as exc:
-        raise HTTPException(400, error_detail(exc)) from exc
-
-
-@router.post("/api/configuration/downloads/pikpak/browser-login")
-def start_pikpak_browser_login(request: Request, _args=Depends(require_auth)):
-    """拉起 PikPak 登录窗口（ADR-0093），立刻回设置块；登录在后台等，页面轮询下面那条读接口。"""
-    local_only(request)
-    same_origin(request)
-    service, roots = _downloads(request)
-    try:
-        return web_downloads.pikpak_browser_start(service, roots)
-    except (ValueError, OSError) as exc:
-        raise HTTPException(400, error_detail(exc)) from exc
-
-
-@router.get("/api/configuration/downloads/pikpak/browser-login")
-def pikpak_browser_login_status(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    service, roots = _downloads(request)
-    return web_downloads.settings_payload(service, roots)
-
-
-@router.post("/api/configuration/downloads/pikpak/browser-login/cancel")
-def cancel_pikpak_browser_login(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    service, roots = _downloads(request)
-    return web_downloads.pikpak_browser_cancel(service, roots)
-
-
-@router.post("/api/configuration/downloads/pikpak/logout")
-def logout_pikpak(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    service, roots = _downloads(request)
-    return web_downloads.pikpak_logout(service, roots)
 
 
 def _javdb_browser_login(request: Request):
@@ -1004,17 +823,6 @@ def save_storage_policy(request: Request, body: dict[str, Any] = Body(default_fa
     except OSError as error:
         raise HTTPException(500, message_fields('api.configuration.storagePolicySaveFailed', {'error': str(error)})) from error
     return data_storage.snapshot(config)
-
-
-@router.get("/api/configuration/storage/external-cache")
-def read_external_cache(request: Request, _args=Depends(require_auth)):
-    from . import storage_external_cache
-    from .downloads import DownloadError
-    local_only(request)
-    try:
-        return storage_external_cache.read(_storage_config())
-    except (ValueError, OSError, DownloadError) as error:
-        raise HTTPException(400, error_detail(error)) from error
 
 
 @router.post("/api/configuration/storage/clean")

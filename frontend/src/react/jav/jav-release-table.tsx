@@ -59,21 +59,21 @@ function ReleaseColumnFilter({ column, label, filters, onChange }: {
 
 export type ReleaseRangeKey = 'release' | 'dur' | 'score' | 'taste';
 
-export function ReleaseTable({ items, waiting, filters, discovery, studios = [], facets, javImage, readOnly, navigate, onTag, onFilter, onRange, onSort, wanting, onWant, onResource, selecting = true, tableTop }: {
+export function ReleaseTable({ items, waiting, filters, discovery, studios = [], facets, javImage, readOnly, navigate, onTag, onFilter, onRange, onSort, wanting, onWant, selecting = true, tableTop }: {
   selecting?: boolean;
   tableTop?: RefObject<HTMLDivElement | null>;
   items: Discovery[]; waiting: boolean; studios?: ReleaseFacetStudio[]; javImage: unknown; readOnly: boolean;
   facets?: ReleaseResult['facets']; onFilter?(facet: 'performer' | 'studio' | 'tag', values: ColumnSelection | undefined): void;
   onRange?(column: ReleaseRangeKey, value: ColumnRange | undefined): void;
   navigate(path: string): void; onTag(tag: string): void; onSort(key: ReleaseSort, dir: DiscoveryDirection): void;
-  wanting(item: Discovery): boolean; onWant(item: Discovery): void; onResource(item: Discovery): void;
+  wanting(item: Discovery): boolean; onWant(item: Discovery): void;
 } & ({ filters: ReleaseFilters; discovery?: never } | { filters?: never; discovery: {
   sort: DiscoverySort; dir: DiscoveryDirection; tag: string; headers: Record<string, ReactNode>;
 } })) {
   const selection = useJavSelection();
   const context = useWorkContextMenu();
   const menuContext = (item: Discovery) => discoveryContext(item, { selection, readOnly, wanting: wanting(item), navigate,
-    onWant: () => onWant(item), onResource: () => onResource(item) });
+    onWant: () => onWant(item) });
   const preferences = useTablePreferences(discovery ? DISCOVERY_TABLE_ID : 'jav-releases',
     discovery ? discoveryColumns : releaseColumns, discovery ? DISCOVERY_TABLE_KEYS : KEYS);
   const shown = preferences.columns.filter(column => column.required || preferences.visibility[column.id] !== false);
@@ -127,11 +127,10 @@ export function ReleaseTable({ items, waiting, filters, discovery, studios = [],
       case 'taste': return discoveryScore(item.taste_score ?? item.score);
       case 'release': return item.release_date || '—';
       default:
-        /* 行里只放两个动作；作品来源链接在详情页。 */
+        /* 行里只放「想要」；作品来源链接在详情页。 */
         return <div data-release-actions="" className="flex gap-2">
           <Button size="small" variant="ghost" disabled={readOnly || item.wanted || !!item.asset_id} {...busyProps(wanting(item))}
             onClick={() => onWant(item)}>{item.asset_id ? t('catalog:javWant.imported') : item.wanted ? t('catalog:javWant.wanted') : t('catalog:javWant.want')}</Button>
-          <Button size="small" variant="secondary" onClick={() => onResource(item)}>{t('catalog:shared.searchTorrents')}</Button>
         </div>;
     }
   };

@@ -14,7 +14,6 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from peach import data_storage, distribution, settings_file
-from peach.user_messages import UserValueError
 
 
 def write(path: Path, size: int = 10) -> Path:
@@ -531,12 +530,6 @@ class DataStorageTests(unittest.TestCase):
             self.assertEqual(saved.status_code, 200)
             self.assertEqual(saved.json()['budget']['policy']['data_max_gib'], 64)
             self.assertEqual(client.get('/api/configuration/storage').json()['budget']['policy']['data_max_gib'], 64)
-            with patch('peach.storage_external_cache.read', return_value={'path': str(self.base / 'cache')}) as read:
-                detected = client.get('/api/configuration/storage/external-cache')
-                self.assertEqual(detected.json(), {'path': str(self.base / 'cache')})
-                read.assert_called_once_with(config)
-            with patch('peach.storage_external_cache.read', side_effect=UserValueError('errors.storageExternalCache.tokenNeedsPermission')):
-                self.assertEqual(client.get('/api/configuration/storage/external-cache').status_code, 400)
             self.assertEqual(client.post('/api/configuration/storage/policy', json={'cache_max_gib': True}).status_code, 400)
             self.assertEqual(client.post('/api/configuration/storage/policy', json={'data_max_gib': 32},
                                          headers={'origin':'https://other.invalid'}).status_code, 403)
@@ -757,39 +750,6 @@ class CapacityProtectionTests(unittest.TestCase):
         self.assertEqual(self.budget.load_policy(self.config).external_cache_path, offline)
         with self.assertRaisesRegex(ValueError, '可读取'):
             self.policy(enabled=True, external_cache_path=offline)
-
-    def test_cloud_cache_discovery_requires_local_service_permission_and_readable_directory(self):
-        from peach import storage_external_cache
-        from peach import downloads_clouddrive_pb2 as pb
-        from peach.downloads import DownloadSettings
-        DownloadSettings(self.config.directory('state')).save({'clouddrive_address': 'http://127.0.0.1:19798'}, {})
-        client = Mock(address='http://127.0.0.1:19798')
-        client.__enter__ = Mock(return_value=client)
-        client.__exit__ = Mock(return_value=False)
-        client.token_info.return_value = pb.TokenInfo(permissions=pb.TokenPermissions(allow_get_system_settings=True))
-        client.call.return_value = pb.SystemSettings(fileBufferDiskCacheLocation=str(self.root))
-        with patch.object(storage_external_cache, 'client_for', return_value=client):
-            self.assertEqual(storage_external_cache.read(self.config), {'path': str(self.root)})
-            client.address = 'http://192.0.2.1:19798'
-            with self.assertRaisesRegex(ValueError, '远程'):
-                storage_external_cache.read(self.config)
-            client.address = 'http://localhost:19798'
-            client.token_info.return_value.permissions.allow_get_system_settings = False
-            with self.assertRaisesRegex(ValueError, '权限'):
-                storage_external_cache.read(self.config)
-            client.token_info.return_value.permissions.allow_get_system_settings = True
-            client.call.return_value = pb.SystemSettings()
-            with self.assertRaisesRegex(ValueError, '未返回'):
-                storage_external_cache.read(self.config)
-            client.call.return_value = pb.SystemSettings(fileBufferDiskCacheLocation=str(self.root / 'missing'))
-            with self.assertRaisesRegex(ValueError, '可读取'):
-                storage_external_cache.read(self.config)
-
-    def test_unconfigured_cloud_cache_discovery_does_not_contact_a_service(self):
-        from peach import storage_external_cache
-        with patch.object(storage_external_cache, 'client_for') as connect:
-            self.assertEqual(storage_external_cache.read(self.config), {'configured': False})
-            connect.assert_not_called()
 
     def test_manual_cache_cleanup_records_allocated_bytes_and_excludes_logs(self):
         from peach.capacity_history import project

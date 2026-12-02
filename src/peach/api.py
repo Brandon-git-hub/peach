@@ -8,7 +8,6 @@
 | `routes_auth` | 口令闸门与登录页，三个 `require_*` 依赖 |
 | `routes_pages` | 单页界面、静态资产与全部前端路由落点 |
 | `routes_configuration` | 本机配置与账号设置 |
-| `routes_jav_browser` | JAV 用户脚本的专用权限、添加与状态查询 |
 | `routes_media` | 播放、分片、缩图、封面、头像、外链圆标 |
 | `routes_subtitles` | 字幕转换、按界面语言搜索与加载 SubtitleCat 字幕 |
 | `routes_api` | JSON 契约出口，含两条 `/api/{route:path}` catch-all |
@@ -38,8 +37,8 @@ from starlette.datastructures import MutableHeaders
 from starlette.middleware.gzip import DEFAULT_EXCLUDED_CONTENT_TYPES, GZipMiddleware
 
 from . import (__version__, browser_transport, distribution, feeds, interface_text, ledger_backups, tunnel, web_contract,
-               web_feeds, web_follow, web_settings)
-from . import routes_api, routes_auth, routes_configuration, routes_feedback, routes_jav_browser, routes_media, routes_pages, routes_subtitles
+               web_feeds, web_follow)
+from . import routes_api, routes_auth, routes_configuration, routes_feedback, routes_media, routes_pages, routes_subtitles
 from .buildinfo import frozen_build
 from .config import LOCATION_ROOT_DECLARATIONS, MEDIA_ROOT_DECLARATIONS, PeachSettings
 from .ffmpeg import FFmpegResolver
@@ -74,7 +73,6 @@ from .previews import (
 )
 from .follow_secrets import credential_store_for
 from .push_discovery import PushDiscoveryService
-from .web_downloads import build_download_service
 from .web_local_access import local_client, loopback_client
 from .sample_images import SampleCache
 from .sample_images import cache_root as sample_cache_root
@@ -458,7 +456,6 @@ def _configure_follow_backfill(contract, upgrade_repairs):
     """「修复与迁移」里两项 rule34 补填的后台执行；每趟开始前备份账本，备份与确认项同名同处。"""
     import time
     from .follow_backfill import Backfill
-    from .follow_secrets import credential_store_for
     from .migrations import sqlite_backup
 
     def backup(prefix: str):
@@ -783,7 +780,6 @@ def create_app(
         taste_history_manifest=settings.taste_history_manifest,
         database=database,
     )
-    contract.download_organize_templates = lambda: web_settings.organize_templates(contract)
     repository = LedgerRepository(database)
     from .mount_reachability import source_roots
     mount_reachability = MountReachability(source_roots())
@@ -865,20 +861,6 @@ def create_app(
         ffprobe=resolver.ffprobe,
         after_ingest=contract.cache_bust,
     )
-    # 云下载：远端完成后的文件由推送发现登记，这里只对账与兜底定向登记。凭据只在本机。
-    from .download_postprocess import enqueue as enqueue_download_postprocess
-    downloads = build_download_service(
-        database=database, state_root=settings.follow_state_root,
-        credentials=credential_store_for(settings.secrets_root,
-                                         shared_root=contract.follow_shared_root),
-        push_discovery=push_discovery, available=_writer(sync),
-        after_ingest=lambda task: enqueue_download_postprocess(contract, task))
-    contract.downloads = downloads
-    from .jav_browser import JavBrowser
-    from .web_resource_search import auto_resource_search
-    from .jav_editions import EditionProbe
-    jav_browser = JavBrowser(contract, search=auto_resource_search,
-                             edition_probe=EditionProbe(contract.follow_secrets_root))
     contract.follow_scheduler = follow_scheduler
     # 订阅源拉取（ADR-0042）用同一个调度实现，只换 job id、状态文件与默认间隔。
     # 默认 6 小时：一位女优的 JavDB 演员页一天更新几条，比这更密只是把 JavDB 的配额
@@ -945,7 +927,7 @@ def create_app(
         # 握手要等 cloudflared 连上边缘，断网时会等满 `wait_timeout`；放在后台，本机访问
         # 不等公网入口。连接进度由 `tunnel_manager.snapshot()` 报告。
         tunnel_startup = asyncio.create_task(asyncio.to_thread(_start_tunnel, settings, tunnel_manager))
-        services = (seed_sharing, follow_scheduler, feed_scheduler, push_discovery, downloads, recovery_service, jav_browser, upgrade_repairs,
+        services = (seed_sharing, follow_scheduler, feed_scheduler, push_discovery, recovery_service, upgrade_repairs,
                     follow_backfill, _app.state.cover_repair)
         activation = _LedgerActivation(_app, settings, contract, services, automatic_updates, sharing)
         _app.state.ledger_activation = activation
@@ -997,8 +979,6 @@ def create_app(
             await asyncio.to_thread(sharing.stop)
             await asyncio.to_thread(seed_sharing.stop)
             push_discovery.stop()
-            await asyncio.to_thread(jav_browser.stop)
-            downloads.stop()
             mount_reachability.stop()
             await asyncio.to_thread(network_reachability.stop)
             await _stop_warmup(aggregate_warmup)
@@ -1074,8 +1054,6 @@ def create_app(
                                          contract.follow_secrets_root, runs=contract.task_runs,
                                          available=lambda: upgrade_repairs.available and contract.task_runs.enabled)
     app.state.push_discovery = push_discovery
-    app.state.downloads = downloads
-    app.state.jav_browser = jav_browser
     app.state.mount_reachability = mount_reachability
     app.state.network_reachability = network_reachability
     from .background_issues import IssueLog
@@ -1185,7 +1163,6 @@ def create_app(
     app.include_router(routes_pages.router)
     app.include_router(routes_configuration.router)
     app.include_router(routes_feedback.router)
-    app.include_router(routes_jav_browser.create_router(routes_configuration.local_only))
     app.state.local_only = routes_configuration.local_only
     app.include_router(routes_media.router)
     app.include_router(routes_subtitles.router)

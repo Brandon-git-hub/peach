@@ -472,11 +472,6 @@ class RunnerTests(LedgerTestCase):
             self.assertEqual(FollowupRunner(self.contract()).drain(), 4)
         self.assertEqual(order, ["urgent:1", "urgent:2", "backlog:1", "backlog:2"])
 
-    def test_the_download_postprocess_jumps_the_ledger_lane(self):
-        from peach import download_postprocess
-        self.assertTrue(download_postprocess.TYPE.writes_ledger)
-        self.assertTrue(download_postprocess.TYPE.jumps_queue)
-
     def test_types_that_do_not_write_the_ledger_get_their_own_lane(self):
         with registered(echo_type("ledger-a"), echo_type("cheap", writes_ledger=False)):
             self.assertEqual(sorted(lanes()), ["cheap", followups_module.LEDGER_LANE])

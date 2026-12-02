@@ -1,4 +1,4 @@
-<!-- translated-from: docs/README.md sha256:8662700ab9e4 -->
+<!-- translated-from: docs/README.md sha256:9b3100912fb9 -->
 
 # Peach documentation
 
@@ -22,11 +22,8 @@ For people who use Peach: how features work and what to do when something goes w
 | [Custom metadata sources](guide/CUSTOM_SOURCES.md) | Connect your own metadata API |
 | [CloudDrive configuration and tuning](guide/CLOUDDRIVE.md) | Mount 115, PikPak, and other cloud drives |
 | [SMB media sources](guide/SMB.md) | Add NAS shared folders |
-| [Local downloads](guide/LOCAL_DOWNLOAD.md) | Hand magnet links to qBittorrent |
-| [Resource search configuration](guide/RESOURCE_SEARCH.md) | Configure magnet and resource indexers |
 | [External players and VR](guide/EXTERNAL_PLAYERS.md) | Open videos in an external player |
 | [Directory browsing](guide/DIRECTORY_BROWSING.md) | Browse the collection by folder |
-| [Add JAV from the browser](guide/JAV_BROWSER.md) | Add videos directly on metadata sites with a userscript |
 | [JAV discovery and Wanted](guide/JAV_DISCOVERY.md) | Get recommendations by taste, and use the Wanted list to search for downloads on a schedule |
 | [Interface: notifications, the guided tour, and customization](guide/INTERFACE.md) | Notifications with browser and desktop alerts, the guided tour, how to use the toolbar, navigation, table columns, drag-to-select, context menus, and find boxes, and where these settings are saved |
 | [Rosters](guide/ROSTER.md) | Create performers, studios, series, agencies, and tags; assign videos by search or folder; edit names, aliases, descriptions, and images |
@@ -90,7 +87,6 @@ Metadata fetching and media:
 | [Runtime internals](dev/RUNTIME_INTERNALS.md) | First-time setup, long-running tasks, storage limits, automatic processing after upgrades |
 | [Diagnostics implementation](dev/DIAGNOSTICS_INTERNALS.md) | Diagnostic package format and implementation constraints for remote diagnostics |
 | [Media cache](dev/MEDIA_CACHE.md), [Timeline previews](dev/VIDEO_PREVIEWS.md) | How remote media is cached locally; which existing preview files the progress bar recognizes |
-| [CloudDrive official API integration](dev/CLOUDDRIVE_API.md) | Interface conventions with CloudDrive |
 | [Entity fact seed](dev/SEED.md), [Demo dataset](dev/DEMO_DATASET.md) | The bundled metadata pack; generating a small demo collection |
 | [Stash legacy data](dev/STASH.md) | Known issues with data migrated from Stash |
 

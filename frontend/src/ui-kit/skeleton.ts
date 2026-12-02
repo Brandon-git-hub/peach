@@ -33,7 +33,7 @@ export function revealSkeleton(container:any,write:()=>void):void{
 }
 
 export function configurationSkeletonHtml():string{
-  const groups:[string,number][]=[[t('navigation:configurationSections.library'),2],[t('navigation:configurationSections.feeds'),2],[t('navigation:configurationSections.downloads'),2],[t('navigation:configurationSections.network'),3],[t('navigation:configurationSections.maintenance'),3]];
+  const groups:[string,number][]=[[t('navigation:configurationSections.library'),2],[t('navigation:configurationSections.feeds'),2],[t('navigation:configurationSections.network'),3],[t('navigation:configurationSections.maintenance'),3]];
   return `<div class="ui-configpage" data-skeleton="configuration" role="status" aria-label="${t('shell:skeleton.loadingSettings')}">${groups.map(([label,count])=>`<h2 class="ui-configgroup" aria-hidden="true">${label}</h2>${Array.from({length:count},()=>`<div class="configfieldset config-skeleton-card" aria-hidden="true"><div class="geist-fieldset-content"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div><footer class="geist-fieldset-footer"><span class="skeleton"></span></footer></div>`).join('')}`).join('')}</div>`;
 }
 

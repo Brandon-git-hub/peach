@@ -293,10 +293,11 @@ class MediaIoTests(unittest.TestCase):
             (self.root / name).mkdir()
             (self.root / name / 'x.mp4').write_bytes(b'x')
         stuck = os.fspath(self.root / 'stuck')
+        # 条目按名字排序，`stuck` 总夹在中间读；ext4 的 scandir 次序不固定，它排到最后时不需要换子进程。
         script = ('import sys, time\nimport peach.media_io as m\nread = m._local_directory\n'
                   'def slow(path, value):\n'
                   f'    if path == {stuck!r}: time.sleep(60)\n'
-                  '    return read(path, value)\n'
+                  "    return iter(sorted(read(path, value), key=lambda item: item['name']))\n"
                   'm._local_directory = slow\nsys.exit(m.main(sys.argv[1:]))\n')
         children, spawning = self._spawned(script)
         with patch.object(media_io, 'TIMEOUT_SECONDS', 1.0), spawning:

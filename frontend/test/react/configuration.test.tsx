@@ -3,7 +3,7 @@ import { act } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 vi.mock('../../src/react/settings/cloud-proxy-settings', () => ({ CloudProxySettings: () => null }));
 import { CONFIGURATION_URL } from '../../src/configuration-endpoints';
-import type { ConfigurationData, DownloadSettingsState } from '../../src/react/bundle';
+import type { ConfigurationData } from '../../src/react/bundle';
 import { queryClient } from '../../src/react/query';
 import { CONFIGURATION_KEY, prefetchConfiguration } from '../../src/react/settings/configuration';
 import { ConfigurationPage } from '../../src/react/settings/configuration-page';
@@ -16,22 +16,13 @@ const data = (over: Partial<ConfigurationData> = {}): ConfigurationData => ({
   editable: true, notice: '', revision: 'rev-1', media_dirs: ['D:\\Media'], library_count: 1,
   port: 9123, facts: [], ...over,
 });
-const downloads: DownloadSettingsState = {
-  media_sources: ['115', 'pikpak'],
-  available: true, config: { clouddrive_address: '', targets: {}, pikpak_root: '', wait_hours: 168 },
-  token_set: false, pikpak: { logged_in: false, username: '', remember: false, method: 'password' },
-  pikpak_browser: { available: true, state: 'idle', message: '' }, pikpak_roots: [],
-  local_roots: [],
-  qbittorrent: { address: '', save_path: '', media_root: '', username: '', password_set: false },
-  providers: [{ key: '115', label: '115' }, { key: 'pikpak', label: 'PikPak' }], max_wait_hours: 1440,
-};
 const startup = {
   available: true, enabled: false, silent: true, desktop: false, desktop_message: '', message: '',
 };
-const full = () => data({ downloads, startup, peach_proxy: { mode: 'environment', proxy_saved: false, needs_selection: false },
+const full = () => data({ startup, peach_proxy: { mode: 'environment', proxy_saved: false, needs_selection: false },
   entry_links: { sites: [{ key: 'javdb', label: 'JavDB', host: '', default_host: 'javdb.com' }] },
 });
-const names = ['媒体库与入库', '来源与订阅', 'AI 接入', '下载渠道', '网络与访问', '应用与维护', '系统诊断'];
+const names = ['媒体库与入库', '来源与订阅', 'AI 接入', '网络与访问', '应用与维护', '系统诊断'];
 function serve(config: ConfigurationData, credentials: CredentialData = { root: '', providers: [] }) {
   const fetcher = vi.fn(async (url: string) => ({ ok: true, status: 200, json: async () => {
     if (url.split('?')[0] === CONFIGURATION_URL) return config;
@@ -105,7 +96,7 @@ it('桌面分区的方向键首尾循环，Home 与 End 选择两端并同步焦
   expect(chosen(host).textContent).toBe('系统诊断');
   await press(chosen(host), 'Home');
   expect(chosen(host).textContent).toBe('媒体库与入库');
-  expect(tabs(host).map(tab => tab.tabIndex)).toEqual([0, -1, -1, -1, -1, -1, -1]);
+  expect(tabs(host).map(tab => tab.tabIndex)).toEqual([0, -1, -1, -1, -1, -1]);
 });
 it('分区深链打开来源与订阅，切换分类保留未保存字段', async () => {
   const host = await open(full(), '来源与订阅');
@@ -126,7 +117,7 @@ it.each([false, true])('来源凭据依据数据库只读状态 %s 控制写入'
   expect(host.querySelector<HTMLInputElement>('input[type="password"]')?.disabled).toBe(readOnly);
   expect(buttonNamed('保存配置', host.querySelector('[aria-label="可配置凭据"]')!)?.disabled).toBe(readOnly);
 });
-it('未知分区回到媒体库，未提供下载渠道时省略对应分类', async () => {
+it('未知分区回到媒体库，只读机器没有网络与访问分类', async () => {
   const host = await open(data({ editable: false }), '不存在');
   expect(tabs(host).map(tab => tab.textContent)).toEqual(['媒体库与入库', '来源与订阅', 'AI 接入', '应用与维护', '系统诊断']);
   expect(chosen(host).textContent).toBe('媒体库与入库');
@@ -169,22 +160,6 @@ it('只读媒体配置可刷新挂载状态，更新共用配置快照', async (
   await settle();
   expect(section(host, '挂载状态')?.textContent).toContain('在线');
   expect(queryClient.getQueryData<ConfigurationData>(CONFIGURATION_KEY)?.revision).toBe('rev-2');
-});
-
-it('无法读取下载设置时保留分区与健康表单，并可重试恢复', async () => {
-  const partial = full();
-  delete partial.downloads;
-  partial.section_errors = { downloads: { title: '无法读取下载设置', message: '请重新读取。', error_id: 'test-error-id' } };
-  const host = await open(partial, '下载渠道');
-  expect(tabs(host).map(tab => tab.textContent)).toEqual(names);
-  expect(chosen(host).textContent).toBe('下载渠道');
-  expect(host.querySelector('.ui-board-group-active')?.textContent).toContain('无法读取下载设置');
-  expect(host.querySelector('[data-folder-row]')).not.toBeNull();
-  serve(full());
-  await click(buttonNamed('重新读取', host.querySelector('.ui-board-group-active')!));
-  await settle();
-  expect(host.textContent).not.toContain('无法读取下载设置');
-  expect(section(host, '云下载')).not.toBeNull();
 });
 
 it('局部配置错误出现在对应分区且不替换其他未保存输入', async () => {

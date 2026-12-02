@@ -1,8 +1,8 @@
-<!-- translated-from: docs/guide/SOURCES.md sha256:0272b779d2d9 -->
+<!-- translated-from: docs/guide/SOURCES.md sha256:5a975aab5e1c -->
 
 # Supported sources
 
-This document is for people who use Peach. It covers which sites Peach fetches metadata, covers, and sample images from, which sites it asks for each kind of video and in what order, which sites you need to configure first, and what to check and do when a video can't be scraped or has the wrong cover. To connect your own private metadata API, see [Custom metadata sources](CUSTOM_SOURCES.md). For magnet and torrent search, see [Resource search](RESOURCE_SEARCH.md). To write a new source parser, see [Write a source parser](../dev/PARSER_CONTRACT.md). For how the source chain works internally, see [How the source chain works](../dev/SCRAPING_INTERNALS.md).
+This document is for people who use Peach. It covers which sites Peach fetches metadata, covers, and sample images from, which sites it asks for each kind of video and in what order, which sites you need to configure first, and what to check and do when a video can't be scraped or has the wrong cover. To connect your own private metadata API, see [Custom metadata sources](CUSTOM_SOURCES.md). To write a new source parser, see [Write a source parser](../dev/PARSER_CONTRACT.md). For how the source chain works internally, see [How the source chain works](../dev/SCRAPING_INTERNALS.md).
 
 ## Supported sources overview
 

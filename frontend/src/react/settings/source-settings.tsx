@@ -8,11 +8,9 @@ import { QueryErrorNote } from '../components/query-error-note';
 import { credentialsSkeleton } from '../../configuration-skeleton';
 import { ConfigurationContents } from './configuration-contents';
 import { EntryLinksForm } from './entry-links-settings';
-import { IndexerSettings } from './indexer-settings';
 import { ScrapingBrowserSettings } from './scraping-browser-settings';
 import { SectionSkeleton } from './section';
 import { FollowPreferenceRows } from './service-preferences';
-import { WantSearchSettings } from './want-search-settings';
 import { CoverFallbackSettings } from './cover-fallback-settings';
 import { t } from '../../i18n';
 
@@ -35,8 +33,6 @@ export function SourceSettings({ data, receipt, active, issues }: ConfigurationG
       { id: 'sources-covers', label: t('settings:coverFallback.title'), content: <CoverFallbackSettings receipt={receipt} /> },
       data.entry_links && { id: 'sources-entry-links', label: t('settings:entryLinks.title'),
         content: <EntryLinksForm initial={data.entry_links} receipt={receipt} /> },
-      { id: 'sources-indexers', label: t('settings:indexers.title'), content: <IndexerSettings receipt={receipt} /> },
-      { id: 'sources-want-search', label: t('settings:wantSearch.title'), content: <WantSearchSettings receipt={receipt} /> },
     ]} />
   </>;
 }
