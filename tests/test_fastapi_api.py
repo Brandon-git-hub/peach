@@ -4429,7 +4429,8 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
     async def test_photo_detail_reveal_resolves_the_asset_id_on_the_server(self):
         source = self._seed_photo()
         headers = {"X-Token": "secret"}
-        with patch("peach.routes_api.reveal_path", return_value=True) as reveal:
+        with patch("peach.nas_directories.available", return_value=True), \
+                patch("peach.routes_api.reveal_path", return_value=True) as reveal:
             response = await self.client.post(
                 "/api/reveal", headers=headers,
                 json={"id": 9, "path": "C:/client-must-not-control-this"},
@@ -4455,7 +4456,8 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
     async def test_reveal_answers_within_the_deadline_when_the_drive_is_stuck(self):
         """文件所在的盘答不上：回 503 说明盘没响应，不当成文件已删，也不把请求挂住。"""
         source = self._seed_photo()
-        with stalled_mount(source), patch("peach.routes_api.reveal_path", return_value=True) as reveal:
+        with stalled_mount(source), patch("peach.nas_directories.available", return_value=True), \
+                patch("peach.routes_api.reveal_path", return_value=True) as reveal:
             started = time.monotonic()
             response = await self.client.post("/api/reveal", headers={"X-Token": "secret"}, json={"id": 9})
             seconds = time.monotonic() - started
