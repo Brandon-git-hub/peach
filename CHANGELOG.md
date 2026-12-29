@@ -16,6 +16,10 @@ Entries are written for users to scan: one sentence each, saying where something
 
 ## [Unreleased]
 
+### Removed / 移除
+
+- **Following**: Following, subscriptions, feeds, taste and wanted pages are removed in this fork (#2). / **关注**：本分支移除关注、订阅、新作、口味与想要页面（#2）。
+
 ### Changed / 变更
 
 - **Interface**: Select another poster while wall details are open, with an enlarged cover and a disc that fits its dimensions (#967). / **界面**：海报墙展开详情时可点选另一张海报，放大封面随之切换，光盘直径随封面宽高调整（#967）。

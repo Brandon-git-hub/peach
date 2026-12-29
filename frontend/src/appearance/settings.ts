@@ -29,18 +29,13 @@ export { SETTINGS_KEY };
    已经按 `prefers-color-scheme` 和 `[data-theme]` 两条路径写好，这里只负责选哪一条。
    跟随系统是默认档，选它等于不写属性。 */
 export const THEME_CHOICES: readonly string[] = ['system', 'light', 'dark'];
-/** 关注首次采集往回取多少天；与数据库那一份同一张表。 */
-export const FOLLOW_INITIAL_DAYS: readonly number[] = [0, 7, 30, 90];
-/* 新作那一行收不收合集由服务端按数据库里的设置筛（列表、未读数、补封面同一份），这里只是
-   镜像：开关的真相在 `/api/settings`。默认收起大合集与切片、单人合集照列。 */
 /** 首页竖屏带一条放几张：默认与上下限，设置面板的数值框同一组数。 */
 export const HOME_SHORTS_DEFAULT = 18;
 export const HOME_SHORTS_MIN = 6;
 export const HOME_SHORTS_MAX = 60;
 export const NOTIFICATION_LIMIT_MAX = 10;
-export const NOTIFICATION_DEFAULTS = { resume: 3, recommendation: 1, follow: 1, task: 2 } as const;
+export const NOTIFICATION_DEFAULTS = { resume: 3, recommendation: 1, task: 2 } as const;
 export type NotificationLimits = Record<keyof typeof NOTIFICATION_DEFAULTS, number>;
-export const FEED_COMPILATION_KEYS = ['feedHideGroupCompilations', 'feedHideSoloCompilations', 'feedHideExcerpts'] as const;
 /** 播完一条之后怎么接：停下、顺序、列表循环、随机、单片循环。顺序与循环、随机只在播放列表和 Mix 队列里有下一条可接。 */
 export { AFTER_PLAYBACK_CHOICES, type AfterPlayback };
 
@@ -64,7 +59,6 @@ export interface AppSettings extends BrowsePreferences {
   seekSeconds: number;
   searchHistoryLimit: number;
   relatedLimit: number;
-  feedLimit: number;
   javLayout: string;
   homeLayout: string;
   javImage: string;
@@ -72,11 +66,9 @@ export interface AppSettings extends BrowsePreferences {
   interfaceLanguage: InterfaceLanguageChoice;
   /** 运行 Peach 的电脑的系统语言（服务端报来，缓存在本地）；「自动」时浏览器语言都对不上才看它。 */
   systemLanguage: InterfaceLanguage | null;
-  followLayout: string;
   peopleLayout: string;
   photoSize: string;
   photoLayout: string;
-  followImagesOnly?: boolean;
   ambientMode: boolean;
   miniplayer: boolean;
   pictureInPictureMode: PictureInPictureMode;
@@ -91,9 +83,6 @@ export interface AppSettings extends BrowsePreferences {
   /** 离片尾不到这个百分比就当看完，下次从头播；0 表示只有播完才从头。 */
   resumeRestartPercent: number;
   uiSounds: boolean;
-  feedAutoScroll: boolean;
-  /** 首页的新作那一行；人物页的那一行不归它管。 */
-  feedNewRows: boolean;
   /** 首页竖屏带一条放几张；0 是不插带子，竖屏回到主网格里。 */
   homeShortsLimit: number;
   /** 首页顶上女优、厂牌两排头像。 */
@@ -112,10 +101,6 @@ export interface AppSettings extends BrowsePreferences {
   notificationLimits: NotificationLimits;
   showFeedbackButton: boolean;
   topToolbar: TopToolbarPreferences;
-  feedHideGroupCompilations: boolean;
-  feedHideSoloCompilations: boolean;
-  feedHideExcerpts: boolean;
-  followInitialDays: number;
   sidebarOrder: string[];
   sidebarFilters: SidebarFilterPreferences;
   manageOrder: string[];
@@ -129,8 +114,8 @@ export interface AppSettings extends BrowsePreferences {
 
 export const DEFAULT_SETTINGS = {
   batchSize: 60, defaultSort: 'seed', defaultSortDirection: '', sortDefaultsVersion: 3, hoverDelaySeconds: 5, seekSeconds: 10,
-  searchHistoryLimit: 10, relatedLimit: 20, feedLimit: 12, javLayout: 'big', homeLayout: 'small', javImage: 'cover',
-  followLayout: 'default', followPageSize: 20, peopleLayout: 'big', photoSize: 'small', photoLayout: 'masonry', ambientMode: true, miniplayer: true,
+  searchHistoryLimit: 10, relatedLimit: 20, javLayout: 'big', homeLayout: 'small', javImage: 'cover',
+  peopleLayout: 'big', photoSize: 'small', photoLayout: 'masonry', ambientMode: true, miniplayer: true,
   pictureInPictureMode: 'auto',
   theaterMode: false, theme: 'system', groupCollapse: true, sidebarOrder: [...DEFAULT_SIDEBAR_ORDER], manageOrder: [...MANAGE_MENU_SECTIONS],
   homeGlow: DEFAULT_HOME_GLOW, accent: DEFAULT_ACCENT, performerNameLanguage: 'zh-CN', interfaceLanguage: 'auto', systemLanguage: null,
@@ -139,7 +124,7 @@ export const DEFAULT_SETTINGS = {
   sortControls: {},
   libraryOrder: [],
   catalogView: 'cards', recentTags: [] as string[], queueSort: {}, pageSizes: {}, localAppearance: false,
-  feedNewRows: true, homeShortsLimit: HOME_SHORTS_DEFAULT, homeTiers: true, homePreviewOnly: false, autoChineseSubtitles: false,
+  homeShortsLimit: HOME_SHORTS_DEFAULT, homeTiers: true, homePreviewOnly: false, autoChineseSubtitles: false,
 } as const;
 
 /** 白名单里的值原样给回，否则给 `fallback`。 */
@@ -150,8 +135,6 @@ export const allowedSetting = <T>(value: unknown, allowed: readonly T[], fallbac
 export function normalizeAppSettings(raw: unknown): { settings: AppSettings; migrated: boolean } {
   const saved = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
   const settings = { ...DEFAULT_SETTINGS, ...saved } as Record<string, unknown>;
-  settings.followInitialDays = FOLLOW_INITIAL_DAYS.includes(+(settings.followInitialDays as number))
-    ? +(settings.followInitialDays as number) : 30;
   delete settings.rotateMinutes;
   /* 迁移只碰默认值本身：把界面上已经不存在的键换成当前键，用户主动选过的排序不动。
      不迁移的话白名单会把它静默打回随机。 */
@@ -187,8 +170,6 @@ export function normalizeAppSettings(raw: unknown): { settings: AppSettings; mig
   settings.miniplayer = settings.miniplayer !== false;
   settings.pictureInPictureMode = allowedSetting(settings.pictureInPictureMode, PICTURE_IN_PICTURE_MODES, 'auto');
   settings.uiSounds = settings.uiSounds !== false;
-  settings.feedAutoScroll = settings.feedAutoScroll !== false;
-  settings.feedNewRows = settings.feedNewRows !== false;
   settings.homeShortsLimit = settings.homeShortsLimit === 0 ? 0
     : boundedPreference(+(settings.homeShortsLimit as number), HOME_SHORTS_MIN, HOME_SHORTS_MAX, HOME_SHORTS_DEFAULT);
   settings.homeTiers = settings.homeTiers !== false;
@@ -208,19 +189,13 @@ export function normalizeAppSettings(raw: unknown): { settings: AppSettings; mig
   settings.notificationLimits = notificationLimits;
   settings.showFeedbackButton = settings.showFeedbackButton !== false;
   settings.topToolbar = normalizeTopToolbar(settings.topToolbar);
-  settings.feedHideGroupCompilations = settings.feedHideGroupCompilations !== false;
-  settings.feedHideSoloCompilations = settings.feedHideSoloCompilations === true;
-  settings.feedHideExcerpts = settings.feedHideExcerpts !== false;
   settings.searchHistoryLimit = boundedPreference(+(settings.searchHistoryLimit as number), 0, 50, 10);
   settings.relatedLimit = boundedPreference(+(settings.relatedLimit as number), 0, 60, 20);
-  settings.feedLimit = boundedPreference(+(settings.feedLimit as number), 1, 100, 12);
   Object.assign(settings, normalizeJavPreferences(settings));
   settings.theme = allowedSetting(settings.theme, THEME_CHOICES, 'system');
   settings.localAppearance = settings.localAppearance === true;
   settings.catalogView = settings.catalogView === 'list' ? 'list' : 'cards';
-  settings.followLayout = settings.followLayout === 'table' ? 'table' : 'default';
   settings.photoLayout = settings.photoLayout === 'fixed' ? 'fixed' : 'masonry';
-  settings.followPageSize = boundedPreference(+(settings.followPageSize as number), 1, 200, 20);
   settings.recentTags = Array.isArray(settings.recentTags) ? settings.recentTags.filter(tag =>
     typeof tag === 'string' && tag.trim() && tag.length <= 512).slice(0, 12) : [];
   const sortKeys: Record<string, string[]> = { 'junk-files': ['size', 'new'], 'quality-goals': ['size', 'dur', 'new'], duplicates: ['size'] };
@@ -288,10 +263,6 @@ export interface SyncedSettings {
   performerNameLanguage?: unknown;
   interfaceLanguage?: unknown;
   systemLanguage?: unknown;
-  followInitialDays?: unknown;
-  feedHideGroupCompilations?: unknown;
-  feedHideSoloCompilations?: unknown;
-  feedHideExcerpts?: unknown;
   searchHistoryLimit?: unknown;
   sidebarOrder?: unknown;
   sidebarFilters?: unknown;
@@ -326,12 +297,6 @@ export function applySyncedSettings(
     settings.systemLanguage = system;
     target.save();
     changed('interfaceLanguage');
-  }
-  const initial = remote && remote.followInitialDays;
-  if (FOLLOW_INITIAL_DAYS.includes(initial as number)) { settings.followInitialDays = initial as number; target.save() }
-  for (const key of FEED_COMPILATION_KEYS) {
-    if (typeof remote?.[key] !== 'boolean' || remote[key] === settings[key]) continue;
-    settings[key] = remote[key] as boolean; target.save();
   }
   /* 数据库里还没有条数时，这台设备本地改过的那个数替所有访问端先定下来，只送这一次。 */
   const limit = remote && remote.searchHistoryLimit;

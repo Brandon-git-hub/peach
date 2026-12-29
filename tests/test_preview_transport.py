@@ -5,7 +5,7 @@ from unittest import mock
 
 import httpx
 
-from peach.follow_stream import FollowProxyError, ResolvedFollowMedia
+from peach.media_proxy import MediaTarget, UpstreamProxyError
 from peach.preview_transport import open_preview_upstream
 
 
@@ -22,7 +22,7 @@ class PreviewTransportTests(unittest.TestCase):
         self.network.start()
         self.addCleanup(self.factory.stop)
         self.addCleanup(self.network.stop)
-        self.target = ResolvedFollowMedia('https://www.prestige-av.com/api/media/preview.mp4',
+        self.target = MediaTarget('https://www.prestige-av.com/api/media/preview.mp4',
                                          allowed_hosts=('www.prestige-av.com',), public_hosts=True)
 
     def open(self, client, method='GET'):
@@ -47,7 +47,7 @@ class PreviewTransportTests(unittest.TestCase):
 
     def test_http_refusal_never_switches_transport(self):
         with httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(403, request=request))) as client:
-            with self.assertRaises(FollowProxyError):
+            with self.assertRaises(UpstreamProxyError):
                 self.open(client)
         self.session.request.assert_not_called()
 
@@ -55,8 +55,8 @@ class PreviewTransportTests(unittest.TestCase):
         self.native.status_code = 302
         self.native.headers = {'location': 'https://private.example/video.mp4'}
         with httpx.Client(transport=httpx.MockTransport(self._tls_failure)) as client, \
-                mock.patch('peach.follow_stream.resolves_publicly', return_value=False):
-            with self.assertRaises(FollowProxyError):
+                mock.patch('peach.media_proxy.resolves_publicly', return_value=False):
+            with self.assertRaises(UpstreamProxyError):
                 self.open(client)
         self.session.request.assert_called_once()
         self.native.close.assert_called_once()

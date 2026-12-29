@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import time
 
-from . import entities, feeds
+from . import entities
 from .web_entity_deletion import ROSTER_KINDS, deletion_plan, delete_profiles
 from .user_messages import UserValueError
 from .web_entity import ROSTER_HIDDEN_KEY as HIDDEN_KEY, roster_hidden, scope_predicate
@@ -16,7 +16,7 @@ from .web_entity import ROSTER_HIDDEN_KEY as HIDDEN_KEY, roster_hidden, scope_pr
 #: 整家事务所全部成员的作品不是名册上该有的一键。
 CONTENT_KINDS = frozenset({"performer", "creator", "studio", "series", "tag"})
 
-OPERATIONS = frozenset({"follow", "unfollow", "hide", "unhide", "trash", "restore", "delete"})
+OPERATIONS = frozenset({"hide", "unhide", "trash", "restore", "delete"})
 
 #: 一批最多几项，与标签管理同一档。
 LIMIT = 2000
@@ -58,26 +58,6 @@ def _hide(connection, rows, hidden: bool) -> list[int]:
             "updated_at=? WHERE id=?", (1 if hidden else 0, stamp, row["id"]))
         changed.append(row["id"])
     return changed
-
-
-def _follow(connection, rows, on: bool) -> tuple[list[int], list[dict], list[int]]:
-    """订上或停掉这几位的新作订阅；没有站上编号、订不了的记进 `skipped`。"""
-    from .web_feeds import subscribe_performer
-    changed, skipped, sources = [], [], []
-    for row in rows:
-        if feeds.entity_following(connection, row["id"]) == on:
-            continue
-        if not on:
-            feeds.unfollow_entity(connection, row["id"])
-            changed.append(row["id"])
-            continue
-        try:
-            sources.extend(subscribe_performer(connection, row["id"], row["canonical_name"]))
-        except UserValueError:
-            skipped.append({"id": row["id"], "name": row["canonical_name"], "reason": "no-source"})
-            continue
-        changed.append(row["id"])
-    return changed, skipped, sources
 
 
 def _content_ids(connection, rows) -> list[int]:
@@ -141,26 +121,17 @@ def w_entity_batch(contract, body) -> dict:
         if len(ids) > LIMIT:
             raise UserValueError("api.entityBatch.selectionInvalid")
         return delete_profiles(contract, body, ids)
-    sources: list[int] = []
-    skipped: list[dict] = []
     with contract.write_transaction() as connection:
         if operation == "restore":
             changed = _set_disposal(connection, _ids(body.get("asset_ids")), False)
             result = {"asset_ids": changed}
         else:
             ids = _ids(body.get("entity_ids"))
-            if operation in {"follow", "unfollow"}:
-                rows = _entities(connection, ids, frozenset({"performer"}))
-                changed, skipped, sources = _follow(connection, rows, operation == "follow")
-                result = {"entity_ids": changed}
-            elif operation in {"hide", "unhide"}:
+            if operation in {"hide", "unhide"}:
                 rows = _entities(connection, ids, ROSTER_KINDS)
                 result = {"entity_ids": _hide(connection, rows, operation == "hide")}
             else:
                 rows = _entities(connection, ids, CONTENT_KINDS)
                 result = {"asset_ids": _set_disposal(connection, _content_ids(connection, rows), True)}
     contract.cache_bust()
-    if sources:
-        from .web_feeds import fetch_new_sources
-        fetch_new_sources(contract, sources)
-    return {"ok": True, "operation": operation, **result, "skipped": skipped}
+    return {"ok": True, "operation": operation, **result, "skipped": []}

@@ -18,7 +18,6 @@ const sliderScales = {
   size: { step: MiB, initialMax: 10 * GiB, extension: 5 * GiB },
   count: { step: 1, initialMax: 10, extension: 1 },
   score: { step: 0.1, initialMax: 5, extension: 0 },
-  taste: { step: 0.01, initialMax: 1, extension: 0 },
 };
 
 function extendSlider(maximum: number, bound: number, extension: number): number {
@@ -46,7 +45,6 @@ function asBound(kind: RangeKind, input: string, through: boolean, unit: SizeUni
   const value = Number(text.replace(',', '.'));
   if (kind === 'size') return value * unitBytes[unit];
   if (kind === 'duration') return value * 60;
-  if (kind === 'taste') return value / 100;
   return kind === 'count' && !Number.isInteger(value) ? NaN : value;
 }
 
@@ -55,7 +53,6 @@ function inputText(kind: RangeKind, value: RangeScalar | undefined, through: boo
   if (kind === 'timestamp') return dateText(new Date((Number(value) - Number(through)) * 1000));
   if (kind === 'size') return String(Number(value) / unitBytes[unit]);
   if (kind === 'duration') return String(Number(value) / 60);
-  if (kind === 'taste') return String(Math.round(Number(value) * 10000) / 100);
   return String(value);
 }
 
@@ -166,8 +163,8 @@ export function TableRangeFields({ label, kind, value, rangeValues, rangeQuery, 
   const minLabel = t(dates ? 'catalog:rangeFilter.start' : units ? 'catalog:rangeFilter.minWithUnit' : 'catalog:rangeFilter.min', { unit: units });
   const maxLabel = t(dates ? 'catalog:rangeFilter.end' : units ? 'catalog:rangeFilter.maxWithUnit' : 'catalog:rangeFilter.max', { unit: units });
   const noLimit = t('catalog:rangeFilter.noLimit');
-  const sliderUnit = kind === 'size' ? unitBytes[unit] : kind === 'duration' ? 60 : kind === 'taste' ? 0.01 : 1;
-  const fixedScale = kind === 'score' || kind === 'taste';
+  const sliderUnit = kind === 'size' ? unitBytes[unit] : kind === 'duration' ? 60 : 1;
+  const fixedScale = kind === 'score';
   // 计数轨末端额外留一格表示「不限」，仍然可以选中实际最大值。
   const baseMaximum = kind === 'count' && values ? largestCount + 1 : slider?.initialMax ?? 0;
   const sliderMaximum = slider?.extension ? extendSlider(baseMaximum, manualBound, slider.extension) : baseMaximum;

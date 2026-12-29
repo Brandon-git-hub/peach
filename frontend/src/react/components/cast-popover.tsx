@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { RiExternalLinkLine, RiFilter3Line, RiRssLine, RiUserLine } from '@remixicon/react';
+import { RiExternalLinkLine, RiFilter3Line, RiUserLine } from '@remixicon/react';
 import { Button, ButtonLink } from '@/components/base/buttons/button';
 import { entityPath, registerEntityLink } from '@peach/legacy/core';
 import type { FaceRef } from '../../card-art/markup';
@@ -8,7 +8,6 @@ import { errorMessage } from '../../api';
 import { t } from '../../i18n';
 import { useEntityNames } from '../use-entity-names';
 import { fetchItem, identityGroups, itemKey } from '../item-detail/item-detail';
-import { javSubscriptionPath } from '../follow-manage/jav-subscription-path';
 import { ColumnFilterAvatar } from './column-filter-avatar';
 import { ColumnFilterPopover } from './table-column-filter';
 import { FilterMenuScroll } from './filter-menu-scroll';
@@ -48,7 +47,6 @@ interface CastPopoverProps {
   triggerButton?: boolean;
   assetId?: number;
   code?: string;
-  subscribe?: boolean;
   onFilter?(person: CastPerson): void;
   onOpenPerson?(person: CastPerson): void;
 }
@@ -67,7 +65,7 @@ export function CastPopover({ total, label, triggerButton, ...props }: CastPopov
   </span>;
 }
 
-function CastPeople({ people, assetId, code, subscribe, onFilter, onOpenPerson, close }: CastPopoverProps & { close(): void }) {
+function CastPeople({ people, assetId, code, onFilter, onOpenPerson, close }: CastPopoverProps & { close(): void }) {
   useEntityNames();
   const result = useQuery({
     queryKey: itemKey(assetId ?? 0),
@@ -92,10 +90,8 @@ function CastPeople({ people, assetId, code, subscribe, onFilter, onOpenPerson, 
                   onOpenPerson(person);
                   close();
                 }} />
-                : person.id || !subscribe ? <ButtonLink href={entityPath('performer', person.name, person.id)}
-                  variant="ghost" size="small" iconOnly leadingIcon={RiUserLine} aria-label={profile} /> : null}
-            {subscribe ? <ButtonLink href={javSubscriptionPath(person.source_name || person.name)} variant="ghost" size="small" iconOnly leadingIcon={RiRssLine}
-              aria-label={`${t('catalog:entityHero.subscribeNewReleases')} · ${name}`} /> : null}
+                : <ButtonLink href={entityPath('performer', person.name, person.id)}
+                  variant="ghost" size="small" iconOnly leadingIcon={RiUserLine} aria-label={profile} />}
             {person.source_url ? <ButtonLink data-button-link="" href={person.source_url} target="_blank" rel="noopener noreferrer"
               variant="ghost" size="small" iconOnly leadingIcon={RiExternalLinkLine}
               aria-label={t('catalog:javDiscovery.openActress', { name })} /> : null}

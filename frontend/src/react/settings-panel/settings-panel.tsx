@@ -19,11 +19,13 @@ import { flushSync } from 'react-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { VisuallyHidden } from 'react-aria-components';
 import { UNSAFE_PortalProvider } from 'react-aria';
-import { ButtonLink } from '@/components/base/buttons/button';
 import { apiGet, apiSend, errorMessage } from '../../api';
 import {
-  attachOverlayScrollbar, closeAnchoredMenu, moveGlidePane, revealTexts,
-  setActionBusy, wireHorizontalScroller,
+  attachOverlayScrollbar,
+  closeAnchoredMenu,
+  moveGlidePane,
+  revealTexts,
+  wireHorizontalScroller,
 } from '@peach/legacy/ui';
 
 import { AFTER_PLAYBACK_CHOICES, allowedSetting } from '@peach/appearance';
@@ -43,7 +45,12 @@ import { SelectField } from '../components/select-field';
 import { overlayHost } from '../components/overlay-host';
 import { NumberSetting } from './number-setting';
 import type {
-  Choice, PanelSettings, SettingsEditorHost, SettingsPanelApi, SettingsPanelHost, SettingsSaveFeedback, SettingsSaveResult,
+  Choice,
+  SettingsEditorHost,
+  SettingsPanelApi,
+  SettingsPanelHost,
+  SettingsSaveFeedback,
+  SettingsSaveResult,
 } from './settings-panel-api';
 import { fetchSettings, refreshPanelData, SETTINGS_KEY, useSaveSettings } from './settings-data';
 import { queryClient } from '../query';
@@ -79,14 +86,6 @@ const DIRECTION_OPTIONS: readonly Choice[] = [
   ['desc', t('settings:shared.descending'), 'arrow-down'], ['asc', t('settings:shared.ascending'), 'arrow-up'],
 ];
 const JAV_IMAGE_OPTIONS: readonly Choice[] = [['cover', t('settings:preferencesPanel.officialCover'), ''], ['thumbnail', t('settings:preferencesPanel.previewImage'), '']];
-/* 新作那一行收不收合集由服务端按数据库里的设置筛，这里的开关只是镜像：真相在 `/api/settings`。 */
-const FEED_COMPILATIONS = [
-  ['feedHideGroupSetting', 'feedHideGroupCompilations', t('settings:feedCompilations.largeCompilations'), t('settings:feedCompilations.hideLarge')],
-  ['feedHideSoloSetting', 'feedHideSoloCompilations', t('settings:feedCompilations.singleActress'), t('settings:feedCompilations.hideSingleActress')],
-  ['feedHideExcerptSetting', 'feedHideExcerpts', t('settings:feedCompilations.clips'), t('settings:feedCompilations.hideClips')],
-] as const;
-type CompilationKey = typeof FEED_COMPILATIONS[number][1];
-
 const FOCUSABLE = 'button:not([disabled]),input:not([disabled]),textarea:not([disabled]),a[href]';
 
 interface View { open: boolean; closing: boolean; epoch: number; tab: number; configurable: boolean | null }
@@ -485,9 +484,6 @@ function SettingsPanel({ host: current, view: shown }: { host: SettingsPanelHost
               <SettingsCard heading="h5" title={t('settings:sidebarFilters.catalog')} copyKey="settings.sidebarFilters.catalog">
                 <section data-sidebar-setting=""><SidebarFilterSettings host={editor} context="catalog" /></section>
               </SettingsCard>
-              <SettingsCard heading="h5" title={t('settings:sidebarFilters.follow')} copyKey="settings.sidebarFilters.follow">
-                <section data-sidebar-setting=""><SidebarFilterSettings host={editor} context="follow" /></section>
-              </SettingsCard>
             </section>
           </Group>
           <BrowseGroup host={editor} tab={shown.tab} epoch={epoch} />
@@ -506,7 +502,6 @@ function SettingsPanel({ host: current, view: shown }: { host: SettingsPanelHost
             </SettingsCard>
             <SettingsCard title={t('settings:preferencesPanel.historyHeading')}>
               <SearchHistoryRow host={editor} epoch={epoch} />
-              <Row title={t('settings:preferencesPanel.tasteAndHistory')}><div className="peach-react"><ButtonLink variant="secondary" href="/taste" data-copy-interact="" onClick={() => close(false)}>{t('settings:preferencesPanel.openTaste')}</ButtonLink></div></Row>
             </SettingsCard>
           </Group>
           <Group index={4} tab={shown.tab}>
@@ -593,7 +588,6 @@ function NotificationSettings({ host, epoch }: Pick<GroupProps, 'host' | 'epoch'
   const fields = [
     ['resume', 'notificationResume', t('settings:notificationCenter.resumeLimit')],
     ['recommendation', 'notificationRecommendation', t('settings:notificationCenter.recommendationLimit')],
-    ['follow', 'notificationFollow', t('settings:notificationCenter.followLimit')],
     ['task', 'notificationTask', t('settings:notificationCenter.taskLimit')],
   ] as const;
   return (
@@ -709,25 +703,6 @@ function JavGroup({ host: current, tab, epoch }: GroupProps) {
             onChoose={(choice) => { settings.javImage = normalizeJavImage(choice); save(); current.changed('javImage') }} />
         </Row>
       </SettingsCard>
-      <SettingsCard title={t('settings:preferencesPanel.newReleases')}>
-        <ToggleRow id="feedNewRowsSetting" title={t('settings:preferencesPanel.feedNewRows')} checked={settings.feedNewRows}
-          onToggle={(on) => { settings.feedNewRows = on; save(); current.changed('feedNewRows') }} />
-        {/* 数量与自动滚动只作用于首页和人物页的新作行：行关了就收起；合集开关还管「JAV → 新作」与未读数，照常显示。 */}
-        {settings.feedNewRows ? <>
-          <Row title={t('settings:preferencesPanel.feedLimit')} description={t('settings:preferencesPanel.feedLimitHelp')}>
-            <div id="feedLimitSetting">
-              <NumberSetting key={epoch} id="feedLimitSetting" label={t('settings:preferencesPanel.feedLimitInput')} value={settings.feedLimit}
-                onApply={(value) => { settings.feedLimit = boundedPreference(value, 1, 100, 12); save(); current.changed('feedLimit') }} />
-            </div>
-          </Row>
-          <ToggleRow id="feedAutoScrollSetting" title={t('settings:preferencesPanel.autoScroll')}
-            description={t('settings:preferencesPanel.autoScrollHelp')} checked={settings.feedAutoScroll}
-            onToggle={(on) => { settings.feedAutoScroll = on; save(); current.changed('feedAutoScroll') }} />
-        </> : null}
-        {FEED_COMPILATIONS.map(([id, key, label, title]) => (
-          <CompilationToggle key={id} host={current} id={id} settingKey={key} label={label} title={title} />
-        ))}
-      </SettingsCard>
     </Group>
   );
 }
@@ -782,9 +757,6 @@ function SourceTagSetting({ host: current, epoch }: { host: SettingsEditorHost; 
           save.mutate({ sourceTagsOriginal: next }, {
             onSuccess: () => {
               void queryClient.invalidateQueries({ queryKey: ['jav-detail'] });
-              void queryClient.invalidateQueries({ queryKey: ['jav-discoveries', 'external'] });
-              void queryClient.invalidateQueries({ queryKey: ['jav-releases'] });
-              void queryClient.invalidateQueries({ queryKey: ['jav-release-column'] });
               void queryClient.invalidateQueries({ queryKey: ['jav-catalog'] });
               report('saved');
               current.receipt(t('settings:sourceTags.saved'));
@@ -826,40 +798,6 @@ function NameLanguageSetting({ host: current, epoch }: { host: SettingsEditorHos
     {query.isError ? <Note tone="error">{t('settings:performerNameLanguage.unavailable')}</Note> : null}
   </>;
 }
-/* 合集开关由服务端判，列表、未读数和补封面排队都跟着它，所以先存到服务端再重画；往返期间开关
-   停在新位置、挂忙态，失败退回原位。 */
-function CompilationToggle({ host: current, id, settingKey, label, title }: {
-  host: SettingsEditorHost; id: string; settingKey: CompilationKey; label: string; title: string;
-}) {
-  const save = useSaveSettings();
-  const [pending, setPending] = useState<boolean | null>(null);
-  const box = useRef<HTMLInputElement | null>(null);
-  const settings: PanelSettings = current.store.value;
-  const toggle = (on: boolean) => {
-    const report = current.feedback();
-    setPending(on);
-    setActionBusy(box.current);
-    save.mutate({ [settingKey]: on }, {
-      onSuccess: (saved) => {
-        settings[settingKey] = saved[settingKey] === true;
-        current.store.save();
-        current.changed('feedCompilations');
-        report('saved');
-        current.receipt(on ? t('settings:feedCompilations.hidden', { label }) : t('settings:feedCompilations.shown', { label }));
-      },
-      onError: (error) => { report('failed'); current.failure(t('settings:feedCompilations.saveFailed', { label }), error) },
-      onSettled: () => { setPending(null); setActionBusy(box.current, false) },
-    });
-  };
-  return (
-    <label data-setting-row="">
-      <span><b>{title}</b></span>
-      <input data-toggle="" type="checkbox" id={id} role="switch" ref={box}
-        checked={pending ?? settings[settingKey]} onChange={(event) => toggle(event.target.checked)} />
-    </label>
-  );
-}
-
 /** 长按倍速的几档；归一化范围是 1.25～4（`normalizeGestures`）。 */
 const HOLD_RATES = [1.5, 2, 3, 4] as const;
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-  CREDENTIAL_PROVIDERS, configurationContentSkeleton, credentialSkeletonRows, rememberShape, SHAPE_KEY,
+  configurationContentSkeleton, rememberShape, SHAPE_KEY,
 } from '../../src/configuration-skeleton';
 import { maintenanceShape, networkShape } from '../../src/react/settings/configuration-shape';
 import type { ConfigurationData } from '../../src/react/bundle';
@@ -25,30 +25,6 @@ it('AI 接入加载时四张服务卡各有一个文字标题和可访问名称'
   }
 });
 
-describe('来源凭据骨架', () => {
-  it('站点行取自静态登记，名字写真名；没有记录时按都没配，必填的展开', () => {
-    const credentials = card(draw('来源与订阅'), '来源凭据');
-    const names = [...credentials.querySelectorAll('b')].map(node => node.textContent);
-    const configurable = CREDENTIAL_PROVIDERS.filter(row => row.requirement === 'required' || row.requirement === 'optional');
-    const none = CREDENTIAL_PROVIDERS.filter(row => row.requirement === 'none');
-    expect(names).toEqual([...configurable, ...none].map(row => row.label));
-    expect([...credentials.querySelectorAll('h4')].map(node => node.textContent)).toEqual(['可配置凭据', '不需要凭据']);
-    const required = CREDENTIAL_PROVIDERS.filter(row => row.requirement === 'required');
-    expect(credentialSkeletonRows().filter(row => row.open).map(row => row.provider)).toEqual(required.map(row => row.provider));
-    // 展开的那几行画出各自要填的字段。
-    const fields = [...credentials.querySelectorAll('span.text-body-medium')].map(node => node.textContent);
-    for (const row of required) expect(fields).toEqual(expect.arrayContaining(row.fields!));
-  });
-
-  it('上次记下已配好的来源收起，其余照登记', () => {
-    const [first] = CREDENTIAL_PROVIDERS.filter(row => row.requirement === 'required');
-    rememberShape('credentials', { done: [first!.provider] });
-    const rows = credentialSkeletonRows();
-    expect(rows.find(row => row.provider === first!.provider)).toMatchObject({ done: true, open: false });
-    expect(rows.map(row => row.provider)).toEqual(CREDENTIAL_PROVIDERS.map(row => row.provider));
-  });
-});
-
 describe('随配置变化的分区按上次记录的结构画', () => {
   it('媒体库：没有记录时一个媒体库一个文件夹，有记录时照每个媒体库的文件夹数', () => {
     const first = card(draw('媒体库与入库'), '媒体库与目录');
@@ -57,7 +33,7 @@ describe('随配置变化的分区按上次记录的结构画', () => {
     rememberShape('media', { folders: [3, 1], cloud: true });
     const root = draw('媒体库与入库');
     expect([...card(root, '媒体库与目录').querySelectorAll('[data-library-block]')].map(block => block.querySelectorAll('[data-folder-row]').length)).toEqual([3, 1]);
-    expect(sections(root)).toEqual(['媒体库与目录', '自动发现新文件', '番号识别规则', '视频预览', '视频播放']);
+    expect(sections(root)).toEqual(['媒体库与目录', '番号识别规则', '视频预览', '视频播放']);
   });
 
   it('坏记录按没有记录处理', () => {

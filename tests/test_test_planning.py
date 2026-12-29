@@ -255,7 +255,7 @@ class TestPlanningTests(unittest.TestCase):
                                                      contents={'tests/support/ledger.py': content})[0], ('full',))
 
     def test_ci_jobs_follow_their_own_inputs(self):
-        for path in ('tests/test_follow_store.py', 'tests/test_metadata_sources.py',
+        for path in ('tests/test_sync_store.py', 'tests/test_metadata_sources.py',
                      '.github/workflows/project-board.yml'):
             with self.subTest(path=path):
                 plan = ci_plan.plan('pull_request', [path])
@@ -457,12 +457,12 @@ class TestPlanningTests(unittest.TestCase):
                 (root / 'frontend/e2e').mkdir(parents=True)
                 (root / 'frontend/e2e/smoke.test.ts').touch()
                 for index in range(count):
-                    (root / f'tests/test_follow_generated_{index}.py').touch()
-                for scope in ('full', 'follow'):
+                    (root / f'tests/test_sync_generated_{index}.py').touch()
+                for scope in ('full', 'sync'):
                     selected = runner.selected_files(scope, root=root)
                     self.assertEqual(len(selected), count)
                     self.assertTrue(all(path.parent == root / 'tests' for path in selected))
-                planned = ci_plan.plan('pull_request', ['src/peach/follow.py'], root=root)
+                planned = ci_plan.plan('pull_request', ['src/peach/sync.py'], root=root)
                 self.assertFalse(planned['wide'])
                 for system, expected in (('windows-latest', windows_count), ('macos-latest', macos_count)):
                     with self.subTest(root=root.name, system=system):
@@ -473,7 +473,7 @@ class TestPlanningTests(unittest.TestCase):
     def test_explicit_roots_keep_separate_test_consumers_and_relative_source_importers(self):
         with tempfile.TemporaryDirectory() as directory:
             roots = [(Path(directory) / name).resolve() for name in ('main', 'worker')]
-            files = ({'tests/test_follow_web.py': 'from peach import media\n',
+            files = ({'tests/test_web_ui.py': 'from peach import media\n',
                       'src/peach/web_reader.py': 'from . import unmapped_hub\n'},
                      {'tests/test_code_creators.py': 'from peach import media, unmapped_hub\n'})
             for root, contents in zip(roots, files):
@@ -487,7 +487,7 @@ class TestPlanningTests(unittest.TestCase):
                 root = roots[index]
                 with self.subTest(root=root.name):
                     scopes = runner.scopes_for_changes(['src/peach/media.py'], root=root)[0]
-                    self.assertEqual(scopes, (('follow', 'media', 'web'), ('media', 'metadata'))[index])
+                    self.assertEqual(scopes, (('catalog', 'media', 'web'), ('media', 'metadata'))[index])
                     hub_scopes = runner.scopes_for_changes(['src/peach/unmapped_hub.py'], root=root)[0]
                     self.assertEqual(hub_scopes, (('catalog',), ('metadata',))[index])
                     self.assertEqual(ci_plan.browser_input('src/peach/media.py', root=root), index == 0)
@@ -608,7 +608,7 @@ class TestPlanningTests(unittest.TestCase):
                                           {'os': 'macos-latest', 'python': '3.14'}])
 
     def test_pull_request_uses_changed_domains(self):
-        rows = ci_plan.plan('pull_request', ['src/peach/follow_store.py'])['matrix']['include']
+        rows = ci_plan.plan('pull_request', ['src/peach/sync.py'])['matrix']['include']
         self.assertTrue(any(r['scope'] == 'auto' for r in rows))
         self.assertFalse(any(r['scope'] == 'full' for r in rows))
         self.assertEqual(runner.scopes_for_changes(['scripts/localize_performer_names.py'])[0],
@@ -717,8 +717,8 @@ class TestPlanningTests(unittest.TestCase):
                 else:
                     yield case.id()
         # 使用实际域注册验证交集和补充用例，不执行其中的测试。
-        serial = list(ids(runner.build_suite('follow', 'tooling')))
-        shards = [list(ids(runner.build_suite('follow', 'tooling', shard_index=i, shard_count=2)))
+        serial = list(ids(runner.build_suite('sync', 'tooling')))
+        shards = [list(ids(runner.build_suite('sync', 'tooling', shard_index=i, shard_count=2)))
                   for i in range(2)]
         self.assertEqual(len(serial), len(set(serial)))
         self.assertFalse(set(shards[0]) & set(shards[1]))
@@ -727,7 +727,7 @@ class TestPlanningTests(unittest.TestCase):
     def test_modules_without_a_namesake_test_run_where_their_importers_are_tested(self):
         """按名字推不出测试的模块，跟着直接导入它的测试与源码文件选域；推不出时仍是 full。"""
         index = (
-            {'test_follow_web.py': frozenset({'hub', 'ring_b'})},
+            {'test_sync_web.py': frozenset({'hub', 'ring_b'})},
             {'src/peach/hub.py': frozenset(), 'src/peach/web_reader.py': frozenset({'hub'}),
              'src/peach/lonely.py': frozenset(), 'src/peach/orphan_user.py': frozenset({'lonely'}),
              'src/peach/ring_a.py': frozenset({'ring_b'}), 'src/peach/ring_b.py': frozenset({'ring_a'}),
@@ -739,12 +739,12 @@ class TestPlanningTests(unittest.TestCase):
             return runner.scopes_for_changes([path])[0]
         with patch.object(runner, '_import_index', return_value=index):
             # 测试 test_follow_web（follow、web）直接导入；源码 web_reader 按前缀归 catalog。
-            self.assertEqual(scopes('src/peach/hub.py'), ('follow', 'catalog', 'web'))
+            self.assertEqual(scopes('src/peach/hub.py'), ('catalog', 'sync'))
             # 唯一的导入者自己也推不出域：未知面。
             self.assertEqual(scopes('src/peach/lonely.py'), ('full',))
             # 互相导入的一组合起来算：ring_b 的测试与 ring_a 的外部导入者都算进来。
-            self.assertEqual(scopes('src/peach/ring_a.py'), ('follow', 'catalog', 'web'))
-            self.assertEqual(scopes('src/peach/ring_b.py'), ('follow', 'catalog', 'web'))
+            self.assertEqual(scopes('src/peach/ring_a.py'), ('catalog', 'sync'))
+            self.assertEqual(scopes('src/peach/ring_b.py'), ('catalog', 'sync'))
             # 共享测试设施导入的模块影响所有用例。
             self.assertEqual(scopes('src/peach/shared.py'), ('full',))
         self.assertEqual(scopes('tests/test_ledger_revision.py'), ('core',))
@@ -805,7 +805,7 @@ class TestPlanningTests(unittest.TestCase):
                     yield from ids(case)
                 else:
                     yield case.id()
-        scopes = ('follow', 'tooling')
+        scopes = ('sync', 'tooling')
         serial = list(ids(runner.build_suite(*scopes)))
         names = {path.name for scope in scopes for path in runner.selected_files(scope)}
         plan = runner.shard_plan(names, 3, {'test_scripts': 500.0})
@@ -818,17 +818,17 @@ class TestPlanningTests(unittest.TestCase):
     def test_a_planned_shard_runs_the_files_its_parent_assigned(self):
         with tempfile.TemporaryDirectory() as directory:
             plan = Path(directory) / 'plan.json'
-            plan.write_text(json.dumps([['test_scripts.py'], ['test_http.py', 'test_follow_web.py']]),
+            plan.write_text(json.dumps([['test_scripts.py'], ['test_http.py', 'test_sync_web.py']]),
                             encoding='utf-8')
             report = Path(directory) / 'shard.json'
             suite = unittest.TestSuite([unittest.FunctionTestCase(lambda: None)])
             with patch.object(runner, 'build_suite', return_value=suite) as build, \
                  contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(runner.main(['--scope', 'follow', '--scope', 'tooling',
+                self.assertEqual(runner.main(['--scope', 'sync', '--scope', 'tooling',
                                               '--shard-index', '1', '--shard-count', '2',
                                               '--timings', str(report), '--shard-plan', str(plan)]), 0)
-            build.assert_called_once_with('follow', 'tooling', shard_index=1, shard_count=2,
-                                          assigned_names=['test_http.py', 'test_follow_web.py'])
+            build.assert_called_once_with('sync', 'tooling', shard_index=1, shard_count=2,
+                                          assigned_names=['test_http.py', 'test_sync_web.py'])
 
     def test_parallel_shards_hand_every_child_the_same_plan_in_dispatch_order(self):
         class Done:
@@ -867,10 +867,10 @@ class TestPlanningTests(unittest.TestCase):
             with patch.object(runner, 'build_suite', return_value=suite) as build, \
                  patch.object(runner.test_evidence, 'inputs', side_effect=AssertionError('分片不能签发证据')), \
                  contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
-                self.assertEqual(runner.main(['--scope', 'follow', '--scope', 'tooling',
+                self.assertEqual(runner.main(['--scope', 'sync', '--scope', 'tooling',
                                               '--shard-index', '1', '--shard-count', '2',
                                               '--timings', str(report)]), 0)
-            build.assert_called_once_with('follow', 'tooling', shard_index=1, shard_count=2)
+            build.assert_called_once_with('sync', 'tooling', shard_index=1, shard_count=2)
             payload = json.loads(report.read_text(encoding='utf-8'))
             self.assertTrue(payload['success'])
             self.assertEqual(payload['count'], 1)
@@ -904,7 +904,7 @@ class TestPlanningTests(unittest.TestCase):
         launched, spawn = launcher(failing=None)
         measured = {}
         with contextlib.redirect_stdout(io.StringIO()) as output:
-            passed, count, timings = runner.run_shards(('follow', 'tooling'), jobs=2, shard_count=3,
+            passed, count, timings = runner.run_shards(('sync', 'tooling'), jobs=2, shard_count=3,
                                                        spawn=spawn, measured=measured)
         self.assertTrue(passed)
         self.assertEqual(measured, {'test_0': 1.0, 'test_1': 2.0, 'test_2': 3.0})
@@ -913,7 +913,7 @@ class TestPlanningTests(unittest.TestCase):
         self.assertEqual(sorted(int(c[c.index('--shard-index') + 1]) for c in launched), [0, 1, 2])
         for command in launched:
             self.assertEqual(command[:2], [sys.executable, str(runner.ROOT / 'scripts' / 'test_runner.py')])
-            self.assertEqual(command[2:6], ['--scope', 'follow', '--scope', 'tooling'])
+            self.assertEqual(command[2:6], ['--scope', 'sync', '--scope', 'tooling'])
             self.assertEqual(command[command.index('--shard-count') + 1], '3')
         for index in range(3):
             self.assertIn(f'分片 {index} 的输出', output.getvalue())
@@ -980,7 +980,7 @@ class TestPlanningTests(unittest.TestCase):
     def test_a_test_reading_a_repository_file_runs_when_that_file_changes(self):
         """读了仓库里某个文件的测试，必须登记在改那个文件会选到的域里。
 
-        域表是人手维护的，漏登记不会报错，只会在 CI 上红：`tests/test_follow_web.py` 读
+        域表是人手维护的，漏登记不会报错，只会在 CI 上红：`tests/test_sync_web.py` 读
         `web/app.js`，却只登记在 follow 域，于是改了 `web/app.js` 跑 `auto` 时它根本不在
         选中的文件里。这一条按测试源码里真实存在的路径拼接反查，把漏登记变成本地就红。
 

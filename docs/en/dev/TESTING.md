@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/TESTING.md sha256:2217fec417ea -->
+<!-- translated-from: docs/dev/TESTING.md sha256:1cca67e2012f -->
 
 # Testing
 
@@ -75,7 +75,6 @@ Tests are split into 11 scopes by feature. They're registered in the pure data f
 | Scope | Main coverage |
 | --- | --- |
 | `checks` | Read-only repository checks: docs and copy, dependency policy, Python lint, complexity and the source assertion ratchet, completeness of the test selection registry |
-| `follow` | Follow and subscription updates |
 | `catalog` | Collection, [entities](GLOSSARY.md) such as people and studios, downloads, tags, the main web APIs, and page scripts |
 | `media` | Playback, transcoding, previews, frame extraction, the task center, and media sources of all kinds |
 | `sync` | Sync, mounts, tray, certificates, LAN discovery, and the standalone macOS bundle |

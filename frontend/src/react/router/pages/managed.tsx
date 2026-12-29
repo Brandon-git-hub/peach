@@ -14,15 +14,22 @@
 import { useContext, useEffect, useRef, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router';
 
-import { appSettingsStore } from '@peach/appearance';
-import { followManageParams } from '../../follow-manage/manage-route';
 import {
-  canonicalPath, isOverlayPath, managedEntry, openManagedRoute, peachHistory,
-  configurationSection, isSettingsSectionPath, sectionTitle, updateManagedRoute,
+  isOverlayPath,
+  managedEntry,
+  openManagedRoute,
+  peachHistory,
+  configurationSection,
+  isSettingsSectionPath,
+  sectionTitle,
+  updateManagedRoute,
 } from '@peach/history';
 import { api, isAbort } from '@peach/legacy/core';
 import {
-  cameFromSetup, configurationRequestedSection, pageOpens, state, subscribeShell, writeShell,
+  configurationRequestedSection,
+  pageOpens,
+  subscribeShell,
+  writeShell,
 } from '@peach/shell';
 
 import { pageNavigationReady, settlePageNavigation } from '../../../history/page-navigation';
@@ -57,7 +64,6 @@ const readStarted = () => pageOpens > 0;
 /** 壳开始路由没有（`pageOpens` 大于 0）。 */
 const useRoutingStarted = (): boolean => useSyncExternalStore(subscribeShell, readStarted);
 
-const followLayout = (): string => (appSettingsStore().value.followLayout === 'table' ? 'table' : 'default');
 const search = (): URLSearchParams => new URLSearchParams(window.location.search);
 
 /** 只读态：中止了回 null，照只能浏览以外的缺省处理。 */
@@ -78,16 +84,9 @@ function writerProps(runtime: Runtime | null, path: string) {
 /** 这一次打开交给页面的值，从地址、偏好与壳的状态算。等 `/healthz` 期间走开了回 null。 */
 async function openProps(path: ManagedPath, run: Run): Promise<object | null> {
   if (path === '/jav') {
-    const runtime = await readRuntime(run);
-    if (!run.live) return null;
-    return { tab: javTab(search().get('tab')), readOnly: !!runtime?.ledger_read_only } satisfies ManagedOpenProps['/jav'];
+    return { tab: javTab(search().get('tab')) } satisfies ManagedOpenProps['/jav'];
   }
   if (path === '/stats') return {} satisfies ManagedOpenProps['/stats'];
-  if (path === '/taste') {
-    const onboarding = cameFromSetup;
-    writeShell({ cameFromSetup: false });
-    return { onboarding } satisfies ManagedOpenProps['/taste'];
-  }
   if (isSettingsSectionPath(path)) {
     if (window.location.hash === '#peachProxy') writeShell({ configurationRequestedSection: 'network' });
     const section = sectionTitle(search().get('section') || configurationRequestedSection || configurationSection(path));
@@ -104,15 +103,6 @@ async function openProps(path: ManagedPath, run: Run): Promise<object | null> {
     const runtime = await readRuntime(run);
     return run.live ? { writeAccess: writerProps(runtime, path) } satisfies ManagedOpenProps[typeof path] : null;
   }
-  if (path === '/subscriptions') {
-    const route = followManageParams('?' + search().toString());
-    const runtime = await readRuntime(run);
-    if (!run.live) return null;
-    const preferences = appSettingsStore().value;
-    return {
-      ...route, pageSize: Number(preferences.followPageSize) || 20, layout: followLayout(), ...writerProps(runtime, '/subscriptions'),
-    } satisfies ManagedOpenProps['/subscriptions'];
-  }
   return {};
 }
 
@@ -122,32 +112,11 @@ async function openPage(path: ManagedPath, actions: ShellActions, run: Run): Pro
   if (path === '/jav' && javTab(search().get('tab')) === 'library') {
     peachHistory.replace(javLibraryPath(window.location.search)); return;
   }
-  if (path === '/subscriptions' && search().get('tab') === 'wants') {
-    peachHistory.replace('/jav?tab=wants'); return;
-  }
-  if (path === '/subscriptions' && search().get('tab') === 'tags') {
-    peachHistory.replace(canonicalPath(window.location.href)); return;
-  }
-  if (path === '/subscriptions' && search().get('tab') === 'source') {
-    peachHistory.replace('/settings/subscriptions'); return;
-  }
   const stats = document.getElementById('stats');
   if (!stats) return;
   actions.surfaceChanged('management', path);
-  paintManagementPlaceholder(stats, managementSkeletonHtml(path, {
-    followLayout: followLayout(), followSort: search().get('sort') || '', followDir: search().get('dir') || '',
-    followTab: search().get('tab') || '',
-  }));
+  paintManagementPlaceholder(stats, managementSkeletonHtml(path));
   void pageNavigationReady(isCurrent, stats, { pending: true });
-  if (path === '/taste') {
-    writeShell({
-      state: {
-        ...state, creator: '', studio: '', tag: '', tag_match: 'all', len: '', dur_min: '', dur_max: '', orient: '',
-        region: '', state: '', q: '', jav: '',
-      },
-    });
-    actions.clearSearch();
-  }
   const props = await openProps(path, run);
   if (!props) return;
   const opened = await openManagedRoute(path, props, { container: stats, isCurrent });

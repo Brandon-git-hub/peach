@@ -35,7 +35,7 @@ if str(SRC_DIR) not in sys.path:
 
 from peach import brand_marks
 from peach.config import GENERATED_DIR
-from peach.follow_assets import sniff
+from peach.image_assets import sniff
 from peach.interface_text import dev as t
 from peach.previews import LOGO_VARIANTS
 

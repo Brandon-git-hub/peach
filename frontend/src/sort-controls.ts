@@ -2,17 +2,11 @@
 export const FILTER_CONTROL_KEYS = {
   catalog: ['performer', 'studio', 'tags'],
   jav: ['performer', 'studio', 'tags'],
-  follow: ['source', 'tags'],
-  releases: ['performer', 'studio', 'tags'],
-  discover: ['performer', 'studio', 'tags'],
   javOnline: ['performer', 'studio', 'tags'],
 } as const;
 export const SORT_CONTROL_KEYS = {
   catalog: [...FILTER_CONTROL_KEYS.catalog, 'rating', 'o', 'plays', 'dur', 'size', 'new', 'played', 'release'],
   jav: [...FILTER_CONTROL_KEYS.jav, 'release', 'rating', 'o', 'plays', 'dur', 'size', 'new', 'played'],
-  follow: [...FILTER_CONTROL_KEYS.follow, 'new', 'hot', 'dur'],
-  releases: [...FILTER_CONTROL_KEYS.releases, 'release_date', 'source_score', 'duration', 'code', 'taste'],
-  discover: [...FILTER_CONTROL_KEYS.discover, 'taste', 'release_date', 'source_score', 'duration', 'code'],
   javOnline: [...FILTER_CONTROL_KEYS.javOnline, 'release', 'dur', 'code'],
 } as const;
 

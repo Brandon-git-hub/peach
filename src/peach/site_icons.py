@@ -379,3 +379,27 @@ def best_mark(url: str, fetch, render, fallback=None, accept=None) -> bytes | No
     if fallback is not None and first is not None:
         return fallback(first[0], content_type=first[1])
     return None
+
+
+#: `/site-mark?domain=` 认得的站点：只认这些后缀本身，不认子域（见 `routes_media.site_mark`）。
+#: 社交、综合平台不在表里：它们的站标说明不了内容来源。
+SITE_MARK_DOMAINS = frozenset({
+    "10musume.com", "1pondo.tv", "91porna.com", "91porny.com", "asmr.one", "av-wiki.net", "avgle.com", "beeg.com",
+    "bongacams.com", "camsoda.com", "cangku.moe", "caribbeancom.com", "chaturbate.com", "clips4sale.com",
+    "coomer.party", "coomer.st", "coomer.su", "dmm.co.jp", "e-hentai.org", "e621.net", "eporner.com", "erome.com",
+    "exhentai.org", "f95zone.to", "fansly.com", "fanza.co.jp", "fanza.com", "fanza.jp", "fc2ppv.com",
+    "gelbooru.com", "hanime.tv", "hanime1.me", "hcomic.in", "hentai2read.com", "hentaihaven.xxx", "hentainexus.com",
+    "heyzo.com", "hitomi.la", "hqporner.com", "hsex.men", "ideapocket.com", "indexxx.com", "iwara.tv", "jable.tv",
+    "jav.guru", "jav.land", "jav321.com", "javbus.com", "javdb.com", "javhd.com", "javlibrary.com", "javmost.com",
+    "javmost.ws", "javtiful.com", "javtrailers.com", "justfor.fans", "kawaiikawaii.jp", "kemono.cr", "kemono.party",
+    "kemono.su", "literotica.com", "loyalfans.com", "madonna-av.com", "manko.fun", "manyvids.com", "maxing.jp",
+    "mgstage.com", "missav.ai", "missav.com", "missav.ws", "moodyz.com", "motherless.com", "myfans.jp",
+    "myfreecams.com", "myreadingmanga.info", "nhentai.net", "nhentai.to", "nhentai.xxx", "njav.tv", "njavtv.com",
+    "onlyfans.com", "pacopacomama.com", "pawchive.com", "porn-comic.com", "pornbox.com", "pornhub.com",
+    "pornhub.org", "pornone.com", "pornpics.com", "premium-beauty.com", "prestige-av.com", "r18.com", "redgifs.com",
+    "rule34.paheal.net", "rule34.world", "rule34.xxx", "rule34vault.com", "rule34video.com", "s1s1s1.com",
+    "sankakucomplex.com", "sex.com", "simpcity.cr", "simpcity.su", "sod.co.jp", "sodprime.com", "south-plus.org",
+    "spankbang.com", "stripchat.com", "supjav.com", "thisav.com", "thumbzilla.com", "tnaflix.com", "tokyo-hot.com",
+    "tube8.com", "unfiltrd.com", "wnacg.com", "xhamster.com", "xnxx.com", "xsijishe.com", "xvideos.com",
+    "xvideos.red", "youjizz.com", "youporn.com",
+})

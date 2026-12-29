@@ -13,7 +13,6 @@ from __future__ import annotations
 from contextlib import nullcontext
 
 from . import media_libraries, settings_file
-from .follow_discovery import MAX_SUGGESTIONS, MAX_TERM_LENGTH
 from .review_csv import candidate_root_version
 from .web_activity import (
     w_activity,
@@ -27,8 +26,6 @@ from .web_batch import q_ads, q_duplicates, w_ads_dispose_all, w_ads_restore_all
 from .web_entity_batch import q_entity_batch_plan, w_entity_batch
 from .web_performer_delete import q_performer_delete_candidates, q_performer_delete_plan, w_performer_delete
 from .web_tags import q_tag_management, w_tag_management, w_tag_preview
-from .taste_history import history_source_count
-from .taste_browsing import q_taste_signals
 from .web_catalog import (
     CATALOG_ANY_FIELDS,
     FACETS_TABLES,
@@ -47,10 +44,8 @@ from .web_catalog import (
 from .web_item_edit import w_item_edit
 from .web_catalog_membership import q_catalog_assignment_videos, w_catalog_membership, w_catalog_membership_preview
 from .web_entity import (
-    FEED_SHAPE_TABLES,
     SUGGEST_GROUP_LIMIT,
     SUGGEST_KIND_LIMIT,
-    entity_shape_feed,
     entity_shape_rest,
     entity_shapes,
     q_entity,
@@ -68,45 +63,6 @@ from .web_entity import (
 from .web_search import q_search_recommendations
 from .web_jav_detail import q_jav_detail, q_jav_reviews, w_jav_cover
 from .web_jav_catalog import q_jav_catalog
-from .web_jav_discovery import (q_jav_discoveries, q_jav_discovery_metadata, q_jav_releases,
-                                w_jav_discovery_metadata, w_jav_release_metadata)
-from .web_feeds import (
-    q_feed_check,
-    q_feed_discoveries,
-    q_feed_lookup,
-    q_feed_suggest,
-    q_feed_schedule,
-    q_feeds,
-    w_feed_check,
-    w_feed_discovery,
-    w_feed_schedule,
-    w_feed_schedule_run,
-    w_feed_source,
-)
-from .web_follow import (
-    q_follow,
-    q_follow_authors,
-    q_follow_check,
-    q_follow_credentials,
-    q_follow_schedule,
-    q_follow_suggest,
-    q_follow_tags,
-    w_follow_activity,
-    w_follow_author_alias,
-    w_follow_check,
-    w_follow_creator,
-    w_follow_credential,
-    w_follow_image_dims,
-    w_follow_media_hide,
-    w_follow_play,
-    w_follow_resolve,
-    w_follow_save,
-    w_follow_schedule,
-    w_follow_schedule_run,
-    w_follow_source,
-    w_follow_status,
-    w_follow_tag,
-)
 from .web_links import w_links, w_links_check, w_links_prune
 from .web_library_processing import q_library_processing, q_library_processing_issues, w_library_processing
 from .web_media_repair import q_media_repair, w_media_repair
@@ -134,15 +90,11 @@ from .web_tasks import q_result_updates, q_tasks
 from .web_timeline_thumbnails import (
     q_media_processing, q_thumbnail_jobs, q_timeline, w_media_processing, w_thumbnail_jobs,
 )
-from .web_wants import q_wants, w_wants
 from .web_stats import (
     q_quality_goals,
     q_search_history,
     q_stats,
-    taste_snapshot,
     w_search_history,
-    w_taste_refresh,
-    w_taste_source,
 )
 
 
@@ -196,12 +148,10 @@ def _get_ads(contract, args):
     )
 
 
-#: `/api/related` 确定不读的账本表：订阅新作、复核结论，以及在线播放心跳、播放记录与搜索历史
-#: 这几张高频写的表。其余表一律算进版本：推荐卡要的出镜者、关注卡、下载来源散在好几处，
+#: `/api/related` 确定不读的账本表：复核结论、播放记录与搜索历史这几张高频写的表。其余表一律算进版本：推荐卡要的出镜者、关注卡、下载来源散在好几处，
 #: 漏一张，那张表变了之后就一直回旧结果。
-RELATED_UNREAD_TABLES = ("feed_source", "feed_item", "feed_discovery", "feed_discovery_entity",
-                         "review_decision", "review_decision_history", "genre_decision",
-                         "follow_playback", "activity_event", "search_history")
+RELATED_UNREAD_TABLES = ("review_decision", "review_decision_history", "genre_decision",
+                         "activity_event", "search_history")
 
 
 def _get_related(contract, args):
@@ -284,32 +234,8 @@ def _get_suggest(contract, args):
         lambda: q_suggest(contract, query, limit, kinds))
 
 
-def _get_follow_suggest(contract, args):
-    """关注添加框的建议，同样每敲一下来一次，同样走 LRU。
-
-    这一路会打一次 rule34.xxx 的公开补全，缓存住的正是它：退格再敲回同一段前缀
-    不该让站点多挨一枪。
-    """
-    query = str(args.get("q") or "").strip()[:MAX_TERM_LENGTH]
-    try:
-        limit = min(max(int(args.get("limit", str(MAX_SUGGESTIONS))), 1),
-                    MAX_SUGGESTIONS * 2)
-    except (TypeError, ValueError):
-        limit = MAX_SUGGESTIONS
-    if not query:
-        return {"q": "", "groups": []}
-    return contract.cached_lru(
-        f"follow-suggest:{limit}:{query}",
-        lambda: q_follow_suggest(contract, query, limit))
-
-
 def _get_search_history(contract, args):
     return q_search_history(contract, int(args.get("limit", "10")))
-
-
-def _get_taste(contract, args):
-    return taste_snapshot(contract, str(args.get("window") or "all"),
-                          retry=str(args.get("retry") or "") == "1")
 
 
 def _get_review(contract, args):
@@ -326,50 +252,35 @@ def _get_review(contract, args):
 
 
 def _get_entity_shapes(contract, args):
-    # 每一页开头都要这一份（骨架照它留位），全部来自账本，账本不变就一直用同一份。后台采集每几秒
-    # 写一次订阅表，只让新作那一小份跟着重算；其余部分按订阅表以外的表失效。
-    rest = contract.cached_until_changed(
-        "entity-shapes", lambda: entity_shape_rest(contract),
-        tables=contract.ledger_tables_except(FEED_SHAPE_TABLES))
-    feed = contract.cached_until_changed("entity-shapes-feed", lambda: entity_shape_feed(contract))
-    return entity_shapes(rest, feed)
+    # 每一页开头都要这一份（骨架照它留位），全部来自账本，账本不变就一直用同一份。
+    return contract.cached_until_changed("entity-shapes", lambda: entity_shapes(entity_shape_rest(contract)))
 
 
 #: 安装教程每一项只读这几个字段。载荷形状由 `test_post_setup_tutorial_only_carries_progress_counts`
 #: 钉住：多带一个字段就是又把明细搬回来了。
 POST_SETUP_SCRAPING_FIELDS = ("source", "accepts_cookie", "cookie_saved")
-POST_SETUP_CREDENTIAL_FIELDS = ("provider", "requirement", "present", "missing")
 
 
 def _post_setup_tutorial_progress(contract):
-    """六项进度各自只算一个读数，不带明细。
+    """三项进度各自只算一个读数，不带明细。
 
-    首页右下角那张卡要的是「导入了几项、哪几个来源存了凭证、有没有历史、关注开了几个、
-    凭证齐不齐、还剩几条复核」。整份口味分析、完整关注列表和每条候选的全文都与它无关，
-    实测那一套在真实馆藏上要二十多秒、三百多 KB，而这里几条 COUNT 与几列投影不到半秒。
+    首页右下角那张卡要的是「导入了几项、哪几个来源存了凭证、还剩几条复核」，几条 COUNT 与几列投影不到半秒。
     复核条数仍取自复核页的同一份缓存：那一栏的数字必须和 `/review` 页上的一致，口径只能有一份。
     """
     where, params = catalog_filter(contract, {})
     with contract.read_connection() as connection:
         total = connection.execute(
             "SELECT count(*) FROM asset a WHERE " + " AND ".join(where), params).fetchone()[0]
-        follow_sources = [
-            {"provider": row[0], "enabled": bool(row[1])}
-            for row in connection.execute("SELECT provider,enabled FROM follow_source")]
     return {
         "library": {"total": int(total)},
         "scraping": {"sources": [{key: source[key] for key in POST_SETUP_SCRAPING_FIELDS}
                                  for source in q_scraping(contract, {})["sources"]]},
-        "taste": {"history_sources": history_source_count(contract.taste_history_store)},
-        "follow": {"sources": follow_sources},
-        "credentials": {"providers": [{key: row[key] for key in POST_SETUP_CREDENTIAL_FIELDS}
-                                      for row in q_follow_credentials(contract, {})["providers"]]},
         "review": {"counts": _get_review(contract, {"counts": "1"})["counts"]},
     }
 
 
 def _get_post_setup_tutorial(contract, _args):
-    """一次给安装教程六项进度读数，避免遗留首页重新接管 React 口味页的契约。
+    """一次给安装教程三项进度读数。
 
     教程卡跟着每次路由切换重新取数；走聚合缓存之后，连着点几页只算一次，账本一提交
     就失效，所以读到的仍然是当下的进度。
@@ -397,11 +308,7 @@ GET_HANDLERS = {
     "/api/result-updates": q_result_updates,
     "/api/jav/detail": q_jav_detail,
     "/api/jav/reviews": q_jav_reviews,
-    "/api/jav/discoveries": q_jav_discoveries,
-    "/api/jav/discoveries/metadata": q_jav_discovery_metadata,
-    "/api/jav/releases": q_jav_releases,
     "/api/jav/catalog": q_jav_catalog,
-    "/api/taste/signals": q_taste_signals,
     "/api/library-processing": q_library_processing,
     "/api/library-processing/issues": q_library_processing_issues,
     "/api/thumbnail-jobs": q_thumbnail_jobs,
@@ -414,21 +321,6 @@ GET_HANDLERS = {
     "/api/library-shortcuts": q_library_shortcuts,
     "/api/library-shortcuts/queue": q_filter_queue,
     "/api/tutorial-progress": q_tutorial_progress,
-    "/api/feeds": q_feeds,
-    "/api/feeds/check": q_feed_check,
-    "/api/feeds/discoveries": q_feed_discoveries,
-    "/api/feeds/lookup": q_feed_lookup,
-    "/api/feeds/suggest": q_feed_suggest,
-    "/api/feeds/schedule": q_feed_schedule,
-    "/api/follow": q_follow,
-    "/api/follow/credentials": q_follow_credentials,
-    "/api/follow/tags": q_follow_tags,
-    "/api/follow/authors": q_follow_authors,
-    "/api/follow/schedule": q_follow_schedule,
-    "/api/follow/check": q_follow_check,
-    "/api/follow/suggest": _get_follow_suggest,
-    "/api/follow/resolve": lambda contract, args: contract.follow_resolve_job.snapshot() or {"status": "idle"},
-    "/api/taste/refresh": lambda contract, args: contract.taste_refresh_job.snapshot() or {"status": "idle"},
     "/api/links/prune": lambda contract, args: contract.link_prune_job.snapshot() or {"status": "idle"},
     "/api/resource-sync/apply": lambda contract, args: contract.resource_apply_job.snapshot() or {"status": "idle"},
     "/api/media-repair": q_media_repair,
@@ -453,7 +345,6 @@ GET_HANDLERS = {
     "/api/index": _get_index,
     "/api/duplicates": q_duplicates,
     "/api/quality-goals": q_quality_goals,
-    "/api/wants": q_wants,
     "/api/stats": _get_stats,
     "/api/tops": _get_tops,
     "/api/ads": _get_ads,
@@ -465,7 +356,6 @@ GET_HANDLERS = {
     "/api/suggest": _get_suggest,
     "/api/search-history": _get_search_history,
     "/api/search/recommendations": q_search_recommendations,
-    "/api/taste": _get_taste,
     "/api/review": _get_review,
     "/api/review/auto-landings": q_auto_landings,
     "/api/post-setup-tutorial": _get_post_setup_tutorial,
@@ -482,32 +372,10 @@ POST_HANDLERS = {
     "/api/scraping/settings": w_scraping_settings,
     "/api/scraping/cover": w_scraping_cover,
     "/api/jav/cover": w_jav_cover,
-    "/api/jav/discoveries/metadata": w_jav_discovery_metadata,
-    "/api/jav/releases/metadata": w_jav_release_metadata,
     "/api/scraping/check": w_scraping_check,
     "/api/scraping/check-all": w_scraping_check_all,
     "/api/scraping/amane-bridge/check": w_scraping_amane_check,
     "/api/scraping/amane-bridge/rebuild": w_scraping_amane_rebuild,
-    "/api/feeds/check": w_feed_check,
-    "/api/feeds/source": w_feed_source,
-    "/api/feeds/discovery": w_feed_discovery,
-    "/api/feeds/schedule": w_feed_schedule,
-    "/api/feeds/schedule/run": w_feed_schedule_run,
-    "/api/follow/check": w_follow_check,
-    "/api/follow/schedule": w_follow_schedule,
-    "/api/follow/schedule/run": w_follow_schedule_run,
-    "/api/follow/source": w_follow_source,
-    "/api/follow/author-alias": w_follow_author_alias,
-    "/api/follow/creator": w_follow_creator,
-    "/api/follow/resolve": w_follow_resolve,
-    "/api/follow/credential": w_follow_credential,
-    "/api/follow/status": w_follow_status,
-    "/api/follow/tag": w_follow_tag,
-    "/api/follow/media/hide": w_follow_media_hide,
-    "/api/follow/image-dims": w_follow_image_dims,
-    "/api/follow/save": w_follow_save,
-    "/api/follow/play": w_follow_play,
-    "/api/follow/activity": w_follow_activity,
     "/api/activity": w_activity,
     "/api/play": w_play,
     "/api/feedback": w_feedback,
@@ -516,7 +384,6 @@ POST_HANDLERS = {
     "/api/playlist": w_playlist,
     "/api/preference": w_preference,
     "/api/quality-goal": w_quality_goal,
-    "/api/wants": w_wants,
     "/api/item-tag": w_item_tag,
     "/api/item-edit": w_item_edit,
     "/api/catalog-membership": w_catalog_membership,
@@ -526,8 +393,6 @@ POST_HANDLERS = {
     "/api/ads/dispose-all": w_ads_dispose_all,
     "/api/ads/restore-all": w_ads_restore_all,
     "/api/search-history": w_search_history,
-    "/api/taste/refresh": w_taste_refresh,
-    "/api/taste/source": w_taste_source,
     "/api/trash/empty": _post_empty_trash,
     "/api/organize/preview": w_organize_preview,
     "/api/organize/apply": w_organize_apply,
@@ -564,8 +429,7 @@ READ_ONLY_POST_ROUTES = frozenset({
     "/api/folders/preview",
     "/api/custom-metadata",
     "/api/scraping/settings", "/api/scraping/check",
-    "/api/follow/resolve", "/api/follow/credential",
-    "/api/taste/refresh", "/api/taste/source", "/api/resource-sync/scan",
+    "/api/resource-sync/scan",
     "/api/links/check",
     # 修复只写 `transcode_root` 里的边车，那是本机缓存，不是账本。
     "/api/media-repair",
@@ -581,8 +445,7 @@ READ_ONLY_POST_ROUTES = frozenset({
 
 #: 用户在页面上点开才发的读请求：库外详情、评论、按名字搜 JavDB 演员。
 #: 用户主动打开的入口直接使用已保存会话。启用后备的后台来源先匿名取页。
-ACCOUNT_ROUTES = frozenset({"/api/jav/detail", "/api/jav/reviews",
-                            "/api/feeds/lookup", "/api/feeds/suggest", "/api/jav/catalog"})
+ACCOUNT_ROUTES = frozenset({"/api/jav/detail", "/api/jav/reviews", "/api/jav/catalog"})
 
 
 def dispatch_api_get(contract: WebContract, path, args):

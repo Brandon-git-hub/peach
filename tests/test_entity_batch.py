@@ -291,21 +291,6 @@ class EntityBatchTests(unittest.TestCase):
         with self.assertRaises(UserValueError):
             self.run_batch('hide', entity_ids=[4])
 
-    def test_follow_reports_people_without_source_ids_and_unfollow_only_lists_changes(self):
-        with self.contract.write_transaction() as c:
-            c.execute("INSERT INTO entity_external_ref(entity_id,provider,external_kind,external_id) "
-                      "VALUES(1,'javdb','performer','AbC12')")
-        with mock.patch('peach.web_feeds.fetch_new_sources') as fetch:
-            result = self.run_batch('follow', entity_ids=[1, 2])
-        self.assertEqual(result['entity_ids'], [1])
-        self.assertEqual([item['id'] for item in result['skipped']], [2])
-        fetch.assert_called_once()
-        self.assertTrue(next(row for row in self.roster()['items'] if row['entity_id'] == 1)['following'])
-        self.assertEqual(self.run_batch('unfollow', entity_ids=[1, 2])['entity_ids'], [1])
-        self.assertFalse(next(row for row in self.roster()['items'] if row['entity_id'] == 1)['following'])
-        with self.assertRaises(UserValueError):
-            self.run_batch('follow', entity_ids=[3])
-
     def test_unknown_operations_and_bad_ids_are_rejected(self):
         for body in ({'operation': 'purge', 'entity_ids': [1]}, {'operation': 'hide', 'entity_ids': []},
                      {'operation': 'hide', 'entity_ids': ['1']}, {'operation': 'hide', 'entity_ids': [99]}):

@@ -355,7 +355,7 @@ class TasksEndpointTests(unittest.TestCase):
             connection.execute("INSERT INTO asset(path,name,location,medium) VALUES('A:/one.mp4','one.mp4','local','video')")
         committed = web_tasks.q_tasks(self.contract, {})['result_versions']
         self.assertNotEqual(committed['catalog'], before['catalog'])
-        self.assertEqual(committed['follow'], before['follow'])
+        self.assertEqual(committed['review'], before['review'])
         (self.contract.candidate_root / 'sample.csv').write_text('item_key\nasset:1:title\n', encoding='utf-8')
         self.assertNotEqual(web_tasks.q_tasks(self.contract, {})['result_versions']['review'], committed['review'])
 
@@ -441,14 +441,13 @@ class TasksEndpointTests(unittest.TestCase):
                                 mine['catalog'])
 
     def test_a_refresh_landing_only_moves_the_keys_whose_tables_it_read(self):
-        """写回一份只读关注表的结果，不让馆藏那一组页面也跟着重取。"""
+        """写回一份只读复核表的结果，不让馆藏那一组页面也跟着重取。"""
         before = web_tasks.q_result_updates(self.contract, {})['result_versions']
         with self.contract.cache_lock:
-            self.contract.cache_landed['follow_item'] = 1
+            self.contract.cache_landed['review_decision'] = 1
         after = web_tasks.q_result_updates(self.contract, {})['result_versions']
-        self.assertNotEqual(after['follow'], before['follow'])
+        self.assertNotEqual(after['review'], before['review'])
         self.assertEqual(after['catalog'], before['catalog'])
-        self.assertEqual(after['discoveries'], before['discoveries'])
 
     def test_finished_runs_are_listed_without_a_query_per_row(self):
         """最近完成那一页两百来条大多早已结束：控制状态与资源占用只问还有活动的那几条，连接数不随页长增长。"""
@@ -717,14 +716,14 @@ class ConflictStatusTests(unittest.TestCase):
 
     def test_a_manual_post_onto_a_running_round_returns_409(self):
         blocking = self.contract.task_runs.start(
-            "follow-check", trigger="cli", mutex_key="follow-check")
-        response = api_post(self.request, "follow/check", {}, {})
+            "face-models", trigger="cli", mutex_key="face-models")
+        response = api_post(self.request, "face-models", {}, {})
         self.assertEqual(response.status_code, 409)
         body = response.body.decode("utf-8")
         self.assertIn(f'"blocking_run_id":{blocking.id}', body)
-        self.assertIn("follow-check", body)
+        self.assertIn("face-models", body)
         # 机器读的是 `error` 与 `task_key`，人读的是 `message`：后者里不留英文任务键。
-        self.assertIn("追更检查已有一轮在进行", json.loads(body)["message"])
+        self.assertIn("人脸模型下载已有一轮在进行", json.loads(body)["message"])
 
     def test_a_get_that_conflicts_returns_409_too(self):
         error = TaskRunConflict("demo", 7)

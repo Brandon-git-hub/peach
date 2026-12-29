@@ -797,7 +797,7 @@ function Caption({ shown }: { shown: Shown | null }) {
         {owner ? <button type="button" data-immerse-owner="" data-inline-action="" onClick={openOwner}>
           <span>{owner.who}</span>
         </button> : null}
-        {cast.length > 1 ? <span className="peach-react" data-immerse-cast=""><CastPopover people={cast} subscribe={full?.is_jav}
+        {cast.length > 1 ? <span className="peach-react" data-immerse-cast=""><CastPopover people={cast}
           onOpenPerson={person => { close(); helpers.openEntity('performer', person.name) }} /></span> : null}
         <span data-immerse-meta="">{shown && item ? `· ${fmtDur(item.duration)} · ${orientLabel(item.ctx_orient)} · ${shown.index + 1}/${shown.length}` : ''}</span>
       </div>

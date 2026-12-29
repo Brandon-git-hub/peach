@@ -2,11 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Button } from '@/components/base/buttons/button';
 import { JAV_SELECTION_EVENT, takeJavSelection } from '../../jav-controls';
 import { selectRange, selectionSummary } from '../../selection';
-import { errorMessage } from '../../api';
 import { SelectionDock } from '../components/selection-dock';
 import { useDense } from '../components/use-dense';
-import { addWant, invalidateWants, removeWants } from '../wants/wants';
-import type { BulkAction, Receipt } from '../components/bulk-action';
 import type { Discovery } from './jav';
 import { t } from '../../i18n';
 import { useRectangleSelection } from '../components/rectangle-selection';
@@ -36,11 +33,7 @@ export function useVisibleJavWorks(items: Discovery[]) {
   useEffect(() => { visible?.(items) }, [items, visible]);
 }
 
-export function JavSelectionProvider({ children, readOnly, receipt, dock = true }: {
-  children: ReactNode; readOnly: boolean; receipt: Receipt;
-  /** 「想要」页签自己画浮条（它的条目是想要清单，不是作品卡），这里只管多选开关。 */
-  dock?: boolean;
-}) {
+export function JavSelectionProvider({ children }: { children: ReactNode }) {
   const dense = useDense();
   const [mode, setMode] = useState(false);
   const [picked, setPicked] = useState<Map<string, Discovery>>(new Map());
@@ -113,42 +106,12 @@ export function JavSelectionProvider({ children, readOnly, receipt, dock = true 
       return new Map([...keys].map(key => [key, known.get(key)!]));
     });
   };
-  const eligible = [...picked.values()].filter(item => !item.wanted && !item.asset_id);
-  /* 加入想要：逐条加。半路失败时弹窗留着、原因写在正文下面，加上的那几条移出选择，重试只发剩下的；
-     回执的撤销把这一批新加的那几条移出想要（原本就在想要里的不动）。 */
-  const wantAction = (): BulkAction<Discovery> => {
-    const done = new Set<string>();
-    const created: number[] = [];
-    return {
-      key: 'want', label: t('catalog:javSelection.addToWants'), reversal: 'undo',
-      confirm: (items) => ({ title: t('catalog:javSelection.addToWants'), body: t('catalog:javSelection.wantConfirm', { count: items.length }) }),
-      run: async (items) => {
-        try {
-          for (const item of items) {
-            if (done.has(item.code)) continue;
-            try {
-              const result = await addWant({ code: item.code });
-              if (result?.created) created.push(result.want.id);
-            } catch (error) {
-              throw Error(t('catalog:javSelection.wantPartialFailed', { count: done.size, code: item.code, error: errorMessage(error) }));
-            }
-            done.add(item.code);
-            setPicked(current => { const next = new Map(current); next.delete(item.code); return next });
-          }
-        } finally { void invalidateWants() }
-        return async () => { if (created.length) await removeWants(created); await invalidateWants() };
-      },
-      receipt: () => t('catalog:javSelection.wantAdded', { count: done.size }),
-    };
-  };
-  const want = wantAction();
-  const host = { receipt };
   return <Context.Provider value={{ dense, mode, selected, toggle, visible, selectPage, selectRectangle, close, all: summary.all, mixed: summary.mixed }}>
     <div data-jav-selection="" data-select-mode={mode ? '' : undefined} className="flex min-w-0 flex-col gap-4">
       {children}
     </div>
-    <SelectionDock visible={dock && mode} count={t('catalog:javSelection.selectedCount', { count: picked.size })} label={t('catalog:javSelection.dockLabel')}
-      actions={[{ action: want, items: eligible, host, disabled: readOnly }]}
+    <SelectionDock visible={mode} count={t('catalog:javSelection.selectedCount', { count: picked.size })} label={t('catalog:javSelection.dockLabel')}
+      actions={[]}
       leading={<Button size="small" variant="secondary" disabled={!page.length} onClick={selectPage}>
         <span data-copy-key={`jav.selection.page.${summary.all ? 'clear' : 'all'}`}>{summary.all ? t('catalog:javSelection.deselectPage') : t('catalog:javSelection.selectPage')}</span></Button>}>
       <Button size="small" variant="ghost" onClick={close}>{t('catalog:javSelection.exit')}</Button>

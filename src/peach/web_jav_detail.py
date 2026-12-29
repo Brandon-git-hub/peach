@@ -7,7 +7,7 @@ import base64
 from datetime import datetime, timezone
 from functools import wraps
 
-from . import entities, interface_text, wants, web_catalog
+from . import entities, interface_text, web_catalog
 from .catalog_rules import normalise_code_key, tag_cat
 from .genre_decisions import load_genre_decisions
 from .genre_taxonomy import resolve_genre
@@ -42,14 +42,25 @@ def discovery_cover_url(item, source) -> str:
 def stored_cover_url(contract, code) -> str:
     """`/cover-image` 按番号取的上游地址；只读账本与已缓存的来源资料，不联网。
     官方只回占位图的那几部没有地址：代理缓存里存着的那张占位图也就不再给出去。"""
-    from .feed_followup import awaiting_official_cover
-    from .web_jav_discovery import _cached_movie
-    with contract.database.read_connection() as connection:
-        row = connection.execute("SELECT cover_url,release_date FROM feed_discovery WHERE code=? COLLATE NOCASE LIMIT 1",
-                                 (code,)).fetchone()
-    if row and awaiting_official_cover(contract, code, row["release_date"]):
+    from .jav_remote_cover import awaiting_official_cover
+    movie = _cached_movie(code, contract)
+    if awaiting_official_cover(contract, code, movie.get("release_date")):
         return ''
-    return discovery_cover_url(dict(row) if row else {}, _cached_movie(code, contract))
+    return discovery_cover_url({}, movie)
+
+
+def _cached_movie(code, contract):
+    """已缓存的来源资料：先读边车，再读公开接口的本机缓存；不联网。"""
+    from .javdb_public import PUBLIC_API, public_cache_scope, cache_checked_at
+    metadata = discovery_metadata(contract)
+    stored, _ = metadata.peek(code)
+    if stored:
+        return stored
+    with public_cache_scope(contract.cover_root.parent / 'jav-public'):
+        source = PUBLIC_API.peek_movie(code)
+        if source:
+            metadata.remember(code, source, checked_at=cache_checked_at('movie:' + code + ':'))
+    return source or {}
 
 
 def _refs(contract, connection, kind, names):
@@ -107,9 +118,7 @@ def q_jav_detail(contract, args) -> dict:
         stored, _ = discovery_metadata(contract).peek(code)
         source = PUBLIC_API.peek_movie(code) or stored or {}
         return _preview_fields(contract, code, source, refresh=True)
-    with contract.database.read_connection() as connection:
-        row = connection.execute("SELECT * FROM feed_discovery WHERE code=? COLLATE NOCASE LIMIT 1", (code,)).fetchone()
-        item = dict(row) if row else {}
+    item: dict = {}
     source = None
     message = ""
     ambiguous = False
@@ -181,11 +190,8 @@ def _identity_fields(contract, code, item, source):
             ref["has_logo"] = contract.has_logo(ref["name"])
             ref["logo_version"] = contract.logo_version(ref["name"])
         series_refs = _refs(contract, connection, "series", [(source or {}).get("series_name")])
-        wanted = code in wants.wanted_keys(connection, [code])
-        want = connection.execute("SELECT id FROM want_item WHERE code_key=? AND state<>'acquired' LIMIT 1", (code,)).fetchone()
     return {"performers": "、".join(ref["name"] for ref in performer_refs),
-            "performer_refs": performer_refs, "studio_refs": studio_refs, "series_refs": series_refs,
-            "wanted": wanted, "want_id": int(want[0]) if want else None}
+            "performer_refs": performer_refs, "studio_refs": studio_refs, "series_refs": series_refs}
 
 
 def source_performer_refs(contract, connection, actors):
@@ -210,8 +216,8 @@ def source_performer_refs(contract, connection, actors):
         actor_id = str(actor.get('id') or '')
         dmm_id = str(actor.get('dmm_id') or '')
         if re.fullmatch(r'[0-9]{1,10}', dmm_id):
-            from .feeds import dmm_actress_url
-            ref['source_url'] = dmm_actress_url(dmm_id)
+            from .web_jav_catalog import DMM_ACTRESS_PAGE
+            ref['source_url'] = DMM_ACTRESS_PAGE.format(id=dmm_id)
         elif re.fullmatch(r'[A-Za-z0-9]{1,16}', actor_id):
             ref['source_url'] = 'https://javdb.com/actors/' + actor_id
         if re.fullmatch(r'[A-Za-z0-9]{1,64}', actor_id):
@@ -240,8 +246,8 @@ def _artwork_fields(contract, code, item, source, *, refresh=False, ambiguous=Fa
 
 
 def _cover_reason(contract, code) -> dict:
-    """本机没有封面时，上次取官方封面没取到的原因（取图记录，新作卡封面格说的同一句）；没取过、或上次取到了就不说。"""
-    from .feed_followup import attempt_reason, cover_attempt
+    """本机没有封面时，上次取官方封面没取到的原因（取图记录里那句）；没取过、或上次取到了就不说。"""
+    from .jav_remote_cover import attempt_reason, cover_attempt
     attempt = cover_attempt(contract.cover_root, code)
     if not attempt or attempt.get('ok'):
         return {}
@@ -307,23 +313,20 @@ def q_jav_reviews(contract, args) -> dict:
 
 
 def w_jav_cover(contract, body) -> dict:
-    """详情页「立即重试」与新作卡「优先处理」：按番号取官方封面装进本机封面目录，与后台补封面同一条路。
+    """详情页「立即重试」：按番号取官方封面装进本机封面目录。
 
-    只写封面目录与取图记录，不写账本；同步等到取完，`feed_followup.COVER_SECONDS` 封顶。
-    取到时带上取景的两份边车，新作卡原地换图也按它取景。
+    只写封面目录与取图记录，不写账本；同步等到取完，`jav_remote_cover.COVER_SECONDS` 封顶。
+    取到时带上取景的两份边车。
     没取到时 `message` 是取图记录里那句去掉来源地址的原因。
     """
-    from . import feed_followup
+    from . import jav_remote_cover
     code = detail_code(body)
-    with contract.database.read_connection() as connection:
-        row = connection.execute("SELECT cover_url FROM feed_discovery WHERE code=? COLLATE NOCASE LIMIT 1",
-                                 (code,)).fetchone()
     message = ''
     try:
-        feed_followup.ensure_cover(contract, code, row[0] if row else None)
+        jav_remote_cover.ensure_cover(contract, code)
     except Exception:  # noqa: BLE001 - 原因已写进取图记录，下面读它
         try:
-            record = json.loads(feed_followup.cover_attempt_path(contract.cover_root, code).read_text(encoding='utf-8'))
+            record = json.loads(jav_remote_cover.cover_attempt_path(contract.cover_root, code).read_text(encoding='utf-8'))
         except (OSError, ValueError):
             record = {}
         message = str(record.get('reason') or '') if isinstance(record, dict) else ''

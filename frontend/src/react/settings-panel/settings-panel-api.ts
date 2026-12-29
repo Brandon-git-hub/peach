@@ -35,8 +35,6 @@ export interface PanelSettings {
   performerNameLanguage: NameLanguage;
   interfaceLanguage: InterfaceLanguageChoice;
   systemLanguage: InterfaceLanguage | null;
-  feedAutoScroll: boolean;
-  feedNewRows: boolean;
   homeShortsLimit: number;
   homeTiers: boolean;
   homePreviewOnly: boolean;
@@ -49,10 +47,6 @@ export interface PanelSettings {
   notificationLimits: NotificationLimits;
   showFeedbackButton: boolean;
   topToolbar: TopToolbarPreferences;
-  feedLimit: number;
-  feedHideGroupCompilations: boolean;
-  feedHideSoloCompilations: boolean;
-  feedHideExcerpts: boolean;
   hoverDelaySeconds: number;
   hoverPreview: boolean;
   touchGestures: boolean;
@@ -70,7 +64,6 @@ export interface PanelSettings {
   seekSeconds: number;
   relatedLimit: number;
   searchHistoryLimit: number;
-  followInitialDays: number;
   avatarRefreshDays: number;
   faviconRefreshDays: number;
 }
@@ -83,10 +76,10 @@ export type SettingsEffect =
   /** 光晕的开关、颜色、恢复默认与松手：侧栏那一层、其余玻璃面和侧栏配色钮一起对齐。 */
   | 'glow'
   | 'batchSize' | 'defaultSort' | 'sortDirection' | 'hoverDelay' | 'hoverPreview' | 'seekSeconds'
-  | 'groupCollapse' | 'feedAutoScroll' | 'feedLimit' | 'feedCompilations' | 'miniplayer' | 'javImage'
+  | 'groupCollapse' | 'miniplayer' | 'javImage'
   | 'searchHistoryLimit' | 'performerNameLanguage'
   /** 首页那几块的显隐：新作那一行、竖屏带（连同主网格排不排除竖屏）、两排头像。 */
-  | 'feedNewRows' | 'homeShorts' | 'homeTiers' | 'homePreviewOnly'
+  | 'homeShorts' | 'homeTiers' | 'homePreviewOnly'
   | 'containHomeScroll'
   | 'searchRecommendations';
 
@@ -103,7 +96,6 @@ export interface SettingsPanelHost {
   navCatalog: readonly Choice[];
   themeOptions: readonly Choice[];
   videoLayouts: readonly Choice[];
-  followInitialRanges: readonly Choice[];
   /** 视频封面默认大小跟着当前页走（首页与 JAV 各存一份），读写都归壳。 */
   videoLayout(): string;
   setVideoLayout(layout: string): boolean | void;

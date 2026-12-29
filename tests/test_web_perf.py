@@ -47,10 +47,6 @@ def _settings(root: Path, page: Path, **overrides) -> "PeachSettings":
         transcode_root=root / "transcodes", stream_root=root / "stream",
         photo_root=root / "photos", candidate_root=root / "generated",
         ffmpeg_root=root / "ffmpeg", follow_state_root=root / "state",
-        taste_history_store=root / "taste.sqlite",
-        taste_history_import_root=root / "taste-imports",
-        taste_history_output_root=root / "taste-output",
-        taste_history_manifest=root / "taste-manifest.json",
         **overrides,
     )
 
@@ -421,9 +417,9 @@ class RelatedEndpointCacheTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(spy.call_count, 1)
 
         contract = self.app.state.web_contract
-        # 后台任务写订阅新作那几张表时推荐不读它们，缓存留着。
+        # 推荐不读搜索历史，写它时缓存留着。
         with contract.write_transaction() as connection:
-            connection.execute("INSERT INTO feed_source(kind,url,created_at) VALUES('t','u','2026-11-08')")
+            connection.execute("INSERT INTO search_history(query,last_used_at) VALUES('t','2026-11-08')")
         with patch("peach.web_router.q_related", side_effect=q_related) as spy:
             await self.client.get("/api/related?id=1")
         self.assertEqual(spy.call_count, 0, "没读到的表变了不重算")

@@ -13,7 +13,6 @@ from types import SimpleNamespace
 from unittest import mock
 
 from peach import media_probe
-from peach import push_discovery as push
 from support.ledger import fresh_ledger
 
 ROOT = r"R:\media"
@@ -242,34 +241,6 @@ class ProbeProcessTests(unittest.TestCase):
                          subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
         self.assertTrue(options["capture_output"])
         self.assertEqual(options["timeout"], 3)
-
-
-class PushDiscoveryProbeTests(unittest.TestCase):
-    def test_a_pushed_video_lands_with_its_duration(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp).resolve()
-            db = fresh_ledger(root)
-            media = root / "media"
-            media.mkdir()
-            (media / "a.mp4").write_bytes(b"0" * 8)
-            if os.name == "nt":
-                declared, mounts = {"local": (str(media),)}, {}
-            else:
-                declared, mounts = {"local": (ROOT,)}, {"local": (str(media),)}
-            service = push.PushDiscoveryService(
-                state_root=root / "state", secrets_root=root / "secrets", db_path=db,
-                declared_roots=declared, mounts=mounts,
-                ffprobe=lambda: SimpleNamespace(path="ffprobe"))
-            path = str(PureWindowsPath(declared["local"][0]).joinpath("a.mp4"))
-            with mock.patch.object(media_probe, "probe_file",
-                                   lambda *_args: (95.0, 1280, 720, "h264", 25.0, None)):
-                self.assertTrue(service.queue.ingest("local", path))
-            connection = sqlite3.connect(db)
-            try:
-                duration, height = connection.execute("SELECT duration,height FROM asset").fetchone()
-            finally:
-                connection.close()
-        self.assertEqual((duration, height), (95.0, 720))
 
 
 if __name__ == "__main__":

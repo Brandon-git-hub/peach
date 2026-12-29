@@ -1,15 +1,14 @@
-/* 实体资料页顶上那块资料卡，连同资料卡下面、作品上面那一行未入库的新作。
+/* 实体资料页顶上那块资料卡。
  *
  * 资料卡按 Board 的 profile 卡排：一块 secondary 底、18px 圆角的卡，正文是头像加身份三行
  * （名字、别名与归属、外链），女优有资料时右边再加一栏资料表，同台艺人收进卡底那条色阶带——
  * 那是这个人的附注，不是这一页的正文。卡外面的交集条、筛选条与内容区仍归壳。
  *
- * 头像、同台艺人的脸和新作卡是拼好的 HTML（大位与新作卡由壳给，同台艺人的脸取自 `@peach/card-art`）：
+ * 头像与同台艺人的脸是拼好的 HTML（大位由壳给，同台艺人的脸取自 `@peach/card-art`）：
  * 取图失败时兜底链（`card-art/image-fallback.ts`）会把 `<img>`
  * 从 DOM 里摘掉、人脸放大（`avatarFrame`）往图上写内联尺寸、等待微光挂在图的父元素上，这几样
  * 都直接改节点，所以那几格用 `dangerouslySetInnerHTML`，React 不拥有里面的节点。 */
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
 import { entityFaceImg, facePos } from '@peach/card-art';
 import { entityPath, esc, firstGrapheme, icon } from '@peach/legacy/core';
 import { pageOpens, writeShell } from '@peach/shell';
@@ -17,24 +16,19 @@ import { textLang } from '../../core/text-lang';
 import { entityDisplayName, nameScript } from '../../core/entity-names';
 import { useEntityNames } from '../use-entity-names';
 
-import { Button, ButtonLink } from '@/components/base/buttons/button';
-import { javSubscriptionPath } from '../follow-manage/jav-subscription-path';
 
-import { Note } from '../components/note';
 import { PendingWork } from '../components/pending-work';
 import { ProfileEditButton, FavoriteButton } from '../library-shortcuts/shortcut-controls';
 import { AvatarPicker } from '../avatar-picker/avatar-picker-page';
-import { busyProps } from '../settings/busy-props';
-import { FeedNewRow } from '../feed-new/feed-new-row';
 import { AddCatalogVideos, isMembershipKind } from '../index/catalog-membership';
 import { Glyph } from './glyph';
-import { FeedSwitch, MorePop } from './hero-pop';
+import { MorePop } from './hero-pop';
 import { ProfileEditor } from './profile-editor';
 import { visiblePortrait, type VisiblePortrait } from '../entity-page/entity-portrait';
 import {
-  COMPANY_ALIASES_SHOWN, agencyOf, companyFactRows, entityFeedTip, entryMarks, factRows, heroLinks, isCompany, nameLine, shownTags,
+  COMPANY_ALIASES_SHOWN, agencyOf, companyFactRows, entryMarks, factRows, heroLinks, isCompany, nameLine, shownTags,
   type EntityHeroActions, type EntityHeroData, type EntityHeroHelpers, type EntityHeroProps,
-  type HeroCostar, type HeroFollow, type LinkMark, type LinkView,
+  type HeroCostar, type LinkMark, type LinkView,
 } from './entity-hero';
 import { isPersonEntity } from '../../core/entity-links';
 import { codedText, serverLabels } from '../../core/server-text';
@@ -58,7 +52,7 @@ function costarImg(person: HeroCostar): string {
   });
 }
 
-export function EntityHeroPage({ kind, name, entity, feedNew, feedHost, feedError, retryFeed, actions, helpers }: EntityHeroProps) {
+export function EntityHeroPage({ kind, name, entity, actions, helpers }: EntityHeroProps) {
   useEntityNames();
   const displayName = entityDisplayName(kind, entity.canonical_name, Number(entity.id));
   const people = isPersonEntity(kind);
@@ -68,7 +62,6 @@ export function EntityHeroPage({ kind, name, entity, feedNew, feedHost, feedErro
   const facts = people ? factRows(entity.profile) : company ? companyFactRows(entity.company_profile) : [];
   const links = heroLinks(entity, kind);
   const marks = entryMarks(entity);
-  const findFeed = !entity.feed && entity.identity_categories?.includes('japanese_av');
   const costars = kind === 'agency' ? [] : (entity.related_performers || []);
   const linkRow = useRef<HTMLDivElement>(null);
   const costarRow = useRef<HTMLDivElement>(null);
@@ -121,8 +114,7 @@ export function EntityHeroPage({ kind, name, entity, feedNew, feedHost, feedErro
             {links.length ? (
               <div ref={linkRow} data-entity-links="">{links.map((link, at) => <HeroLinkView key={at} link={link} />)}</div>
             ) : null}
-            {marks.length || entity.feed || findFeed ? <EntryMarks entity={entity} actions={actions} helpers={helpers} findFeed={findFeed} /> : null}
-            {entity.follow?.held.length ? <HeldAuthors follow={entity.follow} displayName={displayName} actions={actions} /> : null}
+            {marks.length ? <EntryMarks entity={entity} /> : null}
           </div>
           {facts.length ? (
             <dl data-entity-facts="">
@@ -156,9 +148,6 @@ export function EntityHeroPage({ kind, name, entity, feedNew, feedHost, feedErro
       </section>
       {editingProfile ? <ProfileEditor kind={kind} entity={entity} portrait={helpers.portraitImg()} shownPortrait={editingProfile.portrait}
         actions={actions} receipt={helpers.receipt} close={() => setEditingProfile(null)} /> : null}
-      {/* 新作那一行摆在壳留好的 `section.feednew[data-feed-new]` 里，与首页那一行同一个组件。 */}
-      {feedHost ? createPortal(<FeedNewRow feedNew={feedNew} host={feedHost} wire={helpers.wireFeedRow}
-        act={(feedId, action) => actions.feedAction(feedId, action)} error={feedError} retry={retryFeed} />, feedHost) : null}
     </>
   );
 }
@@ -202,7 +191,6 @@ function AliasLine({ kind, entity, actions }: { kind: string; entity: EntityHero
       <div data-entity-alias="meta">
         <IdentityMeta entity={entity} />
         <span data-meta-item="" title={t('catalog:shared.videos')}><Glyph name="film" /><span>{count}</span></span>
-        {entity.follow?.key ? <FollowMeta follow={entity.follow} actions={actions} /> : null}
         {agencyNode ? <span data-meta-item="" title={t('catalog:shared.agencies')}><Glyph name="briefcase" /><span>{agencyNode}</span></span> : null}
         {line ? (
           <div data-meta-item="names">
@@ -256,52 +244,6 @@ function CompanyAliases({ aliases }: { aliases: string[] }) {
           <dl><NameGroup names={aliases.map((name) => ({ name }))} /></dl>
         </MorePop>
       ) : null}
-    </div>
-  );
-}
-
-/** 关注里绑在这位名下的来源：读数是还没入库的更新，整段是站内去处（同事务所链接的钨蓝），
- *  点开切到这一页的在线视图。 */
-function FollowMeta({ follow, actions }: { follow: HeroFollow; actions: EntityHeroActions }) {
-  const from = follow.providers.join(' · ');
-  return (
-    <span data-meta-item="" data-entity-follow="" title={from ? t('catalog:entityHero.followingFrom', { source: from }) : t('catalog:entityHero.following')}>
-      <Glyph name="rss" />
-      <a href="?media=online" onClick={(event) => { event.preventDefault(); actions.openFollowAuthor(follow.key) }}>
-        {t('catalog:entityHero.updateCount', { count: follow.n })}
-      </a>
-    </span>
-  );
-}
-
-/** 关注里有同名作者、还没认是不是同一个人：每组一条提示，认了才把那组来源绑到这位名下。
- *  名字相同不算证据（ADR-0095），所以这里只问，不替人绑。 */
-function HeldAuthors({ follow, displayName, actions }: {
-  follow: HeroFollow; displayName: string; actions: EntityHeroActions;
-}) {
-  const [busy, setBusy] = useState('');
-  const confirm = async (key: string, name: string) => {
-    if (busy) return;
-    setBusy(key);
-    try {
-      await actions.confirmFollowAuthor(key, name);
-    } catch {
-      /* 失败回执由壳发，按钮回到可按。 */
-    } finally {
-      setBusy('');
-    }
-  };
-  return (
-    <div data-entity-held="" className="flex flex-col gap-2">
-      {follow.held.map((group) => (
-        <Note key={group.key} tone="info" title={t('catalog:entityHero.sameNameAuthor', { name: group.name })}
-          action={<Button size="small" {...busyProps(busy === group.key)}
-            onClick={() => { void confirm(group.key, group.name) }}>{t('catalog:entityHero.samePerson')}</Button>}>
-          {t('catalog:entityHero.samePersonAsk', {
-            details: [group.providers.join(' · '), t('catalog:entityHero.updateCount', { count: group.n })].filter(Boolean).join(' · '), name: displayName,
-          })}
-        </Note>
-      ))}
     </div>
   );
 }
@@ -399,37 +341,11 @@ function HeroLinkView({ link }: { link: LinkView }) {
   }
 }
 
-/** 看片的那一行：JavDB 与 MISSAV 两站自己的标识，后面是订阅新作的开关。
+/** 看片的那一行：JavDB 与 MISSAV 两站自己的标识。
  *
  *  MISSAV 站上没有图形标识，它的标题就是排出来的字：Halant 500、`MISS` 跟页面墨色、`AV` 用
  *  它的粉。一位女优在 javdb 有两个演员页是常事，第二枚在标识后面缀服务端编好的序号。 */
-function EntryMarks({ entity, actions, helpers, findFeed }: {
-  entity: EntityHeroData; actions: EntityHeroActions; helpers: EntityHeroHelpers; findFeed?: boolean;
-}) {
-  const [following, setFollowing] = useState(!!entity.feed?.following);
-  const [busy, setBusy] = useState(false);
-  const busyRef = useRef(false);
-  /* 写回失败时开关留在原位，失败回执由壳发；成功才发过去时的回执，撤销是另一次真实写回。 */
-  const write = async (on: boolean): Promise<boolean> => {
-    if (busyRef.current) return false;
-    busyRef.current = true;
-    setBusy(true);
-    try {
-      await actions.follow(on);
-      setFollowing(on);
-      return true;
-    } catch {
-      return false;
-    } finally {
-      busyRef.current = false;
-      setBusy(false);
-    }
-  };
-  const toggle = async (on: boolean) => {
-    if (!await write(on)) return;
-    helpers.receipt(on ? t('catalog:entityHero.newReleasesOn') : t('catalog:entityHero.newReleasesOff'), { undo: async () => { await write(!on) } });
-    if (on) actions.refreshFeedAfterCheck();
-  };
+function EntryMarks({ entity }: { entity: EntityHeroData }) {
   return (
     <div data-entry-marks="">
       {entryMarks(entity).map((mark, at) => (
@@ -438,11 +354,6 @@ function EntryMarks({ entity, actions, helpers, findFeed }: {
           {mark.ordinal ? <span data-entry-ordinal="">{mark.ordinal}</span> : null}
         </a>
       ))}
-      {entity.feed ? <FeedSwitch following={following} busy={busy} onToggle={(on) => { void toggle(on) }}
-        tip={entityFeedTip(following)} /> : null}
-      {findFeed ? <ButtonLink variant="secondary" size="small" href={javSubscriptionPath(entity.canonical_name)}>
-        {t('catalog:entityHero.subscribeNewReleases')}
-      </ButtonLink> : null}
     </div>
   );
 }

@@ -1,20 +1,10 @@
 /* 设计决定：设置、口味、统计与筛选玻璃。读 `getComputedStyle` 断言用户定过的外观；共用的桩与浏览器生命周期在 `design-fixture.ts`。 */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import type { Browser, Page } from 'playwright-core';
-import { openFollowFeed } from './follow-fixture.ts';
+import type { Browser } from 'playwright-core';
 import { requiredEnv, settle, visit, VIEWPORTS } from './harness.ts';
-import { stubHomeDiscoveries } from './home-discoveries-fixture.ts';
 import { openHome, openPanel, ORDER, PANEL, stubServer } from './settings-fixture.ts';
-import {
-  DESKTOP, MOBILE, tokenColor, settledRun, openActivity, TASTE_CATEGORIES, TASTE_FACE, openTaste, openIndexPage,
-  farthestShadow, holdApi, openLightbox, installDesignBrowser,
-} from './design-fixture.ts';
-
-const homeDiscoveries = Array.from({ length: 12 }, (_, index) => ({
-  id: index + 1, code: `DEMO-${String(index + 1).padStart(3, '0')}`, title: `演示新作 ${index + 1}`,
-  studio: '演示厂牌', release_date: '2026-09-01', has_cover: false, cover_url: '', link: '', read: false,
-}));
+import { DESKTOP, MOBILE, tokenColor, settledRun, openActivity, openIndexPage, farthestShadow, holdApi, openLightbox, installDesignBrowser } from './design-fixture.ts';
 
 describe('设计决定：设置、口味、统计与筛选玻璃', () => {
   let browser: Browser;
@@ -83,75 +73,6 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
     }
   });
 
-  for (const viewport of VIEWPORTS) {
-    it(`口味维度排名宽屏跟雷达那一栏等高、窄屏按条数给高度，图拉高时条不变粗（${viewport.name}）`, { timeout: 60_000 }, async () => {
-      const opened = await openTaste(browser, viewport);
-      try {
-        const page = opened.page;
-        const bars = page.locator('section[aria-label="口味维度排名"]');
-        await bars.locator('.recharts-bar-rectangle').first().waitFor({ state: 'visible', timeout: 15_000 });
-        await settle(page);
-        const shown = await page.locator('section[aria-label="浏览器画像"]').evaluate((section) => {
-          const radar = section.firstElementChild!.getBoundingClientRect();
-          const ranked = section.querySelector('section[aria-label="口味维度排名"]')!.getBoundingClientRect();
-          return {
-            radar: radar.height,
-            ranked: ranked.height,
-            thickness: [...section.querySelectorAll('.recharts-bar-rectangle')]
-              .map((bar) => bar.getBoundingClientRect().height),
-          };
-        });
-        assert.equal(shown.thickness.length, TASTE_CATEGORIES.length);
-        if (viewport.mobile) {
-          assert.ok(shown.ranked >= 32 * TASTE_CATEGORIES.length,
-            `窄屏排行条只有 ${shown.ranked}px，${TASTE_CATEGORIES.length} 条挤不下`);
-        } else {
-          assert.ok(Math.abs(shown.ranked - shown.radar) < 2,
-            `排行条 ${shown.ranked}px，雷达那一栏 ${shown.radar}px，两栏不等高`);
-        }
-        // 26 是一格 32 里默认留出的粗细；图被拉高时多出来的高度拉开条距，不进条本身。
-        assert.ok(shown.thickness.every((height) => height <= 26.5), `条粗 ${shown.thickness.join('、')}px`);
-        assert.deepEqual(opened.problems, []);
-      } finally {
-        await opened.close();
-      }
-    });
-  }
-
-  it('口味榜的女优与创作者头像按人脸框放大：图保持原比例、盖满圆框，不露出底下的首字母', { timeout: 60_000 }, async () => {
-    const opened = await openTaste(browser, DESKTOP);
-    try {
-      const page = opened.page;
-      await page.getByRole('tablist', { name: '口味分析的数据来源' }).getByRole('tab', { name: 'Peach 观看与评价' }).click();
-      for (const name of ['女优', '创作者']) {
-        await page.getByRole('tablist', { name: 'Peach 口味维度' }).getByRole('tab', { name }).click();
-        const img = page.getByRole('tabpanel', { name }).locator('img[data-facebox]').first();
-        await img.scrollIntoViewIfNeeded();
-        // 放大是图加载后 `avatarFrame` 写进内联 style 的；等到那一步落地再量。
-        await page.waitForFunction((element) => element instanceof HTMLImageElement
-          && element.complete && element.naturalWidth > 0 && element.style.width !== '',
-        await img.elementHandle(), { timeout: 15_000 });
-        const frame = await img.evaluate((element) => {
-          const ring = element.parentElement!.getBoundingClientRect();
-          const box = element.getBoundingClientRect();
-          return {
-            maxWidth: getComputedStyle(element).maxWidth, ring: ring.width,
-            width: box.width, aspect: box.width / box.height,
-            gaps: [box.left - ring.left, ring.right - box.right, box.top - ring.top, ring.bottom - box.bottom],
-          };
-        });
-        assert.equal(frame.maxWidth, 'none', `${name}头像的图被预检的 max-width 夹住`);
-        assert.ok(frame.width > frame.ring, `${name}头像没有按人脸框放大：图宽 ${frame.width}px，圆框 ${frame.ring}px`);
-        assert.ok(Math.abs(frame.aspect - TASTE_FACE.imgW / TASTE_FACE.imgH) < .02,
-          `${name}头像的图宽高比 ${frame.aspect}，被压扁了`);
-        assert.ok(frame.gaps.every((gap) => gap <= .5), `${name}头像的图没盖满圆框：${frame.gaps.join('、')}`);
-      }
-      assert.deepEqual(opened.problems, []);
-    } finally {
-      await opened.close();
-    }
-  });
-
   it('被打断的那一轮只有结束原因，卡片正文下面不留空行', { timeout: 60_000 }, async () => {
     const opened = await openActivity(browser, [
       { ...settledRun(1, 'interrupted', '追更检查'), error: '服务重启，这一轮没有跑完' },
@@ -170,100 +91,10 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
     }
   });
 
-  it('桌面首页的横滑边界由浏览偏好即时切换，刷新后仍按该偏好裁切', { timeout: 60_000 }, async () => {
-    // visit() 每次加载时会重置本机偏好，这里由页面保存和恢复。
-    const context = await browser.newContext({ viewport: DESKTOP, locale: 'zh-CN', reducedMotion: 'reduce' });
-    try {
-      const page = await context.newPage();
-      await page.addInitScript(() => {
-        if (!localStorage.getItem('peach.settings.v1')) {
-          localStorage.setItem('peach.settings.v1', JSON.stringify({ detailAutoplay: false }));
-        }
-      });
-      await stubHomeDiscoveries(page, homeDiscoveries);
-      await page.goto(requiredEnv('PEACH_E2E_ORIGIN'));
-      const row = page.locator('#feedNew .feednewrow');
-      await row.waitFor({ state: 'visible', timeout: 15_000 });
-      await settle(page);
-      const edges = () => row.evaluate((element) => ({
-        row: element.getBoundingClientRect().left,
-        sidebar: document.querySelector('#drawer')!.getBoundingClientRect().right,
-        active: document.documentElement.hasAttribute('data-contain-home-scroll'),
-        margin: getComputedStyle(element).marginLeft,
-        path: location.pathname,
-      }));
-      const assertBoundary = async (contained: boolean) => {
-        const geometry = await edges();
-        assert.equal(geometry.row >= geometry.sidebar, contained, JSON.stringify(geometry));
-      };
-      const closeSettings = async () => {
-        await page.locator('#settingsClose').click();
-        await page.waitForURL((url) => url.pathname === '/');
-        await row.waitFor({ state: 'visible', timeout: 15_000 });
-        await settle(page, '#feedNew');
-      };
-      await assertBoundary(false);
-      await openPanel(page, '浏览与播放');
-      const toggle = page.locator('#containHomeScrollSetting');
-      assert.equal(await toggle.isChecked(), false);
-      await toggle.check();
-      await page.locator('html[data-contain-home-scroll]').waitFor({ state: 'attached', timeout: 5_000 });
-      await closeSettings();
-      await assertBoundary(true);
-      await row.evaluate((element) => { element.scrollLeft = 180; });
-      assert.ok(await row.evaluate((element) => element.scrollLeft > 0), '限制横滑范围后新作行应仍可滚动');
-      await assertBoundary(true);
-
-      await page.reload({ waitUntil: 'load' });
-      await row.waitFor({ state: 'visible', timeout: 15_000 });
-      await assertBoundary(true);
-      await openPanel(page, '浏览与播放');
-      assert.ok(await toggle.isChecked());
-      await toggle.uncheck();
-      await closeSettings();
-      await assertBoundary(false);
-    } finally {
-      await context.close();
-    }
-  });
-
   /* 首页「未入库的新作」那一排会自己横着走，每一帧都发一次 scroll。手机上侧栏是抽屉，
      两枚弹层一打开就碰上它；演示库没有订阅，这一排由拦下的 `/api/feeds/discoveries`
      画出来（字段以 `src/peach/web_feeds.py` 为准）。夹具关了动效，自动滚动不起步，
      所以这里亲手滚它，发出的是同一种 scroll。 */
-  it('390px 下侧栏两枚弹层不随别处那一排横滚收起，整页滚动才收', { timeout: 60_000 }, async () => {
-    const opened = await visit(browser, '/', MOBILE, page => stubHomeDiscoveries(page, homeDiscoveries));
-    try {
-      const row = opened.page.locator('#feedNew .feednewrow');
-      await row.waitFor({ state: 'visible', timeout: 15_000 });
-      await settle(opened.page);
-      assert.ok(await row.evaluate((element) => element.scrollWidth > element.clientWidth + 120),
-        '新作那一排在 390px 下没有可横滚的余量，这条用例量不到东西');
-      await opened.page.locator('#filterBtn').tap();
-      await opened.page.waitForFunction(() => document.querySelector('#drawer')?.classList.contains('open'));
-      for (const [trigger, menuId] of [['#brandHome', 'boardLibraryMenu'], ['#boardGlowBtn', 'boardGlowMenu']] as const) {
-        const menu = opened.page.locator(`#${menuId}`);
-        await opened.page.locator(trigger).tap();
-        await menu.waitFor({ state: 'visible', timeout: 5_000 });
-        for (let step = 0; step < 4; step += 1) {
-          await row.evaluate((element) => { element.scrollLeft += 30; });
-          await opened.page.waitForTimeout(100);
-        }
-        assert.ok(await menu.isVisible(), `${trigger} 打开的弹层随新作那一排横滚收起了`);
-        // 菜单装不下时本来就要在内部滚；捕获阶段的 scroll 连它自己的也收得到。
-        await menu.evaluate((element) => element.dispatchEvent(new Event('scroll')));
-        await opened.page.waitForTimeout(100);
-        assert.ok(await menu.isVisible(), `${trigger} 打开的弹层随它自己的内部滚动收起了`);
-        assert.equal(await opened.page.locator(trigger).getAttribute('aria-expanded'), 'true');
-        await opened.page.evaluate(() => document.dispatchEvent(new Event('scroll')));
-        await menu.waitFor({ state: 'hidden', timeout: 5_000 });
-      }
-      assert.deepEqual(opened.problems, []);
-    } finally {
-      await opened.close();
-    }
-  });
-
   it('设置里的光晕配色和侧栏配色卡是同一组预设色块，键盘选一档两处一起换', { timeout: 60_000 }, async () => {
     const opened = await visit(browser, '/', DESKTOP);
     try {
@@ -1094,32 +925,4 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
     }
   });
 
-  it('关注页：标题 24px、窄屏 20px，药丸间距同首页 7px，读数用等宽字', { timeout: 90_000 }, async () => {
-    const read = (page: Page) => page.evaluate(() => {
-      const style = (selector: string) => getComputedStyle(document.querySelector(selector)!);
-      return {
-        title: style('[data-follow-title]').fontSize,
-        gaps: ['[data-follow-filter-glass] [data-entity-states]', '[data-follow-filter-glass] [data-entity-tags]']
-          .map((selector) => style(selector).columnGap),
-        readout: style('[data-follow-readout]').fontFamily,
-      };
-    });
-    const wide = await openFollowFeed(browser, '/follow', DESKTOP);
-    try {
-      const shown = await read(wide.page);
-      assert.equal(shown.title, '32px');
-      assert.deepEqual(shown.gaps, ['7px', '7px'], '关注页的药丸间距和首页那条不一样');
-      assert.match(shown.readout, /Cascadia Mono|Consolas|monospace/, `读数不是等宽字：${shown.readout}`);
-      assert.deepEqual(wide.problems, []);
-    } finally {
-      await wide.close();
-    }
-    const narrow = await openFollowFeed(browser, '/follow', MOBILE);
-    try {
-      assert.equal((await read(narrow.page)).title, '24px', '窄屏标题使用统一的页面标题字号');
-      assert.deepEqual(narrow.problems, []);
-    } finally {
-      await narrow.close();
-    }
-  });
 });

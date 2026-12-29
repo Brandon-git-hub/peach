@@ -10,10 +10,10 @@ const node = (html: string) => {
 
 describe('后台推进按语义选动画', () => {
   it.each([
-    ['follow-check', 'radar'], ['link-check', 'radar'], ['resource-scan', 'radar'],
-    ['feed-cover', 'linear-dots'], ['jav-covers', 'linear-dots'], ['want-scrape', 'linear-dots'],
+    ['link-check', 'radar'], ['resource-scan', 'radar'],
+    ['jav-covers', 'linear-dots'], 
     ['seed-import', 'gather'], ['ledger-backup', 'gather'], ['resource-apply', 'gather'], ['link-prune', 'gather'],
-    ['organize', 'blocks'], ['amane-bridge', 'blocks'], ['taste-refresh', 'blocks'], ['diagnostic-export', 'blocks'],
+    ['organize', 'blocks'], ['amane-bridge', 'blocks'], ['diagnostic-export', 'blocks'],
     ['timeline-thumbnails', 'blocks'],
   ])('任务 %s 画 %s', (task, kind) => {
     expect(activityKind(task)).toBe(kind);

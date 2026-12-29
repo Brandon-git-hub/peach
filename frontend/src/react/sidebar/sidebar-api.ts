@@ -37,7 +37,6 @@ export interface SidebarFacets {
   creators: SidebarChip[];
   tags: SidebarChip[];
   tech: SidebarChip[];
-  followTags: SidebarChip[];
   /** 库里有时长读数时才出现时长那一组。 */
   duration: boolean;
 }
@@ -48,13 +47,8 @@ export interface SidebarColumnContext {
   revision: number;
 }
 
-export type SidebarContent =
-  /** `key` 换了就是一份新聚合：分组的默认展开重新按按下态定，计数徽标按上一次的值决定弹不弹。 */
-  | { kind: 'catalog'; key: string; facets: SidebarFacets }
-  /** 关注页与关注详情：内容标签的计数由壳按可见条目或这一条自己的标签算好。来源与时长只在关注页有：
-   *  来源按全库列（选中一个之后别的还在），`duration` 说库里有没有时长读数；按下态与时长两端读
-   *  `filters` 里的 `provider`、`dur_min`、`dur_max`。详情只给标签。 */
-  | { kind: 'follow'; tags: SidebarChip[]; selected: string[]; providers?: SidebarChip[]; duration?: boolean };
+/** `key` 换了就是一份新聚合：分组的默认展开重新按按下态定，计数徽标按上一次的值决定弹不弹。 */
+export type SidebarContent = { kind: 'catalog'; key: string; facets: SidebarFacets };
 
 export interface SidebarProps {
   /** null 时只画导航（作品详情、管理区与索引页，或换页后聚合还没回来）。 */
@@ -84,14 +78,6 @@ export interface SidebarHost {
   toggleChip(key: string, value: string, multi: boolean): void;
   /** 时长两端（分钟）：下限 0、上限 null 表示该端不限。 */
   setDuration(min: number, max: number | null): void;
-  /** 目录页上的关注标签：去关注页「已保存」那一份，只按这一枚标签筛。 */
-  openFollowTag(tag: string): void;
-  /** 关注页与关注详情的内容标签：换成只按这一枚标签筛。 */
-  selectFollowTag(tag: string): void;
-  /** 关注页的来源：单选，再点一次取消。 */
-  selectFollowProvider(provider: string): void;
-  /** 关注页的时长两端松手（分钟），口径同 `setDuration`。 */
-  setFollowDuration(min: number, max: number | null): void;
   /** 路由树画出首帧之后、句柄交出之前，在同一个任务里调一次：壳把品牌与开合键挪进标题行。 */
   attached(): void;
 }

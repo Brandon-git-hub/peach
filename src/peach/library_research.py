@@ -1,13 +1,27 @@
 """群体研究的本机去重、用户信号与分组计数。"""
 from collections import Counter, defaultdict
 import math
+import re
 
 from .catalog_rules import is_jav_code, normalise_code_key
 from .entities import male_performer_ids, normalize_entity_name
 from .error_reporting import redact
 from .genre_taxonomy import CONTENT_GENRES
 from .library_favorites import favorite_entities
-from .taste_evidence import era, length_band
+
+
+
+def era(value):
+    """发行年份落在哪个五年段（`"2015"`）；没有年份为 None。"""
+    match = re.match(r"(\d{4})", str(value or ""))
+    return str(int(match[1]) // 5 * 5) if match else None
+
+
+def length_band(value):
+    """片长分档：30 分钟、90 分钟、150 分钟为界，`"0"`～`"3"`；没有片长为 None。"""
+    seconds = float(value or 0)
+    return str(next((index for index, bound in enumerate((1800, 5400, 9000)) if seconds < bound), 3)) if seconds > 0 else None
+
 
 KINDS = ("performer", "creator", "studio", "series", "tag", "era", "length")
 COUNTS = {"collected", "liked", "disliked", "watched"}

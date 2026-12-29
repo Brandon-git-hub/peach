@@ -133,14 +133,13 @@ export function CatalogListPage(props: CatalogGridProps & {
       /* 标签与卡片同一套：关注条目的标签不可点，其余点一下按这个标签筛选。 */
       helper.display({ id: 'tags', header: t('catalog:shared.tags'), cell: ({ row }) => {
         const item = row.original;
-        const tags = item.follow_tags || item.tags || [];
+        const tags = item.tags || [];
         return tags.length
           ? <div data-media-tags="" data-list-tags="" onClick={event => {
             const tag = (event.target as HTMLElement).closest<HTMLElement>('[data-tag]');
             if (tag && !props.selectMode) props.actions.toggleTag(tag.dataset.tag || '');
           }}>
-            {tags.map(tag => <button key={tag} type="button" data-media-tag="" disabled={!!item.follow_item_id}
-              data-tag={item.follow_item_id ? undefined : tag}>{props.helpers.tagLabel(tag)}</button>)}
+            {tags.map(tag => <button key={tag} type="button" data-media-tag=""  data-tag={tag}>{props.helpers.tagLabel(tag)}</button>)}
           </div>
           : '—';
       } }),

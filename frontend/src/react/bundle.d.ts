@@ -6,10 +6,8 @@ import type { IndexProps } from './index/index-data';
 import type { CatalogGridProps } from './catalog-grid/types';
 import type { JunkQueueProps } from './junk-queue/junk-queue';
 import type { EntityPageProps } from './entity-page/entity-page';
-import type { FeedNewProps } from './feed-new/feed-new';
 import type { CatalogFilterProps, CatalogView } from './catalog-filter/catalog-filter';
 import type { SearchProps } from './search/search';
-import type { FollowDetailProps } from './follow-detail/follow-detail';
 import type { ItemDetailProps } from './item-detail/item-detail';
 import type { StageApi, StageHost } from './stage/stage-api';
 import type { SettingsPanelApi, SettingsPanelHost } from './settings-panel/settings-panel-api';
@@ -24,10 +22,8 @@ export type { IndexProps };
 export type { CatalogGridProps };
 export type { JunkQueueProps };
 export type { EntityPageProps };
-export type { FeedNewProps };
 export type { CatalogFilterProps, CatalogView };
 export type { SearchProps };
-export type { FollowDetailProps };
 export type { ItemDetailProps };
 
 export interface AccessState { mode: 'open' | 'password' | 'legacy' | 'locked'; revision: string }
@@ -125,39 +121,6 @@ export interface EntryLinkSite {
 
 export interface EntryLinksState { sites: EntryLinkSite[] }
 
-/** 一条「CloudDrive2 里的路径前缀 → 哪个媒体根」的对应。 */
-export interface PushDiscoveryPrefix { prefix: string; root: string }
-
-export interface PushDiscoveryQueue {
-  pending: number; submitted: number; ingested: number; missing: number;
-  dropped: number; timed_out: number; failed: number;
-  last_path?: string; last_ingested_at?: number; last_error?: string;
-}
-
-export interface PushDiscoveryState {
-  enabled: boolean;
-  watch_local: boolean;
-  cloud: boolean;
-  prefixes: PushDiscoveryPrefix[];
-  /** 这台机器是数据库写入端才为真；只读端不起任何监听。 */
-  available: boolean;
-  secret: string;
-  secret_set: boolean;
-  endpoint: string;
-  local_running: boolean;
-  local_message: string;
-  local_message_code?: string;
-  local_message_params?: Record<string, unknown>;
-  local_roots: string[];
-  queue: PushDiscoveryQueue;
-  /** 可选的媒体根，前缀表里的下拉就从这里取。 */
-  media_roots: string[];
-  /** CloudDrive2 该往哪个地址推。没开 TLS 或这台机器不知道自己的地址时是空串。 */
-  origin: string;
-  /** 整段抄进 CloudDrive2「配置内容」的 TOML；地址或密钥缺一样就是空串。 */
-  config_toml: string;
-}
-
 export interface AutomaticUpdateState {
   mode: string; interval_hours: number; available: boolean; download_available: boolean; error?: string;
 }
@@ -236,7 +199,6 @@ export interface ConfigurationData {
   storage?: StorageState;
   peach_proxy?: PeachProxyState;
   entry_links?: EntryLinksState;
-  push_discovery?: PushDiscoveryState;
   updates?: ReleaseState;
   update_job?: UpdateJob;
   automatic_updates?: AutomaticUpdateState;
@@ -312,51 +274,10 @@ export interface StatsProps {
   onTag(key: string): void;
 }
 
-/** 口味页仍由遗留层提供的能力。都是导航、查表或回执，页面不持有它们的状态。 */
-export interface TasteProps {
-  /** 点一条名次：回目录并按它筛选。`kind` 是 `tag`／`creator`／`performer`。 */
-  onSignal(kind: string, name: string): void;
-  /** 打开口味总结指向的页面。 */
-  navigate(route: string): void;
-  /** 写操作在服务端落地之后的过去时回执。 */
-  toast(message: string): void;
-  /** 从引导流程进来（`?onboarding=1`）：浏览记录导入指南直接展开。 */
-  onboarding: boolean;
-}
-
 /** 来源和凭证页只要遗留层的 Toast：保存与撤销是写操作，回执归全站那一份。 */
 export interface ScrapingProps {
   /** 写操作在服务端落地之后的过去时回执。 */
   toast(message: string): void;
-}
-
-/** 关注管理页。
- *
- *  地址栏与个人偏好在这里分成两组：`tab`／`page`／`sort`／`dir` 外面链接得过来，跟着地址
- *  走；`pageSize`／`layout` 是这台浏览器的习惯，跟着 `appSettings` 走。两组都由壳持有存储、
- *  React 持有实时状态，各只有一份。 */
-export interface FollowManageProps {
-  /** 地址栏此刻带着的页签（`list`／`add`）。 */
-  tab: string;
-  page: number;
-  sort: string;
-  dir: string;
-  /** 把这四项写回地址栏。空串表示这一项此刻就是默认值，壳不写进去。 */
-  route(params: { tab: string; page: number; sort: string; dir: string }): void;
-  /** 这台浏览器的偏好当前值。 */
-  pageSize: number;
-  layout: string;
-  /** 偏好改了：存储归壳（`appSettings`），页面不自己写一份。 */
-  savePreference(patch: { pageSize?: number; layout?: string }): void;
-  /** 写操作在服务端落地之后的过去时回执。 */
-  toast(message: string, options?: { undo?: () => Promise<void> }): void;
-  /** 去「看更新」那一页（`/follow`）。整页换成哪一屏仍归遗留壳。 */
-  openFollow(): void;
-  /** 数据库只读：这台机器只能浏览，写操作全部不给点。 */
-  readOnly: boolean;
-  readOnlyMessage: string;
-  /** 写入端上这一页的地址。取不到时门禁里不给去处。 */
-  writerUrl: string;
 }
 
 /** 人工复核页。

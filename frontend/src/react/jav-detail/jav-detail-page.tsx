@@ -19,7 +19,6 @@ import { CollapseChevron } from '../components/collapse-region';
 import { useFoldedTitle } from '../components/folded-title';
 import { busyProps, useAction } from '../settings/use-action';
 import { Disclosure } from '../settings/section';
-import { addWant, invalidateWants, removeWants } from '../wants/wants';
 import { queryClient } from '../query';
 import { fetchJavDetail, fetchJavPart, fetchJavReviews, javDetailKey, nextReviewPage, type JavDetail, type JavDetailProps, type JavEntityRef, type JavReviews } from './jav-detail';
 import { cachedReviews, rememberReviews, reviewsFresh } from './review-cache';
@@ -42,7 +41,7 @@ export function JavDetailPage(props: JavDetailProps) {
   </div>;
 }
 
-function Work({ code, item, actions, readOnly }: JavDetailProps & { item: JavDetail }) {
+function Work({ code, item, actions }: JavDetailProps & { item: JavDetail }) {
   const part = useAction();
   const retryPart = (key: 'metadata' | 'preview') => { void part.run(key, signal => fetchJavPart(item.code, key, signal), next => {
     queryClient.setQueryData<JavDetail>(javDetailKey(code), current => {
@@ -56,24 +55,10 @@ function Work({ code, item, actions, readOnly }: JavDetailProps & { item: JavDet
     });
   }) };
   useEffect(() => { actions.canonicalCode?.(item.code) }, [actions, item.code]);
-  useEffect(() => { if (item.state === 'ready') void queryClient.invalidateQueries({ queryKey: ['jav-discoveries', 'external'] }) }, [item.code, item.state]);
   // 没有封面时仍停在封面那一格（说明与重试），不自动跳到样张：样张第一张常是来源的封面小图，放大满屏是糊的。
   const [preview, setPreview] = useState(-1);
   const media = [{ index: -1, label: t('catalog:shared.cover') }, ...Array.from({ length: item.preview_count }, (_, index) => ({ index, label: t('catalog:detailMedia.sampleNumber', { number: index + 1 }) })),
     ...(item.preview_video_url ? [{ index: -2, label: t('catalog:javDetail.sampleVideo'), video: true }] : [])];
-  const [wantId, setWantId] = useState(item.want_id);
-  const want = useAction();
-  const toggleWant = () => { void want.run('want', async signal => {
-    if (wantId) { await removeWants([wantId], signal); return null }
-    return (await addWant({ code: item.code }, signal)).want.id;
-  }, id => {
-    setWantId(id);
-    queryClient.setQueryData<JavDetail>(javDetailKey(code), current => current ? { ...current, wanted: !!id, want_id: id } : current);
-    actions.receipt(id ? t('catalog:javWant.added') : t('catalog:javWant.removed'));
-    void invalidateWants();
-    void queryClient.invalidateQueries({ queryKey: ['feed-new'] });
-    void queryClient.invalidateQueries({ queryKey: ['jav-discoveries'] });
-  }) };
   return <>
     <div data-stage-media="" data-jav-art="" data-jav-playing={preview === -2 ? '' : undefined}>
       <StageClose onClose={actions.close} />
@@ -110,9 +95,7 @@ function Work({ code, item, actions, readOnly }: JavDetailProps & { item: JavDet
       <div data-jav-actions="">
         {item.source_url ? <ButtonLink data-button-link="" variant="secondary" trailingIcon={RiExternalLinkLine}
           href={item.source_url} target="_blank" rel="noopener noreferrer"><span data-external-link-label="">{t('catalog:shared.viewOnSite')}</span></ButtonLink> : null}
-        <Button variant="secondary" disabled={readOnly} aria-pressed={!!wantId} {...busyProps(!!want.busy)} onClick={toggleWant}>{wantId ? t('catalog:javWant.remove') : t('catalog:javWant.want')}</Button>
       </div>
-      {want.error ? <Note tone="error">{want.error}</Note> : null}
       <Reviews code={item.code} count={item.comments_count} released={item.release_date} />
     </div></aside>
   </>;

@@ -629,7 +629,6 @@ body,.disp{font-family:var(--board-font)}body{letter-spacing:0}body{font:var(--b
 .board-page-skeleton .tastesummary>b .skeleton{height:34px}
 .board-page-skeleton .pic{height:auto}
 .board-page-skeleton .mav{width:38px;height:38px;border-radius:50%}
-.follow-content-skeleton>.followphotowall .skeletoncard i{aspect-ratio:4/3}
 .related-skeleton{flex:none;width:100%;min-height:0}
 .related-skeleton>div{display:flex;gap:var(--detail-card-gap)}
 .related-skeleton .skeletoncard{flex:0 0 var(--detail-card-width);height:var(--detail-card-height);align-content:start;gap:6px}
@@ -639,8 +638,7 @@ body[data-density="dense"] .catalog-skeleton .skeletoncard{padding-top:7px}
 body[data-density="dense"] .postercard-skeleton .skeletoncard b{height:1.35em}
 body[data-density="dense"] .postercard-skeleton .skeletoncard em{height:1.35em}
 body[data-density="dense"] .postercard-skeleton .skeletoncard u{height:30px}
-.skeleton,.skeletoncard i,.skeletoncard b,.skeletoncard em,.skeletoncard s,.skeletoncard u{background:var(--color-background-tertiary-default);border-radius:8px}.skeletoncard i{border-radius:12px}.postercard-skeleton .skeletoncard{gap:6px 12px}.postercard-skeleton .skeletoncard s{border-radius:50%}.review-skeleton .skeletoncard i{border-radius:8px}.index-skeleton .icell .ring{border-radius:50%}.entityskeletontext .skeleton{height:20px;border-radius:8px}.follow-content-skeleton .skeletoncard{padding-bottom:16px}
-
+.skeleton,.skeletoncard i,.skeletoncard b,.skeletoncard em,.skeletoncard s,.skeletoncard u{background:var(--color-background-tertiary-default);border-radius:8px}.skeletoncard i{border-radius:12px}.postercard-skeleton .skeletoncard{gap:6px 12px}.postercard-skeleton .skeletoncard s{border-radius:50%}.review-skeleton .skeletoncard i{border-radius:8px}.index-skeleton .icell .ring{border-radius:50%}.entityskeletontext .skeleton{height:20px;border-radius:8px}
 /* Board secondary：实体细边框、轻阴影和统一的三档控件尺寸。
    悬停只换填充，那圈线一动不动——按用户要求跟 BoardUI 的强调档对齐（2026-09-12 实测
    boardui.com/components/button：primary 悬停逐项不变；ghost 只把底色换深一档，
@@ -853,20 +851,17 @@ html.board-high-contrast :is(.card .badge,[data-glass-pane]){background:var(--gr
    首页那两排归 `catalog-filter` 岛（`catalog-filter.css`），同一副几何在那里按 `data-*` 再写一份；
    这里留给关注页骨架的「谁出的」与「哪部作品」，以及人物页资料卡底那排同台艺人：悬停抬整格底色，
    不在圆上描圈。 ── */
-:is(.followauthors,.followworks,.relatedpeople) .av,:is(.followauthors,.followworks) .brandpill{flex:none;border:0;background:transparent;color:var(--color-text-secondary);font:var(--board-body-medium);white-space:nowrap;transition:transform var(--lift-motion,var(--board-motion)),scale calc(var(--spring-press-ms) * 1ms) var(--spring-press),background-color .2s ease-out,color .2s ease-out}
-:is(.followauthors,.followworks,.relatedpeople) .av:active,:is(.followauthors,.followworks) .brandpill:active{scale:.96;transition:scale .06s ease-out}
-:is(.followauthors,.followworks,.relatedpeople) .av{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;max-width:none;height:auto;padding:6px 4px;border-radius:12px;text-align:center}
-:is(.followauthors,.followworks) .brandpill{display:inline-flex;align-items:center;gap:8px;width:auto;max-width:none;height:40px;padding:6px 12px 6px 6px;border-radius:12px;text-align:left}
-:is(.followauthors,.followworks,.relatedpeople) .av:hover,:is(.followauthors,.followworks) .brandpill:hover{background:var(--color-background-primary-hover);color:var(--color-text-primary);border-color:transparent}
-:is(.followauthors,.followworks,.relatedpeople) .av[aria-pressed="true"],:is(.followauthors,.followworks) .brandpill[aria-pressed="true"]{background:var(--color-background-tertiary-default);color:var(--color-text-primary);border-color:transparent}
-:is(.followauthors,.followworks,.relatedpeople) .av .ring,:is(.followauthors,.followworks) .brandpill .mk{position:relative;flex:none;margin:0;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--color-text-primary) 10%,var(--color-background-primary-default));color:var(--color-text-secondary)}
-:is(.followauthors,.followworks,.relatedpeople) .av .ring{width:48px;height:48px;font:600 18px/24px var(--board-font)}
-:is(.followauthors,.followworks) .brandpill .mk{width:28px;height:28px;font:600 12px/16px var(--board-font)}
-:is(.followauthors,.followworks,.relatedpeople) .av .ring .ini{font:inherit;color:inherit}
-:is(.followauthors,.followworks,.relatedpeople) .av:hover .ring,:is(.followauthors,.followworks,.relatedpeople) .av[aria-pressed="true"] .ring{box-shadow:none}
-:is(.followauthors,.followworks,.relatedpeople) .av .nm{display:block;max-width:100%;font:var(--board-caption);color:inherit;text-align:center;overflow:hidden;text-overflow:ellipsis}
-:is(.followauthors,.followworks,.relatedpeople){gap:4px;align-items:center}
-.followworks{padding:0 0 10px;margin:0 0 2px;overscroll-behavior-inline:contain}
+:is(.relatedpeople) .av{flex:none;border:0;background:transparent;color:var(--color-text-secondary);font:var(--board-body-medium);white-space:nowrap;transition:transform var(--lift-motion,var(--board-motion)),scale calc(var(--spring-press-ms) * 1ms) var(--spring-press),background-color .2s ease-out,color .2s ease-out}
+:is(.relatedpeople) .av:active{scale:.96;transition:scale .06s ease-out}
+:is(.relatedpeople) .av{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;max-width:none;height:auto;padding:6px 4px;border-radius:12px;text-align:center}
+:is(.relatedpeople) .av:hover{background:var(--color-background-primary-hover);color:var(--color-text-primary);border-color:transparent}
+:is(.relatedpeople) .av[aria-pressed="true"]{background:var(--color-background-tertiary-default);color:var(--color-text-primary);border-color:transparent}
+:is(.relatedpeople) .av .ring{position:relative;flex:none;margin:0;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--color-text-primary) 10%,var(--color-background-primary-default));color:var(--color-text-secondary)}
+:is(.relatedpeople) .av .ring{width:48px;height:48px;font:600 18px/24px var(--board-font)}
+:is(.relatedpeople) .av .ring .ini{font:inherit;color:inherit}
+:is(.relatedpeople) .av:hover .ring,:is(.relatedpeople) .av[aria-pressed="true"] .ring{box-shadow:none}
+:is(.relatedpeople) .av .nm{display:block;max-width:100%;font:var(--board-caption);color:inherit;text-align:center;overflow:hidden;text-overflow:ellipsis}
+:is(.relatedpeople){gap:4px;align-items:center}
 
 /* ── 勾选框（boardui checkbox-glyph.tsx）：未选 1px border-checkbox-default 加 shadow-xs，悬停边线深一档、底不变；
    选中蓝渐变 + 内嵌高光；勾 2px 圆头，200ms cubic-bezier(.65,0,.35,1) 从零画出。tokens：亮 neutral-300／400，暗 neutral-600／500。

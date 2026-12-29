@@ -36,16 +36,11 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.datastructures import MutableHeaders
 from starlette.middleware.gzip import DEFAULT_EXCLUDED_CONTENT_TYPES, GZipMiddleware
 
-from . import (__version__, browser_transport, distribution, feeds, interface_text, ledger_backups, tunnel, web_contract,
-               web_feeds, web_follow)
+from . import (__version__, browser_transport, distribution, interface_text, ledger_backups, tunnel, web_contract)
 from . import routes_api, routes_auth, routes_configuration, routes_feedback, routes_media, routes_pages, routes_subtitles
 from .buildinfo import frozen_build
-from .config import LOCATION_ROOT_DECLARATIONS, MEDIA_ROOT_DECLARATIONS, PeachSettings
+from .config import MEDIA_ROOT_DECLARATIONS, PeachSettings
 from .ffmpeg import FFmpegResolver
-from .follow_scheduler import FEED_JOB_ID, FEED_UNAVAILABLE_CODE, FollowScheduleConfig, FollowUpdateScheduler
-from .follow_covers import FollowCoverService
-from .follow_faces import FollowFaceIndex
-from .follow_stream import FollowMediaResolver
 from .http import HttpxTransport
 from .remote_media_cache import MEDIA_SECURITY_HEADERS
 from .health import inspect_database
@@ -59,7 +54,6 @@ from .media import (
 from .mdns import create_mdns_publisher
 from .mount_reachability import MountReachability
 from .mp4repair import HeaderRepairStore
-from .platform import location_mount_values
 from .previews import (
     COVER_SMALL_THUMB_EDGE,
     COVER_SMALL_THUMB_QUALITY,
@@ -71,8 +65,6 @@ from .previews import (
     cover_thumb_root,
     entity_thumb_root,
 )
-from .follow_secrets import credential_store_for
-from .push_discovery import PushDiscoveryService
 from .web_local_access import local_client, loopback_client
 from .sample_images import SampleCache
 from .sample_images import cache_root as sample_cache_root
@@ -80,9 +72,6 @@ from .providers import OpenCodeGoClient, default_registry
 from .repository import LedgerDatabase, LedgerRepository
 from .review_mirror import ReviewMirror
 from .routes_auth import FIRST_ACCESS_DENIED_CODE, AssetLoginRequired, PageLoginRequired
-# 两档缓存时长的实现在 `routes_media`，这里再导出：它们是对外的缓存契约，
-# tests/test_follow_web.py 按 `api.MEDIA_CACHE_SECONDS` 断言两者的关系。
-from .routes_media import AVATAR_CACHE_SECONDS, MEDIA_CACHE_SECONDS  # noqa: F401
 from .segments import HlsSegmentService
 from .streaming import StreamSessionRegistry, shutdown_stream_executor
 from .sync import LedgerSync
@@ -336,8 +325,7 @@ def _restore_task_center(contract) -> None:
 WARM_AGGREGATES = (("/api/entity/shapes", {}), ("/api/items", {"limit": "60"}), ("/api/stats", {}),
                    ("/api/search/recommendations", {}))
 #: 独立页面的聚合平时按需加载。资源充足时可在本机启用它们的后台预计算。
-OPTIONAL_AGGREGATES = (("/api/taste", {"window": "all"}), ("/api/review", {}),
-                       ("/api/ads", {}), ("/api/follow", {}))
+OPTIONAL_AGGREGATES = (("/api/review", {}), ("/api/ads", {}))
 #: 关停时最多等在算的那份预热这么久（秒）：比存储卷探测的期限长一点，正常都等得到它放下连接；
 #: 等不到就不再等，免得一份卡住的预热让服务停不下来。
 WARMUP_STOP_SECONDS = 15.0
@@ -450,23 +438,6 @@ def _start_ledger_services(settings: PeachSettings, contract, services, migratio
     for service in services:
         service.start()
     return True
-
-
-def _configure_follow_backfill(contract, upgrade_repairs):
-    """「修复与迁移」里两项 rule34 补填的后台执行；每趟开始前备份账本，备份与确认项同名同处。"""
-    import time
-    from .follow_backfill import Backfill
-    from .migrations import sqlite_backup
-
-    def backup(prefix: str):
-        path = contract.db_path.with_name(f'ledger.pre-{prefix}{time.time_ns()}.db')
-        sqlite_backup(contract.db_path, path)
-        return path
-
-    return Backfill(contract, runs=contract.task_runs, backup=backup,
-                    credentials=credential_store_for(contract.follow_secrets_root,
-                                                     shared_root=contract.follow_shared_root),
-                    available=lambda: upgrade_repairs.available)
 
 
 async def _warm_ledger_aggregates(ledger_ready: bool, contract, stopping: asyncio.Event) -> None:
@@ -635,11 +606,6 @@ class _LedgerActivation:
                 self.automatic_started = True
             if ready:
                 self.sharing.start()
-                # 「修复与迁移」里关注旧快照能删多少：启动后就在后台估算，页面第一次打开直接读结果。
-                reclaim = getattr(self.app.state, 'follow_evidence', None)
-                repairs = getattr(self.app.state, 'upgrade_repairs', None)
-                if reclaim is not None and getattr(repairs, 'available', False):
-                    reclaim.prime()
             return ready
 
     async def _wait_for_installation(self):
@@ -774,10 +740,6 @@ def create_app(
         stream_root=settings.stream_root,
         follow_state_root=settings.follow_state_root,
         entry_links_root=settings.entry_links_root,
-        taste_history_root=settings.taste_history_output_root,
-        taste_history_store=settings.taste_history_store,
-        taste_history_import_root=settings.taste_history_import_root,
-        taste_history_manifest=settings.taste_history_manifest,
         database=database,
     )
     repository = LedgerRepository(database)
@@ -792,15 +754,6 @@ def create_app(
     contract.network_reachability = network_reachability
     resolver = FFmpegResolver(settings.ffmpeg_root)
     http_transport = HttpxTransport()
-    follow_media_resolver = FollowMediaResolver(http_transport, state_root=settings.follow_state_root).with_credential_loader(
-        lambda provider: web_follow._credential_store(contract).load(provider))
-    # 检查更新、浏览与画面签名的取图共用这一份按站冷却：同一个站被限流，几处都得停。
-    contract.follow_media_resolver = follow_media_resolver
-    follow_cover_service = FollowCoverService(
-        resolver, follow_media_resolver, settings.poster_root / "follow")
-    contract.follow_faces = FollowFaceIndex(
-        settings.poster_root / "follow-faces", http_transport,
-        cover_root=settings.poster_root / "follow", gate=follow_media_resolver)
     filesystem = FilesystemBackend(
         settings.allowed_media_roots,
         settings.snapshot_root,
@@ -846,38 +799,6 @@ def create_app(
         token=settings.token,
         proxy=settings.review_writer_proxy,
     )
-    follow_scheduler = FollowUpdateScheduler(
-        settings.follow_state_root,
-        lambda: web_follow.w_follow_check(contract, {"automatic": True}),
-        available=sync is None or not sync.read_only,
-    )
-    push_discovery = PushDiscoveryService(
-        state_root=settings.follow_state_root,
-        secrets_root=settings.secrets_root,
-        db_path=settings.db_path,
-        declared_roots=LOCATION_ROOT_DECLARATIONS,
-        mounts=location_mount_values(),
-        available=_writer(sync),
-        ffprobe=resolver.ffprobe,
-        after_ingest=contract.cache_bust,
-    )
-    contract.follow_scheduler = follow_scheduler
-    # 订阅源拉取（ADR-0042）用同一个调度实现，只换 job id、状态文件与默认间隔。
-    # 默认 6 小时：一位女优的 JavDB 演员页一天更新几条，比这更密只是把 JavDB 的配额
-    # 花在一张没变的页面上。6 小时是每个源的周期；调度每半小时看一次谁到期，各源按
-    # 自己的相位错开（ADR-0134）。
-    feed_scheduler = FollowUpdateScheduler(
-        settings.follow_state_root,
-        lambda: web_feeds.w_feed_check(contract, {"automatic": True}),
-        available=_writer(sync),
-        job_id=FEED_JOB_ID,
-        filename="feed-schedule.json",
-        default=FollowScheduleConfig(enabled=True,
-                                     interval_minutes=feeds.DEFAULT_INTERVAL_MINUTES),
-        tick_minutes=feeds.TICK_MINUTES,
-        unavailable_code=FEED_UNAVAILABLE_CODE,
-    )
-    contract.feed_scheduler = feed_scheduler
     from .web_job_recovery import RecoveryService
     recovery_service = RecoveryService(contract, available=_writer(sync))
     contract.header_repairs = header_repairs
@@ -898,7 +819,6 @@ def create_app(
         available=managed_configuration() and bool(settings.configured),
     )
     upgrade_repairs = _configure_upgrade_repairs(settings, contract, sync)
-    follow_backfill = _configure_follow_backfill(contract, upgrade_repairs)
     _configure_capacity_guard(settings, contract,
         (transcode_service, hls_service, entity_thumb_service, cover_thumb_service, cover_small_thumb_service))
 
@@ -927,8 +847,7 @@ def create_app(
         # 握手要等 cloudflared 连上边缘，断网时会等满 `wait_timeout`；放在后台，本机访问
         # 不等公网入口。连接进度由 `tunnel_manager.snapshot()` 报告。
         tunnel_startup = asyncio.create_task(asyncio.to_thread(_start_tunnel, settings, tunnel_manager))
-        services = (seed_sharing, follow_scheduler, feed_scheduler, push_discovery, recovery_service, upgrade_repairs,
-                    follow_backfill, _app.state.cover_repair)
+        services = (seed_sharing, recovery_service, upgrade_repairs, _app.state.cover_repair)
         activation = _LedgerActivation(_app, settings, contract, services, automatic_updates, sharing)
         _app.state.ledger_activation = activation
         ledger_ready = await _activate_startup_ledger(activation, settings.configured)
@@ -971,14 +890,10 @@ def create_app(
             warmup.cancel()
             # 等在途接回收尾有上限，放在线程里等，不占事件循环。
             await asyncio.to_thread(recovery_service.stop)
-            follow_scheduler.stop()
-            feed_scheduler.stop()
             await asyncio.to_thread(automatic_updates.stop)
             await asyncio.to_thread(upgrade_repairs.stop)
-            await asyncio.to_thread(follow_backfill.stop)
             await asyncio.to_thread(sharing.stop)
             await asyncio.to_thread(seed_sharing.stop)
-            push_discovery.stop()
             mount_reachability.stop()
             await asyncio.to_thread(network_reachability.stop)
             await _stop_warmup(aggregate_warmup)
@@ -996,7 +911,6 @@ def create_app(
             await tunnel_startup
             await asyncio.to_thread(tunnel_manager.stop)
             http_transport.close()
-            follow_media_resolver.close()
             hls_plan_executor.shutdown(wait=False, cancel_futures=True)
             shutdown_stream_executor()
 
@@ -1039,21 +953,12 @@ def create_app(
     app.state.opencode_go = opencode_go
     app.state.review_mirror = review_mirror
     app.state.http_transport = http_transport
-    app.state.follow_media_resolver = follow_media_resolver
-    app.state.follow_cover_service = follow_cover_service
-    app.state.follow_scheduler = follow_scheduler
     app.state.automatic_updates = automatic_updates
     app.state.upgrade_repairs = upgrade_repairs
-    from pathlib import Path
-    from .follow_evidence import Reclaim
-    app.state.follow_evidence = Reclaim(Path(contract.follow_sources_root) / "follow", contract,
-                                        runs=contract.task_runs)
-    app.state.follow_backfill = follow_backfill
     from .cover_repair import CoverRepair
     app.state.cover_repair = CoverRepair(contract.cover_root, upgrade_repairs.root, contract,
                                          contract.follow_secrets_root, runs=contract.task_runs,
                                          available=lambda: upgrade_repairs.available and contract.task_runs.enabled)
-    app.state.push_discovery = push_discovery
     app.state.mount_reachability = mount_reachability
     app.state.network_reachability = network_reachability
     from .background_issues import IssueLog

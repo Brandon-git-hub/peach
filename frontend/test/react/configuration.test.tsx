@@ -7,7 +7,6 @@ import type { ConfigurationData } from '../../src/react/bundle';
 import { queryClient } from '../../src/react/query';
 import { CONFIGURATION_KEY, prefetchConfiguration } from '../../src/react/settings/configuration';
 import { ConfigurationPage } from '../../src/react/settings/configuration-page';
-import type { CredentialData } from '../../src/react/follow-manage/follow-manage';
 import { buttonNamed, click, mount, section, settle, type } from './render';
 
 afterEach(() => queryClient.clear());
@@ -23,7 +22,7 @@ const full = () => data({ startup, peach_proxy: { mode: 'environment', proxy_sav
   entry_links: { sites: [{ key: 'javdb', label: 'JavDB', host: '', default_host: 'javdb.com' }] },
 });
 const names = ['媒体库与入库', '来源与订阅', 'AI 接入', '网络与访问', '应用与维护', '系统诊断'];
-function serve(config: ConfigurationData, credentials: CredentialData = { root: '', providers: [] }) {
+function serve(config: ConfigurationData) {
   const fetcher = vi.fn(async (url: string) => ({ ok: true, status: 200, json: async () => {
     if (url.split('?')[0] === CONFIGURATION_URL) return config;
     if (url === '/api/configuration/startup') return startup;
@@ -31,16 +30,14 @@ function serve(config: ConfigurationData, credentials: CredentialData = { root: 
     if (url === '/api/configuration/indexers') return { indexers: [], max_indexers: 4 };
     if (url === '/api/configuration/jav-browser') return { enabled: false, provider: '115', available: true,
       providers: [{ key: '115', label: '115', configured: true, target: '/115/Movies' }] };
-    if (url === '/api/follow/credentials') return credentials;
-    if (url === '/api/settings') return { followInitialDays: 30, metadataRefreshDays: 30 };
-    if (url === '/api/follow/schedule') return { enabled: false, available: true, interval_minutes: 60 };
+    if (url === '/api/settings') return { metadataRefreshDays: 30 };
     return { mode: 'off', status: 'idle' };
   } }));
   vi.stubGlobal('fetch', fetcher);
   return fetcher;
 }
-async function open(config = full(), selected?: string, credentials?: CredentialData) {
-  serve(config, credentials);
+async function open(config = full(), selected?: string) {
+  serve(config);
   await prefetchConfiguration(new AbortController().signal);
   return mount(<QueryClientProvider client={queryClient}>
     <ConfigurationPage receipt={vi.fn()} reopenTutorial={vi.fn()} section={selected} />
@@ -107,15 +104,6 @@ it('分区深链打开来源与订阅，切换分类保留未保存字段', asyn
   expect(host.querySelector<HTMLInputElement>('#entry-link-javdb')?.value).toBe('example.invalid');
   await act(async () => { queryClient.setQueryData(CONFIGURATION_KEY, { ...full(), revision: 'rev-2' }) });
   expect(chosen(host).textContent).toBe('来源与订阅');
-});
-it.each([false, true])('来源凭据依据数据库只读状态 %s 控制写入', async (readOnly) => {
-  const host = await open(data({ ledger_read_only: readOnly }), '来源与订阅', { root: '', providers: [{
-    provider: 'test', provider_label: '测试来源', followable: true, requirement: 'required',
-    needs: ['cookie'], fields: [], missing: ['cookie'],
-  }] });
-  await settle();
-  expect(host.querySelector<HTMLInputElement>('input[type="password"]')?.disabled).toBe(readOnly);
-  expect(buttonNamed('保存配置', host.querySelector('[aria-label="可配置凭据"]')!)?.disabled).toBe(readOnly);
 });
 it('未知分区回到媒体库，只读机器没有网络与访问分类', async () => {
   const host = await open(data({ editable: false }), '不存在');

@@ -32,8 +32,6 @@ dependencies = [
   "tldextract==5.4.0",
   "APScheduler==3.11.3",
   "beautifulsoup4==4.15.0",
-  "browserexport==0.4.4",
-  "pyahocorasick==2.3.1",
   "curl_cffi==0.17.0",
   "fastapi==0.165.0",
   "httpx==0.29.0",
@@ -52,7 +50,6 @@ dependencies = [
   "starlette==1.10.0",
   "tzlocal==5.4.5",
   "uvicorn==0.55.0",
-  "watchdog==7.1.1",
   "zeroconf==0.154.0",
   "smbprotocol==1.17.0",
   # 应用内更新校验发布签名（Ed25519，ADR-0137）。

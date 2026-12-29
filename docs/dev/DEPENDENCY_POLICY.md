@@ -49,12 +49,9 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 | 定时任务 | APScheduler | 启动时机、频率、单实例、手动与自动互斥；不承担安全停点 |
 | 锁与原子写入 | filelock、`fsutil.atomic_write_*` | 锁的范围与状态文件格式 |
 | 进程控制 | psutil；Windows 原生 Job Object 与进程 API（`ctypes`） | 任务归属、安全停点、恢复记录 |
-| 本地文件事件 | watchdog | 去抖、写完判定、路径映射；网盘挂载不订阅 |
 | 局域网发现 | zeroconf；macOS 用 `dns-sd` | 服务生命周期与地址选择 |
 | SMB | smbprotocol | 根目录授权、请求期限、取消、凭据隔离 |
 | 云盘 | CloudDrive2 官方 gRPC（grpcio、protobuf，官方 proto 子集）；不用非官方 SDK | 账号路径与挂载点绑定、修订冲突检查 |
-| 本地下载 | qBittorrent WebAPI v2，直接用 HTTPX 调用 | 路径映射与落地登记 |
-| 资源索引 | torznab 的解析器；种子用 bencode2 | 请求预算、响应上限、排序与候选数量 |
 | 媒体探测与转码 | FFmpeg、ffprobe（随包版本由固定源码构建） | 兼容判定、硬件后端选择与回退、缓存 |
 | 缺索引 MP4 恢复 | untrunc | 参照文件选择、验收与替换 |
 | MKV 与 HLS 解析 | ebmlite；HLS 清单用 m3u8 | 读取上限、缓存身份与失败保留 |
@@ -68,7 +65,6 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 | 翻译、差异、导览 | i18next、jsdiff、Driver.js | 术语与消息码、参照选择、步骤与进度 |
 | 人脸、文字、二维码 | OpenCV 与 opencv_zoo 定版模型、NudeNet 320n | 主脸选择、阈值、取景边车 |
 | OCR | Windows `OcrEngine`、Apple Vision、RapidOCR（Linux 独立子进程） | 推广词、采样分布与复核档位 |
-| 名称与浏览历史 | pyahocorasick、browserexport 与 SQLite backup API | 词边界、私有存储、域名分析与候选 |
 | 繁简与分词 | OpenCC（只在生成词表时使用）、wordninja-enhanced | 冲突拒绝、领域词表、复核 CSV |
 | 公共后缀 | tldextract（使用随包后缀表） | — |
 | 会话、证书与签名 | ItsDangerous、`hashlib.scrypt`、OpenSSL 签发、cryptography 解析与 Ed25519 验签、qrcode | 截止时间与撤销、CA 生命周期与补签策略 |

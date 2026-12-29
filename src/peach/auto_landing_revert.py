@@ -28,9 +28,6 @@
 id 或路径已被别的行占用时那一批拒绝撤回。登记时自动接回记 `auto:vanished-reattach`，孤儿记录
 列表里由人接回记 `user:reattach`。
 
-「想要」清单的入库对账记在 `want_item.acquired_source` 与 `acquired_batch`（批次号
-`auto:want-acquired@<登记时刻>`）。撤回把那几条改回待找，查找计数原样留着。
-
 核查差异按确定判据结算的两条（ADR-0139）按规则名撤：`adr-0139-official-replaces-verified`
 按 note 的 `previous` 把旧值与旧归属还原，之后被别人改过的资产不动；`adr-0139-verified-tags-union`
 删掉那一行补进的标签。两条都删掉决定，`batch` 给 note 里记的批次号。先改判据再撤。
@@ -38,9 +35,6 @@ id 或路径已被别的行占用时那一批拒绝撤回。登记时自动接�
 
 西方发行方的无番号作品封面（`ASSET-ID-<id>.jpg`）在 `.scraping.json` 边车里记 `source` 与 `batch`
 （`auto:western-artwork@<时间>`）。撤回删掉封面与同组边车，作品回到没有封面的样子。
-
-关注作者建档（ADR-0096）建下的创作者在 `entity.metadata_json` 里记 `source` 与 `batch`。撤回先删
-这一批的链接与别名，再解绑关注来源；实体还被别的行引用（人挂上的作品、链接）就留着，没有才删。
 
 升级补修解除的乱码人物关联（#478）按 `upgrade:garbled-performers` 认，批次是那份升级回执的 id。
 回执 `garbled_people` 存着删掉的关联、`performer:` 标签与实体子表行的原样快照，撤回把账本里还没有的
@@ -59,8 +53,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import (code_siblings, company_profiles, fc2_sellers, follow_creators, metadata_text_repair,
-               record_rehome, sample_images, seed_pack, wants, western_artwork)
+from . import (code_siblings, company_profiles, fc2_sellers, metadata_text_repair, record_rehome, sample_images,
+               seed_pack, western_artwork)
 from .cover_artwork import cover_group
 from .metadata_auto_apply import UNION_TAGS_SOURCE, planned_verified_revert, revert_verified
 
@@ -271,7 +265,6 @@ def plan(connection, source: str, batch: str = "", *, logo_root: Path, cover_roo
         "claims": planned_claims(connection, source, batch),
         "companies": company_profiles.planned_revert(connection, source, batch),
         "sellers": fc2_sellers.planned_revert(connection, source, batch),
-        "creators": follow_creators.planned_revert(connection, source, batch),
         "refs": planned_refs(connection, source, batch),
         "memberships": planned_memberships(connection, source, batch),
         "makers": planned_makers(connection, source, batch),
@@ -281,7 +274,6 @@ def plan(connection, source: str, batch: str = "", *, logo_root: Path, cover_roo
         "rejections": planned_rejections(connection, source, batch),
         "tags": planned_tags(connection, source, batch),
         "rehomes": record_rehome.planned_revert(connection, source, batch),
-        "acquired": wants.planned_revert(connection, source, batch),
         "verified": planned_verified_revert(connection, source, batch, item_keys),
         "garbled": metadata_text_repair.planned_revert(connection, source, batch),
         "javdb_records": _planned_javdb_records(connection, source, batch),
@@ -309,12 +301,12 @@ def _planned_quality(connection, source: str, batch: str) -> list[dict]:
 
 def counts(planned: dict) -> dict:
     """计划里每一类各有几条，命令行 dry-run 的那一行摘要。键是计划里那一类的英文标识。"""
-    plain = ("links", "aliases", "profiles", "claims", "companies", "sellers", "creators", "refs", "memberships",
+    plain = ("links", "aliases", "profiles", "claims", "companies", "sellers", "refs", "memberships",
              "makers", "files", "covers")
     return {**{key: len(planned[key]) for key in plain},
             "samples": sum(sample["count"] for sample in planned["samples"]),
             "rejections": len(planned["rejections"]), "tags": len(planned["tags"]),
-            "rehomes": len(planned["rehomes"]), "acquired": len(planned["acquired"]),
+            "rehomes": len(planned["rehomes"]),
             "names": len(planned["names"]), "verified": len(planned["verified"]),
             "garbled": len(planned["garbled"]),
             "javdb_records": len(planned.get("javdb_records", [])),
@@ -366,10 +358,7 @@ def apply(connection, planned: dict) -> dict:
         (tag["asset_id"], tag["tag"], tag["source"])).rowcount or 0 for tag in tags)
     reopened = reopen_extended_decisions(connection, {tag["item_key"] for tag in tags})
     restored = record_rehome.revert(connection, source, batch)
-    reopened_wants = wants.revert(connection, source, batch)
     removed_seller_relations = fc2_sellers.revert(connection, planned["sellers"])
-    # 链接与别名已在上面按批次删掉，剩下没有别的引用的实体才删得掉。
-    creator_revert = follow_creators.revert(connection, planned["creators"])
     verified_revert = revert_verified(connection, planned["verified"])
     restored_garbled = metadata_text_repair.revert(connection, planned.get("garbled", []))
     from .upgrade_repairs import revert_javdb_records
@@ -383,10 +372,9 @@ def apply(connection, planned: dict) -> dict:
             "deleted_claims": len(claims), "deleted_refs": len(refs), "deleted_memberships": len(memberships),
             "deleted_makers": len(makers), "deleted_samples": removed_samples,
             "deleted_rejections": len(rejections), "deleted_tags": len(tags), "deleted_tag_rows": removed_tag_rows,
-            "reopened_decisions": reopened, "reverted_rehomes": restored, "reopened_wants": reopened_wants,
+            "reopened_decisions": reopened, "reverted_rehomes": restored,
             "deleted_seller_relations": removed_seller_relations,
-            "unbound_creator_sources": creator_revert["unbound"],
-            "deleted_creator_entities": creator_revert["removed"], "restored_names": restored_names,
+            "restored_names": restored_names,
             "restored_verified": verified_revert["restored"],
             "deleted_verified_tags": verified_revert["removed_tags"],
             "deleted_verified_decisions": verified_revert["decisions"], "restored_garbled_rows": restored_garbled,

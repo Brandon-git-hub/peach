@@ -2,7 +2,7 @@
  * `<datalist>`，同复核卡标签框那一种。候选来源与筛选框共用（`library-suggest.ts`）。 */
 import { useCallback, useEffect, useId, useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import type { SuggestOption } from '../follow-manage/follow-search';
+import type { SuggestOption } from '../search/suggest-menu';
 import { queryClient } from '../query';
 
 const SUGGEST_AFTER_MS = 300;

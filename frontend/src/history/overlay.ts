@@ -1,4 +1,4 @@
-/* 详情类历史条目的背景（ADR-0031「覆盖式路由」）：作品详情、四种队列与关注详情压在一页上面，
+/* 详情类历史条目的背景（ADR-0031「覆盖式路由」）：作品详情与四种队列压在一页上面，
  * 它们的历史条目在 `usr` 里记下压在哪一页上（`backgroundLocation`），条目自己说得清背景。
  *
  * 写：壳在决定打开详情的那一刻调 `holdOverlayBackground` 记下背景，push 详情地址时用 `overlayState` 带上；
@@ -15,18 +15,17 @@ import { isPreferencePath } from './settings-route';
 /** 覆盖在页面上的那几种地址。不进 `isRoutedPath`：页面宿主不画它们。 */
 export const OVERLAY_PATHS = [
   '/assets/:id',
-  '/posts/:id',
   '/works/:code',
 ] as const;
 
 export type OverlayPath = typeof OVERLAY_PATHS[number];
 
-export type OverlayKind = 'item' | 'follow' | 'jav';
+export type OverlayKind = 'item' | 'jav';
 
-/** 一条覆盖地址要打开的那一条：作品详情、关注详情，或四种队列里的一条（`key` 是种子或播放列表）。 */
+/** 一条覆盖地址要打开的那一条：作品详情，或四种队列里的一条（`key` 是种子或播放列表）。 */
 export type OverlayTarget =
   | { kind: 'jav'; code: string }
-  | { kind: 'item' | 'follow'; id: number }
+  | { kind: 'item'; id: number }
   | { kind: 'queue'; queue: 'mix' | 'parts' | 'editions' | 'playlist'; key: number; item: number }
   | { kind: 'queue'; queue: 'filter'; key: string; item: number };
 
@@ -48,7 +47,7 @@ export function overlayMatch(pathname: string, search = ''): { path: OverlayPath
     if (!values.every((value) => /^\d+$/.test(value ?? ''))) return null;
     const first = Number(values[0]);
     if (!Number.isSafeInteger(first) || first <= 0) return null;
-    if (path === '/assets/:id') {
+    {
       const params = new URLSearchParams(search);
       const contexts = QUEUES.filter(queue => params.has(queue));
       if (contexts.length === 1) {
@@ -62,7 +61,7 @@ export function overlayMatch(pathname: string, search = ''): { path: OverlayPath
         }
       }
     }
-    return { path, target: { kind: path === '/assets/:id' ? 'item' : 'follow', id: first } };
+    return { path, target: { kind: 'item', id: first } };
   }
   return null;
 }

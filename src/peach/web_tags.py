@@ -1,6 +1,8 @@
 """标签管理的读取、预览与事务写入端点。"""
 from __future__ import annotations
 
+import html
+import unicodedata
 from copy import deepcopy
 from datetime import datetime, timezone
 from uuid import uuid4
@@ -9,36 +11,36 @@ from .catalog_rules import clean_tag_name
 from .migrations import sqlite_backup
 from .tag_management import apply_plan, duplicate_groups, preview, tag_rows
 from .user_messages import UserValueError
-from . import online_tag_management
-from .web_follow import FOLLOW_GROUP_TABLES, _sort_index_rows, online_tag_inventory
 
 
-def _online(body):
-    scope = body.get('scope', 'local')
-    if scope not in ('local', 'online'):
+def _local(body):
+    if body.get('scope', 'local') != 'local':
         raise UserValueError("api.tags.unknownScope")
-    return scope == 'online'
 
 
 def q_tag_management(contract, args):
-    online = _online(args)
+    _local(args)
     def read():
         with contract.read_connection() as connection:
-            if online:
-                return {'items': [{key: value for key, value in row.items() if not key.startswith('_')}
-                                  for row in online_tag_inventory(connection)], 'duplicate_groups': []}
             rows = tag_rows(connection)
             return {'items': rows, 'duplicate_groups': duplicate_groups(rows)}
-    tables = FOLLOW_GROUP_TABLES if online else ('entity', 'entity_alias', 'asset_entity')
-    inventory = contract.cached(f'tag-management:{"online" if online else "local"}', read,
-                                version=contract.ledger_revision(tables))
+    inventory = contract.cached('tag-management:local', read,
+                                version=contract.ledger_revision(('entity', 'entity_alias', 'asset_entity')))
     if 'limit' not in args:
         return deepcopy(inventory)
     return _tag_page(inventory, args)
 
 
 def _name_key(value):
-    return online_tag_management.tag_key(clean_tag_name(value))
+    return unicodedata.normalize('NFKC', html.unescape(clean_tag_name(value))).strip().casefold()
+
+
+def _sort_index_rows(rows, sort):
+    if sort in {"name-asc", "name-desc"}:
+        rows.sort(key=lambda row: (row["k"].casefold(), row["k"]), reverse=sort == "name-desc")
+    elif sort in {"count-asc", "count-desc"}:
+        direction = -1 if sort == "count-desc" else 1
+        rows.sort(key=lambda row: (direction * row["n"], row["k"].casefold(), row["k"]))
 
 
 def _tag_page(inventory, args):
@@ -81,22 +83,21 @@ def _matches_state(row, state):
 
 
 def w_tag_preview(contract, body):
+    _local(body)
     with contract.read_connection() as connection:
-        return (online_tag_management.preview(connection, body, online_tag_inventory(connection)) if _online(body)
-                else preview(connection, body))
+        return preview(connection, body)
 
 
 def w_tag_management(contract, body):
     with contract.write_transaction() as connection:
         connection.execute('BEGIN IMMEDIATE')
-        online = _online(body)
-        rows = online_tag_inventory(connection) if online else None
-        plan = online_tag_management.preview(connection, body, rows) if online else preview(connection, body)
+        _local(body)
+        plan = preview(connection, body)
         if plan['token'] != body.get('token'):
             raise UserValueError("api.tags.tagsChanged")
         stamp = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')
         backup = contract.db_path.with_name(f'ledger.pre-tag-management-{stamp}-{uuid4().hex[:8]}.db')
         sqlite_backup(contract.db_path, backup)
-        result = online_tag_management.apply_plan(connection, body, rows) if online else apply_plan(connection, body)
+        result = apply_plan(connection, body)
     contract.cache_bust()
     return result

@@ -102,7 +102,7 @@ export function OnlineCatalogTable({ items, waiting, javImage, maker, genres, so
         if (!lead) return '—';
         const name = castPersonName(lead);
         return <ListCredits avatar={<DiscoveryFaces item={item} />}
-          cast={<CastPopover people={people} code={item.code} subscribe onFilter={onFilter} />}>
+          cast={<CastPopover people={people} code={item.code} onFilter={onFilter} />}>
           <DiscoveryPerformerName person={lead} name={name} title={lead.name} onFilter={onFilter} />
         </ListCredits>;
       }

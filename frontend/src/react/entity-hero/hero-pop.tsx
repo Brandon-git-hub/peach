@@ -5,8 +5,6 @@
  * 8px；开着的时候页面滚动或窗口改宽就重算，收起后那条监听自己摘掉。 */
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 
-import { Glyph } from './glyph';
-import { t } from '../../i18n';
 
 /** 把 `pop` 摆到 `anchor` 下方，放不下翻上方，左右夹在视口内 8px。两边都放不下时摆到空间大的
  *  那一边，高度压到那一边真正剩下的空间、浮层里自己滚：浮层从不横跨锚点，盖住「+N」那一下
@@ -118,49 +116,3 @@ export function MorePop({ id, rest, label, heading, hook, children }: {
   );
 }
 
-/** 「订阅新作」开关：一枚 RSS 图标，开关本身藏给读屏与键盘，说明浮层悬停和键盘聚焦都出。
- *
- *  Escape 只收起这一次；指针离开或焦点移走后，下一次悬停照常出现。 */
-export function FeedSwitch({ following, busy, onToggle, tip }: {
-  following: boolean;
-  busy: boolean;
-  onToggle(on: boolean): void;
-  tip: string;
-}) {
-  const label = useRef<HTMLLabelElement>(null);
-  const input = useRef<HTMLInputElement>(null);
-  const pop = useRef<HTMLSpanElement>(null);
-  const [open, setOpen] = useState(false);
-  const dismissed = useRef(false);
-
-  const hideTip = () => {
-    if (isOpen(pop.current)) pop.current!.hidePopover();
-    setOpen(false);
-  };
-  const showTip = () => {
-    if (dismissed.current || !pop.current || !label.current || isOpen(pop.current)) return;
-    pop.current.showPopover();
-    placePop(label.current, pop.current);
-    setOpen(true);
-  };
-  const restore = () => { dismissed.current = false; hideTip() };
-  useFollow(open, label, pop, () => setOpen(false));
-  // 说明文字换了（订上／取消），浮层开着就按新宽度重摆一次。
-  useEffect(() => {
-    if (label.current && isOpen(pop.current)) placePop(label.current, pop.current!);
-  }, [tip]);
-
-  return (
-    <label ref={label} data-entry-feed="" onPointerEnter={showTip}
-      onPointerLeave={() => { if (!input.current?.matches(':focus-visible')) restore() }}>
-      <Glyph name="rss" />
-      <input ref={input} type="checkbox" role="switch" aria-label={t('catalog:entityHero.subscribeNewReleases')} aria-describedby="entityFeedTip"
-        data-entity-feed="" checked={following} aria-busy={busy || undefined} aria-disabled={busy || undefined}
-        onChange={(event) => { if (!busy) onToggle(event.currentTarget.checked) }}
-        onKeyDown={(event) => { if (event.key === 'Escape') { dismissed.current = true; hideTip() } }}
-        onFocus={() => { if (input.current?.matches(':focus-visible')) showTip() }}
-        onBlur={restore} />
-      <span ref={pop} role="tooltip" id="entityFeedTip" popover="manual" data-entry-feed-tip="">{tip}</span>
-    </label>
-  );
-}

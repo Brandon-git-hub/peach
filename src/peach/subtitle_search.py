@@ -11,7 +11,6 @@ from bs4 import BeautifulSoup
 
 from . import subtitles
 from .catalog_rules import code_query_variants, release_code_from_text, same_release_code
-from .feeds import scan_code
 from .user_messages import UserFacingError
 from .user_agent import USER_AGENT
 
@@ -20,6 +19,24 @@ SITE = "https://www.subtitlecat.com"
 PAGE_SIZE = 6
 #: 界面语言 → SubtitleCat 文件名末尾的语言后缀与回给前端的语言标签（BCP 47），语言名由前端按界面语言显示。
 TARGETS = {"zh": (("zh-CN", "zh-Hans"), ("zh-TW", "zh-Hant")), "en": (("en", "en"),)}
+
+
+#: 标题按这些分隔符切成词元：整段认不出番号时逐个词元再试。
+_TOKEN = re.compile(r"[^\s\[\]()（）【】{}、,，/|_+]+")
+
+
+def scan_code(text: str | None) -> str | None:
+    """从一段文本里找出番号：整段先试一次，不成再逐词元试，取第一个可识别的番号。"""
+    if not text:
+        return None
+    whole = release_code_from_text(text)
+    if whole:
+        return whole
+    for token in _TOKEN.findall(str(text)):
+        found = release_code_from_text(token)
+        if found:
+            return found
+    return None
 
 
 class SubtitleSearchError(UserFacingError, ValueError):

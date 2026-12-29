@@ -12,7 +12,6 @@ Direct dependencies from `[project.dependencies]` in `pyproject.toml`.
 | --- | --- | --- | --- |
 | APScheduler | MIT | Scheduled background jobs | [agronholm/apscheduler](https://github.com/agronholm/apscheduler) |
 | beautifulsoup4 | MIT | HTML parsing for metadata sources and bookmarks | [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/) |
-| browserexport | MIT | Reading browser history databases | [purarue/browserexport](https://github.com/purarue/browserexport) |
 | cryptography | Apache-2.0 OR BSD-3-Clause | Release signature verification, certificate parsing | [pyca/cryptography](https://github.com/pyca/cryptography) |
 | curl_cffi | MIT | HTTP transport with browser TLS fingerprints | [lexiforest/curl_cffi](https://github.com/lexiforest/curl_cffi) |
 | ebmlite | MIT | Reading MKV keyframe indexes | [MideTechnology/ebmlite](https://github.com/MideTechnology/ebmlite) |
@@ -24,7 +23,6 @@ Direct dependencies from `[project.dependencies]` in `pyproject.toml`.
 | m3u8 | MIT | HLS playlist parsing | [globocom/m3u8](https://github.com/globocom/m3u8) |
 | pillow | MIT-CMU | Image decoding and processing | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) |
 | psutil | BSD-3-Clause | Process identity, task pause and resume, resource readings | [giampaolo/psutil](https://github.com/giampaolo/psutil) |
-| pyahocorasick | BSD-3-Clause AND Public-Domain | Multi-pattern name matching | [WojciechMula/pyahocorasick](https://github.com/WojciechMula/pyahocorasick) |
 | pydantic | MIT | Validating the bundled entity seed pack | [pydantic/pydantic](https://github.com/pydantic/pydantic) |
 | pystray | LGPL-3.0 | Windows tray icon | [moses-palmer/pystray](https://github.com/moses-palmer/pystray) |
 | qrcode | BSD-3-Clause | QR code for downloading the local CA certificate | [lincolnloop/python-qrcode](https://github.com/lincolnloop/python-qrcode) |
@@ -36,7 +34,6 @@ Direct dependencies from `[project.dependencies]` in `pyproject.toml`.
 | tldextract | BSD-3-Clause | Public suffix checks | [john-kurkowski/tldextract](https://github.com/john-kurkowski/tldextract) |
 | tzlocal | MIT | Host time zone name in logs | [regebro/tzlocal](https://github.com/regebro/tzlocal) |
 | uvicorn | BSD-3-Clause | ASGI server | [Kludex/uvicorn](https://github.com/Kludex/uvicorn) |
-| watchdog | Apache-2.0 | Local file system events | [gorakhargosh/watchdog](https://github.com/gorakhargosh/watchdog) |
 | zeroconf | LGPL-2.1-or-later | mDNS service publishing on the local network | [python-zeroconf/python-zeroconf](https://github.com/python-zeroconf/python-zeroconf) |
 
 ### Optional Python groups
@@ -274,7 +271,6 @@ Peach consulted these projects for protocols, data models or algorithms at pinne
 | `web/vendor/*-LICENSE.txt` | BoardUI, EvilCharts, loading.dev, d3-sankey, Lucide, Health Icons, Phosphor, Remix Icon |
 | `web/vendor/<package>/<version>/LICENSE` | Video.js (with hls.js and dash.js notices), Swiper, Inter |
 | `resources/licenses/` | hls.js, dash.js and Skullet license texts used when vendoring |
-| `docs/licenses/` | pyahocorasick |
 | `docs/reference-snapshots/upstream/` | License texts of locked reference snapshots |
 | Desktop packages and corresponding source archives | FFmpeg, x264, dav1d, libvpl, AMF and NVIDIA headers, MinGW-w64 and GCC runtime, untrunc, face models, WebView2 SDK, Sparkle, amane environment |
 | Python and npm packages | The license file inside each package's own distribution (wheel `dist-info`, npm package directory) |

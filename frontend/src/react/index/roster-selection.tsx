@@ -49,15 +49,7 @@ export function RosterDock({ kind, hiddenView, selection, total, visible, exit, 
   const canAssign = targets.length > 0 && targets.length === chosen.length && (membershipKind === 'performer' || targets.length === 1);
   const all = total > 0 && chosen.length === total;
   const actions = useMemo(() => rosterActions(kind, hiddenView), [kind, hiddenView]);
-  const dockActions = actions.flatMap(action => {
-    const isFollow = action.key === 'follow' || action.key === 'unfollow';
-    const items = isFollow ? chosen.filter(item => !!item.following === (action.key === 'unfollow')) : chosen;
-    if (isFollow && !items.length) return [];
-    const label = isFollow && chosen.length !== items.length
-      ? t(action.key === 'follow' ? 'catalog:membership.followRemaining' : 'catalog:membership.unfollowMatching', { count: items.length })
-      : action.label;
-    return [{ action: { ...action, label }, items, host: toastHost, done: clear }];
-  });
+  const dockActions = actions.map(action => ({ action, items: chosen, host: toastHost, done: clear }));
   return <>
     <SelectionDock visible={visible} label={t('catalog:rosterActions.dockLabel')}
       count={t('catalog:rosterActions.selectedCount', { count: chosen.length })}

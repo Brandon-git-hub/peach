@@ -4,11 +4,7 @@ import { describe, it } from 'node:test';
 import type { Browser, Locator, Page } from 'playwright-core';
 import type { MediaItem } from '../src/react/catalog-grid/types.ts';
 import { expectBody, settle, visit } from './harness.ts';
-import {
-  DESKTOP, MOBILE, tokenColor, openReview, REVIEW_ROW, lightness, WIDE, JUNK_COUNT, openJunk, junkItem, openJunkWith,
-  openCatalog, openCatalogBars, openCatalogFixture, catalogVideo, openFollowManage, stubFollowManage, holdApi, controlFaces, disabledTokens,
-  waitingActionFaces, assertDisabledFace, installDesignBrowser,
-} from './design-fixture.ts';
+import { DESKTOP, MOBILE, tokenColor, openReview, REVIEW_ROW, lightness, WIDE, JUNK_COUNT, openJunk, junkItem, openJunkWith, openCatalog, openCatalogBars, openCatalogFixture, catalogVideo, stubFollowManage, holdApi, controlFaces, disabledTokens, waitingActionFaces, assertDisabledFace, installDesignBrowser } from './design-fixture.ts';
 
 function catalogVideos(count: number, firstId = 91_100): MediaItem[] {
   return Array.from({ length: count }, (_, index) => catalogVideo(firstId + index));
@@ -1374,28 +1370,6 @@ describe('设计决定：作品卡、管理页与复核', () => {
     }
   });
 
-  it('关注列表工具行里的主动作、版式开关、排序框和方向键同高', { timeout: 60_000 }, async () => {
-    const opened = await openFollowManage(browser);
-    try {
-      const page = opened.page;
-      const controls = {
-        检查全部: page.locator('button[aria-label="检查全部"]'),
-        // 两枚图标键拼成一组，对齐的是整组的外框，不是组里单个键。
-        版式开关: page.locator('[aria-label="关注列表版式"]'),
-        排序框: page.locator('button[aria-label="关注列表排序"]'),
-        方向键: page.locator('button[aria-label^="按检查时间"]'),
-      };
-      const heights: Record<string, number> = {};
-      for (const [name, control] of Object.entries(controls)) {
-        heights[name] = (await control.boundingBox())!.height;
-      }
-      assert.equal(new Set(Object.values(heights)).size, 1, `同一排控件高度不一：${JSON.stringify(heights)}`);
-      assert.deepEqual(opened.problems, []);
-    } finally {
-      await opened.close();
-    }
-  });
-
   for (const viewport of [DESKTOP, MOBILE]) {
     it(`关注列表骨架的偏好控件和接管后同一副长相，等数据的操作键是禁用态（${viewport.name}）`, { timeout: 60_000 }, async () => {
       /* 骨架与真页面各量一遍。版式、排序和方向是这台浏览器的偏好，骨架里就是最终那一档；
@@ -1452,43 +1426,4 @@ describe('设计决定：作品卡、管理页与复核', () => {
 
   /* 整行都能点选之后，指着哪一行得看得出来。卡片视图的来源行和表格行走同一条规则；选中行
      有自己的底色，指着它时不换。 */
-  it('关注列表指着哪一行哪一行换底色，两种视图都是，选中行的底色不被 hover 盖掉', { timeout: 60_000 }, async () => {
-    const opened = await openFollowManage(browser);
-    try {
-      const page = opened.page;
-      const background = (locator: Locator) => locator.evaluate((element) => {
-        for (const animation of element.getAnimations()) animation.finish();
-        return getComputedStyle(element).backgroundColor;
-      });
-      /* 勾选框的 input 视觉隐藏在画出来的方框底下，点它要 force，和上面选中底色那条用例一样。 */
-      const select = () => page.getByRole('checkbox', { name: '选择 kou · Kemono' })
-        .check({ force: true, timeout: 5_000 });
-      const card = page.locator('[data-source-divider] > div').first();
-      const cardRested = await background(card);
-      await card.hover();
-      assert.notEqual(await background(card), cardRested, '指着卡片视图的来源行时底色没换');
-      await select();
-      const cardSelectedHovered = await background(card);
-      await page.mouse.move(0, 0);
-      const cardSelectedRested = await background(card);
-      assert.equal(cardSelectedHovered, cardSelectedRested, '卡片视图选中行指着时换了底色，盖掉了选中态');
-      assert.notEqual(cardSelectedRested, cardRested, '卡片视图选中行没有自己的底色');
-
-      await page.locator('button[aria-label="表格视图"]').click({ timeout: 5_000 });
-      const row = page.locator('[data-board-data-table] tbody tr').first();
-      await row.waitFor({ timeout: 15_000 });
-      await page.mouse.move(0, 0);
-      const selectedRested = await background(row);
-      await row.hover();
-      assert.equal(await background(row), selectedRested, '表格视图选中行指着时换了底色，盖掉了选中态');
-      await page.getByRole('checkbox', { name: '选择 kou · Kemono' }).uncheck({ force: true, timeout: 5_000 });
-      await page.mouse.move(0, 0);
-      const rested = await background(row);
-      assert.notEqual(selectedRested, rested, '表格视图选中行没有自己的底色');
-      await row.hover();
-      assert.notEqual(await background(row), rested, '指着表格行时底色没换');
-    } finally {
-      await opened.close();
-    }
-  });
 });

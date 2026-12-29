@@ -50,16 +50,8 @@ export const INTERFACE_CHAPTERS: GuideChapter[] = [
   ] },
   { id: 'jav', kind: 'interface', title: t('onboarding:guideJav.title'), summary: t('onboarding:guideJav.summary'), steps: [
     page('library', t('onboarding:guideJav.libraryTitle'), t('onboarding:guideJav.libraryBody'), javPath('library') as GuideRoute, '[data-catalog-frame]'),
-    page('releases', t('catalog:javTabs.newReleases'), t('onboarding:guideJav.releasesBody'), javPath('releases') as GuideRoute, catalogView),
-    page('wants', t('onboarding:guideJav.wantsTitle'), t('onboarding:guideJav.wantsBody'), javPath('wants') as GuideRoute, byLabel('catalog:javTabs.wants', '[role="tab"]')),
-    page('new', t('onboarding:guideJav.newTitle'), t('onboarding:guideJav.newBody'), javPath('discover') as GuideRoute, '[data-jav-filter] [data-catalog-views]'),
     page('online', t('catalog:javTabs.online'), t('onboarding:guideJav.onlineBody'), javPath('online') as GuideRoute, catalogView),
     page('quality', t('onboarding:guideJav.qualityTitle'), t('onboarding:guideJav.qualityBody'), '/quality-goals', '[data-goal-id], #main [data-empty-state]'),
-  ] },
-  { id: 'follow', kind: 'interface', title: t('onboarding:shared.followCreators'), summary: t('onboarding:guideFollow.summary'), steps: [
-    page('feed', t('onboarding:guideFollow.feedTitle'), t('onboarding:guideFollow.feedBody'), '/follow', '[data-follow-item], [data-follow-empty] [data-empty-state]'),
-    page('sources', t('onboarding:guideFollow.sourcesTitle'), t('onboarding:guideFollow.sourcesBody'), '/subscriptions', byLabel('follow:followManagePage.sectionTabs')),
-    page('credentials', t('onboarding:guideFollow.credentialsTitle'), t('onboarding:guideFollow.credentialsBody'), '/settings/subscriptions', '[data-guide-target="credentials"]'),
   ] },
   { id: 'viewing', kind: 'interface', title: t('onboarding:guideViewing.title'), summary: t('onboarding:guideViewing.summary'), steps: [
     page('wall', t('onboarding:guideViewing.wallTitle'), t('onboarding:guideViewing.wallBody'), '/', '#wallBtn'),
@@ -75,9 +67,6 @@ export const INTERFACE_CHAPTERS: GuideChapter[] = [
   ] },
   { id: 'insights', kind: 'interface', title: t('onboarding:guideInsights.title'), summary: t('onboarding:guideInsights.summary'), steps: [
     page('stats', t('onboarding:guideInsights.statsTitle'), t('onboarding:guideInsights.statsBody'), '/stats', byLabel('manage:stats.viewsLabel')),
-    page('taste', t('onboarding:shared.tasteAndHistory'), t('onboarding:guideInsights.tasteBody'), '/taste', byLabel('manage:taste.evidenceLabel')),
-    page('import', t('onboarding:guideInsights.importTitle'), t('onboarding:guideInsights.importBody'), '/taste', '[data-guide-target="history-import"]'),
-    page('history', t('onboarding:guideInsights.historyTitle'), t('onboarding:guideInsights.historyBody'), '/taste', byLabel('manage:tasteSources.dataSources', 'section')),
   ] },
   { id: 'devices', kind: 'interface', title: t('onboarding:guideDevices.title'), summary: t('onboarding:guideDevices.summary'), steps: [
     page('address', t('onboarding:guideDevices.addressTitle'), t('onboarding:guideDevices.addressBody'), '/settings/network', '[data-guide-target="port"]'),
@@ -112,11 +101,6 @@ export const SETTING_CHAPTERS: GuideChapter[] = [
   { id: 'jav-settings', kind: 'settings', title: PREFERENCE_SECTIONS.jav, summary: t('onboarding:guideJavSettings.summary'), steps: fields('jav', [
     ['names', t('onboarding:guideJavSettings.namesTitle'), t('onboarding:guideJavSettings.namesBody'), '#performerNameLanguageSetting', shared],
     ['image', t('onboarding:guideJavSettings.imageTitle'), t('onboarding:guideJavSettings.imageBody'), '#javImageSetting'],
-    ['limit', t('onboarding:guideJavSettings.limitTitle'), t('onboarding:guideJavSettings.limitBody'), '#feedLimitSetting'],
-    ['scroll', t('onboarding:guideJavSettings.scrollTitle'), t('onboarding:guideJavSettings.scrollBody'), '#feedAutoScrollSetting'],
-    ['compilations', t('onboarding:guideJavSettings.compilationsTitle'), t('onboarding:guideJavSettings.compilationsBody'), '#feedHideGroupSetting', shared],
-    ['solo-compilations', t('onboarding:guideJavSettings.soloCompilationsTitle'), t('onboarding:guideJavSettings.soloCompilationsBody'), '#feedHideSoloSetting', shared],
-    ['excerpts', t('onboarding:guideJavSettings.excerptsTitle'), t('onboarding:guideJavSettings.excerptsBody'), '#feedHideExcerptSetting', shared],
   ]) },
   { id: 'search-settings', kind: 'settings', title: PREFERENCE_SECTIONS.search, summary: t('onboarding:guideSearchSettings.summary'), steps: [
     ...fields('search', [['history', t('onboarding:guideSearchSettings.historyTitle'), t('onboarding:guideSearchSettings.historyBody'), '#searchHistoryLimitSetting']], shared),
@@ -140,7 +124,6 @@ export const SETTING_CHAPTERS: GuideChapter[] = [
   { id: 'subscriptions', kind: 'settings', title: CONFIGURATION_SECTIONS.subscriptions, summary: t('onboarding:guideSubscriptions.summary'), steps: fields('subscriptions', [
     ['sources', t('onboarding:guideSubscriptions.sourcesTitle'), t('onboarding:guideSubscriptions.sourcesBody'), '[data-guide-target="sources"]'],
     ['credentials', t('onboarding:guideSubscriptions.credentialsTitle'), t('onboarding:guideSubscriptions.credentialsBody')],
-    ['follow-options', t('onboarding:guideSubscriptions.followOptionsTitle'), t('onboarding:guideSubscriptions.followOptionsBody')],
     ['entry-links', t('onboarding:guideSubscriptions.entryLinksTitle'), t('onboarding:guideSubscriptions.entryLinksBody')],
   ], saved) },
   { id: 'network', kind: 'settings', title: CONFIGURATION_SECTIONS.network, summary: t('onboarding:guideNetwork.summary'), steps: fields('network', [
@@ -213,13 +196,6 @@ const FIELD_DETAILS: Record<string, readonly [string, string][]> = {
     ['Webhook', t('onboarding:guideLibrary.webhookBody')],
     [t('onboarding:guideLibrary.pathMappingTitle'), t('onboarding:guideLibrary.pathMappingBody')],
   ],
-  'follow-options': [
-    [t('onboarding:guideSubscriptions.initialRangeTitle'), t('onboarding:guideSubscriptions.initialRangeBody')],
-    [t('onboarding:guideSubscriptions.autoCheckTitle'), t('onboarding:guideSubscriptions.autoCheckBody')],
-    [t('onboarding:guideSubscriptions.checkIntervalTitle'), t('onboarding:guideSubscriptions.checkIntervalBody')],
-    [t('onboarding:guideSubscriptions.feedFetchTitle'), t('onboarding:guideSubscriptions.feedFetchBody')],
-    [t('onboarding:guideSubscriptions.iconRefreshTitle'), t('onboarding:guideSubscriptions.iconRefreshBody')],
-  ],
   download: [
     [t('onboarding:guideDownloads.cloudDriveTitle'), t('onboarding:guideDownloads.cloudDriveBody')],
     [t('onboarding:guideDownloads.findCheckTitle'), t('onboarding:guideDownloads.findCheckBody')],
@@ -278,7 +254,7 @@ const FIELD_DETAILS: Record<string, readonly [string, string][]> = {
 for (const chapter of SETTING_CHAPTERS) for (const item of chapter.steps) {
   item.details = FIELD_DETAILS[item.id];
   if (item.id === 'preview' || item.id === 'transcode') item.scope = t('onboarding:guideScopes.serverAutoSave');
-  if (item.id === 'follow-options' || item.id === 'sources' || item.id === 'reporting' || item.id === 'storage'
+  if (item.id === 'sources' || item.id === 'reporting' || item.id === 'storage'
     || item.id === 'ledger-backups') item.scope = t('onboarding:guideScopes.perOption');
 }
 export const GUIDE_CHAPTERS = [...INTERFACE_CHAPTERS, ...SETTING_CHAPTERS];
@@ -286,7 +262,6 @@ export const GUIDE_CHAPTERS = [...INTERFACE_CHAPTERS, ...SETTING_CHAPTERS];
 export const GUIDE_PROBLEMS = [
   { key: 'missingFiles', chapterId: 'maintenance', stepId: 'scan' },
   { key: 'subtitleTiming', chapterId: 'find-play', stepId: 'subtitles' },
-  { key: 'followUpdates', chapterId: 'follow', stepId: 'sources' },
 ].map(({ key, chapterId, stepId }) => {
   const chapter = INTERFACE_CHAPTERS.find(item => item.id === chapterId)!;
   return { key, chapter, position: chapter.steps.findIndex(step => step.id === stepId) };
@@ -296,7 +271,7 @@ export interface GuideTopic { id: string; kind: GuideChapter['kind']; title: str
 /** 目录按使用意图组织；小章节可单独阅读，设置步骤对应实际设置分区。 */
 export const GUIDE_TOPICS: GuideTopic[] = [
   { id: 'browse', kind: 'interface', title: t('onboarding:guideTopics.browseTitle'), summary: t('onboarding:guideTopics.browseSummary'), chapters: ['find-play', 'ai', 'entities', 'jav'] },
-  { id: 'collect', kind: 'interface', title: t('onboarding:guideTopics.collectTitle'), summary: t('onboarding:guideTopics.collectSummary'), chapters: ['save', 'follow', 'insights'] },
+  { id: 'collect', kind: 'interface', title: t('onboarding:guideTopics.collectTitle'), summary: t('onboarding:guideTopics.collectSummary'), chapters: ['save', 'insights'] },
   { id: 'watch', kind: 'interface', title: t('onboarding:guideTopics.watchTitle'), summary: t('onboarding:guideTopics.watchSummary'), chapters: ['viewing', 'devices'] },
   { id: 'manage', kind: 'interface', title: t('onboarding:guideTopics.manageTitle'), summary: t('onboarding:guideTopics.manageSummary'), chapters: ['maintenance'] },
   { id: 'experience', kind: 'settings', title: t('onboarding:guideTopics.experienceTitle'), summary: t('onboarding:guideTopics.experienceSummary'), chapters: ['appearance', 'playback', 'content'] },

@@ -266,94 +266,6 @@ def fix_updated_tag_vocabulary(connection, found: dict) -> dict:
     return {**vocabulary, **source, "changed": vocabulary["changed"] + source["changed"]}
 
 
-# ---- 新作：已有本机封面的蓝光版壳与配信版重复 ----
-
-def find_bluray_duplicates(connection) -> list[dict]:
-    """新作列表里蓝光版壳（`bluray_title`）与同一部的配信版壳并存：去掉版本字样与出演者名后标题一样
-    （`edition_title_key`），出演者有交集。取资料时的并入（`feed_followup.fold_bluray_edition`）只管还没
-    封面的那些，已有封面的旧壳留着重复。"""
-    from .jav_editions import bluray_title, edition_title_key
-    if "feed_discovery" not in _tables(connection):
-        return []
-    shells = _rows(connection, "SELECT id,code,title,performers FROM feed_discovery")
-
-    def names(value):
-        return {name.strip() for name in re.split(r"[、,]", value or "") if name.strip()}
-
-    plain = defaultdict(list)
-    for shell_id, code, title, performers in shells:
-        if title and not bluray_title(title):
-            plain[edition_title_key(title, names(performers))].append((shell_id, code, names(performers)))
-    found = []
-    for shell_id, code, title, performers in shells:
-        if not title or not bluray_title(title):
-            continue
-        cast = names(performers)
-        key = edition_title_key(title, cast)
-        match = next((other for other in plain.get(key, ()) if key and cast & other[2]), None)
-        if match is not None:
-            found.append({"id": shell_id, "code": code, "digital_id": match[0], "digital_code": match[1]})
-    return found
-
-
-def fix_bluray_duplicates(connection, found: list[dict]) -> dict:
-    """删蓝光版那条壳（与 `fold_bluray_edition` 同一写法，连接不开外键，子表显式删），整行原样记下。"""
-    columns = [row[1] for row in connection.execute("PRAGMA table_info(feed_discovery)")]
-    shells = []
-    for row in found:
-        stored = connection.execute("SELECT * FROM feed_discovery WHERE id=?", (row["id"],)).fetchone()
-        if stored is None:
-            continue
-        entities = [entity_id for (entity_id,) in _rows(
-            connection, "SELECT entity_id FROM feed_discovery_entity WHERE discovery_id=?", (row["id"],))]
-        shells.append({**dict(zip(columns, stored)), "entities": entities, "digital_code": row["digital_code"]})
-        connection.execute("DELETE FROM feed_discovery_entity WHERE discovery_id=?", (row["id"],))
-        connection.execute("DELETE FROM feed_discovery WHERE id=?", (row["id"],))
-    return {"changed": len(shells), "shells": shells}
-
-
-# ---- 想要：先到的封面图把它标成了已到手 ----
-
-def find_image_acquired_wants(connection) -> list[dict]:
-    """标「已入库」、对上的却不是视频的想要（#681 之前入库对账只看番号）。同番号的视频在库就改指它，
-    不在就回到待找。"""
-    if "want_item" not in _tables(connection):
-        return []
-    found = []
-    for want_id, key, asset_id in _rows(
-            connection, "SELECT w.id,w.code_key,w.acquired_asset_id FROM want_item w"
-                        " LEFT JOIN asset a ON a.id=w.acquired_asset_id"
-                        " WHERE w.state='acquired' AND w.acquired_asset_id IS NOT NULL"
-                        " AND COALESCE(a.medium,'')<>'video'"):
-        video = None
-        if key:
-            hit = connection.execute(
-                "SELECT id FROM asset WHERE medium='video' AND code IS NOT NULL AND COALESCE(disposal,'')<>'vanished'"
-                " AND normalise_code_key(code)=? ORDER BY id LIMIT 1", (key,)).fetchone()
-            video = int(hit[0]) if hit else None
-        found.append({"id": want_id, "asset_id": asset_id, "video": video})
-    return found
-
-
-def fix_image_acquired_wants(connection, found: list[dict]) -> dict:
-    columns = ("state", "acquired_asset_id", "acquired_at", "acquired_source", "acquired_batch", "updated_at")
-    wants = []
-    for row in found:
-        stored = connection.execute(f"SELECT {','.join(columns)} FROM want_item WHERE id=?", (row["id"],)).fetchone()
-        if stored is None:
-            continue
-        wants.append({"id": row["id"], **dict(zip(columns, stored))})
-        if row["video"] is not None:
-            connection.execute("UPDATE want_item SET acquired_asset_id=?,updated_at=? WHERE id=?",
-                               (row["video"], _stamp(), row["id"]))
-        else:
-            connection.execute(
-                "UPDATE want_item SET state=CASE WHEN given_up_at IS NULL THEN 'wanted' ELSE 'given_up' END,"
-                "acquired_asset_id=NULL,acquired_at=NULL,acquired_source=NULL,acquired_batch=NULL,updated_at=?"
-                " WHERE id=?", (_stamp(), row["id"]))
-    return {"changed": len(wants), "wants": wants}
-
-
 # ---- 云下载：迁移 0056 之前写下的中文说明 ----
 
 #: 有 code 列的说明列：(表, 原文列)。code 列是 `<原文列>_code`，参数列是 `<原文列>_params`。
@@ -713,8 +625,6 @@ RULES = (
     Rule("scrape-mark-titles-1", "scrape-mark-titles", find_scrape_mark_titles, fix_scrape_mark_titles),
     Rule("alias-flat-names-1", "alias-flat-names", find_alias_flat_names, fix_alias_flat_names),
     Rule("tag-vocabulary-2", "tag-vocabulary", find_updated_tag_vocabulary, fix_updated_tag_vocabulary),
-    Rule("feed-bluray-duplicates-1", "bluray-duplicates", find_bluray_duplicates, fix_bluray_duplicates),
-    Rule("want-image-acquired-1", "want-acquired", find_image_acquired_wants, fix_image_acquired_wants),
     Rule("download-text-codes-1", "download-text", find_download_text_codes, fix_download_text_codes),
 )
 

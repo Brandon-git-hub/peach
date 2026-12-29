@@ -35,14 +35,12 @@ const ROUTE_ENTRIES = {
   '/jav': { nav: 'jav', title: 'JAV', refresh: 'reopen' },
   '/ai': { nav: 'ai', title: t('catalog:libraryAssistant.title'), refresh: 'reopen' },
   '/stats': { section: 'stats', title: t('shell:routeTitle.stats') },
-  '/taste': { section: 'taste', title: t('shell:routeTitle.taste'), refresh: 'reopen' },
   '/review': { section: 'review', title: t('shell:routeTitle.review'), refresh: 'reopen' },
   '/data-cleanup': { section: 'cleanup', title: t('shell:routeTitle.libraryTools') },
   ...Object.fromEntries(Object.entries(CLEANUP_CRUMB_PAGES).map(([path, title]) => [path, { section: 'cleanup', title, refresh: 'reopen' }])),
   '/duplicates': { section: 'cleanup', title: t('shell:routeTitle.duplicates'), refresh: 'reopen' },
   '/quality-goals': { section: 'quality', title: t('shell:routeTitle.hdUpgrades'), refresh: 'reopen' },
   '/sources': { section: 'cleanup', title: t('shell:routeTitle.sources'), refresh: 'reopen' },
-  '/subscriptions': { section: 'follow', title: t('shell:routeTitle.subscriptions'), refresh: 'skip' },
   '/settings/library': { section: 'configuration', title: t('shell:routeTitle.settings'), refresh: 'reopen' },
   '/tasks': { section: 'activity', title: t('shell:routeTitle.tasks'), refresh: 'reopen' },
   // 旧直达地址，改写到数据管理页的锚点，没有自己的管理身份。
@@ -60,8 +58,6 @@ const ROUTE_ENTRIES = {
   '/agencies/*': { reload: 'reopen' },
   '/tags/*': { reload: 'reopen' },
   '/playlists': { nav: 'playlists', title: t('shell:routeTitle.playlists'), refresh: 'reopen' },
-  // 关注页重画要联网取一遍卡面，「换一批」只由页面自己的按钮触发。
-  '/follow': { nav: 'follow', title: t('shell:routeTitle.following'), refresh: 'skip' },
   // 目录：首页的标签按栏目取（`homeRouteLabel`），三个筛选态与垃圾文件的侧栏键与标签同 `STATE_ROUTES`、`STATE_LABELS`。
   '/': {},
   '/unseen': { nav: 'fresh', title: t('shell:catalogView.unwatched') },
@@ -69,10 +65,9 @@ const ROUTE_ENTRIES = {
   '/flagged': { nav: 'flagged', title: t('shell:catalogView.flagged') },
   '/junk-files': { nav: 'ads', title: t('shell:catalogView.junkFiles') },
   '/trash': { section: 'trash', title: t('navigation:manage.trash') },
-  // 覆盖：详情、四种队列与关注详情。分卷与版本队列没有自己的标签。
+  // 覆盖：详情与四种队列。分卷与版本队列没有自己的标签。
   '/assets/:id': { title: t('shell:routeTitle.mediaDetails') },
   '/works/:code': { nav: 'jav', title: t('shell:routeTitle.javVideo') },
-  '/posts/:id': { title: t('shell:routeTitle.following') },
   // 沉浸模式进页面组，不算覆盖。
   '/immerse': { nav: 'immerse', title: t('shell:routeTitle.immersive') },
   '/wall': { nav: 'wall', title: t('shell:routeTitle.videoWall') },

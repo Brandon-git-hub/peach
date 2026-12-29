@@ -24,7 +24,8 @@ it('排序项保留个人顺序和隐藏选择，新增项追加，过期键和�
   const preference = normalizeSortControl('catalog', { order: ['size', 'size', 'removed'], hidden: ['rating', 'removed'] });
   expect(preference.order).toEqual(['performer', 'studio', 'tags', 'size', 'rating', 'o', 'plays', 'dur', 'new', 'played', 'release']);
   expect(preference.hidden).toEqual(['rating']);
-  expect(normalizeSortControl('follow', null)).toEqual({ order: ['source', 'tags', 'new', 'hot', 'dur'], hidden: [] });
+  expect(normalizeSortControl('javOnline', null))
+    .toEqual({ order: ['performer', 'studio', 'tags', 'release', 'dur', 'code'], hidden: [] });
 });
 
 it('排序行复用侧栏键盘移动，显示项可全部隐藏并恢复，调整配置保持当前排序', async () => {
@@ -35,34 +36,34 @@ it('排序行复用侧栏键盘移动，显示项可全部隐藏并恢复，调�
     return { ok: true, json: async () => body };
   }));
   const change = vi.fn();
-  const sorts = SORT_CONTROL_KEYS.follow.filter(key => key !== 'source' && key !== 'tags').map(key => ({ key, label: key, ariaLabel: key, pressed: key === 'new', dir: 'desc' as const }));
-  const host = await mount(<SortKeys group="follow" sorts={sorts} onSort={change}
-    fields={<FilterDropdown id="follow-tags" orderKey="tags" label="标签" choices={[]} onSelect={vi.fn()} />} />);
-  await act(async () => host.querySelector('[data-entity-sort="new"]')!.dispatchEvent(
+  const sorts = SORT_CONTROL_KEYS.javOnline.filter(key => key === 'release' || key === 'dur' || key === 'code').map(key => ({ key, label: key, ariaLabel: key, pressed: key === 'release', dir: 'desc' as const }));
+  const host = await mount(<SortKeys group="javOnline" sorts={sorts} onSort={change}
+    fields={<FilterDropdown id="jav-tags" orderKey="tags" label="标签" choices={[]} onSelect={vi.fn()} />} />);
+  await act(async () => host.querySelector('[data-entity-sort="release"]')!.dispatchEvent(
     new KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, bubbles: true })));
-  await act(async () => host.querySelector('[data-table-column-filter="follow-tags"]')!.dispatchEvent(
+  await act(async () => host.querySelector('[data-table-column-filter="jav-tags"]')!.dispatchEvent(
     new KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, bubbles: true })));
   await settle();
-  expect([...host.querySelectorAll('[data-entity-sort]')].map(node => node.getAttribute('data-entity-sort'))).toEqual(['hot', 'new', 'dur']);
-  expect(writes).toContainEqual({ sortControls: { follow: { order: ['source', 'hot', 'tags', 'new', 'dur'], hidden: [] } } });
+  expect([...host.querySelectorAll('[data-entity-sort]')].map(node => node.getAttribute('data-entity-sort'))).toEqual(['dur', 'release', 'code']);
+  expect(writes).toContainEqual({ sortControls: { javOnline: { order: ['performer', 'studio', 'dur', 'tags', 'release', 'code'], hidden: [] } } });
   expect(change).not.toHaveBeenCalled();
-  expect(host.querySelector('[data-entity-sort="new"]')?.getAttribute('data-sort-current')).toBe('true');
+  expect(host.querySelector('[data-entity-sort="release"]')?.getAttribute('data-sort-current')).toBe('true');
   await click(host.querySelector('[data-sort-settings]'));
   await settle();
   for (const input of document.querySelectorAll('[data-navigation-rows] input[type="checkbox"]:not(:disabled)')) await click(input);
   await settle();
   expect(host.querySelectorAll('[data-entity-sort]')).toHaveLength(0);
   expect(host.querySelector('[data-sort-settings]')).not.toBeNull();
-  expect(appSettingsStore().value.sortControls.follow?.hidden).toHaveLength(3);
+  expect(appSettingsStore().value.sortControls.javOnline?.hidden).toHaveLength(3);
   await click(buttonNamed('恢复默认顺序'));
   await settle();
-  expect([...host.querySelectorAll('[data-entity-sort]')].map(node => node.getAttribute('data-entity-sort'))).toEqual(['new', 'hot', 'dur']);
+  expect([...host.querySelectorAll('[data-entity-sort]')].map(node => node.getAttribute('data-entity-sort'))).toEqual(['release', 'dur', 'code']);
   expect(change).not.toHaveBeenCalled();
 });
 
 it('收藏固定全部首项，导航追加新增项并剔除重复及过期键', () => {
   expect(normalizeNavigationOrder('favorites', ['tag', 'all', 'tag', 'removed']).slice(0, 3)).toEqual(['all', 'tag', 'filters']);
-  expect(normalizeNavigationOrder('jav', null)).toEqual(['library', 'wants', 'releases', 'discover', 'online']);
+  expect(normalizeNavigationOrder('jav', null)).toEqual(['library', 'online']);
   expect(orderLibraries([{ id: 'a' }, { id: 'b' }, { id: 'new' }], ['gone', 'b', 'a'], row => row.id).map(row => row.id))
     .toEqual(['b', 'a', 'new']);
 });
@@ -78,19 +79,19 @@ it('键盘调整导航保存稳定 ID，选中分区保留，重置后可撤销'
   const host = await mount(<SortableBoardTabs group="jav" value="library" onChange={change} label="JAV 分区"
     tabs={navigationDefaults('jav').map(value => ({ value, label: value }))} />);
   expect(host.querySelector('[data-navigation-menu]')).toBeNull();
-  await act(async () => host.querySelector('[data-tab="wants"]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', altKey: true, bubbles: true })));
+  await act(async () => host.querySelector('[data-tab="online"]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', altKey: true, bubbles: true })));
   await settle();
-  expect([...host.querySelectorAll('[role="tab"]')].map(el => el.getAttribute('data-tab'))).toEqual(['wants', 'library', 'releases', 'discover', 'online']);
+  expect([...host.querySelectorAll('[role="tab"]')].map(el => el.getAttribute('data-tab'))).toEqual(['online', 'library']);
   expect(host.querySelector('[aria-selected="true"]')?.getAttribute('data-tab')).toBe('library');
   expect(change).not.toHaveBeenCalled();
   expect(host.querySelector('[data-navigation-menu]')).not.toBeNull();
-  expect(writes).toContainEqual({ navigationOrders: { jav: ['wants', 'library', 'releases', 'discover', 'online'] } });
+  expect(writes).toContainEqual({ navigationOrders: { jav: ['online', 'library'] } });
   const commit = vi.fn();
-  restoreNavigationOrder({ label: 'JAV 分区', keys: ['wants', 'library', 'releases', 'discover', 'online'], defaults: navigationDefaults('jav'), commit });
+  restoreNavigationOrder({ label: 'JAV 分区', keys: ['online', 'library'], defaults: navigationDefaults('jav'), commit });
   expect(commit).toHaveBeenLastCalledWith(navigationDefaults('jav'));
   const options = vi.mocked(showToast).mock.calls.at(-1)![1];
   options.action?.run(document.createElement('button'));
-  expect(commit).toHaveBeenLastCalledWith(['wants', 'library', 'releases', 'discover', 'online']);
+  expect(commit).toHaveBeenLastCalledWith(['online', 'library']);
 });
 
 it('对象顺序先在弹层调整，保存失败保留顺序和错误，重试成功才关闭', async () => {

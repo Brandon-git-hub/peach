@@ -98,7 +98,7 @@ class SettingsRoundTripTests(unittest.TestCase):
     def test_manage_order_persists_independently_and_appends_missing_entries(self):
         original_sidebar = q_settings(self.contract)['sidebarOrder']
         saved = w_settings(self.contract, {'manageOrder': ['activity', 'stats', 'activity', 'invalid', 3]})
-        self.assertEqual(saved['manageOrder'], ['activity', 'stats', 'taste', 'cleanup', 'follow', 'configuration'])
+        self.assertEqual(saved['manageOrder'], ['activity', 'stats', 'cleanup', 'configuration'])
         self.assertEqual(q_settings(self.contract)['manageOrder'], saved['manageOrder'])
         self.assertEqual(q_settings(self.contract)['sidebarOrder'], original_sidebar)
         self.assertEqual(w_settings(self.contract, {'manageOrder': []})['manageOrder'],
@@ -106,10 +106,10 @@ class SettingsRoundTripTests(unittest.TestCase):
 
     def test_navigation_groups_keep_independent_orders_and_fixed_first_item(self):
         w_settings(self.contract, {'navigationOrders': {'review': ['studio_logos', 'metadata_fields']}})
-        saved = w_settings(self.contract, {'navigationOrders': {'favorites': ['tag', 'all', 'filters'], 'jav': ['online', 'discover']}})
+        saved = w_settings(self.contract, {'navigationOrders': {'favorites': ['tag', 'all', 'filters'], 'jav': ['online']}})
         self.assertEqual(saved['navigationOrders']['review'][:2], ['studio_logos', 'metadata_fields'])
         self.assertEqual(saved['navigationOrders']['favorites'][:3], ['all', 'tag', 'filters'])
-        self.assertEqual(saved['navigationOrders']['jav'], ['online', 'discover', 'library', 'wants', 'releases'])
+        self.assertEqual(saved['navigationOrders']['jav'], ['online', 'library'])
         self.assertEqual(q_settings(self.contract)['navigationOrders'], saved['navigationOrders'])
         reset = w_settings(self.contract, {'navigationOrders': {'review': []}})
         self.assertEqual(reset['navigationOrders']['review'], list(web_settings.NAVIGATION_ORDERS['review']))
@@ -133,16 +133,17 @@ class SettingsRoundTripTests(unittest.TestCase):
     def test_sort_controls_preserve_visibility_and_merge_page_groups(self):
         original_sidebar = q_settings(self.contract)['sidebarOrder']
         w_settings(self.contract, {'sortControls': {'catalog': {'order': ['size', 'rating'], 'hidden': ['rating']}}})
-        saved = w_settings(self.contract, {'sortControls': {'follow': {'order': ['dur', 'new'], 'hidden': ['new', 'hot', 'dur']}}})
+        saved = w_settings(self.contract, {'sortControls': {'javOnline': {'order': ['dur', 'code'], 'hidden': ['code', 'release', 'dur']}}})
         self.assertEqual(saved['sortControls']['catalog']['order'][:5], ['performer', 'studio', 'tags', 'size', 'rating'])
         self.assertEqual(saved['sortControls']['catalog']['hidden'], ['rating'])
         self.assertEqual(saved['sortControls']['catalog']['order'][-1], 'release')
-        self.assertEqual(saved['sortControls']['follow'], {'order': ['source', 'tags', 'dur', 'new', 'hot'], 'hidden': ['new', 'hot', 'dur']})
+        self.assertEqual(saved['sortControls']['javOnline'], {'order': ['performer', 'studio', 'tags', 'dur', 'code', 'release'],
+                                                         'hidden': ['code', 'release', 'dur']})
         self.assertEqual(q_settings(self.contract)['sortControls'], saved['sortControls'])
         self.assertEqual(saved['sidebarOrder'], original_sidebar)
         reset = w_settings(self.contract, {'sortControls': {'catalog': {'order': [], 'hidden': []}}})
         self.assertEqual(reset['sortControls']['catalog'], {'order': list(web_settings.SORT_CONTROL_KEYS['catalog']), 'hidden': []})
-        self.assertEqual(reset['sortControls']['follow'], saved['sortControls']['follow'])
+        self.assertEqual(reset['sortControls']['javOnline'], saved['sortControls']['javOnline'])
         dated = w_settings(self.contract, {'sortControls': {'catalog': {'order': ['release', 'size'], 'hidden': []}}})
         self.assertEqual(dated['sortControls']['catalog']['order'][:5], ['performer', 'studio', 'tags', 'release', 'size'])
 
@@ -163,14 +164,10 @@ class SettingsRoundTripTests(unittest.TestCase):
                           "tableLayouts": {},
                           "browsePreferences": {},
                           "avatarRefreshDays": 90, "faviconRefreshDays": 365,
-                          "followInitialDays": 30, "postSetupTutorialDone": False,
+                          "postSetupTutorialDone": False,
                           "organizeTemplates": {}, "codePatterns": [],
-                          "feedHideGroupCompilations": True,
-                          "feedHideSoloCompilations": False, "feedHideExcerpts": True,
                           "searchHistoryLimit": None, "performerNameLanguage": "zh-CN", "taskSpeedMode": "standard",
-                          "interfaceLanguage": "auto", "systemLanguage": None, "javBrowserWantOnNoMatch": True,
-                          "javdbCoverFallback": False, "sourceTagsOriginal": False,
-                          "wantStaleSearchDays": 7, "wantStaleAttemptLimit": 3,
+                          "interfaceLanguage": "auto", "systemLanguage": None, "javdbCoverFallback": False, "sourceTagsOriginal": False,
                           "sourceBudgetRequests": 6000, "sourceBudgetHours": 4, "sourceBudgetGigabytes": 1})
 
     def test_table_layouts_merge_independent_tables_and_reset_one_field(self):
@@ -294,15 +291,6 @@ class SettingsRoundTripTests(unittest.TestCase):
                 w_settings(self.contract, {"searchHistoryLimit": odd})
         self.assertEqual(self._stored_json(), {"searchHistoryLimit": 20})
 
-    def test_the_compilation_switches_take_only_booleans(self):
-        with self.assertRaises(ValueError):
-            w_settings(self.contract, {"feedHideSoloCompilations": "yes"})
-        self.assertEqual(web_settings.hidden_compilations(self.contract),
-                         frozenset({"group", "excerpt"}))
-        w_settings(self.contract, {"feedHideSoloCompilations": True,
-                                   "feedHideGroupCompilations": False, "feedHideExcerpts": False})
-        self.assertEqual(web_settings.hidden_compilations(self.contract), frozenset({"solo"}))
-
     def test_the_watermarked_cover_fallback_defaults_off_and_takes_only_booleans(self):
         """#531：没有别的封面时用不用 JavDB 带水印的图，默认关，跟着账本走。"""
         self.assertFalse(q_settings(self.contract)["javdbCoverFallback"])
@@ -310,24 +298,6 @@ class SettingsRoundTripTests(unittest.TestCase):
             w_settings(self.contract, {"javdbCoverFallback": "on"})
         self.assertTrue(w_settings(self.contract, {"javdbCoverFallback": True})["javdbCoverFallback"])
         self.assertEqual(self._stored_json(), {"javdbCoverFallback": True})
-
-    def test_the_browser_want_switch_defaults_on_and_takes_only_booleans(self):
-        self.assertTrue(q_settings(self.contract)["javBrowserWantOnNoMatch"])
-        with self.assertRaises(ValueError):
-            w_settings(self.contract, {"javBrowserWantOnNoMatch": "off"})
-        self.assertEqual(self._stored_json(), {})
-        self.assertFalse(w_settings(self.contract, {"javBrowserWantOnNoMatch": False})["javBrowserWantOnNoMatch"])
-        self.assertFalse(q_settings(self.contract)["javBrowserWantOnNoMatch"])
-        self.assertEqual(self._stored_json(), {"javBrowserWantOnNoMatch": False})
-
-    def test_the_want_search_cadence_takes_only_listed_choices(self):
-        for body in ({"wantStaleSearchDays": 2}, {"wantStaleAttemptLimit": -1}, {"wantStaleAttemptLimit": True}):
-            with self.assertRaises(ValueError):
-                w_settings(self.contract, body)
-        self.assertEqual(self._stored_json(), {})
-        saved = w_settings(self.contract, {"wantStaleSearchDays": 14, "wantStaleAttemptLimit": 0})
-        self.assertEqual((saved["wantStaleSearchDays"], saved["wantStaleAttemptLimit"]), (14, 0))
-        self.assertEqual(self._stored_json(), {"wantStaleSearchDays": 14, "wantStaleAttemptLimit": 0})
 
     def test_the_source_budget_takes_only_listed_choices(self):
         """每趟采集预算三项只收列出的档位；拒收时整次不写。"""
@@ -351,31 +321,27 @@ class SettingsRoundTripTests(unittest.TestCase):
         self.assertEqual(self._stored_json(), {})
 
     def test_a_written_order_survives_a_reread(self):
-        order = ["", "follow", "tags", "trash"]
+        order = ["", "jav", "tags", "trash"]
         self.assertEqual(w_settings(self.contract, {"sidebarOrder": order}),
                          {"ok": True, "sidebarOrder": order, "tableLayouts": {}, "browsePreferences": {},
                           "avatarRefreshDays": 90, "faviconRefreshDays": 365,
-                          "followInitialDays": 30, "postSetupTutorialDone": False,
+                          "postSetupTutorialDone": False,
                           "organizeTemplates": {}, "codePatterns": [],
-                          "feedHideGroupCompilations": True,
-                          "feedHideSoloCompilations": False, "feedHideExcerpts": True,
                           "searchHistoryLimit": None, "performerNameLanguage": "zh-CN", "taskSpeedMode": "standard",
-                          "interfaceLanguage": "auto", "systemLanguage": None, "javBrowserWantOnNoMatch": True,
-                          "javdbCoverFallback": False, "sourceTagsOriginal": False,
-                          "wantStaleSearchDays": 7, "wantStaleAttemptLimit": 3,
+                          "interfaceLanguage": "auto", "systemLanguage": None, "javdbCoverFallback": False, "sourceTagsOriginal": False,
                           "sourceBudgetRequests": 6000, "sourceBudgetHours": 4, "sourceBudgetGigabytes": 1})
         self.assertEqual(q_settings(self.contract)["sidebarOrder"], order)
         self.assertEqual(self._stored_json()["sidebarOrder"], order)
 
     def test_ai_sidebar_entry_upgrades_the_old_default_and_can_be_hidden(self):
-        previous = ["", "follow", "jav", "performers", "tags", "studios", "flagged", "manage"]
+        previous = ["", "jav", "performers", "tags", "studios", "flagged", "manage"]
         web_settings._write_settings(self.contract, {"sidebarOrder": previous})
         self.assertEqual(q_settings(self.contract)["sidebarOrder"], list(DEFAULT_SIDEBAR_ORDER))
         self.assertEqual(w_settings(self.contract, {"sidebarOrder": previous})["sidebarOrder"], previous)
         self.assertEqual(q_settings(self.contract)["sidebarOrder"], previous)
 
     def test_ai_sidebar_entry_preserves_an_existing_custom_order(self):
-        custom = ["jav", "", "follow"]
+        custom = ["jav", "", "tags"]
         web_settings._write_settings(self.contract, {"sidebarOrder": custom})
         self.assertEqual(q_settings(self.contract)["sidebarOrder"], custom)
         self.assertEqual(w_settings(self.contract, {"sidebarOrder": [*custom, "ai"]})["sidebarOrder"], [*custom, "ai"])
@@ -412,15 +378,6 @@ class SettingsRoundTripTests(unittest.TestCase):
         w_settings(self.contract, {"postSetupTutorialDone": True})
         self.assertEqual(w_settings(self.contract, {"sidebarOrder": ["", "tags"]})
                          ["postSetupTutorialDone"], True)
-
-    def test_initial_history_range_is_persisted_without_changing_other_preferences(self):
-        w_settings(self.contract, {"sidebarOrder": ["", "tags"]})
-        for days in (0, 7, 30, 90):
-            self.assertEqual(w_settings(self.contract, {"followInitialDays": days})['followInitialDays'], days)
-            self.assertEqual(web_settings.follow_initial_days(self.contract), days)
-        self.assertEqual(q_settings(self.contract)['sidebarOrder'], ['', 'tags'])
-        for invalid in (-1, True, None, 'invalid', 3650):
-            self.assertEqual(w_settings(self.contract, {"followInitialDays": invalid})['followInitialDays'], 30)
 
     def test_a_write_normalises_before_it_lands(self):
         """坏载荷不能进账本——存进去之后每次读都要再挡一遍。"""
@@ -496,7 +453,7 @@ class ContractRegistrationTests(unittest.TestCase):
         # AI 助手紧接首页。系列、事务所、播放列表和沉浸模式可按需添加。
         self.assertEqual(
             DEFAULT_SIDEBAR_ORDER,
-            ("", "ai", "follow", "jav", "performers", "tags", "studios", "flagged", "manage"))
+            ("", "ai", "jav", "performers", "tags", "studios", "flagged", "manage"))
         self.assertNotIn("playlists", DEFAULT_SIDEBAR_ORDER)
         self.assertIn("series", web_settings.OPTIONAL_SIDEBAR_KEYS)
         self.assertIn("agencies", web_settings.OPTIONAL_SIDEBAR_KEYS)
@@ -504,14 +461,6 @@ class ContractRegistrationTests(unittest.TestCase):
         self.assertIn("immerse", web_settings.OPTIONAL_SIDEBAR_KEYS)
         self.assertEqual(js_list("OPTIONAL_SIDEBAR_KEYS"),
                          web_settings.OPTIONAL_SIDEBAR_KEYS)
-
-    def test_initial_history_choices_are_in_settings_and_match_the_server(self):
-        import re
-        root = Path(__file__).resolve().parents[1]
-        page = (root / 'frontend/src/application/initial-follow-ranges.ts').read_text(encoding='utf-8')
-        options = re.search(r'\bFOLLOW_INITIAL_RANGE_OPTIONS\s*=\s*\[(.*?)\]\s*as const', page, re.S).group(1)
-        self.assertEqual(tuple(int(value) for value in re.findall(r"\['(\d+)',", options)),
-                         web_settings.FOLLOW_INITIAL_DAYS)
 
 if __name__ == "__main__":
     unittest.main()

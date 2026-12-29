@@ -6,7 +6,7 @@ from curl_cffi import requests
 from curl_cffi.requests.exceptions import CurlError
 
 from . import peach_proxy
-from .follow_stream import open_upstream
+from .media_proxy import open_upstream
 
 
 class _CurlStream(httpx.SyncByteStream):

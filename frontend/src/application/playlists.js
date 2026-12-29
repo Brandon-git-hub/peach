@@ -1,9 +1,9 @@
 /* playlists 域控制器：本域状态与动作，启动由 Application 的生命周期统一安装。 */
-import { pageOpens, playlistsRevision, state, writeShell } from './../shell/index';
-import { buildBars, catalogState, homePath } from './catalog.js';
+import { pageOpens, playlistsRevision, writeShell } from './../shell/index';
+
 import { navigationState, openRoutedPage } from './navigation.js';
-import { enterManagementSurface, showHomeSurfaces, showManagementBody } from './layout.js';
-import { openEntity } from './entity.js';
+import { enterManagementSurface, showManagementBody } from './layout.js';
+
 import { $, api, esc } from '../core';
 import { checkboxHtml, formModal, noteHtml } from '../ui-kit';
 import { disposeStage, openPlaylist } from './media.js';
@@ -14,14 +14,6 @@ import { managedEntry } from './../history/managed';
 import { settingsPath } from '../history';
 import { t } from '../i18n';
 export const playlistsState = { playlistWrite: undefined };
-
-export function openTasteSignal(kind,name){
-  if(kind==='tag'){
-    writeShell({state:{...state,tag:name,tag_match:'all',creator:'',studio:'',q:'',state:'',orient:''}});
-    catalogState.clearSearchField();navigationState.route(homePath());showHomeSurfaces();buildBars();return
-  }
-  openEntity(kind,name);
-}
 
 export function playlistNameField(value=''){
   return `<label class="modalfield"><span>${t('shell:playlistDialog.nameLabel')}</span><input class="geist-input" name="name"

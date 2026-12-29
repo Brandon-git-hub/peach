@@ -16,7 +16,7 @@ import type { SettingsSaveFeedback } from './settings-panel-api';
 
 const GROUP_GLYPHS = {
   review: 'square-check-big', configuration: 'folder-cog', favorites: 'bookmark', jav: 'jav',
-  follow: 'rss', tags: 'tags', preferences: 'settings',
+  preferences: 'settings',
 } satisfies Record<NavigationGroup, string>;
 
 export function NavigationOrderPreferences({ feedback }: { feedback?: SettingsSaveFeedback }) {

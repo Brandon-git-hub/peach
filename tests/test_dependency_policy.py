@@ -303,8 +303,6 @@ class DependencyPolicyTests(unittest.TestCase):
             "PIL": "pillow",
             "PyObjCTools": "pyobjc-framework-Cocoa",
             "apscheduler": "APScheduler",
-            "browserexport": "browserexport",
-            "ahocorasick": "pyahocorasick",
             "bs4": "beautifulsoup4",
             "cryptography": "cryptography",
             "curl_cffi": "curl_cffi",
@@ -332,7 +330,6 @@ class DependencyPolicyTests(unittest.TestCase):
             "starlette": "starlette",
             "tzlocal": "tzlocal",
             "uvicorn": "uvicorn",
-            "watchdog": "watchdog",
             "wordninja_enhanced": "wordninja-enhanced",
             "zeroconf": "zeroconf",
         }

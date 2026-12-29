@@ -233,7 +233,6 @@ function MediaFrame({ item, gate, helpers, actions, autoplay, onEnded }: {
             <Html html={badge} />
             <b>{t('catalog:shared.onlineVideo')}</b>
             <span>{t('catalog:detailGate.onlineUnresolved')}</span>
-            <button className="chip" id="openSavedFollow" type="button" onClick={actions.openSavedFollow}>{t('catalog:detailGate.openSavedFollow')}</button>
           </div>
         ) : gate === 'metered' && !started ? (
           <button id="gate" type="button" data-item-gate="metered" onClick={() => setStarted('clicked')}>
@@ -623,7 +622,7 @@ function Identity({ item, actions }: { item: DetailItem; helpers: ItemDetailHelp
         </div>
       </section>
     ) : group(performerLabel(item), 'performer', groups.cast.slice(0, CAST_SHOWN), overflow
-      ? <CastPopover people={groups.cast} label={t('catalog:detailCredit.showMore', { count: overflow })} subscribe={item.is_jav} triggerButton
+      ? <CastPopover people={groups.cast} label={t('catalog:detailCredit.showMore', { count: overflow })} triggerButton
         onOpenPerson={person => actions.openEntity('performer', person.name)} /> : null),
     group(t('catalog:shared.label'), 'studio', groups.studios),
     group(t('catalog:entityHero.studio'), 'studio', groups.makers),

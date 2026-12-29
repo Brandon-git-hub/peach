@@ -38,15 +38,15 @@ afterEach(async () => {
 
 function shellActions(): ShellActions {
   return {
-    openItem: vi.fn(), openEntity: vi.fn(), openTag: vi.fn(), openTasteSignal: vi.fn(), navigate: vi.fn(),
+    openItem: vi.fn(), openEntity: vi.fn(), openTag: vi.fn(), navigate: vi.fn(),
     playSavedFilter: vi.fn(),
-    openManage: vi.fn(), managePath: vi.fn(() => ''), openFollow: vi.fn(),
+    openManage: vi.fn(), managePath: vi.fn(() => ''), 
     receipt: vi.fn(), toast: vi.fn(), failure: vi.fn(), revealSource: vi.fn(async () => ''),
     reopenTutorial: vi.fn(async () => {}),
-    routeReview: vi.fn(), routeFollowManage: vi.fn(), saveFollowPreference: vi.fn(), srcBadge: () => '',
+    routeReview: vi.fn(), srcBadge: () => '',
     routeIndex: vi.fn(), savePeopleLayout: vi.fn(), exitSelectMode: vi.fn(),
-    personAvatar: vi.fn(() => ({ html: '', face: '' })), authorAvatar: vi.fn(() => ''), showIndexTags: vi.fn(),
-    openFollowAuthor: vi.fn(), openFollowTag: vi.fn(), openPlaylist: vi.fn(), canFlip: () => true,
+    personAvatar: vi.fn(() => ({ html: '', face: '' })), showIndexTags: vi.fn(),
+    openPlaylist: vi.fn(), canFlip: () => true,
     surfaceChanged: vi.fn(), clearSearch: vi.fn(), openImmerse: vi.fn(), openOverlay: vi.fn(), closeStage: vi.fn(), grid: {} as ShellActions['grid'],
   };
 }
@@ -65,7 +65,7 @@ async function boot(r: Loaded, actions = shellActions()) {
 function surface(r: Loaded, path: string) {
   const stats = document.createElement('section');
   stats.id = 'stats';
-  stats.innerHTML = r.managementSkeletonHtml(path, { followLayout: 'default', followSort: '', followDir: '' });
+  stats.innerHTML = r.managementSkeletonHtml(path);
   document.body.append(stats);
   return { stats, skeleton: stats.firstElementChild! };
 }
@@ -238,23 +238,6 @@ it('等 `/healthz` 期间走开：读请求中止，这一页不再打开', asyn
   expect(api.fetched.mock.calls.map(([input]) => input.split('?')[0])).toEqual(['/healthz']);
 });
 
-it('口味页打开时清掉目录筛选与搜索框，引导标记交出一次就清', async () => {
-  const r = await load('/taste');
-  r.shell.writeShell({
-    state: { creator: 'a', studio: 'b', tag: 'c', tag_match: 'any', q: 'd', jav: '1', sort: 'seed' } as never,
-    cameFromSetup: true,
-  });
-  surface(r, '/taste');
-  serve({});
-  const { actions } = await boot(r);
-  await until(() => vi.mocked(actions.clearSearch).mock.calls.length > 0, '清搜索框');
-  expect(r.shell.state).toMatchObject({
-    creator: '', studio: '', tag: '', tag_match: 'all', len: '', dur_min: '', dur_max: '', orient: '', region: '',
-    state: '', q: '', jav: '', sort: 'seed',
-  });
-  expect(r.shell.cameFromSetup).toBe(false);
-});
-
 it('旧直达地址 `/resource-sync` 改写成资源同步工具页，不加历史条目', async () => {
   const r = await load('/resource-sync');
   surface(r, '/resource-sync');
@@ -279,20 +262,6 @@ it('配置页带 `#libraryProcessing` 进来：画上之后改写到数据管理
   expect(vi.mocked(actions.surfaceChanged).mock.calls.map(([, path]) => path)).toEqual(['/settings/library', '/data-cleanup']);
   expect(stats.hidden).toBe(false);
 });
-
-for (const [tab, target] of [['wants', '/jav'], ['source', '/settings/subscriptions']] as const) {
-  it(`关注管理的旧 ${tab} 入口打开目标页面并替换历史条目`, async () => {
-    const r = await load(`/subscriptions?tab=${tab}`);
-    surface(r, '/subscriptions');
-    serve({ '/healthz': {}, '/api/configuration': configuration });
-    const length = window.history.length;
-    const { actions } = await boot(r);
-    await until(() => vi.mocked(actions.surfaceChanged).mock.calls.some(([, path]) => path === target), '目标正文打开');
-    expect(location.pathname).toBe(target);
-    expect(window.history.length).toBe(length);
-    expect(r.peachHistory.navigation.claimed).toBe(false);
-  });
-}
 
 it('诊断页的标题、管理区身份与换一批由路由元数据登记', async () => {
   const r = await load();

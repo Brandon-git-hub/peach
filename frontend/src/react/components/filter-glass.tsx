@@ -13,7 +13,7 @@ import { spinnerHtml } from '@peach/legacy/ui';
 import { spriteGlyph } from './sprite-glyph';
 import { useSearchText } from './use-search-text';
 import { useDatalistSuggest } from '../search/datalist-suggest';
-import type { SuggestOption } from '../follow-manage/follow-search';
+import type { SuggestOption } from '../search/suggest-menu';
 import { GlassDrift } from './glass-drift';
 import { useStuck } from './use-stuck';
 import { useHorizontalScroller } from './use-horizontal-scroller';

@@ -3,7 +3,7 @@
  * 标题、说明与表头是静态文案，直接写出来；条数、读数、库名与模板要等数据，只画占位。
  * 说明文字与 React 卡共用这里的常量，写两份的话骨架上那一段会比真卡短一截，接管时整张卡跳一次。
  * 只在跑过一趟任务后才出现的结果区（扫描结论、死链清单）不预画。 */
-import { followCheck, SORT_MARK } from './board-skeleton';
+import { skeletonCheck, SORT_MARK } from './board-skeleton';
 import { islandButton, islandGlyph, islandSearchInput, islandSelect } from './island-skeleton';
 import type { CleanupToolKey } from './cleanup-tools';
 import { cardClass } from './react/components/card';
@@ -86,9 +86,9 @@ function dataTable({ title: name, id, label, description, search = '', columns: 
   const identity = defaults[0]!.id;
   const columns = orderTableColumns(defaults, order).filter(column => column.id === identity || visibility[column.id] !== false);
   const least = columns.reduce((sum, { id, width }) => sum + (widths[id] ?? width), 48);
-  const head = `<th style="width:48px"><span class="flex items-center gap-0.5">${followCheck()}</span></th>${columns.map(({ id, label, width }) =>
+  const head = `<th style="width:48px"><span class="flex items-center gap-0.5">${skeletonCheck()}</span></th>${columns.map(({ id, label, width }) =>
     `<th${id !== identity || (widths[id] && widths[id] !== width) ? ` style="width:${widths[id] ?? width}px"` : ''}><span class="flex items-center gap-0.5">${label}<span data-sort-indicator>${SORT_MARK}</span></span></th>`).join('')}<th data-table-space style="width:0"></th>`;
-  const row = `<tr><td>${followCheck()}</td>${columns.map(({ cell }) => `<td>${cell}</td>`).join('')}<td data-table-space></td></tr>`;
+  const row = `<tr><td>${skeletonCheck()}</td>${columns.map(({ cell }) => `<td>${cell}</td>`).join('')}<td data-table-space></td></tr>`;
   const searchBox = search ? `<div data-index-search class="ml-auto min-w-0 max-w-80 flex-1">${islandSearchInput('', '', search)}</div>` : '';
   return `<div data-data-table-panel class="${cardClass({ padding: 'none', className: 'flex flex-col gap-4 px-6 py-5 max-sm:px-4' })}">
     <div data-responsive-toolbar><div data-toolbar-heading>${title(name, '')}<span class="text-body-2-regular tabular-nums text-text-secondary">${text('4em')}</span></div>
