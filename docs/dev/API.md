@@ -203,7 +203,6 @@
 - **媒体库**：配置与首次设置里的媒体行接受 `root_id`、`library_id`；新增媒体库用新的 ID，同名不合并。既有根目录改实际位置必须附 `change_mode: "relocate"`，保留原数据库路径前缀；添加另一个目录时省略根目录身份。同一 `library_id` 的各行名称与图标必须一致。非法路径、归属或身份按字段错误返回，不写配置。
 - **下载**：`downloads.problems` 列出地址、凭据与渠道探测的问题，`downloads.config` 保留可修正的已保存地址与有效偏好。写入下载配置时严格校验地址，非法端口返回 400，设置文件与凭据保持原样。`downloads.qbittorrent` 只返回用户名、密码是否已保存，不回密码；检查端点只登录并读版本和默认保存目录，不提交任务。
 - **存储**：容量数值是整数 GiB，`0` 表示用自动的磁盘保留值或不设总量上限；`enabled` 是容量保护总开关，默认开启。外部缓存目录只读，Peach 不删除它；未配置、远程地址、权限不足或路径不可读返回 400。字段或目录无效返回 400，跨站请求返回 403，统计或清理已在运行时返回 409。规则见 [运行与配置](../deploy/OPERATIONS.md)。
-- **CloudDrive 代理**：`GET` 返回已添加媒体库对应的账号、API 与数据代理、未匹配的媒体库和账号修订号，不回显代理密码；没填 CloudDrive2 地址时返回空列表与 `configured: false`。`POST` 接受账号 `id`、`revision` 和本次修改的 `api`、`data`，写回 CloudDrive 后返回该账号当前状态，修订号对不上返回 409。
 - **SMB 测试**：接受共享地址与连接字段，验证只读目录访问，返回 `readable` 和最多 500 个可进入的子目录名。地址无效 400，无读取权限 403，共享不可达 502；不回显密码，配置读取只给账号、加密要求与密码是否已保存。
 - **社区共享**：`GET` 返回馆藏研究 `library` 与公开资料 `metadata` 两类的实际状态。开启时 `POST {enabled: true, consent: true, library: {token, schema}, metadata: {token, schema}}`，两份凭据都有效才保存；关闭只需 `{enabled: false}`。响应带两类状态和 `failed` 列表，保存失败时能看出哪一类仍在参与。两份凭据分别由各自的预览端点生成。
 - **Docker 一键更新**（[ADR-0140](../adr/0140-docker-one-click-update-via-watchtower.md)）：容器里的 `/api/configuration/updates` 在 Docker Hub 的版本号标签与 `edge` 指向同一镜像之前返回 `state: pending`；有新镜像时多一个 `one_click`，其 `available` 表示镜像标签是 `edge`、令牌已生成且探测得到 Watchtower，不可用时 `reason` 说明原因，没启用 Watchtower 时为空。`POST /api/configuration/docker-update` 请 Watchtower 异步拉取并重建容器，返回 202 与 `state: updating`；条件不满足、Watchtower 拒绝令牌或正忙返回 409。非 Docker 部署返回 404，从不回传令牌。

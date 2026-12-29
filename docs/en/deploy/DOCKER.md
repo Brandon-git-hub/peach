@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/DOCKER.md sha256:c7ff27c510e9 -->
+<!-- translated-from: docs/deploy/DOCKER.md sha256:e4dfa346f571 -->
 
 # Docker deployment
 
@@ -26,7 +26,6 @@ CloudDrive2 and Peach run separately:
 
 - If your NAS already runs CloudDrive2, reuse it. On a new machine, install CloudDrive2 and connect your cloud drives by following the [official CloudDrive2 Docker guide](https://www.clouddrive2.com/docker.html). Finish the CloudDrive2 mounts before you start Peach.
 - For the Peach container to see cloud drive folders that CloudDrive2 mounts later, the Linux host must support FUSE, and the CloudDrive2 mount folder must be configured to share mount changes. The `rslave` option in Compose passes those changes into the Peach container. This doesn't work with Docker Desktop; see [Docker bind propagation](https://docs.docker.com/engine/storage/bind-mounts/#configure-bind-propagation). The Peach container itself needs neither FUSE nor privileged mode.
-- If you need cloud downloads or automatic discovery of new files, set the CloudDrive2 address in Peach to the service name on the same container network or to a reachable host address. Inside the container, `127.0.0.1` points only to Peach itself.
 
 You can also connect an SMB share on the NAS directly as an [SMB media source](../guide/SMB.md). Peach then reads and writes with that account's permissions, and you don't need to mount the share into the media folder. Keep the Peach data volume separately either way.
 

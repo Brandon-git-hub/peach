@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/RUNTIME_INTERNALS.md sha256:8bc4378dedf4 -->
+<!-- translated-from: docs/dev/RUNTIME_INTERNALS.md sha256:6ec6007f3ba0 -->
 
 # Runtime internals
 
@@ -86,7 +86,7 @@ Cleanup and pause rules:
 - If usage still exceeds a total size limit after cleanup, only background tasks that grow data, such as scraping, repairs, and frame extraction, are paused. Writing to the playback cache stops only when free space on a volume that playback writes to drops below the reserve; read-only probes such as ffprobe aren't affected.
 - If counting fails or an external cache directory becomes unreachable, background tasks pause rather than treating the unknown as zero, and the parent directory's free space isn't used as a substitute. "Paused" on the settings page comes only from background task checkpoints.
 - In-flight steps and counting intervals can both let usage briefly exceed a limit; this setting isn't a file system quota. On a NAS, only the file system free space visible to the Peach process can be obtained.
-- Peach doesn't delete the caches of programs such as CloudDrive and doesn't fix their internal space accounting.
+- Peach doesn't delete the caches of other programs and doesn't fix their internal space accounting.
 
 Storage recommendations require research samples grouped by collection size. Until there is a population model, multiplying current usage by a fixed percentage isn't treated as a recommendation. For the observed scope, see [Diagnostics](../guide/DIAGNOSTICS.md).
 
@@ -129,7 +129,7 @@ Constraints:
 - Each check only reads cached images, and list requests only read saved results. Evidence is stored in the derived cache `.junk-visual.sqlite3` next to the database, bound to the media identity, contact sheet generation, and verdict version. After the media or images change, the next background processing run recognizes them again.
 - OCR runs locally: Windows uses the installed Chinese system OCR, macOS uses Vision, and Linux uses RapidOCR in a separate Python environment (preinstalled in Docker; source or wheel deployments prepare the environment from a separate manifest and lock on first use and download pinned models, which are verified by SHA-256).
 - Probes keep the source's billing and proxy protections and don't read media just for the junk check. After a probe, personal activity whose ownership can be determined is reattached first, then junk is judged again. Videos without a valid duration only go to review.
-- Frame extraction skips online sources, STRM, ISO, and directories with data saver enabled; free cloud drive directories are treated the same as local ones. Full processing skips frame extraction when video previews are turned off.
+- Frame extraction skips online sources, ISO, and directories with data saver enabled. Full processing skips frame extraction when video previews are turned off.
 - Automatic quarantine requires reaching the automatic line, and protects personal activity such as manual keeps, likes, views, or playlists, paired subtitles, files whose own name carries the video code, and the downloaded full video bound in this run. The current asset is rechecked before writing; items that have left the collection don't go on to later fetching or organizing.
 - Structural evidence (a long full video in the same directory, counts, measurements across directories) and "domain plus sequence number" naming can only send a file to review; they can't trigger automatic quarantine on their own. If a video code can be parsed from an image file name, the cover and contact sheet are kept. Recognized FC2 bonus files such as `_sp` and `_gift` coexist with the full video and don't trigger the "a complete version with the same code exists" rule.
 - In a cloud download's landing directory, files other than the full video whose names don't carry this video's code are scored as bundled files of the download package. Covers, screenshots, parts, and video images such as `poster` and `fanart` that carry this video's code don't count as attachments. Small files with the same name and size that appear in three or more release package directories carrying codes also count as junk evidence.

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:3cf995c5458a -->
+<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:35ff416c3844 -->
 
 # Dependency and reuse policy
 
@@ -53,7 +53,6 @@ Each row of the table below is one capability. New code must use the implementat
 | Process control | psutil; native Windows Job Object and process APIs (`ctypes`) | Task ownership, safe stop points, recovery records |
 | LAN discovery | zeroconf; `dns-sd` on macOS | Service lifecycle and address selection |
 | SMB | smbprotocol | Root folder authorization, request deadlines, cancellation, credential isolation |
-| Cloud drives | CloudDrive2's official gRPC (grpcio, protobuf, a subset of the official proto); no unofficial SDKs | Binding account paths to mount points, revision conflict checks |
 | Media probing and transcoding | FFmpeg, ffprobe (the bundled version is built from pinned source) | Compatibility checks, hardware backend selection and fallback, caching |
 | Recovering MP4s with missing indexes | untrunc | Choosing the reference file, acceptance, and replacement |
 | MKV and HLS parsing | ebmlite; m3u8 for HLS playlists | Read limits, cache identity, and keeping failures |
@@ -83,7 +82,7 @@ The following are product behavior and are implemented by Peach:
 
 - Canonical identities, aliases, and sources of actresses, labels, creators, and tags; the old ID of a merged entity finds the new entity through a tombstone (ADR-0088).
 - Profile behavior, Watch later, playlists, taste, and recommendation ranking.
-- Binding and fallback policies for local, 115, PikPak, and online sources.
+- Binding and fallback policies for local and online sources.
 - Authorization for paid sources, privacy classification, and importing [candidate](GLOSSARY.md) reviews.
 - Cross-type evidence for junk files, manual review, and recycle bin semantics.
 - Private acquisition sources, provenance citations, and discovery keywords; creator-level visual sampling semantics.
@@ -100,7 +99,6 @@ The following are infrastructure rather than product behavior; the rejected cand
 | `migrations.py` SQLite migrations | Alembic | Brings in SQLAlchemy, Mako, and greenlet; only sequential SQL, checksums, backups, and packaged resource lookup are needed |
 | Gofile API over direct HTTP | Community wrappers | There's no official SDK; wrappers can't get around Premium permissions and don't reduce the credential isolation and normalization work |
 | `netwatch.py`, chunked streaming, sync, versions, and Windows updates | General-purpose replacements | System notifications without PyObjC, single-writer ledger rules, Git and PyInstaller update conventions; general-purpose replacements keep the same amount of rules or expand dependencies |
-| `downloads_pikpak.py` PikPak cloud download | PikPakAPI, direct p115client | PikPakAPI is GPL-3.0-only, async-only, and swallows the verification page URL, so only its protocol constants are borrowed; p115client competes with the CloudDrive2 mount for authorization slots (ADR-0089) |
 | `organize.py` folder organizing | amane's organizing templates | Only its placeholders and grouping semantics are borrowed; Peach's media stays in place, and organizing is started by the user (ADR-0039) |
 | `wants.py` Wanted list | SakuraMedia's wants and subscriptions | Used only as behavioral evidence; import reconciles automatically by code (ADR-0090) |
 | `jobs.PidFileLock` batch process lock | portalocker | It has no consumer, so it isn't introduced under the rule that candidate dependencies must not sit idle |
