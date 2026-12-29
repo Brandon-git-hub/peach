@@ -13,7 +13,7 @@ import re
 import unicodedata
 from collections.abc import Iterable
 from functools import lru_cache
-from pathlib import PureWindowsPath
+from pathlib import Path, PureWindowsPath
 
 #: 规则给出的几种取值（ADR-0162 的英文 id）。本模块是最底层纯规则、不依赖别的 Peach 模块，定义放在这里，
 #: `catalog_vocabulary` 从这里导入后对外提供，含义与用法见那边的说明。
@@ -25,8 +25,21 @@ FC2_MAIN_PART, FC2_BONUS_PREFIX = "main", "bonus-"
 
 VIDEO_EXTENSIONS = frozenset({
     '.mp4', '.m4v', '.mkv', '.avi', '.wmv', '.mov', '.ts', '.flv', '.rmvb', '.mpg',
-    '.m2ts', '.strm', '.iso', '.webm',
+    '.m2ts', '.iso', '.webm',
 })
+#: 原盘镜像：收录进库，但后台不抽帧、不探时长，浏览器也不能直接播。
+DISC_SUFFIXES = frozenset({'.iso'})
+
+
+def skip_background_read(path) -> bool:
+    return (path.suffix if hasattr(path, 'suffix') else Path(path).suffix).lower() in DISC_SUFFIXES
+
+
+def background_rows(rows, path_index: int):
+    """批处理只领取可读取的视频文件，保留调用方的行形状。"""
+    return [row for row in rows if not skip_background_read(row[path_index])]
+
+
 AUDIO_EXTENSIONS = frozenset({'.mp3', '.flac', '.wav', '.m4a', '.ogg', '.opus'})
 _EXTRA_SUFFIXES = {
     '-behindthescenes': 'behindthescenes', '-deleted': 'deleted', '-deletedscene': 'deleted',
@@ -342,7 +355,7 @@ _RELEASE_PREFIX_ALIASES = {
 }
 _DMM_LABEL_PREFIX = re.compile(r"^H_(?=\d)")
 _MEDIA_EXTENSION = re.compile(
-    r"\.(?:mp4|mkv|avi|wmv|mov|m4v|webm|ts|m2ts|mts|mpg|mpeg|flv|rm|rmvb|iso|strm)$",
+    r"\.(?:mp4|mkv|avi|wmv|mov|m4v|webm|ts|m2ts|mts|mpg|mpeg|flv|rm|rmvb|iso)$",
     re.I,
 )
 _PROMO_DOMAIN = re.compile(

@@ -8,7 +8,7 @@ from .fsutil import atomic_write_text
 from .media_sources import CLOUD_LOCATIONS, cost_for
 from .platform import translate_ledger_path
 from .media_identity import path_key
-from .strm import skip_background_read
+from .catalog_rules import skip_background_read
 from .user_messages import UserValueError
 
 RECEIPT_KEY = 'display_dimensions_v2'

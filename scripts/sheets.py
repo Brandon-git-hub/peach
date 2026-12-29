@@ -35,7 +35,7 @@ from peach.jobs import (
 from peach.platform import system_volume
 from peach.media import resolve_case_insensitive
 from peach.media_processing_policy import metadata_only
-from peach.strm import background_rows, skip_background_read
+from peach.catalog_rules import background_rows, skip_background_read
 
 
 def build_parser() -> argparse.ArgumentParser:

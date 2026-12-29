@@ -1475,18 +1475,6 @@
       "mergeIntoSelf": "不能合并到同一份档案",
       "mergeTargetMissing": "合并目标档案 {{id}} 不存在"
     },
-    "strm": {
-      "urlInvalid": "STRM 需要不含账号密码的 HTTP 或 HTTPS 播放地址",
-      "fileTooLarge": "STRM 文件超过 64 KiB",
-      "fileUnreadable": "无法读取 STRM 文件",
-      "fileMissing": "找不到 STRM 文件",
-      "filePermissionDenied": "没有权限读取 STRM 文件",
-      "fileTimedOut": "读取 STRM 文件超时",
-      "fileEncodingInvalid": "STRM 文件不是 UTF-8 文本",
-      "singleUrlRequired": "STRM 文件需要且只能包含一个播放地址",
-      "contentUnparsable": "STRM 内容无法解析，请检查播放地址和列表格式",
-      "mediaUnavailable": "STRM 媒体不可用，请检查播放地址或更新 STRM"
-    },
     "feeds": {
       "dmmActressIdDigits": "DMM 女优编号只认数字",
       "httpsRequired": "订阅地址必须以 https:// 开头",
@@ -2646,7 +2634,7 @@
       "emptyGenre": "要收录的 genre 是空的"
     },
     "mediaProbe": {
-      "strmIsoNotProbed": "跳过读取 STRM 和 ISO 文件的视频信息"
+      "isoNotProbed": "跳过读取 ISO 文件的视频信息"
     },
     "platform": {
       "windowsDirectoryUnavailable": "无法确定 Windows 系统目录"

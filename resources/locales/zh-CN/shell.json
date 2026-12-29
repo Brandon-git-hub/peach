@@ -79,8 +79,7 @@
     "probeFailed": "探查失败，没能抽帧",
     "serverStatus": "服务返回 {{status}}",
     "serviceUnreachable": "连不上 Peach 服务",
-    "siteNoImage": "来源站点没有返回图片",
-    "strmSkipped": "STRM 不抽帧"
+    "siteNoImage": "来源站点没有返回图片"
   },
   "batchCatalog": {
     "addToWatchLater": "加入稍后看",

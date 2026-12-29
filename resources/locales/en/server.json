@@ -1475,18 +1475,6 @@
       "mergeIntoSelf": "Cannot merge a profile into itself",
       "mergeTargetMissing": "Merge target profile {{id}} does not exist"
     },
-    "strm": {
-      "urlInvalid": "STRM needs an HTTP or HTTPS playback URL without an account or password",
-      "fileTooLarge": "STRM file exceeds 64 KiB",
-      "fileUnreadable": "Couldn't read the STRM file",
-      "fileMissing": "STRM file not found",
-      "filePermissionDenied": "Permission denied reading the STRM file",
-      "fileTimedOut": "Reading the STRM file timed out",
-      "fileEncodingInvalid": "The STRM file is not UTF-8 text",
-      "singleUrlRequired": "STRM file must contain exactly one playback URL",
-      "contentUnparsable": "Can't parse the STRM content. Check the playback URL and list format",
-      "mediaUnavailable": "Couldn't get the STRM media. Check the playback URL or update the STRM in the tool that made it"
-    },
     "feeds": {
       "dmmActressIdDigits": "DMM actress IDs must be numeric",
       "httpsRequired": "Subscription URL must start with https://",
@@ -2646,7 +2634,7 @@
       "emptyGenre": "The genre to add is empty."
     },
     "mediaProbe": {
-      "strmIsoNotProbed": "Peach skips reading video information from STRM and ISO files."
+      "isoNotProbed": "Peach skips reading video information from ISO files."
     },
     "platform": {
       "windowsDirectoryUnavailable": "Couldn't get the Windows system directory."

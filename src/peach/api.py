@@ -964,8 +964,6 @@ def create_app(
     from .background_issues import IssueLog
     app.state.background_issues = IssueLog()
     app.state.stream_sessions = StreamSessionRegistry()
-    from .strm_stream import StrmResources
-    app.state.strm_resources = StrmResources()
     import secrets
     app.state.external_playback_key = secrets.token_bytes(32)
     from .playback_tracking import PlaybackTrackers

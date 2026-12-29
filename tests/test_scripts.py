@@ -2950,14 +2950,14 @@ class OperationalScriptTests(unittest.TestCase):
         self.assertEqual(rewritten[:1], b"y", "陈旧产物必须被真正覆盖")
         self.assertIsNone(snapshots[1], "没点名的待抽项不该被这一趟带走")
 
-    def test_sheets_obeys_preview_mode_and_never_extracts_pointer_or_disc_frames(self):
+    def test_sheets_obeys_preview_mode_and_never_extracts_disc_frames(self):
         with mock.patch.object(self.sheets, "metadata_only", return_value=True), \
                 mock.patch.object(self.sheets.FFmpegResolver, "ffmpeg") as resolver:
             with self.assertRaisesRegex(self.sheets.JobPolicyError, "视频预览生成已关闭"):
                 self.sheets.run(self.sheets.build_parser().parse_args([]))
             resolver.assert_not_called()
         with mock.patch.object(self.sheets, "_capture_frame") as capture:
-            for source in ("movie.strm", "movie.ISO"):
+            for source in ("movie.iso", "movie.ISO"):
                 self.assertEqual(self.sheets.make_sheet("ffmpeg", source, 60, Path("unused.jpg"), 9),
                                  (False, "unsupported_source"))
             capture.assert_not_called()

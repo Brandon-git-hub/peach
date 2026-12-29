@@ -254,7 +254,7 @@ def _junk_rows(connection, *, asset_ids=None, roots=None, visual_ids=()):
 
 
 def _junk_file_eligible(row) -> bool:
-    """保护资料边车、STRM 指针、带番号的作品图片和视频分卷。"""
+    """保护资料边车、链接指针、带番号的作品图片和视频分卷。"""
     item = _windows_path(row["name"] or row["path"] or "")
     # STRM 的大小与名字描述的是链接文件，不能作为远端影片的垃圾证据。
     if item.suffix.casefold() in MEDIA_SIDECAR_SUFFIXES or item.suffix.casefold() == '.strm':

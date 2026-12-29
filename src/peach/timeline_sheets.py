@@ -247,7 +247,7 @@ def generate_library(db_path: Path | str, root: Path, interval: int, *, ffmpeg: 
     for asset_id, path, duration in tasks:
         if asset_id in completed and is_current(root, asset_id, interval):
             continue
-        from .strm import skip_background_read
+        from .catalog_rules import skip_background_read
         if skip_background_read(path):
             state['done'] += 1
             state['skipped'] += 1

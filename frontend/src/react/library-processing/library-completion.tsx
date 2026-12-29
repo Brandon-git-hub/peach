@@ -36,7 +36,7 @@ const pictured = (item: PreviewItem, javImage: string, frames: boolean) =>
 export function missingPreviewIds(items: PreviewItem[], javImage: string, frames = false): number[] {
   const cover = (item: PreviewItem) => !frames && !!item.code;
   return [...new Set(items.filter(item => (!item.medium || item.medium === 'video')
-    && (!/\.(strm|iso)$/i.test(item.name || '') || cover(item))
+    && (!/\.iso$/i.test(item.name || '') || cover(item))
     && !item.disposal && item.location !== 'online' && (item.cost !== 'metered' || cover(item))
     && !pictured(item, javImage, frames)).map(item => item.id))];
 }
@@ -44,7 +44,7 @@ export function missingPreviewIds(items: PreviewItem[], javImage: string, frames
 /** 这一屏里没有图、开了流量保护的影片：同步时不读，单独一批、确认后才补预览。 */
 export function meteredPreviewIds(items: PreviewItem[], javImage: string, frames = false): number[] {
   return [...new Set(items.filter(item => (!item.medium || item.medium === 'video')
-    && !/\.(strm|iso)$/i.test(item.name || '')
+    && !/\.iso$/i.test(item.name || '')
     && !item.disposal && item.location !== 'online' && item.cost === 'metered'
     && !pictured(item, javImage, frames)).map(item => item.id))];
 }

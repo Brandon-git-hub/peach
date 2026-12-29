@@ -38,6 +38,7 @@ from . import (
     social_links, subtitles,
     timeline_sheets, web_timeline_thumbnails,
 )
+from .catalog_rules import DISC_SUFFIXES
 from .playback_loudness import local_video
 from .config import GENERATED_DIR, PROJECT_ROOT
 from .entities import resolve_entity_id
@@ -359,9 +360,6 @@ def _external_asset(request: Request, asset_id: int, ticket: str, origin: str):
 @router.api_route("/external-stream/{id}", methods=["GET", "HEAD"])
 def external_stream(request: Request, id: int, ticket: str, origin: str = ''):
     path = _external_asset(request, id, ticket, origin)
-    from . import strm, strm_stream
-    if strm.is_pointer(path):
-        return strm_stream.proxy(request, id, path)
     from .smb_media import SmbResource
     if isinstance(path, SmbResource):
         from .smb_response import SmbResponse
@@ -394,10 +392,7 @@ def stream(request: Request, id: int, session: str = "", decode: str = "", origi
     # 取到的那一次 stat 一路传给头修复查询、画像缓存和文件响应，一个请求只问一次。
     path, source_stat = state.media_engine.filesystem.located(asset)
     located = time.monotonic()
-    from . import strm, strm_stream
-    if strm.is_pointer(path):
-        return strm_stream.proxy(request, id, path, session)
-    if path.suffix.lower() in strm.DISC_SUFFIXES:
+    if path.suffix.lower() in DISC_SUFFIXES:
         return JSONResponse(message_fields('api.media.discNeedsExternalPlayer', key='error'), status_code=415)
     header = _repaired_header(state, id, path, source_stat)
     if header is not None:
@@ -460,18 +455,7 @@ def stream_plan(request: Request, id: int, session: str = "", mode: str = "", de
     # 只有真的能读出关键帧才宣告 HLS，否则客户端会拿到一个必然 404 的播放列表。
     source_path, source_stat = state.media_engine.filesystem.located(asset)
     located = time.monotonic()
-    from . import strm, strm_stream
-    if strm.is_pointer(source_path):
-        try:
-            target = strm.read_target(source_path)
-        except ValueError as error:
-            return JSONResponse(error_fields(error), status_code=400)
-        mime = strm_stream.mime_type(target)
-        return _record_stream_plan(state, id, source_path, {'id': id, 'protocol': 'hls' if mime in strm_stream.PLAYLIST_TYPES else 'range',
-                'mime_type': mime, 'duration': asset.duration,
-                'src': f'/stream?id={id}&session={quote(session, safe="")}', 'reason': 'strm-pointer'},
-                started, located)
-    if source_path.suffix.lower() in strm.DISC_SUFFIXES:
+    if source_path.suffix.lower() in DISC_SUFFIXES:
         return JSONResponse(message_fields('api.media.discNeedsExternalPlayer', key='error'), status_code=415)
     capabilities = parse_decode(decode)
     conversion = _needs_conversion(state, id, source_path, session, capabilities, stat=source_stat)
@@ -557,20 +541,6 @@ def _record_stream_plan(state, asset_id: int, source: Path, plan: dict, started:
     except Exception:
         LOGGER.debug('Playback diagnostics unavailable', exc_info=True)
     return plan
-
-
-@router.api_route('/strm-resource/{id}/{key}', methods=['GET', 'HEAD'])
-def strm_resource(request: Request, id: int, key: str, session: str = '',
-                  ticket: str = '', origin: str = ''):
-    from . import strm, strm_stream
-    if ticket:
-        path = _external_asset(request, id, ticket, origin)
-    else:
-        require_auth(request)
-        path = request.app.state.media_engine.file_for(id)
-    if not strm.is_pointer(path):
-        return Response(status_code=404)
-    return strm_stream.proxy(request, id, path, session, key)
 
 
 @router.get("/stream/hls/{id}/index.m3u8")

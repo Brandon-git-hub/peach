@@ -80,7 +80,7 @@ def playback(value):
                      booleans=('paused', 'ended', 'muted', 'same_origin', 'source_assigned'), numbers=PLAYBACK_NUMBERS)
     if not isinstance(value, dict):
         return result
-    route = re.compile(r'/(?:stream(?:/hls/\d+/(?:index\.m3u8|\d+\.ts))?|follow-stream|preview-stream|strm-resource/\d+/[a-f0-9]+)')
+    route = re.compile(r'/(?:stream(?:/hls/\d+/(?:index\.m3u8|\d+\.ts))?|follow-stream|preview-stream)')
     for key in ('source_route', 'declared_route'):
         if isinstance(raw := value.get(key), str) and route.fullmatch(raw):
             result[key] = raw

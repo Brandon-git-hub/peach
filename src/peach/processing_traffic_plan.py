@@ -164,7 +164,7 @@ class TrafficPlan:
         from .library_processing import preview_readable
         from .media_processing_policy import metadata_only
         from .media_sources import cost_for
-        from .strm import skip_background_read
+        from .catalog_rules import skip_background_read
         path = str(row['path'])
         if skip_background_read(path):
             return

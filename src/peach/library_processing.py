@@ -59,7 +59,7 @@ from .media_probe import probe_unmeasured
 from .media_sources import cost_for
 from .media_processing_policy import metadata_only
 from .scripting import HostLimiter
-from .strm import skip_background_read
+from .catalog_rules import skip_background_read
 from .record_rehome import reattach_in
 from .processing_traffic import ProcessingTraffic
 from .processing_control import (task_control, bind_control, checkpoint_values,

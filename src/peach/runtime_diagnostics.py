@@ -16,7 +16,7 @@ PLAYBACK_SAMPLES = 60
 SLOW_FIRST_BODY_MS = 300
 CHILD_ROLES = frozenset({'ffmpeg', 'ffprobe', 'cloudflared', 'untrunc', 'amane-bridge'})
 MEDIA_ROUTES = {
-    '/stream': 'range', '/follow-stream': 'online', '/strm-resource/{id}/{key}': 'pointer',
+    '/stream': 'range', '/follow-stream': 'online',
     '/external-stream/{id}': 'external-player', '/stream/hls/{id}/{index}.ts': 'hls-segment',
     '/stream/hls/{id}/index.m3u8': 'hls-playlist',
 }
@@ -111,7 +111,7 @@ class MediaDeliveryTimings:
 
     async def __call__(self, scope, receive, send):
         if scope.get('method') != 'GET' or not scope['path'].startswith(
-                ('/stream', '/follow-stream', '/strm-resource/', '/external-stream/')):
+                ('/stream', '/follow-stream', '/external-stream/')):
             await self.app(scope, receive, send)
             return
         started = monotonic()

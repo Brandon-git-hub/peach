@@ -86,8 +86,7 @@
     "probeFailed": "Probe failed, no frames extracted",
     "serverStatus": "Server returned {{status}}",
     "serviceUnreachable": "Can't reach the Peach service",
-    "siteNoImage": "The source site returned no image",
-    "strmSkipped": "No frame extraction for STRM"
+    "siteNoImage": "The source site returned no image"
   },
   "batchCatalog": {
     "addToWatchLater": "Add to watch later",
