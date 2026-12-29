@@ -20,7 +20,7 @@ import { Note } from '../components/note';
 import { SEGMENT, SEGMENTED_TRACK, SegmentedRadioGroup } from '../components/segmented';
 import { queryClient } from '../query';
 import { busyProps, useAction } from '../settings/use-action';
-import { WorkResultBody, workTitle, type SearchWork } from '../search/assistant-results';
+import { WorkResultBody, workTitle, type SearchWork } from '../components/work-result';
 import { EntityActionButton } from '../library-shortcuts/shortcut-controls';
 import { spriteGlyph } from '../components/sprite-glyph';
 import './catalog-membership.css';

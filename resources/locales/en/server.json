@@ -891,55 +891,6 @@
     "faceModelsReady": "Face models are ready"
   },
   "api": {
-    "aiLibrary": {
-      "invalidSearch": "Enter a search and choose a valid scope.",
-      "invalidCustomTask": "Check the task name, prompt, and input",
-      "customTaskChanged": "This custom task changed in another window. Reload and try again",
-      "customTaskMissing": "This custom task could not be found",
-      "customTaskConnection": "The service endpoint changed. Save the task connection settings again",
-      "invalidPrompt": "Choose a valid prompt scope or shorten the prompt before saving.",
-      "credentialTransport": "Submit API keys over HTTPS or through the local loopback address.",
-      "privateAccess": "Saved AI services are unavailable over public or proxied connections. Open AI Connections on the computer running Peach.",
-      "lanSignIn": "Change AI settings on the computer running Peach. To use AI on this device, set an access password under Network and access on that computer, then open Peach here and enter the password.",
-      "searchUnsupported": "No supported filters were found. Add a keyword, performer, year, or tag.",
-      "invalidHelpQuestion": "Enter a help question between 1 and 500 characters.",
-      "invalidHelpImage": "Use one still PNG, JPEG, or WebP image up to 4 MB.",
-      "invalidAttachmentText": "Attach readable UTF-8 text. Up to 64 KB can be sent.",
-      "attachmentTooLarge": "The attachment exceeds the request size limit.",
-      "helpImageModel": "The AI service couldn't process the image. Check that the selected model accepts images, then try again.",
-      "invalidVideoAttachment": "Choose a readable MP4, MOV, MPEG, or WebM video file up to 50 MB.",
-      "videoAttachmentUnsupported": "This connection cannot send original videos. Choose an OpenAI-compatible connection and model that accept video input.",
-      "videoAttachmentRejected": "The selected AI service couldn't process the original video. Check its supported formats and limits or choose another video model.",
-      "videoAttachmentQuestion": "Say what you want the model to analyze in the video.",
-      "onlyOneAttachment": "Attach one file per message.",
-      "helpImageUnclear": "Peach couldn't identify a setting or error in the attachment. Try a clearer screenshot or enter the relevant error text.",
-      "helpUnavailable": "Peach's website search is unavailable. Try again later or open the help guide.",
-      "invalid": "Check the AI service, model, and task settings.",
-      "unconfigured": "Set up an API key for this AI service first.",
-      "endpoint": "Check the API base URL, DNS, and port. Remote endpoints require HTTPS. Loopback addresses also support HTTP.",
-      "endpointKey": "The endpoint changed. Enter the API key for the new endpoint.",
-      "customLabel": "Enter a provider name of up to 80 characters.",
-      "changed": "The video’s metadata or settings changed. Refresh and try again.",
-      "notFound": "This video is no longer in the collection.",
-      "noImage": "The selected image is unavailable. Choose another image.",
-      "noOfficialImages": "No official stills were available. Try timeline previews or the cover.",
-      "invalid_output": "The model returned no usable result. Try again or choose another model.",
-      "usageUnavailable": "Could not read AI usage. Refresh to try again.",
-      "permission_required": "Allow plan usage on the ChatGPT authorization page.",
-      "oauthAuth": "Peach could not read or update the saved ChatGPT authorization. Check access to the Peach data directory and try again.",
-      "oauthCallbackUnavailable": "Peach could not start the local authorization listener. Try connecting your ChatGPT plan again.",
-      "expired": "The connection or candidate expired. Generate it again or reconnect.",
-      "unavailable": "This model or plan cannot complete the request.",
-      "alreadySaved": "This source text already has a translation in that language.",
-      "provider": "This AI service is unavailable.",
-      "model_not_found": "This model ID is missing from the catalog. Check the model name provided by the service.",
-      "auth": "The AI service rejected the credentials. Check the API key and access permissions.",
-      "rate_limit": "The AI service is receiving too many requests. Try again shortly.",
-      "quota": "The AI service is out of quota. Check your usage and billing.",
-      "refused": "The model declined to process this input.",
-      "network": "Could not connect to the AI service. Check your network.",
-      "upstream": "The AI service did not complete the request. Check the model settings or try again later."
-    },
     "fileBrowser": {
       "invalidRequest": "The file operation request is invalid.",
       "invalidName": "Enter a valid file or directory name.",
@@ -5039,9 +4990,6 @@
     },
     "playback": {
       "excerpt": "Check that the device running Peach can still read the video file. To transcode, review the method and quality limit under Settings → Library → Playback. If hardware transcoding fails, try software transcoding."
-    },
-    "assistant": {
-      "excerpt": "Verify and save a service under Settings → AI connections, then select a model in AI Assistant. Text questions can search public help directly. Select a model that accepts images to send screenshots."
     },
     "scraping": {
       "excerpt": "Find the file in All content, then check its identified code and the issue list under Scan & fetch. Use More sync options to fill in missing metadata or covers separately from preview images. If a source reports a timeout, access denial, or rate limit, check its connection and sign-in before retrying unfinished items."

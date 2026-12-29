@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/API.md sha256:e93bc4cbac40 -->
+<!-- translated-from: docs/dev/API.md sha256:d148ffc3d007 -->
 
 # API reference
 
@@ -21,7 +21,6 @@ Not every endpoint is listed; the code is the authority on the complete list:
 | Local administration | `/api/configuration/*`, diagnostics, and other configuration of the computer running Peach accept only local requests; Docker deployments also accept private networks, and requests forwarded through a proxy are always rejected | `403`, with `message_code` `api.configuration.openOnHost` |
 | Writable side | When the device is a read-only replica or in a conflict state, `POST` requests that write the [ledger](GLOSSARY.md) are rejected; read-only endpoints that use `POST` only to carry a request body are registered in `READ_ONLY_POST_ROUTES` and are allowed as usual | `409`, `{"error": "ledger read-only", ...}` |
 | Startup migration | While the database is migrating at server startup, `/api/*` and media routes don't read the database; `/healthz`, `/api/client-updates`, and the feedback endpoints respond as usual | `503`, with `message_code` `api.ledger.migrating` and `Retry-After` |
-| AI endpoints | `/api/ai-library/*` rejects public-network origins and proxy forwarding; LAN devices must sign in first, and submitting an API key from a non-loopback address requires HTTPS | `403` |
 
 For how the token set by `PEACH_TOKEN` or `--token`, the session cookie, and the access mode relate, see [Security](../../../SECURITY.md). When you add a write endpoint, remember to register `POST` endpoints that don't write the database in `READ_ONLY_POST_ROUTES`; otherwise, buttons on a read-only replica get a 409 directly.
 
@@ -211,22 +210,6 @@ The following endpoints all require local administration, and write requests als
 - **Rotate token**: the running server switches to the new token immediately. When the token is set by `--token` or `PEACH_TOKEN`, or this startup has no token, it returns 409; it also returns 409 when access settings can't be read. The new token `token` appears only in this one response (`Cache-Control: no-store`), along with the access mode `mode` and the number of other devices signed out `signed_out`. The `api_token` in configuration reads gives only `rotatable`, `reason`, and `paired`, and doesn't echo the token.
 - **Certificate**: `/api/configuration/certificate` returns the local CA's SHA-256 `fingerprint`, expiry date `not_after`, download path, and QR code: `phone_url` is a download URL with a 10-minute signature, and `qr` is the module matrix. Without an HTTPS server or a CA, it returns 404, and `certificate` in configuration reads is null. `peach-local-ca.crt` serves only the CA's public certificate, and no private key ever goes through it. With a valid signature `k`, it doesn't require sign-in; an invalid or expired signature returns 403, and without a signature it requires sign-in.
 - **Client update status**: `/api/client-updates` requires sign-in (not local access), and returns the running version and build marker, release check results, install status, userscript version, automatic repair status, and startup migration status (in progress, it carries the stage `stage`, and the backup stage also carries a percentage `progress`), without triggering external checks. Repair retries and review records are local only; without review records, it returns 404.
-
-### AI
-
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET, POST | `/api/ai-library/connections` | AI service connections |
-| POST | `/api/ai-library/connections/verify`, `…/models` | Verify a connection, read the model catalog (read-only) |
-| POST | `/api/ai-library/openai/oauth` | Start ChatGPT subscription authorization |
-| GET, POST | `/api/ai-library/prompts`, `/api/ai-library/custom-tasks` | Task prompts and custom tasks |
-| POST | `/api/ai-library/search-plan` | Turn natural language into filter conditions |
-| GET, POST | `/api/ai-library/assets/{asset_id}` | Read a work's AI results; start a translation or tagging task |
-| POST | `/api/ai-library/assets/{asset_id}/approve` | Accept a candidate |
-| GET | `/api/ai-library/usage` | Requests and tokens recorded by Peach, summarized by date and service |
-| GET | `/api/ai-library/account-usage` | Provider account usage |
-
-The server reads organization usage with the environment variable `OPENAI_ADMIN_KEY` or `ANTHROPIC_ADMIN_KEY`; DeepSeek reads the current balance with the connected API key; ChatGPT subscription quota can be viewed only on the official usage page. For the design of connections and tasks, see [ADR-0180](../../adr/0180-ai-library-tasks-and-official-connections.md).
 
 ## Response headers of media endpoints
 

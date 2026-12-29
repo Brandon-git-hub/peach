@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/DOCKER.md sha256:e4dfa346f571 -->
+<!-- translated-from: docs/deploy/DOCKER.md sha256:eb0c34fc054d -->
 
 # Docker deployment
 
@@ -125,24 +125,6 @@ The access token is generated automatically for userscripts and the API. It isn'
 Settings requires you to sign in, and the connection must come from the container itself or a private network. Management requests that carry proxy forwarding headers are rejected. After you save in Settings, the service reads the new configuration automatically; if you selected scanning, it starts processing your files.
 
 After configuration, run `docker compose exec peach peach doctor` to check the configuration, database, tools, and mounts. A running container doesn't mean the metadata sources are reachable. Check source connectivity separately; see [Check metadata sources and cover connections after installation](#check-metadata-sources-and-cover-connections-after-installation).
-
-### Configure AI connections from the NAS terminal
-
-If you manage your NAS over LAN HTTP, enter the AI API key in the container terminal. The terminal hides the key as you type, and Peach saves it in the credentials folder on the data volume. After saving, open **Settings > AI connections** in the web app to see models or test the connection. You don't need to restart the container.
-
-Run the following command in the folder that contains `compose.yaml`, replacing `openai` and `gpt-5.4-mini` with the real provider ID and model ID. If you use a NAS container manager, run `peach ai-configure openai gpt-5.4-mini` in the Peach container's terminal.
-
-```sh
-docker compose exec peach peach ai-configure openai gpt-5.4-mini
-```
-
-For a custom connection, use `custom` and provide `--label`, `--protocol`, and `--base-url`. Replace the domain and model ID in the example below.
-
-```sh
-docker compose exec peach peach ai-configure custom example-model --label 'My provider' --protocol openai --base-url https://api.example.com/v1
-```
-
-If you submit the key in the web app, open Peach directly over HTTPS or a local loopback address.
 
 ## Configuration file and paths
 

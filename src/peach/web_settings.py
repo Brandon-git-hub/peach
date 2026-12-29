@@ -29,9 +29,6 @@ from .profiles import DEFAULT_PROFILE_ID
 
 #: 默认侧栏顺序。首页和 AI 助手是跨馆藏入口。
 DEFAULT_SIDEBAR_ORDER = (
-    "", "ai", "jav", "performers", "tags", "studios", "flagged", "manage",
-)
-_SIDEBAR_ORDER_BEFORE_AI = (
     "", "jav", "performers", "tags", "studios", "flagged", "manage",
 )
 #: 可以加进侧栏、但默认不在的入口。播放列表和沉浸模式都是从一条作品或一个索引里
@@ -88,7 +85,7 @@ SIDEBAR_FILTER_CHOICES = {
 NAVIGATION_ORDERS = {
     'review': ('metadata_fields', 'creator_tags', 'code_creators', 'western_identity', 'performer_avatars',
                'studio_logos', 'fc2_markings', 'fc2_similarity', 'video_endcards'),
-    'configuration': ('library', 'sources', 'ai', 'network', 'maintenance', 'diagnostics'),
+    'configuration': ('library', 'sources', 'network', 'maintenance', 'diagnostics'),
     'favorites': ('all', 'filters', 'performer', 'creator', 'tag', 'series', 'studio', 'agency'),
     'jav': ('library', 'online'),
     'preferences': ('appearance', 'browsing', 'jav', 'search', 'content'),
@@ -339,8 +336,6 @@ def q_settings(contract: SettingsContract, _args=None) -> dict:
     from .library_processing import source_budget_settings
     payload = _stored(contract)
     sidebar_order = payload.get("sidebarOrder")
-    if sidebar_order == list(_SIDEBAR_ORDER_BEFORE_AI) and payload.get("sidebarAiHidden") is not True:
-        sidebar_order = None
     return {
         "sidebarOrder": normalise_sidebar_order(sidebar_order),
         **({"sidebarFilters": normalise_sidebar_filters(payload["sidebarFilters"])} if "sidebarFilters" in payload else {}),
@@ -453,9 +448,6 @@ def w_settings(contract: SettingsContract, body) -> dict:
                 raise UserValueError("api.settings.switchNotBoolean", {"key": key})
             merged[key] = body[key]
     patch = {key: merged[key] for key in body}
-    if patch.get("sidebarOrder") == list(_SIDEBAR_ORDER_BEFORE_AI):
-        # 用户在新版明确保存了相同的布局，后续读取应保留这一选择。
-        patch["sidebarAiHidden"] = True
     _write_settings(contract, patch)
     return {"ok": True, **q_settings(contract)}
 

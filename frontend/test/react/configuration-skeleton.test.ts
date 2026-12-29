@@ -16,14 +16,6 @@ const card = (root: ParentNode, name: string) => root.querySelector(`section[ari
 
 afterEach(() => localStorage.clear());
 
-it('AI 接入加载时四张服务卡各有一个文字标题和可访问名称', () => {
-  const root = draw('AI 接入');
-  const names = ['Claude', 'OpenAI', 'DeepSeek', 'OpenCode'];
-  expect(sections(root)).toEqual([...names, '任务与提示词', 'AI 用量']);
-  for (const name of names) {
-    expect(card(root, name).firstElementChild?.textContent).toBe(name);
-  }
-});
 
 describe('随配置变化的分区按上次记录的结构画', () => {
   it('媒体库：没有记录时一个媒体库一个文件夹，有记录时照每个媒体库的文件夹数', () => {

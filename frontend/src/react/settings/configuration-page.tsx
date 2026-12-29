@@ -17,7 +17,6 @@ import { MaintenanceSettings } from './maintenance-settings';
 import { MediaSettings } from './media-settings';
 import { NetworkSettings } from './network-settings';
 import { SourceSettings } from './source-settings';
-import { AILibrarySettings } from './ai-library-settings';
 import { groupRoot } from './configuration-panel';
 import { maintenanceShape, networkShape } from './configuration-shape';
 import { rememberShape } from '../../configuration-skeleton';
@@ -120,7 +119,6 @@ function ConfigurationGroups(
       <MediaSettings {...group} />
     </> },
     { id: 'sources', title: CONFIGURATION_SECTIONS.subscriptions, body: active => <SourceSettings {...group} active={active} issues={issues(['entry_links'])} /> },
-    { id: 'ai', title: CONFIGURATION_SECTIONS.ai, body: active => <AILibrarySettings active={active} receipt={receipt} /> },
     ...(network ? [{ id: 'network', title: CONFIGURATION_SECTIONS.network, body: () => <NetworkSettings {...group} issues={issues(networkKeys)} /> }] : []),
     {
       id: 'maintenance', title: CONFIGURATION_SECTIONS.maintenance,

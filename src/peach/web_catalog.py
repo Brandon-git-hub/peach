@@ -52,7 +52,7 @@ from .table_filters import column_filters, range_limits
 
 
 GROUP_TABLES = ('asset_catalog', 'asset_entity', 'entity')
-CATALOG_ANY_FIELDS = ("q", "performer", "studio", "state", "translation_missing")
+CATALOG_ANY_FIELDS = ("q", "performer", "studio", "state")
 
 
 def _download_source_names(contract: WebContract) -> tuple[tuple[int, tuple[str, ...]], ...]:
@@ -407,18 +407,6 @@ def _any_catalog_match(choices):
     return choices[0] if len(choices) == 1 else "(" + " OR ".join(choices) + ")"
 
 
-def _translation_filter(languages, trash):
-    languages = [language for language in languages if language in ("zh-TW", "zh-CN", "en")]
-    if trash or not languages:
-        return [], []
-    return [
-        "a.medium='video'",
-        _any_catalog_match([
-            "NOT EXISTS (SELECT 1 FROM asset_content_translation tr WHERE tr.asset_id=a.id AND tr.language=?)"
-        ] * len(languages)),
-    ], languages
-
-
 def catalog_root_predicate(contract):
     config = settings_file.active()
     # 独立账本（例如 serve --db）沿用自身范围，避免套用默认账本的媒体根目录。
@@ -555,9 +543,6 @@ def catalog_filter(contract: WebContract, args):
     if not trash and args.get("jav") == "1":
         # 只有番号形态还不够：JI-103 这类 creator clip 没有任何发行证据。
         where.append(JAV_ASSET_PREDICATE)
-    translation_where, translation_par = _translation_filter(_catalog_filter_values(args, "translation_missing"), trash)
-    where += translation_where
-    par += translation_par
     queries = _catalog_filter_values(args, "q")
     if queries:
         terms = [_catalog_keyword_filter(contract, query.strip()) for query in queries]

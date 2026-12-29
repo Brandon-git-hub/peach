@@ -105,7 +105,7 @@ function filtersAt(pathname: string, search: string, entering: boolean): Catalog
     seed: params.get('seed') || (entering ? newSeed() : previous.seed || newSeed()),
     q: params.get('q') || '', jav: params.get('jav') || '',
     performer: params.get('performer') || '', series: params.get('series') || '',
-    year: params.get('year') || '', translation_missing: params.get('translation_missing') || '',
+    year: params.get('year') || '',
     browse: params.get('browse') === 'folders' || params.get('folder') ? 'folders' : '',
     folder: params.get('folder') || '', folder_recursive: params.get('folder_recursive') === '0' ? '0' : '',
   };

@@ -12,7 +12,7 @@ export interface CatalogPreferences {
 }
 
 export interface CatalogAddress { pathname: string; search: string }
-export const CATALOG_ANY_FIELDS = ['q', 'performer', 'studio', 'state', 'translation_missing'] as const;
+export const CATALOG_ANY_FIELDS = ['q', 'performer', 'studio', 'state'] as const;
 export const CATALOG_ANY_KEYS = CATALOG_ANY_FIELDS.map(field => `${field}_any` as const);
 
 export function catalogConditionAddress(params: URLSearchParams): CatalogFilters {
@@ -25,13 +25,13 @@ export interface CatalogState extends CatalogFilters {
   tag: string; tag_match: string; len: string; dur_min: string; dur_max: string;
   orient: string; region: string; state: string; sort: string; dir: string;
   seed: string; q: string; jav: string; thumb: string;
-  browse: string; folder: string; folder_recursive: string; translation_missing: string;
+  browse: string; folder: string; folder_recursive: string;
 }
 
 const HOME_QUERY_KEYS = [
   'loc', 'creator', 'performer', 'studio', 'owner', 'tag', 'tag_match', 'len', 'dur_min', 'dur_max',
   'orient', 'region', 'year', 'sort', 'dir', 'q', 'jav',
-  'browse', 'folder', 'folder_recursive', 'translation_missing', ...CATALOG_ANY_KEYS, 'column_filters', 'exclude_vertical',
+  'browse', 'folder', 'folder_recursive', ...CATALOG_ANY_KEYS, 'column_filters', 'exclude_vertical',
 ] as const;
 
 /** 没有地址参数时 `thumb` 取哪一档：设置里打开了「首页只显示有预览图」就是 `1`。 */
@@ -66,7 +66,6 @@ export function initialCatalogFilters(address: CatalogAddress, preferences: Cata
     q: read('q') || '', jav: read('jav') || '', thumb: read('thumb') || previewDefault(preferences),
     browse: read('browse') === 'folders' || read('folder') ? 'folders' : '',
     folder: read('folder') || '', folder_recursive: read('folder_recursive') === '0' ? '0' : '',
-    translation_missing: read('translation_missing') || '',
   };
 }
 
@@ -92,7 +91,7 @@ export function resetCatalogFilters(previous: Readonly<CatalogFilters>, preferen
     sort: preferences.defaultSort,
     dir: preferredDirection(preferences.defaultSort, preferences.defaultSort, preferences.defaultSortDirection),
     seed: seed(), q: '', jav: '', thumb: previewDefault(preferences),
-    browse: '', folder: '', folder_recursive: '', translation_missing: '',
+    browse: '', folder: '', folder_recursive: '',
   };
 }
 

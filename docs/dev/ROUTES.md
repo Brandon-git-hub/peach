@@ -39,7 +39,6 @@
 | `/jav?tab=releases` | JAV 新作 |
 | `/jav?tab=discover` | JAV 探索 |
 | `/jav?tab=online` | JAV 在线目录 |
-| `/ai` | AI 助手；`ask` 带入初始输入 |
 | `/follow` | 关注更新；作者、来源、标签和观看状态用查询参数 |
 | `/wall` | 视频播放墙 |
 | `/immerse` | 沉浸浏览；`id` 指定起始资产 |
@@ -99,8 +98,6 @@
 | `/settings/content` | 内容显示 |
 | `/settings/library` | 媒体库与入库 |
 | `/settings/subscriptions` | 来源与订阅参数 |
-| `/settings/ai` | AI 接入、任务与提示词、用量 |
-| `/settings/ai/authorization` | ChatGPT 授权结果页，完成后返回 AI 接入；只在运行 Peach 的电脑上可用 |
 | `/settings/downloads` | 下载渠道 |
 | `/settings/network` | 网络与访问 |
 | `/settings/maintenance` | 应用与维护 |

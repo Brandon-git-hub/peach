@@ -312,13 +312,6 @@
   "entitySort": {
     "ariaLabel": "Sort by {{label}} {{direction}}"
   },
-  "aiAuthorization": {
-    "connectedTitle": "ChatGPT plan connected",
-    "connectedHelp": "Returning to AI Connections to choose a model.",
-    "permissionTitle": "ChatGPT plan usage permission needed",
-    "errorTitle": "ChatGPT authorization incomplete",
-    "return": "Back to AI Connections"
-  },
   "errorPage": {
     "conflict": "Can't do that right now",
     "forbidden": "Access denied",
