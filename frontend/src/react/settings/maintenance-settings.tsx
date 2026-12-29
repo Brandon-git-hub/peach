@@ -17,7 +17,6 @@ import { LedgerBackupSettings } from './ledger-backup-settings';
 import { BackgroundWorkSettings } from './background-work-settings';
 import { ReleaseUpdates } from './release-updates';
 import { RetentionSettings } from './retention-settings';
-import { CommunitySharingSettings } from './community-sharing-settings';
 import { RemoteReportingSettings } from './remote-reporting-settings';
 import { Disclosure, ErrorText, ExternalLink, Fact, FactList, Footer, Help, Rows, Section, Stack } from './section';
 import { StorageSettings } from './storage-settings';
@@ -63,14 +62,11 @@ export function MaintenanceSettings(
         <LedgerBackupSettings receipt={receipt} />
         <RetentionSettings receipt={receipt} />
       </MaintenanceGroup> : null}
-      <MaintenanceGroup entry={privacy}>
-        {data.remote_reporting ? <Section guide="diagnostics-reporting" title={t('settings:dataSharing.diagnosticsTitle')}>
+      {data.remote_reporting ? <MaintenanceGroup entry={privacy}>
+        <Section guide="diagnostics-reporting" title={t('settings:dataSharing.diagnosticsTitle')}>
           <RemoteReportingSettings initial={data.remote_reporting} receipt={receipt} />
-        </Section> : null}
-        <Section id="librarySharing" guide="reporting" title={t('settings:dataSharing.communityTitle')}>
-          <CommunitySharingSettings active={active} receipt={receipt} />
         </Section>
-      </MaintenanceGroup>
+      </MaintenanceGroup> : null}
       {data.uninstall ? <UninstallSettings uninstall={data.uninstall} receipt={receipt} /> : null}
     </SectionToc>
   );

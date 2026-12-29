@@ -187,7 +187,6 @@
 | POST | `/api/configuration/storage/relocate` | 迁移数据目录 |
 | GET、POST | `/api/configuration/ledger-backups`、`…/backup`、`…/restore` | 数据库备份与恢复 |
 | POST | `/api/configuration/smb/test` | 测试 SMB 共享 |
-| GET、POST | `/api/configuration/community-sharing` | 社区共享的参与状态 |
 | GET | `/api/configuration/updates` | 更新检查结果 |
 | POST | `/api/configuration/docker-update` | Docker 一键更新 |
 | POST | `/api/configuration/upgrade-repairs/retry` | 重试升级后修复的失败项 |

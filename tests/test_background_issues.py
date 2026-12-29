@@ -7,7 +7,6 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -84,13 +83,6 @@ class BackgroundIssueTests(unittest.TestCase):
         self.assertEqual(self.log.collect(self.state, self.contract, config, only), [])
         config.tunnel.enabled = True
         self.assertEqual(keys(self.log.collect(self.state, self.contract, config, only)), ["tunnel"])
-
-    def test_library_sharing_reads_this_weeks_failed_attempt(self):
-        config = SimpleNamespace(tunnel=SimpleNamespace(enabled=False))
-        attempts = iter([{"last_attempt": {"status": "failed"}}, {"last_attempt": {}}])
-        with patch("peach.library_sharing.snapshot", lambda _config: next(attempts)):
-            self.assertEqual(keys(self.log.collect(self.state, self.contract, config)), ["library-sharing"])
-            self.assertEqual(self.log.collect(self.state, self.contract, config), [])
 
     def test_a_missing_amane_bridge_can_be_rebuilt_in_place_unless_a_rebuild_is_running(self):
         self.contract.tools_root = self.root / "empty-tools"

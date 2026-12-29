@@ -26,7 +26,7 @@ export interface DevicesShape { rows: number; manageable: boolean }
 export interface MaintenanceShape {
   releaseFacts: number; releaseNotes: number; startupNote: boolean; desktopNote: boolean;
   storage: boolean; storageRows: number; storageNotes: number; reporting: boolean; reportingIdle: boolean;
-  sharingIdle: boolean; facts: string[]; uninstall: boolean; uninstallHelp: boolean;
+  facts: string[]; uninstall: boolean; uninstallHelp: boolean;
 }
 export interface ConfigurationShape {
   media: MediaShape; network: NetworkShape;
@@ -240,9 +240,6 @@ const maintenance = () => {
   const given = (value: unknown) => shape ? on(value) : true;
   const storage = shape?.storage !== false;
   const reporting = given(shape?.reporting) ? row(t('settings:dataSharing.reportErrors'), t('settings:dataSharing.reportErrorsHelp')) + (on(shape?.reportingIdle) ? stack(idle, true) : '') : '';
-  const sharing = row(t('settings:communitySharing.enable'), t('settings:communitySharing.description'))
-    + (on(shape?.sharingIdle) ? stack(idle, true) : '')
-    + footer(button(t('settings:communitySharing.preview'), 'secondary'), chip('5em'));
   const updates = section(t('settings:releaseUpdates.check'), facts(releaseFacts) + (releaseNotes ? stack(help(text('50%')).repeat(releaseNotes), true) : ''),
     button(t('settings:releaseUpdates.check')), { aside: chip('4em'), status: text('5em') })
     + section(t('settings:autoUpdate.title'),
@@ -269,9 +266,8 @@ const maintenance = () => {
     [t('settings:maintenanceGroups.updates'), updates],
     [t('settings:maintenanceGroups.runtime'), runtimeCards],
     ...(storage ? [[t('settings:maintenanceGroups.backups'), backupCards] as [string, string]] : []),
-    [t('settings:maintenanceGroups.privacy'),
-      (reporting ? section(t('settings:dataSharing.diagnosticsTitle'), reporting) : '')
-      + section(t('settings:dataSharing.communityTitle'), sharing)],
+    ...(reporting ? [[t('settings:maintenanceGroups.privacy'),
+      section(t('settings:dataSharing.diagnosticsTitle'), reporting)] as [string, string]] : []),
   ];
   const uninstall = given(shape?.uninstall) ? section(t('settings:uninstall.title'), (on(shape?.uninstallHelp) ? stack(help(t('settings:uninstall.help'))) : '')
       + row(t('settings:uninstall.full'), t('settings:uninstall.fullHelp')) + stack(summary(t('settings:shared.dataDirectory')), true), button(t('settings:uninstall.title')), { status: text('16em') }) : '';

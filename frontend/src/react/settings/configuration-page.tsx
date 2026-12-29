@@ -125,7 +125,7 @@ function ConfigurationGroups(
     {
       id: 'maintenance', title: CONFIGURATION_SECTIONS.maintenance,
       body: (active) => <>
-        {issues(['startup', 'uninstall', 'storage', 'remote_reporting', 'library_sharing', 'updates', 'update_job', 'automatic_updates', 'facts'])}
+        {issues(['startup', 'uninstall', 'storage', 'remote_reporting', 'updates', 'update_job', 'automatic_updates', 'facts'])}
         <MaintenanceSettings {...group} active={active} reopenTutorial={reopenTutorial} />
       </>,
     },

@@ -37,7 +37,6 @@ export function maintenanceShape(data: ConfigurationData): MaintenanceShape {
     storageNotes: storage && !storage.relocation.available ? 1 : 0,
     reporting: Boolean(data.remote_reporting),
     reportingIdle: Boolean(data.remote_reporting && !data.remote_reporting.available),
-    sharingIdle: Boolean(data.library_sharing && !data.library_sharing.available),
     facts: data.facts.map(fact => fact.term),
     uninstall: Boolean(data.uninstall),
     uninstallHelp: Boolean(data.uninstall?.available),

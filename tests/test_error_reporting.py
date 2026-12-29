@@ -469,12 +469,10 @@ class ErrorReportingTests(unittest.TestCase):
         state = config.directory('state')
         state.mkdir(parents=True)
         (state / 'remote-reporting-delivery.json').write_text(json.dumps({'errors': {'status': 'accepted', 'status_code': 200}}))
-        (state / 'library-sharing-attempt.json').write_text(json.dumps({'status': 'unknown', 'attempted': True}))
         (state / 'remote-reporting-frequency.json').write_text('private-technical-sample')
         with mock.patch.object(error_reporting, 'log_directories', return_value=[]), \
                 zipfile.ZipFile(io.BytesIO(support_bundle.bundle_bytes(config=config))) as archive:
             self.assertEqual(json.loads(archive.read('processing/remote-reporting-delivery.json'))['errors']['status'], 'accepted')
-            self.assertEqual(json.loads(archive.read('processing/library-sharing-attempt.json'))['status'], 'unknown')
             self.assertNotIn('processing/remote-reporting-frequency.json', archive.namelist())
 
     def test_support_bundle_contains_recent_cover_attempts_and_discovery_job(self):

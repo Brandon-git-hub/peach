@@ -18,7 +18,8 @@ Entries are written for users to scan: one sentence each, saying where something
 
 ### Removed / 移除
 
-- Settings: Feature usage statistics and the in-app feedback button are removed (#4). / 设置：移除功能使用统计与应用内反馈按钮（#4）。
+- **Settings**: Community sharing, performer-name contributions and the research study are removed in this fork (#5). / **配置**：本分支移除共建计划、艺名中文名贡献与馆藏研究（#5）。
+- **Settings**: Feature usage statistics and the in-app feedback button are removed (#4). / **配置**：移除功能使用统计与应用内反馈按钮（#4）。
 - **Following**: Following, subscriptions, feeds, taste and wanted pages are removed in this fork (#2). / **关注**：本分支移除关注、订阅、新作、口味与想要页面（#2）。
 - **Library**: Cloud drives, PikPak, STRM files and offline-folder status are removed in this fork; only local folders remain (#3). / **馆藏**：本分支移除网盘、PikPak、STRM 和目录离线状态，只保留本地目录（#3）。
 

@@ -44,7 +44,7 @@ export function RemoteReportingSettings({ initial, receipt }: {
         <Help>{serverLabel(value.field_codes?.errors ?? '', value.fields.errors)}</Help>
         <Help>{codedText(value, 'notice')}</Help>
       </Disclosure>
-      {lastSent !== null ? <Help>{t('settings:librarySharing.lastSentAt', { date: new Date(lastSent).toLocaleDateString(interfaceLanguage) })}</Help> : null}
+      {lastSent !== null ? <Help>{t('settings:diagnosticsReporting.lastSentAt', { date: new Date(lastSent).toLocaleDateString(interfaceLanguage) })}</Help> : null}
     </Stack>
     {action.error ? <Stack divided><ErrorText>{action.error}</ErrorText></Stack> : null}
   </>;

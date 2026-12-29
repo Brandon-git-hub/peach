@@ -62,16 +62,6 @@ def _tunnel(state, _contract, config) -> list[Issue]:
     return [Issue("tunnel", "labels.backgroundIssues.tunnel.title", "/settings/network#tunnel", "labels.backgroundIssues.tunnel.link")]
 
 
-def _library_sharing(_state, _contract, config) -> list[Issue]:
-    if config is None:
-        return []
-    from . import library_sharing
-    if library_sharing.snapshot(config)["last_attempt"].get("status") != "failed":
-        return []
-    return [Issue("library-sharing", "labels.backgroundIssues.librarySharing.title", "/settings/maintenance#librarySharing",
-                  "labels.backgroundIssues.librarySharing.link")]
-
-
 def _automatic_updates(state, _contract, _config) -> list[Issue]:
     service = getattr(state, "automatic_updates", None)
     if service is None or not service.snapshot().get("error"):
@@ -155,7 +145,6 @@ PROVIDERS: tuple[Provider, ...] = (
     _source_auth,
     _tunnel,
     _automatic_updates,
-    _library_sharing,
     _amane_bridge,
     _face_models,
 )

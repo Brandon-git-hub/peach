@@ -110,8 +110,6 @@ NOTICES: dict[str, dict] = {
             {"id": "library-filters", "refs": ["#754", "#744"], "icon": "filter", "route": "/"},
             {"id": "edit-work-details", "refs": ["#187"], "icon": "edit"},
             {"id": "select-duplicates", "refs": ["#739"], "icon": "select", "route": "/duplicates"},
-            {"id": "contribute-performer-names", "refs": ["#768"], "icon": "person",
-             "route": "/settings/maintenance#seedSharing"},
         ],
     },
     "0.58.0": {

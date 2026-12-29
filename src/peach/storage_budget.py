@@ -354,28 +354,7 @@ def snapshot(config, *, usage=None) -> dict:
             status = None
     except OSError as error:
         return {'policy': policy, 'last_check': None, **_error('labels.storageBudget.layoutUnreadable', error)}
-    from .capacity_history import project
-    history = project(config)
-    return {'policy': policy, 'last_check': status, 'recommendation_state': 'population_model_not_available',
-            'history': history, 'error': ''}
-
-
-def _history_due(config):
-    from .capacity_history import sample_due
-    try:
-        return sample_due(config)
-    except (OSError, ValueError) as error:
-        logging.getLogger(__name__).warning('Capacity history unavailable (%s)', type(error).__name__)
-        return False
-
-
-def record_history(config, *, data_bytes, cache_bytes, cleaned_bytes=0):
-    """研究记录失败独立于容量闸门；不因记录失败取消磁盘保护。"""
-    from .capacity_history import record_sample
-    try:
-        record_sample(config, data_bytes, cache_bytes, cleaned_bytes)
-    except (OSError, ValueError) as error:
-        logging.getLogger(__name__).warning('Capacity history unavailable (%s)', type(error).__name__)
+    return {'policy': policy, 'last_check': status, 'error': ''}
 
 
 @lru_cache(maxsize=1)
@@ -569,10 +548,6 @@ def _measure_part(config, policy, part) -> dict:
         usage = {'cache_bytes': cache['managed_cache_bytes'], 'external_cache_bytes': cache['external_cache_bytes']}
     if layout(config, policy) != binding:
         raise UserOSError('errors.storageBudget.capacityLayoutChanged')
-    # 容量历史按天记：数据每天统计一次照记；缓存每 5 分钟一次，只记当天第一份，
-    # 否则清理后回填的每次波动都会被算成增长。
-    if part == 'data' or _history_due(config):
-        record_history(config, data_bytes=usage.get('data_bytes'), cache_bytes=usage.get('cache_bytes'))
     return usage
 
 
@@ -777,8 +752,6 @@ class CapacityGuard:
                 _remember_cleanup(self.config, policy, freed)
                 usage = {**usage, **{name: None if usage[name] is None else max(0, usage[name] - freed)
                                      for name in ('cache_bytes', 'data_bytes')}}
-        if freed:
-            record_history(self.config, data_bytes=None, cache_bytes=None, cleaned_bytes=freed)
         return freed, usage
 
     def _clean_later(self, policy):

@@ -107,7 +107,6 @@ export interface EntityHeroActions {
   /** 站内跳转，走遗留路由的同一个入口。 */
   openEntity(kind: string, name: string): void;
   /** 打开贡献中文名的表单。 */
-  contributeName?: () => void;
   /** 打开「合并重复档案」弹层。 */
   mergeDuplicate?: () => void;
   /** 确认后删除当前档案并返回名册。 */

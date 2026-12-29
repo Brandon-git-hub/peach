@@ -1,4 +1,4 @@
-<!-- translated-from: docs/README.md sha256:17b5b39a88fd -->
+<!-- translated-from: docs/README.md sha256:a73bc4c7b78a -->
 
 # Peach documentation
 
@@ -30,7 +30,7 @@ For people who use Peach: how features work and what to do when something goes w
 | [Managing tags](guide/TAG_MANAGEMENT.md) | Merge, rename, and hide tags |
 | [Taste](guide/TASTE.md) | Which records the taste profile reads, and how to import browser history |
 | [AI features](guide/AI.md) | Connect an AI service, use the AI Assistant for help, search, and library tasks, and what is sent to the AI service |
-| [Diagnostics and data sharing](guide/DIAGNOSTICS.md) | Feedback options, what a diagnostic report contains, optional telemetry, and how to turn it off |
+| [Diagnostics and data sharing](guide/DIAGNOSTICS.md) | Feedback options, what a diagnostic report contains, error reporting, and how to turn it off |
 | [Troubleshooting](guide/TROUBLESHOOTING.md) | Pages that don't open, settings file errors, database recovery |
 
 ## Installing and running (`deploy/`)

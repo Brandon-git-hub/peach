@@ -139,7 +139,6 @@ export const SETTING_CHAPTERS: GuideChapter[] = [
     ['storage', t('onboarding:guideAppMaintenance.storageTitle'), t('onboarding:guideAppMaintenance.storageBody')],
     ['ledger-backups', t('onboarding:guideAppMaintenance.backupsTitle'), t('onboarding:guideAppMaintenance.backupsBody')],
     ['diagnostics-reporting', t('settings:dataSharing.diagnosticsTitle'), t('onboarding:guideAppMaintenance.diagnosticsUploadBody')],
-    ['reporting', t('settings:dataSharing.communityTitle'), t('onboarding:guideAppMaintenance.reportingBody')],
     ['facts', t('onboarding:guideAppMaintenance.factsTitle'), t('onboarding:guideAppMaintenance.factsBody')],
     ['uninstall', t('onboarding:guideAppMaintenance.uninstallTitle'), t('onboarding:guideAppMaintenance.uninstallBody')],
   ], saved) },
@@ -245,16 +244,11 @@ const FIELD_DETAILS: Record<string, readonly [string, string][]> = {
     [t('onboarding:guideAppMaintenance.trayOnlyTitle'), t('onboarding:guideAppMaintenance.trayOnlyBody')],
     [t('onboarding:guideAppMaintenance.desktopShortcutTitle'), t('onboarding:guideAppMaintenance.desktopShortcutBody')],
   ],
-  reporting: [
-    [t('settings:communitySharing.study'), t('onboarding:guideAppMaintenance.detailsUploadBody')],
-    [t('settings:seedSharing.title'), t('settings:seedSharing.description')],
-    [t('onboarding:guideAppMaintenance.uploadPreviewTitle'), t('onboarding:guideAppMaintenance.uploadPreviewBody')],
-  ],
 };
 for (const chapter of SETTING_CHAPTERS) for (const item of chapter.steps) {
   item.details = FIELD_DETAILS[item.id];
   if (item.id === 'preview' || item.id === 'transcode') item.scope = t('onboarding:guideScopes.serverAutoSave');
-  if (item.id === 'sources' || item.id === 'reporting' || item.id === 'storage'
+  if (item.id === 'sources' || item.id === 'storage'
     || item.id === 'ledger-backups') item.scope = t('onboarding:guideScopes.perOption');
 }
 export const GUIDE_CHAPTERS = [...INTERFACE_CHAPTERS, ...SETTING_CHAPTERS];

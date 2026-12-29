@@ -18,7 +18,7 @@ export function SharingChoice({ label, description, selected, available, disable
       </SettingsRow>
     </Rows>
     {available === false ? <Stack divided>
-      <StatusLabel className="self-start">{t('settings:librarySharing.unavailable')}</StatusLabel>
+      <StatusLabel className="self-start">{t('settings:diagnosticsReporting.unavailable')}</StatusLabel>
     </Stack> : null}
   </>;
 }

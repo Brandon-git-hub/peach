@@ -267,9 +267,9 @@ R2 只留最近三个版本，GitHub Release 与 GitGud 保留全部版本。
 
 ### DSN 从哪里来
 
-`release.yml` 在工作流级环境里从 GitHub 仓库变量读取 `PEACH_SENTRY_DSN` 与 `PEACH_LIBRARY_SENTRY_DSN`。构建时由 `scripts/write_reporting_config.py` 写进包根的 `sentry.json`：Windows 由 `build_windows.ps1` 调用，macOS 由 `build_macos_standalone.py` 调用，Docker 镜像以同名构建参数传入，文件位于 wheel 的 `peach/_resources/`。
+`release.yml` 在工作流级环境里从 GitHub 仓库变量读取 `PEACH_SENTRY_DSN`。构建时由 `scripts/write_reporting_config.py` 写进包根的 `sentry.json`：Windows 由 `build_windows.ps1` 调用，macOS 由 `build_macos_standalone.py` 调用，Docker 镜像以同名构建参数传入，文件位于 wheel 的 `peach/_resources/`。
 
-Release 工作流的 Windows、macOS 与镜像三处构建都带强制开关（`-RequireReporting`、`--require-reporting`、`PEACH_REQUIRE_REPORTING`）：两个 DSN 缺失、不合法或指向同一项目时发行构建失败。在 fork 上手动运行 Release 工作流时，也要先配好这两个仓库变量。本地构建不带开关时写空值。接收端项目与查询方法见 [遥测后台](TELEMETRY_BACKEND.md)。
+Release 工作流的 Windows、macOS 与镜像三处构建都带强制开关（`-RequireReporting`、`--require-reporting`、`PEACH_REQUIRE_REPORTING`）：DSN 缺失或不合法时发行构建失败。在 fork 上手动运行 Release 工作流时，也要先配好这个仓库变量。本地构建不带开关时写空值。接收端项目与查询方法见 [遥测后台](TELEMETRY_BACKEND.md)。
 
 ### Source maps
 

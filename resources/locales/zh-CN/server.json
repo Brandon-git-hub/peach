@@ -366,10 +366,6 @@
     "v0-59-0": {
       "headline": "筛选馆藏、编辑作品资料",
       "items": {
-        "contribute-performer-names": {
-          "body": "可提交女优中文名供复核，也可在自愿分享公开元信息前预览内容",
-          "title": "贡献女优中文名"
-        },
         "edit-work-details": {
           "body": "在作品标题旁编辑资料，封面可上传图片、取播放器当前画面或选样张",
           "title": "编辑作品资料与封面"
@@ -541,21 +537,6 @@
         "summary": "逐条向 rule34.xxx 补问标签分类、上传时间和视频时长，只补缺的，约 2 秒 1 条。"
       }
     }
-  },
-  "researchArchive": {
-    "timeRequiresTimezone": "来源接收时间必须包含时区",
-    "duplicateFields": "研究附件包含重复 JSON 字段",
-    "compressedTooLarge": "压缩附件超过 18 MiB 上限",
-    "rawTooLarge": "附件 JSON 超过 100 MiB 上限",
-    "invalidProjection": "研究附件字段或投影无效",
-    "invalidCapacity": "研究附件容量投影无效",
-    "invalidAttachment": "研究附件无法解压或解析",
-    "unsupportedDatabaseVersion": "研究归档数据库版本不受支持",
-    "nonArchiveDatabase": "目标数据库包含其他用途的表",
-    "invalidInstance": "研究实例标识必须是 32 位小写十六进制",
-    "invalidRetention": "留存天数必须是正整数",
-    "retentionOutOfRange": "留存天数超出日期范围",
-    "storageFailed": "研究归档文件操作失败"
   },
   "setup": {
     "firstAccessDenied": "请从部署 Peach 的机器或同一局域网打开 Peach 完成设置，或在启动容器时设置 PEACH_ACCESS_PASSWORD。"
@@ -1062,7 +1043,6 @@
     },
     "pages": {
       "bodyNotObject": "请求正文要是 JSON 对象",
-      "librarySharingReview": "请刷新页面，查看当前发送规则后再同意上传。",
       "needsChanges": "有几项需要修改",
       "openSetupLocally": "请使用本机地址打开设置",
       "passwordRequired": "请输入访问密码",
@@ -1407,15 +1387,6 @@
     }
   },
   "errors": {
-    "seedSharing": {
-      "invalidChoice": "请选择是否参与公开资料共建。",
-      "previewFirst": "请先预览本机资料并确认分享范围。",
-      "tooLarge": "资料超过单次发送上限，未生成可发送的预览。",
-      "noPerformer": "未找到当前女优资料。",
-      "noIdentity": "缺少可核对的公开身份或日文原名。",
-      "invalidName": "请填写有效的中文名。",
-      "invalidEvidence": "请使用公开的 HTTPS 链接，移除账号或跟踪参数后再提交。"
-    },
     "ledger": {
       "writeBusy": "本地数据库正忙：这次写入排队超过 {{seconds}} 秒，没有保存，请稍后重试。",
       "writeCorrupt": "本地数据库已损坏。请在「设置 → 应用与维护 → 账本备份」恢复经过校验的备份。"
@@ -1429,10 +1400,6 @@
     "gfriends": {
       "indexHttpStatus": "Gfriends 索引 HTTP {{status}}",
       "indexTooLarge": "Gfriends 索引超过大小上限"
-    },
-    "researchParticipation": {
-      "stateTooLarge": "研究联系状态超过本机记录上限",
-      "stateInvalid": "研究联系状态格式无效"
     },
     "trayDetached": {
       "venvHomeMissing": "虚拟环境缺少基础解释器目录：{{path}}",
@@ -2262,12 +2229,6 @@
       "queueFull": "添加队列已满，请等待当前任务结束",
       "unsupportedPage": "请从支持的 JAV 影片详情页添加",
       "searchUnavailable": "资源搜索暂不可用，请在 Peach 检查来源后重试"
-    },
-    "librarySharing": {
-      "choiceNotBoolean": "馆藏与口味上传选项必须是布尔值",
-      "compressedTooLarge": "馆藏与口味明细压缩后超过 18 MiB，整份未发送",
-      "previewFirst": "请先查看字段与数据预览，再明确同意上传",
-      "tooLarge": "馆藏与口味明细超过 100 MiB，整份未发送"
     },
     "localPlayback": {
       "deploymentUnsupported": "此部署请使用网络播放地址或 M3U 播放列表",
@@ -3302,7 +3263,6 @@
       "tunnelStopped": "已停止临时远程链接：没有访问密码时不保留公网入口。",
       "section": {
         "remoteReporting": "错误诊断设置",
-        "librarySharing": "馆藏上传设置",
         "startup": "开机启动设置",
         "uninstall": "卸载信息",
         "storage": "存储空间",
@@ -3578,10 +3538,6 @@
       "tunnel": {
         "title": "公网入口连接失败",
         "link": "打开公网入口设置"
-      },
-      "librarySharing": {
-        "title": "馆藏分享上传失败",
-        "link": "打开可选遥测设置"
       },
       "automaticUpdates": {
         "title": "自动更新出错",
@@ -4161,18 +4117,6 @@
       "temporary": "临时文件",
       "mountUnobserved": "挂载缓存与预读未观测",
       "mediaReadMissing": "媒体读取量未知"
-    },
-    "librarySharing": {
-      "field": {
-        "works": "去重后的作品编号，以及评分、喜欢、不喜欢、已看、稍后看、播放次数、观看比例与手动添加的受控内容标签；自定义备注标签不上传",
-        "preferences": "出演者、创作者、厂牌、系列、手动标签、年代与时长分组的收藏、喜欢、不喜欢、观看数量和评分分布（有编号作品与无编号条目分开），以及主动收藏的实体名称",
-        "counts": "馆藏文件数量、有编号作品数量与无编号条目数量",
-        "capacity": "近 7 天和 30 天的容量观测天数、播放活跃天数及其记录覆盖天数。包含数据与缓存的当前占用、峰值、已观测正增长量，以及缓存清理量（自动与手动合计，不含备份和日志）。缺失数据留空，不补足 30 天。",
-        "instance": "同意后随机生成的研究实例标识，用于关联本实例的馆藏、容量和参与状态；重新开启时更换，不使用机器指纹或诊断标识",
-        "participation": "启用及每日最多一次的联系状态、版本和最近联系时间，以及快照编号、字段版本、原始与压缩字节数和准备／投递状态；关闭时后台只尝试一次最小关闭状态，不附快照信息。离线、卸载和发送失败不视为关闭，实例数不等于人数",
-        "version": "Peach 版本、字段版本与 UTC 自然周"
-      },
-      "notice": "上传移除直接身份信息的馆藏、偏好和容量聚合，并使用随机研究实例标识关联参与状态。启用后每日最多联系一次；关闭时后台仅尝试一次最小关闭状态，之后停发。播放活跃天数不代表全部日常使用；容量和参与状态不含新增路径、作品或账号信息。"
     },
     "remoteReporting": {
       "field": {

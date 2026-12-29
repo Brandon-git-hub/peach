@@ -1,4 +1,4 @@
-<!-- translated-from: docs/adr/README.md sha256:5e06bbe5575b -->
+<!-- translated-from: docs/adr/README.md sha256:45ccbc3cdc23 -->
 
 # Architecture decision records (ADR)
 
@@ -121,6 +121,7 @@ Each ADR belongs to exactly one group. The "Relations" column only lists superse
 | [0155](../../adr/0155-push-discovery-backstop-is-manual-sync.md) | Files missed by push discovery are filled in by manual sync, with no scheduled full scan | Accepted | Files missed by push discovery are filled in when the user clicks "Sync new files"; there is no scheduled full scan. | Revises 0041 |
 | [0163](../../adr/0163-browser-reports-decoding-capability.md) | The browser reports its decoding capability, and the server direct-plays, remuxes, or transcodes accordingly | Accepted | The browser reports the formats it can decode, and the server uses that to decide on direct play, remuxing, or transcoding. | Revises 0016 |
 | [0184](../../adr/0184-local-media-sources-only.md) | This fork keeps only local disk media sources | Accepted | Media comes only from local disks and system-mounted folders; cloud sources, STRM and mount monitoring are removed. | Amends 0089, 0174 |
+| [0185](../../adr/0185-remove-community-sharing.md) | This fork removes community sharing, seed contributions, and research participation | Accepted | No collection, preference, or public metadata is sent out and daily capacity aggregates are removed; shipped data packs still load. | Amends 0109, 0112, 0113, 0157, 0173, 0175 |
 
 ### Writing to the ledger, review, and ledger maintenance
 

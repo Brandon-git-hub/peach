@@ -82,8 +82,7 @@ export interface StorageState {
   free_bytes: number | null;
   total_bytes: number | null;
   system_drive: boolean;
-  budget?: { policy: StoragePolicy | null; error: string; error_code?: string; error_params?: Record<string, unknown>;
-    recommendation_state?: string; last_check: {
+  budget?: { policy: StoragePolicy | null; error: string; error_code?: string; error_params?: Record<string, unknown>; last_check: {
     checked_at: number; paused: boolean; reasons: string[]; reason_codes?: CodedPhrase[]; freed_bytes: number;
     cache_bytes: number | null; data_bytes: number | null; external_cache_bytes: number | null;
   } | null };
@@ -192,7 +191,6 @@ export interface ConfigurationData {
     message_code?: string; message_params?: Record<string, unknown>;
   }>;
   remote_reporting?: import('./settings/remote-reporting-settings').RemoteReportingState;
-  library_sharing?: import('./settings/library-sharing-settings').LibrarySharingState;
   ledger_read_only?: boolean;
   startup?: StartupState;
   uninstall?: UninstallState;

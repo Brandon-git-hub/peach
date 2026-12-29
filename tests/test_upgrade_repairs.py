@@ -3365,8 +3365,8 @@ class LedgerActivationTests(unittest.IsolatedAsyncioTestCase):
         app = SimpleNamespace(state=SimpleNamespace())
         settings = SimpleNamespace(configured=True, db_path=Path('unused.db'))
         contract = SimpleNamespace(upgrade_repairs=SimpleNamespace(error='', available=True))
-        automatic, sharing = Mock(), Mock()
-        activation = _LedgerActivation(app, settings, contract, (), automatic, sharing)
+        automatic = Mock()
+        activation = _LedgerActivation(app, settings, contract, (), automatic)
         release, seen = threading.Event(), []
 
         def migrate(_settings, _contract, _services, migration):
@@ -3386,7 +3386,6 @@ class LedgerActivationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(seen, ['running'])
         self.assertEqual(app.state.ledger_migration.payload(), {'state': 'idle'})
         self.assertTrue(app.state.ledger_background_ready)
-        sharing.start.assert_called_once()
         warm.assert_awaited_once()
         await activation.stop()
 
@@ -3396,7 +3395,7 @@ class LedgerActivationTests(unittest.IsolatedAsyncioTestCase):
         app = SimpleNamespace(state=SimpleNamespace())
         settings = SimpleNamespace(configured=True, db_path=Path('unused.db'))
         contract = SimpleNamespace(upgrade_repairs=SimpleNamespace(error='', available=True))
-        activation = _LedgerActivation(app, settings, contract, (), Mock(), Mock())
+        activation = _LedgerActivation(app, settings, contract, (), Mock())
 
         def migrate(_settings, _contract, _services, migration):
             migration.fail(RuntimeError('disk full'))
@@ -3418,8 +3417,8 @@ class LedgerActivationTests(unittest.IsolatedAsyncioTestCase):
         app = SimpleNamespace(state=SimpleNamespace())
         settings = SimpleNamespace(configured=True, db_path=Path('unused.db'))
         contract = SimpleNamespace(upgrade_repairs=SimpleNamespace(error=''))
-        automatic, sharing = Mock(), Mock()
-        activation = _LedgerActivation(app, settings, contract, (), automatic, sharing)
+        automatic = Mock()
+        activation = _LedgerActivation(app, settings, contract, (), automatic)
         with patch('peach.api._installation_in_progress', return_value=False), patch(
                 'peach.api._start_ledger_services', side_effect=[False, True]) as start:
             self.assertFalse(await activation.start())
@@ -3428,5 +3427,4 @@ class LedgerActivationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(start.call_count, 2)
         self.assertTrue(app.state.ledger_background_ready)
         automatic.start.assert_called_once()
-        sharing.start.assert_called_once()
         await activation.stop()

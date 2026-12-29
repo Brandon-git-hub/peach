@@ -306,7 +306,7 @@ def _read_section(result: dict, key: str, reader) -> None:
 def snapshot(config, *, include_startup: bool = True) -> dict[str, Any]:
     """配置页首屏要的一切：当前值、修订号、可写与否，以及这台机器的运行信息。"""
     editable = managed_configuration()
-    from . import remote_reporting, library_sharing
+    from . import remote_reporting
     media = config.mounts.get("local") or config.locations.get("local", ())
     result = {
         "editable": editable,
@@ -324,7 +324,6 @@ def snapshot(config, *, include_startup: bool = True) -> dict[str, Any]:
     }
     readers = (
         ("remote_reporting", lambda: remote_reporting.snapshot(config)),
-        ("library_sharing", lambda: library_sharing.snapshot(config)),
         ("startup", lambda: desktop_startup.snapshot(config)),
         ("uninstall", lambda: desktop_uninstall.snapshot(config)),
         ("storage", lambda: data_storage.snapshot(config)),
@@ -431,82 +430,6 @@ def save_remote_reporting(request: Request, body: dict = Body(...), _args=Depend
         return remote_reporting.save(body)
     except ValueError as error:
         raise HTTPException(400, error_detail(error)) from error
-
-
-@router.get("/api/configuration/library-sharing/preview")
-def preview_library_sharing(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    try:
-        return JSONResponse(request.app.state.library_sharing.preview(), headers={"Cache-Control": "no-store"})
-    except ValueError as error:
-        raise HTTPException(400, error_detail(error)) from error
-
-
-@router.post("/api/configuration/library-sharing")
-def save_library_sharing(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    try:
-        return request.app.state.library_sharing.save(body)
-    except ValueError as error:
-        raise HTTPException(400, error_detail(error)) from error
-
-
-@router.get('/api/configuration/seed-sharing')
-def read_seed_sharing(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    return request.app.state.seed_sharing.snapshot()
-
-
-@router.get('/api/configuration/seed-sharing/preview')
-def preview_seed_sharing(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    return JSONResponse(request.app.state.seed_sharing.preview(), headers={'Cache-Control': 'no-store'})
-
-
-@router.post('/api/configuration/seed-sharing')
-def save_seed_sharing(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    return request.app.state.seed_sharing.save(body)
-
-
-@router.get('/api/configuration/community-sharing')
-def read_community_sharing(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    from . import community_sharing
-    state = request.app.state
-    return JSONResponse(community_sharing.snapshot(state.library_sharing, state.seed_sharing),
-                        headers={'Cache-Control': 'no-store'})
-
-
-@router.post('/api/configuration/community-sharing')
-def save_community_sharing(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    from . import community_sharing
-    state = request.app.state
-    try:
-        return community_sharing.save(state.library_sharing, state.seed_sharing, body)
-    except ValueError as error:
-        raise HTTPException(400, error_detail(error)) from error
-
-
-@router.get('/api/configuration/seed-sharing/name')
-def seed_name_plan(request: Request, entity_id: int, _args=Depends(require_auth)):
-    local_only(request)
-    from .seed_name_proposals import plan
-    return JSONResponse(plan(request.app.state.web_contract, entity_id), headers={'Cache-Control': 'no-store'})
-
-
-@router.post('/api/configuration/seed-sharing/name')
-def save_seed_name(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    from .seed_name_proposals import save
-    return save(request.app.state.web_contract, settings_file.active(), body)
 
 
 @router.post("/api/configuration/automatic-updates")

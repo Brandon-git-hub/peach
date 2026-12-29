@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/CONFIGURATION.md sha256:7adde8294055 -->
+<!-- translated-from: docs/deploy/CONFIGURATION.md sha256:566097161fc2 -->
 
 # Configuration reference
 
@@ -158,7 +158,7 @@ The table below lists only variables that deployers may need. Other variables st
 | `PEACH_OCR_PYTHON` | Specifies the OCR Python used by the junk file check. If unset, uv prepares a separate environment |
 | `PEACH_UV` | Specifies the uv executable |
 | `PEACH_BROWSER` | Specifies the Chromium-based browser used for source sign-in verification |
-| `PEACH_SENTRY_DSN`, `PEACH_LIBRARY_SENTRY_DSN` | Receiving addresses for remote diagnostics and the group study. See [Telemetry and feedback backend](../../maintain/TELEMETRY_BACKEND.md#配置接收端) |
+| `PEACH_SENTRY_DSN` | Receiving address for remote diagnostics. See [Telemetry and feedback backend](../../maintain/TELEMETRY_BACKEND.md#配置接收端) |
 | `OPENAI_ADMIN_KEY`, `ANTHROPIC_ADMIN_KEY` | Optional. When set, AI Usage can read the organization usage of your OpenAI and Claude accounts. See [AI features](../guide/AI.md#check-usage) |
 
 For Docker image–specific variables such as `PEACH_UID`, `PEACH_GID`, and `PEACH_VAAPI_PREPARE`, see [Docker deployment](DOCKER.md).
