@@ -139,7 +139,7 @@ export async function getBarsData(context){
   if(context.type==='home'&&state.state)facetParams.set('state',state.state);
   if(context.type!=='item'){
     const filters=entityState.activeFilterState();
-    ['loc','creator','performer','studio','tag','tag_match','len','dur_min','dur_max','orient','region','year','q','thumb','folder','folder_recursive','translation_missing','column_filters',...CATALOG_ANY_KEYS].forEach(key=>{
+    ['loc','creator','performer','studio','tag','tag_match','len','dur_min','dur_max','orient','region','year','q','thumb','folder','folder_recursive','column_filters',...CATALOG_ANY_KEYS].forEach(key=>{
       if(filters[key])facetParams.set(key,filters[key]);
     });
   }
@@ -434,13 +434,13 @@ export function comboItems(filters){
   for(const field of CATALOG_ANY_FIELDS){
     const key=field+'_any';
     if(!filters[key])continue;
-    const values=filters[key].split(',').map(value=>field==='state'?tr('catalog:libraryAssistant.options.'+value)
-      :field==='translation_missing'?tr('catalog:aiLibrary.'+value):value);
-    items.push({kind:'clear',key,label:tr('catalog:libraryAssistant.fields.'+field)+' '+joinList(values)});
+    const values=filters[key].split(',').map(value=>field==='state'?tr('catalog:anyFilters.options.'+value)
+      :value);
+    items.push({kind:'clear',key,label:tr('catalog:anyFilters.fields.'+field)+' '+joinList(values)});
   }
   const release=readColumnFilters(filters.column_filters).release;
   if(isColumnRange(release))items.push({kind:'clear',key:'column_filters',
-    label:tr('catalog:libraryAssistant.fields.period')+' '+[release.range.min,release.range.max].filter(Boolean).join(' – ')});
+    label:tr('catalog:anyFilters.fields.period')+' '+[release.range.min,release.range.max].filter(Boolean).join(' – ')});
   catalogState.tagList(filters.tag).forEach(t=>items.push({kind:'untag',key:t,label:tagLabel(t)}));
   return items;
 }

@@ -15,7 +15,6 @@
       "storage": "deploy/OPERATIONS.md#存储空间与迁移数据目录",
       "cloud": "guide/CLOUDDRIVE.md#配置步骤",
       "playback": "deploy/OPERATIONS.md#播放与转码",
-      "assistant": "guide/AI.md#使用-ai-助手",
       "troubleshoot": "deploy/INSTALL_WINDOWS.md#开始使用",
       "feedback": "guide/DIAGNOSTICS.md#反馈入口",
       "app_home": "deploy/OPERATIONS.md#首次设置页",
@@ -35,7 +34,6 @@
       "storage": "deploy/OPERATIONS.md#disk-usage-and-moving-the-data-directory",
       "cloud": "guide/CLOUDDRIVE.md#setup-steps",
       "playback": "deploy/OPERATIONS.md#playback-and-transcoding",
-      "assistant": "guide/AI.md#use-the-ai-assistant",
       "troubleshoot": "deploy/INSTALL_WINDOWS.md#get-started",
       "feedback": "guide/DIAGNOSTICS.md#feedback",
       "app_home": "deploy/OPERATIONS.md#first-time-setup-page",
@@ -138,11 +136,6 @@
       "视频打不开、黑屏或卡顿怎么办？",
       "What can I do if a video will not play, shows a black screen, or stutters?"
     ],
-    "assistant": [
-      "assistant",
-      "怎么用 AI 助手查设置和报错？",
-      "How can I use the AI Assistant to look up settings and errors?"
-    ],
     "storage": [
       "storage",
       "数据存在哪？升级时要保留什么？",
@@ -198,10 +191,6 @@
     "playback": [
       "播放、转码与文件不可读",
       "Playback, transcoding and unreadable files"
-    ],
-    "assistant": [
-      "AI 助手与模型接入",
-      "AI Assistant and model setup"
     ],
     "storage": [
       "数据存储与备份",
@@ -268,26 +257,6 @@
       "cannot play",
       "can't play",
       "won't play"
-    ],
-    "assistant": [
-      "AI 接入",
-      "AI助手",
-      "AI 助手",
-      "模型设置",
-      "配置模型",
-      "设置模型",
-      "选择模型",
-      "AI 服务",
-      "API Key",
-      "截图识别",
-      "ai connections",
-      "ai assistant",
-      "model settings",
-      "configure a model",
-      "choose a model",
-      "ai service",
-      "api key",
-      "screenshot recognition"
     ],
     "scraping": [
       "刮削",

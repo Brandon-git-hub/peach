@@ -12,7 +12,6 @@ import { installErrorReporting } from '../../error-reporting';
 import type { ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { AIAuthorizationPage } from './ai-authorization-page';
 import { ErrorPage } from './error/error-page';
 import { LoginPage } from './login/login-page';
 import type { PageData } from './page-data';
@@ -23,7 +22,6 @@ const PAGES: Readonly<Record<string, ComponentType<{ data: PageData }>>> = {
   setup: SetupPage,
   login: LoginPage,
   error: ErrorPage,
-  'ai-authorization': AIAuthorizationPage,
 };
 
 installErrorReporting();

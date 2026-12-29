@@ -157,7 +157,6 @@ Docker 的卷映射与路径示例见 [Docker 部署](DOCKER.md#配置文件与�
 | `PEACH_UV` | 指定 uv 可执行文件 |
 | `PEACH_BROWSER` | 指定来源登录验证使用的 Chromium 系浏览器 |
 | `PEACH_SENTRY_DSN` | 远程诊断的接收地址，见 [遥测与反馈后台](../maintain/TELEMETRY_BACKEND.md#配置接收端) |
-| `OPENAI_ADMIN_KEY`、`ANTHROPIC_ADMIN_KEY` | 可选。设置后「AI 用量」能读取 OpenAI、Claude 账户的组织用量，见 [AI 功能](../guide/AI.md#查看用量) |
 
 Docker 镜像专属的 `PEACH_UID`、`PEACH_GID`、`PEACH_VAAPI_PREPARE` 等见 [Docker 部署](DOCKER.md)。
 
@@ -177,7 +176,6 @@ Docker 镜像专属的 `PEACH_UID`、`PEACH_GID`、`PEACH_VAAPI_PREPARE` 等见 
 | `peach status` | 只读查看数据库、迁移和复制状态 |
 | `peach check-sources` | 检查采集来源的连接，`--source` 指定来源，`--json` 输出 JSON |
 | `peach doctor` | 本机诊断，见 [故障排查](../guide/TROUBLESHOOTING.md) |
-| `peach ai-configure <服务商> <模型>` | 配置 AI 接入，见 [Docker 部署](DOCKER.md#在-nas-终端配置-ai-接入) |
 | `peach ledger-sync` | 两台电脑复制时立即同步数据库；`--take-ownership` 在两边一致后接管写入 |
 
 ### peach init

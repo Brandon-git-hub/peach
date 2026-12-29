@@ -13,7 +13,7 @@ import { VisuallyHidden } from 'react-aria-components';
 import { fmtDur, fmtSize, icon, requestErrorMessage } from '@peach/legacy/core';
 import { appSettingsStore } from '@peach/appearance';
 import {
-  coverUrl, mixLabel, performerLabel, queueAvatarHtml, queueThumbHtml,
+  mixLabel, performerLabel, queueAvatarHtml, queueThumbHtml,
 } from '@peach/card-art';
 import { confirmModal, spinnerHtml } from '@peach/legacy/ui';
 
@@ -42,7 +42,6 @@ import { DetailTitle } from '../components/detail-title';
 import { IdentityCell, IdentitySeries } from '../components/identity-cell';
 import { MediaCarousel } from '../components/media-carousel';
 import { CatalogPicture } from './catalog-picture';
-import { LibraryAIPanel } from './library-ai-panel';
 import { StageClose } from '../components/modal-frame';
 import { fetchJavDetail, javDetailKey } from '../jav-detail/jav-detail';
 import { busyProps } from '../settings/use-action';
@@ -478,8 +477,6 @@ function ItemTitle({ item, queue, helpers, actions, onStatus, deleteAction }: {
             </span>
           ) : null}
           {item.location === 'online' ? null : <SourceTools id={item.id} code={item.code || ''} actions={actions} onStatus={onStatus} />}
-          {!item.disposal && (item.medium || 'video') === 'video' ? <LibraryAIPanel key={item.id} id={item.id} code={item.code}
-            cover={coverUrl(item, 2)} onSaved={() => { void queryClient.invalidateQueries({ queryKey: itemKey(item.id) }); }} /> : null}
           <ItemEditButton item={item} helpers={helpers} onSaved={(saved) => {
             applySavedItem(saved);
             actions.toast(t('catalog:itemEdit.saved'));

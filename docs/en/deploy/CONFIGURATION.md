@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/CONFIGURATION.md sha256:566097161fc2 -->
+<!-- translated-from: docs/deploy/CONFIGURATION.md sha256:0d325b9bbf02 -->
 
 # Configuration reference
 
@@ -159,7 +159,6 @@ The table below lists only variables that deployers may need. Other variables st
 | `PEACH_UV` | Specifies the uv executable |
 | `PEACH_BROWSER` | Specifies the Chromium-based browser used for source sign-in verification |
 | `PEACH_SENTRY_DSN` | Receiving address for remote diagnostics. See [Telemetry and feedback backend](../../maintain/TELEMETRY_BACKEND.md#配置接收端) |
-| `OPENAI_ADMIN_KEY`, `ANTHROPIC_ADMIN_KEY` | Optional. When set, AI Usage can read the organization usage of your OpenAI and Claude accounts. See [AI features](../guide/AI.md#check-usage) |
 
 For Docker image–specific variables such as `PEACH_UID`, `PEACH_GID`, and `PEACH_VAAPI_PREPARE`, see [Docker deployment](DOCKER.md).
 
@@ -179,7 +178,6 @@ Output from the `peach` command line follows the system display language: Chines
 | `peach status` | Shows database, migration, and replication status, read-only |
 | `peach check-sources` | Checks connections to fetch sources. `--source` specifies a source; `--json` outputs JSON |
 | `peach doctor` | Local diagnostics. See [Troubleshooting](../guide/TROUBLESHOOTING.md) |
-| `peach ai-configure <provider> <model>` | Configures AI connections. See [Docker deployment](DOCKER.md#configure-ai-connections-from-the-nas-terminal) |
 | `peach ledger-sync` | With replication between two computers, syncs the database immediately. `--take-ownership` takes over writing after both sides match |
 
 ### peach init

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/ROUTES.md sha256:3a829ab9325a -->
+<!-- translated-from: docs/dev/ROUTES.md sha256:7564e942ee6e -->
 
 # Page addresses
 
@@ -41,7 +41,6 @@ Address rules:
 | `/jav?tab=releases` | JAV new releases |
 | `/jav?tab=discover` | JAV Discover |
 | `/jav?tab=online` | JAV online catalog |
-| `/ai` | AI Assistant; `ask` prefills the initial input |
 | `/follow` | Follow updates; creator, source, tag, and watch status use query parameters |
 | `/wall` | Video wall |
 | `/immerse` | Immersive browsing; `id` specifies the starting asset |
@@ -101,8 +100,6 @@ The path always identifies the current asset. When the player moves to another i
 | `/settings/content` | Content (content display) |
 | `/settings/library` | Library (library and import) |
 | `/settings/subscriptions` | Feeds (source and subscription parameters) |
-| `/settings/ai` | AI connections, tasks and prompts, usage |
-| `/settings/ai/authorization` | ChatGPT authorization result page; returns to AI connections when done; available only on the computer running Peach |
 | `/settings/downloads` | Downloads (download channels) |
 | `/settings/network` | Network (network and access) |
 | `/settings/maintenance` | Maintenance (app and maintenance) |

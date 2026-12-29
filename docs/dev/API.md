@@ -19,7 +19,6 @@
 | 本机管理 | `/api/configuration/*`、诊断等运行 Peach 那台电脑的配置，只接受本机请求；Docker 部署另接受私有网络，经代理转发的请求一律拒绝 | `403`，`message_code` 为 `api.configuration.openOnHost` |
 | 写入端 | 设备是只读副本或处在冲突状态时，写 [ledger](GLOSSARY.md) 的 `POST` 被拒；只因要带请求体才用 `POST` 的只读端点登记在 `READ_ONLY_POST_ROUTES`，照常放行 | `409`，`{"error": "ledger read-only", ...}` |
 | 启动迁移 | 服务启动时迁移数据库期间，`/api/*` 与媒体路由不读数据库；`/healthz`、`/api/client-updates` 与反馈接口照常回应 | `503`，`message_code` 为 `api.ledger.migrating`，带 `Retry-After` |
-| AI 接口 | `/api/ai-library/*` 拒绝公网来源与代理转发；局域网设备须先登录，非回环地址提交 API Key 须走 HTTPS | `403` |
 
 `PEACH_TOKEN` 或 `--token` 指定的口令、会话 Cookie 与访问模式的关系见 [安全说明](../../SECURITY.zh-CN.md)。新增写端点时，不写数据库的 `POST` 记得登记进 `READ_ONLY_POST_ROUTES`，否则只读副本上的按钮会直接得到 409。
 
@@ -209,22 +208,6 @@
 - **更换口令**：运行中的服务立即改用新口令。口令由 `--token`、`PEACH_TOKEN` 指定，或这次启动没有口令时返回 409，访问设置读不出时也返回 409。新口令 `token` 只在这一次响应里出现（`Cache-Control: no-store`），另有访问方式 `mode` 和被登出的其他设备数 `signed_out`。配置读取的 `api_token` 只给 `rotatable`、`reason`、`paired`，不回显口令。
 - **证书**：`/api/configuration/certificate` 返回本机 CA 的 SHA-256 `fingerprint`、到期日 `not_after`、下载路径与二维码：`phone_url` 是带 10 分钟签名的下载地址，`qr` 是模块矩阵。没有 HTTPS 服务或没有 CA 时返回 404，配置读取里的 `certificate` 为 null。`peach-local-ca.crt` 只下发 CA 的公开证书，任何私钥都不经过它；带有效签名 `k` 时不需要登录，签名无效或过期返回 403，不带签名时要求登录。
 - **客户端更新状态**：`/api/client-updates` 要求登录（不要求本机），返回运行版本与构建标记、发行版检查结果、安装状态、用户脚本版本、自动修复状态和启动迁移状态（进行中带阶段 `stage`，备份阶段另带百分比 `progress`），不触发外部检查。修复重试与复核记录限本机；没有复核记录时返回 404。
-
-### AI
-
-| 方法 | 路径 | 用途 |
-| --- | --- | --- |
-| GET、POST | `/api/ai-library/connections` | AI 服务连接 |
-| POST | `/api/ai-library/connections/verify`、`…/models` | 验证连接、读取模型目录（只读） |
-| POST | `/api/ai-library/openai/oauth` | 发起 ChatGPT 订阅授权 |
-| GET、POST | `/api/ai-library/prompts`、`/api/ai-library/custom-tasks` | 任务提示词与自定义任务 |
-| POST | `/api/ai-library/search-plan` | 把自然语言转成筛选条件 |
-| GET、POST | `/api/ai-library/assets/{asset_id}` | 读取作品的 AI 结果；发起翻译或标签任务 |
-| POST | `/api/ai-library/assets/{asset_id}/approve` | 采纳候选 |
-| GET | `/api/ai-library/usage` | Peach 记录的请求与 token，按日期和服务汇总 |
-| GET | `/api/ai-library/account-usage` | 服务商账户用量 |
-
-组织用量由服务端用环境变量 `OPENAI_ADMIN_KEY` 或 `ANTHROPIC_ADMIN_KEY` 读取；DeepSeek 用已连接的 API Key 读当前余额；ChatGPT 订阅额度只能在官方用量页查看。连接与任务的设计见 [ADR-0180](../adr/0180-ai-library-tasks-and-official-connections.md)。
 
 ## 媒体端点的响应头
 

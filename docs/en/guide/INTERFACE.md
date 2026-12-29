@@ -1,8 +1,8 @@
-<!-- translated-from: docs/guide/INTERFACE.md sha256:16f23589f664 -->
+<!-- translated-from: docs/guide/INTERFACE.md sha256:12c33b549887 -->
 
 # Interface: notifications, the guided tour, and customization
 
-This document is for people who use the Peach web interface day to day. It covers how to check notifications and set up alerts, how to use the guided tour, and how to adjust the toolbar, navigation, tables, selection, and find boxes to suit you. For switching between cards and list in the video area, see [Directory browsing](DIRECTORY_BROWSING.md#cards-and-list). For the AI Assistant, see [AI features](AI.md). For the first-time setup page, see [Daily use and maintenance](../deploy/OPERATIONS.md#first-time-setup-page).
+This document is for people who use the Peach web interface day to day. It covers how to check notifications and set up alerts, how to use the guided tour, and how to adjust the toolbar, navigation, tables, selection, and find boxes to suit you. For switching between cards and list in the video area, see [Directory browsing](DIRECTORY_BROWSING.md#cards-and-list). For the first-time setup page, see [Daily use and maintenance](../deploy/OPERATIONS.md#first-time-setup-page).
 
 Where each setting is saved, and whether it carries over to another device, is listed in [Where settings are saved](#where-settings-are-saved) at the end.
 
@@ -94,7 +94,7 @@ Topics and chapters in the two tours:
 
 | Tab | Topic | Chapters |
 | --- | --- | --- |
-| Interface tour | Find and discover | Find and play (including directory mode, the player, subtitles, and external players), AI Assistant, Browse by people and topics, JAV and new releases |
+| Interface tour | Find and discover | Find and play (including directory mode, the player, subtitles, and external players), Browse by people and topics, JAV and new releases |
 | Interface tour | Save and follow | Save what you like, Follow creators, Know your collection |
 | Interface tour | Watching and devices | Focused viewing, Phones and other devices |
 | Interface tour | Import and organize | Add videos from outside, Organize and maintain |

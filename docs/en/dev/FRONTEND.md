@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/FRONTEND.md sha256:d3b6d313498a -->
+<!-- translated-from: docs/dev/FRONTEND.md sha256:d1b5c33dce07 -->
 
 # Frontend structure and development
 
@@ -270,7 +270,6 @@ Runtime dependencies in `frontend/package.json`:
 | `sonner` | Stacking and interaction for the site-wide Toast |
 | `driver.js` | Step-by-step guidance in the post-install tutorial |
 | `diff` | Character-level comparison of two pieces of text on the review page |
-| `react-markdown`, `remark-gfm` | Rendering help document snippets |
 | `@zumer/snapdom` | Capturing the page when sending feedback |
 | `skullet` | Waiting-state placeholders for readings on the follow management page |
 | `i18next` | Interface text translation |

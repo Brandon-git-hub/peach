@@ -89,7 +89,6 @@ const row = (label: string, description = '', control = 'ui-configuration-skelet
 const help = (content: string) => `<p class="text-body-2-regular text-text-secondary">${content}</p>`;
 const fieldLabel = (label: string) => `<p class="text-body-medium text-text-primary">${label}</p>`;
 const inputField = (label: string, hint = '') => `<div class="flex w-full flex-col items-start gap-1"><span class="flex items-center gap-0.5 text-body-medium text-text-primary">${label}</span>${input()}${hint ? `<span class="pt-px text-caption-1-medium text-text-secondary">${hint}</span>` : ''}</div>`;
-const selectField = (label: string, description = '') => `<div class="flex flex-col gap-1">${fieldLabel(label)}${islandSelect(text('8em'))}${description ? help(description) : ''}</div>`;
 const check = (label: string) => `<span class="flex items-center gap-2 text-body-regular text-text-primary">${block('16px', '16px')}${label}</span>`;
 const marked = (label: string) => `<span class="inline-flex items-center gap-1">${icon()}${label}</span>`;
 /** 折叠行（`Disclosure` 的 summary）：箭头与名字；展开时箭头转下。 */
@@ -281,37 +280,11 @@ const maintenance = () => {
   </div>`;
 };
 
-export function aiConnectionsSkeleton(): string {
-  const api = ['Claude', 'OpenAI', 'DeepSeek', 'OpenCode'].map(label => section(label,
-    (label === 'OpenAI' ? `<div class="mt-3">${block('12em', '36px')}</div>` : '') +
-    stack(help(text('12em')) + selectField(t('settings:aiLibrary.endpointMode'))
-      + inputField('API Key') + selectField(t('settings:aiLibrary.model'))),
-    button(t('settings:aiLibrary.verify'), 'secondary', 'small') + button(t('settings:shared.saveSettings'), 'primary', 'small'),
-    { mark: true }));
-  const prompts = t('settings:aiLibrary.prompts.title');
-  const usage = t('settings:aiLibrary.usage.title');
-  return `<div class="@container flex min-w-0 flex-col gap-5">
-    <div class="flex min-w-0 flex-col gap-5">
-      ${configurationContentsSkeleton([t('settings:aiLibrary.servicesTitle'), prompts, usage])}
-      <div class="flex min-w-0 flex-col gap-8">
-        <div class="flex min-w-0 flex-col gap-5">${api.join('')}</div>
-        ${section(prompts,
-          stack(selectField(t('settings:aiLibrary.prompts.scope')))
-          + stack(selectField(t('catalog:aiLibrary.provider')) + selectField(t('settings:aiLibrary.model')) + selectField(t('settings:aiLibrary.effort')))
-          + stack(help(text('16em')) + block('100%', '168px')),
-          button(t('settings:shared.saveSettings'), 'primary', 'small'))}
-        ${section(usage, stack(help(text('16em'))))}
-      </div>
-    </div>
-  </div>`;
-}
-
 /** 各分区复用正式表单的 Section、Stack 与 SettingsRow 几何。 */
 export function configurationContentSkeleton(chosen: string): string {
   switch (sectionId(chosen)) {
     case 'diagnostics': return diagnosticsSkeleton();
     case 'subscriptions': return subscriptions();
-    case 'ai': return aiConnectionsSkeleton();
     case 'network': return network();
     case 'maintenance': return maintenance();
     default: return media();

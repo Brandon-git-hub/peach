@@ -26,7 +26,6 @@ _CODE = {
     "app_home": ("src/peach/routes_pages.py", "index"),
     "library_home": ("src/peach/routes_pages.py", "index"),
     "proxy": ("src/peach/peach_proxy.py", "http_client"),
-    "assistant": ("src/peach/web_ai_library.py", "task_request"),
     "feedback": ("src/peach/diagnostics.py", "report"),
 }
 _APP_BLANK_REPORTS = (REPO, *HELP_ROUTING["community"]["app"])

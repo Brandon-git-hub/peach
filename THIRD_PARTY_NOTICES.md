@@ -73,10 +73,8 @@ Runtime dependencies from `frontend/package.json`, bundled into `web/dist/`.
 | react-aria | Apache-2.0 | Accessible interaction hooks | [adobe/react-spectrum](https://github.com/adobe/react-spectrum) |
 | react-aria-components | Apache-2.0 | Accessible interface components | [adobe/react-spectrum](https://github.com/adobe/react-spectrum) |
 | react-dom | MIT | Interface rendering | [facebook/react](https://github.com/facebook/react) |
-| react-markdown | MIT | Rendering help documents in the assistant | [remarkjs/react-markdown](https://github.com/remarkjs/react-markdown) |
 | react-router | MIT | Browser history and client-side navigation | [remix-run/react-router](https://github.com/remix-run/react-router) |
 | recharts | MIT | Charts on the statistics and taste pages | [recharts/recharts](https://github.com/recharts/recharts) |
-| remark-gfm | MIT | GitHub-flavored Markdown tables in help documents | [remarkjs/remark-gfm](https://github.com/remarkjs/remark-gfm) |
 | skullet | MIT | Skeleton shape measurement | [lochie/skullet](https://github.com/lochie/skullet) |
 | sonner | MIT | Notification stack | [emilkowalski/sonner](https://github.com/emilkowalski/sonner) |
 | tailwind-merge | MIT | Merging utility class names | [dcastil/tailwind-merge](https://github.com/dcastil/tailwind-merge) |
@@ -215,8 +213,6 @@ Peach talks to these services or follows these formats. No code is copied from t
 | GitHub REST and GraphQL APIs | n/a (service) | Releases, artifacts, project board, feedback | [docs.github.com](https://docs.github.com/en/rest) |
 | GitLab API | n/a (service) | Mirrored releases and packages | [docs.gitlab.com](https://docs.gitlab.com/api/) |
 | Cloudflare R2 and Quick Tunnel | n/a (service) | Release downloads, remote access | [developers.cloudflare.com](https://developers.cloudflare.com/) |
-| Anthropic, OpenAI, DeepSeek and OpenCode APIs | n/a (service) | Optional AI connections that use your own account; OpenAI Chat Completions and Anthropic Messages are also the protocols for custom providers | [platform.claude.com](https://platform.claude.com/docs/en/api/overview), [platform.openai.com](https://platform.openai.com/docs/api-reference), [api-docs.deepseek.com](https://api-docs.deepseek.com/), [opencode.ai](https://opencode.ai/) |
-| Magpie | MIT (separate program on your machine, not bundled) | Optional local AI gateway preset on the OpenAI connection: default loopback port, OpenAI Chat Completions, model catalog and the `magpie-<app>` key convention | [yetone/magpie](https://github.com/yetone/magpie) |
 | Docker Registry HTTP API | n/a (specification) | Checking for container image updates | [distribution spec](https://distribution.github.io/distribution/spec/api/) |
 | Tampermonkey GM API | n/a (specification) | Userscript storage and requests | [tampermonkey.net](https://www.tampermonkey.net/documentation.php) |
 | qBittorrent WebAPI v2 | n/a (specification) | Local downloads | [qBittorrent wiki](https://github.com/qbittorrent/qBittorrent/wiki) |

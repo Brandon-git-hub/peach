@@ -21,7 +21,7 @@ const startup = {
 const full = () => data({ startup, peach_proxy: { mode: 'environment', proxy_saved: false, needs_selection: false },
   entry_links: { sites: [{ key: 'javdb', label: 'JavDB', host: '', default_host: 'javdb.com' }] },
 });
-const names = ['媒体库与入库', '来源与订阅', 'AI 接入', '网络与访问', '应用与维护', '系统诊断'];
+const names = ['媒体库与入库', '来源与订阅', '网络与访问', '应用与维护', '系统诊断'];
 function serve(config: ConfigurationData) {
   const fetcher = vi.fn(async (url: string) => ({ ok: true, status: 200, json: async () => {
     if (url.split('?')[0] === CONFIGURATION_URL) return config;
@@ -92,7 +92,7 @@ it('桌面分区的方向键首尾循环，Home 与 End 选择两端并同步焦
   expect(chosen(host).textContent).toBe('系统诊断');
   await press(chosen(host), 'Home');
   expect(chosen(host).textContent).toBe('媒体库与入库');
-  expect(tabs(host).map(tab => tab.tabIndex)).toEqual([0, -1, -1, -1, -1, -1]);
+  expect(tabs(host).map(tab => tab.tabIndex)).toEqual([0, -1, -1, -1, -1]);
 });
 it('分区深链打开来源与订阅，切换分类保留未保存字段', async () => {
   const host = await open(full(), '来源与订阅');
@@ -106,7 +106,7 @@ it('分区深链打开来源与订阅，切换分类保留未保存字段', asyn
 });
 it('未知分区回到媒体库，只读机器没有网络与访问分类', async () => {
   const host = await open(data({ editable: false }), '不存在');
-  expect(tabs(host).map(tab => tab.textContent)).toEqual(['媒体库与入库', '来源与订阅', 'AI 接入', '应用与维护', '系统诊断']);
+  expect(tabs(host).map(tab => tab.textContent)).toEqual(['媒体库与入库', '来源与订阅', '应用与维护', '系统诊断']);
   expect(chosen(host).textContent).toBe('媒体库与入库');
 });
 it('配置读取失败显示服务端原因', async () => {

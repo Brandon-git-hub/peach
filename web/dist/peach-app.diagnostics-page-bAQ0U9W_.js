@@ -1,15 +1,16 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "1b9023af-5138-4501-9e2c-61e7219fc2ca", e._sentryDebugIdIdentifier = "sentry-dbid-1b9023af-5138-4501-9e2c-61e7219fc2ca");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "ad5207a6-9945-46ff-b11c-a81492d70dc2", e._sentryDebugIdIdentifier = "sentry-dbid-ad5207a6-9945-46ff-b11c-a81492d70dc2");
 	} catch {}
 })();
-import { ApiError as e, BC as t, Button as n, ButtonLink as r, Chip as i, DIAGNOSTICS_KEY as a, DataTable as o, Disclosure as s, EmptyState as c, Fact as l, FactList as u, Fieldset as d, FieldsetTitle as f, Gg as p, Input as m, ItemLibrary as h, LOC as g, LinkButton as _, Note as v, QueryErrorNote as y, Section as b, SectionToc as x, SettingsCard as S, SiteMark as C, Stack as w, StartupCapture as T, TaskProgress as E, Xt as ee, Yt as te, __toESM as D, activityKind as O, apiGet as k, apiSend as A, busyProps as j, checkText$1 as M, codedText as N, configurationSection as P, cx as F, diagnosticHeaders as I, diagnosticsSkeleton as L, errorMessage as R, fetchDiagnostics as z, fmtDur as ne, fmtSize as re, interfaceLanguage as B, queryClient as ie, require_jsx_runtime as ae, require_react as oe, settingsPath as se, stageText as V, t as H, tl as ce, useAction as U, useLibraryFilterOptions as le, useLibraryTints as ue, useQuery as W, useQueryClient as de, withBackoff as fe } from "./peach-app.js";
-import { ErrorExcerpt as pe } from "./peach-app.error-excerpt-Ugft6I5o.js";
+import { ApiError as e, BC as t, Button as n, ButtonLink as r, Chip as i, DIAGNOSTICS_KEY as a, DataTable as o, Disclosure as s, EmptyState as c, Fact as l, FactList as u, Fieldset as d, FieldsetTitle as f, Gg as p, Input as m, ItemLibrary as h, LOC as g, LinkButton as _, Note as v, QueryErrorNote as y, Section as b, SettingsCard as x, SiteMark as S, Stack as C, StartupCapture as w, TaskProgress as T, Xt as ee, Yt as te, __toESM as E, activityKind as D, apiGet as O, apiSend as k, busyProps as A, checkText$1 as j, codedText as M, configurationSection as N, cx as P, diagnosticHeaders as F, diagnosticsSkeleton as I, errorMessage as L, fetchDiagnostics as R, fmtDur as ne, fmtSize as re, interfaceLanguage as z, queryClient as B, require_jsx_runtime as ie, require_react as ae, settingsPath as oe, stageText as V, t as H, tl as se, useAction as U, useLibraryFilterOptions as ce, useLibraryTints as le, useQuery as W, useQueryClient as ue, withBackoff as de } from "./peach-app.js";
+import { ErrorExcerpt as fe } from "./peach-app.error-excerpt-Ugft6I5o.js";
 import { ActionSpinner as G } from "./peach-app.action-spinner-DMcPV-3U.js";
-import { useCheckReceipt as me } from "./peach-app.use-check-receipt-CVw_ZYdx.js";
+import { SectionToc as K } from "./peach-app.section-toc-fA1XeL5W.js";
+import { useCheckReceipt as pe } from "./peach-app.use-check-receipt-CVw_ZYdx.js";
 // src/react/diagnostics/health-list.tsx
-var K = /* @__PURE__ */ D(oe(), 1), q = ae(), J = (e) => e.title || e.name || e.code || H("manage:healthList.videoFallback", { id: e.id }), he = (e, t) => [[
+var q = /* @__PURE__ */ E(ae(), 1), J = ie(), Y = (e) => e.title || e.name || e.code || H("manage:healthList.videoFallback", { id: e.id }), me = (e, t) => [[
 	H("manage:shared.video"),
 	H("manage:shared.code"),
 	H("manage:shared.fileName"),
@@ -18,7 +19,7 @@ var K = /* @__PURE__ */ D(oe(), 1), q = ae(), J = (e) => e.title || e.name || e.
 	H("manage:healthList.durationSeconds"),
 	H("manage:healthList.sizeBytes")
 ], ...e.map((e) => [
-	J(e),
+	Y(e),
 	e.code ?? "",
 	e.name,
 	t(e),
@@ -26,8 +27,8 @@ var K = /* @__PURE__ */ D(oe(), 1), q = ae(), J = (e) => e.title || e.name || e.
 	e.duration ?? "",
 	e.size ?? ""
 ])].map((e) => e.map((e) => String(e ?? "").replace(/[\t\r\n]+/g, " ")).join("	")).join("\n");
-function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
-	let [u, d] = (0, K.useState)({}), [f, m] = (0, K.useState)(!1), b = de(), x = JSON.stringify(u), S = W({
+function he({ group: e, groupKey: r, openItem: i, receipt: l }) {
+	let [u, d] = (0, q.useState)({}), [f, m] = (0, q.useState)(!1), b = ue(), x = JSON.stringify(u), S = W({
 		queryKey: [
 			"diagnostics-library",
 			r,
@@ -35,41 +36,41 @@ function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
 			f
 		],
 		enabled: f || x !== "{}",
-		queryFn: ({ signal: e }) => k(`/api/diagnostics/library?${new URLSearchParams({
+		queryFn: ({ signal: e }) => O(`/api/diagnostics/library?${new URLSearchParams({
 			group: r,
 			column_filters: x,
 			view: f ? "ignored" : "active"
 		})}`, e)
-	}), C = S.data ?? (f ? {
+	}), w = S.data ?? (f ? {
 		...e,
 		items: [],
 		count: e.ignored_count ?? 0
-	} : e), T = le(), E = U(), D = N(C, "label"), [O, M] = (0, K.useState)([]), P = ue({ names: !0 }), F = (e) => P.get(e.library_id || "")?.name || g[e.location] || e.location, I = (e) => void E.run("copy", () => navigator.clipboard.writeText(he(e, F)), () => l(H("manage:healthList.copied"))), L = (e) => void E.run("ignore", async (t) => {
-		await A("/api/diagnostics/library/ignored", {
+	} : e), T = ce(), E = U(), D = M(w, "label"), [j, N] = (0, q.useState)([]), P = le({ names: !0 }), F = (e) => P.get(e.library_id || "")?.name || g[e.location] || e.location, I = (e) => void E.run("copy", () => navigator.clipboard.writeText(me(e, F)), () => l(H("manage:healthList.copied"))), L = (e) => void E.run("ignore", async (t) => {
+		await k("/api/diagnostics/library/ignored", {
 			group: r,
 			ids: e.map((e) => e.id),
 			ignore: !f
-		}, "POST", t), M([]), await Promise.all([b.invalidateQueries({ queryKey: a }), b.invalidateQueries({ queryKey: ["diagnostics-library", r] })]);
+		}, "POST", t), N([]), await Promise.all([b.invalidateQueries({ queryKey: a }), b.invalidateQueries({ queryKey: ["diagnostics-library", r] })]);
 	}, () => l(H(f ? "manage:healthList.restored" : "manage:healthList.ignored"))), R = H(f ? "manage:healthList.restoreIssue" : "manage:healthList.ignoreIssue"), z = [
 		{
 			id: "title",
 			label: H("manage:shared.video"),
-			value: J,
+			value: Y,
 			width: 172,
 			min: 160,
-			render: (e) => /* @__PURE__ */ (0, q.jsxs)("span", {
+			render: (e) => /* @__PURE__ */ (0, J.jsxs)("span", {
 				className: "flex min-w-0 flex-col items-start gap-1",
-				children: [/* @__PURE__ */ (0, q.jsx)(_, {
+				children: [/* @__PURE__ */ (0, J.jsx)(_, {
 					variant: "primary",
-					title: J(e),
+					title: Y(e),
 					"data-health-title": "",
 					className: "max-w-full justify-start whitespace-normal text-left",
 					onClick: () => i(e.id),
-					children: /* @__PURE__ */ (0, q.jsx)("span", {
+					children: /* @__PURE__ */ (0, J.jsx)("span", {
 						className: "line-clamp-2 wrap-anywhere",
-						children: J(e)
+						children: Y(e)
 					})
-				}), e.name && e.name !== J(e) ? /* @__PURE__ */ (0, q.jsx)("span", {
+				}), e.name && e.name !== Y(e) ? /* @__PURE__ */ (0, J.jsx)("span", {
 					"data-middle-truncate": !0,
 					title: e.name,
 					className: "block min-w-0 max-w-full text-caption-1-regular text-text-secondary",
@@ -83,11 +84,11 @@ function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
 			width: 128,
 			min: 128,
 			required: !0,
-			render: (e) => /* @__PURE__ */ (0, q.jsx)(n, {
+			render: (e) => /* @__PURE__ */ (0, J.jsx)(n, {
 				size: "small",
 				variant: "secondary",
 				"data-health-ignore": e.id,
-				"aria-label": H(f ? "manage:healthList.restoreRow" : "manage:healthList.ignoreRow", { name: J(e) }),
+				"aria-label": H(f ? "manage:healthList.restoreRow" : "manage:healthList.ignoreRow", { name: Y(e) }),
 				disabled: S.isFetching || !!E.busy,
 				onClick: () => L([e]),
 				children: R
@@ -98,7 +99,7 @@ function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
 			label: H("manage:shared.code"),
 			width: 144,
 			value: (e) => e.code || "",
-			render: (e) => /* @__PURE__ */ (0, q.jsx)("span", {
+			render: (e) => /* @__PURE__ */ (0, J.jsx)("span", {
 				className: "whitespace-nowrap",
 				children: e.code || H("manage:shared.unrecognized")
 			})
@@ -112,7 +113,7 @@ function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
 				values: (e) => e.library_id || "none",
 				option: (e) => T.get(e) ?? { label: e === "none" ? H("cleanup:shared.none") : e }
 			},
-			render: (e) => /* @__PURE__ */ (0, q.jsx)(h, {
+			render: (e) => /* @__PURE__ */ (0, J.jsx)(h, {
 				libraryId: e.library_id,
 				location: e.location,
 				fallback: H("manage:shared.notFound")
@@ -124,7 +125,7 @@ function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
 			width: 320,
 			min: 180,
 			value: (e) => e.path,
-			render: (e) => /* @__PURE__ */ (0, q.jsx)("span", {
+			render: (e) => /* @__PURE__ */ (0, J.jsx)("span", {
 				"data-middle-truncate": !0,
 				title: e.path,
 				className: "block min-w-0 w-full text-body-2-regular text-text-secondary",
@@ -153,65 +154,65 @@ function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
 			},
 			render: (e) => e.size === null ? H("manage:shared.notFound") : re(e.size)
 		}
-	], B = f ? e.count : C.count;
-	return /* @__PURE__ */ (0, q.jsx)(s, {
+	], B = f ? e.count : w.count;
+	return /* @__PURE__ */ (0, J.jsx)(s, {
 		summary: B === null ? `${D} · ${H("manage:shared.notFound")}` : H("manage:healthList.groupSummary", {
 			label: D,
 			count: B
 		}),
-		children: C.count === null ? /* @__PURE__ */ (0, q.jsx)(v, {
+		children: w.count === null ? /* @__PURE__ */ (0, J.jsx)(v, {
 			tone: "neutral",
 			children: H("manage:healthList.listNotFound")
-		}) : /* @__PURE__ */ (0, q.jsxs)(w, { children: [
-			e.ignored_count || f ? /* @__PURE__ */ (0, q.jsx)(n, {
+		}) : /* @__PURE__ */ (0, J.jsxs)(C, { children: [
+			e.ignored_count || f ? /* @__PURE__ */ (0, J.jsx)(n, {
 				size: "small",
 				variant: "secondary",
 				className: "self-start",
 				disabled: E.busy === "ignore",
 				onClick: () => {
-					m(!f), M([]), d({});
+					m(!f), N([]), d({});
 				},
 				children: f ? H("manage:healthList.showActive") : H("manage:healthList.showIgnored", { count: e.ignored_count })
 			}) : null,
-			E.error ? /* @__PURE__ */ (0, q.jsx)(v, {
+			E.error ? /* @__PURE__ */ (0, J.jsx)(v, {
 				tone: "error",
 				children: E.error
 			}) : null,
-			S.isError ? /* @__PURE__ */ (0, q.jsx)(y, {
+			S.isError ? /* @__PURE__ */ (0, J.jsx)(y, {
 				titleKey: "manage:healthList.loadFailed",
 				query: S
 			}) : null,
-			!C.items.length && !S.isFetching && x === "{}" && !S.isError ? /* @__PURE__ */ (0, q.jsx)(c, {
-				icon: ce,
+			!w.items.length && !S.isFetching && x === "{}" && !S.isError ? /* @__PURE__ */ (0, J.jsx)(c, {
+				icon: se,
 				title: H(f ? "manage:healthList.noIgnored" : "manage:healthList.emptyTitle"),
 				size: "compact",
 				children: f ? null : H("manage:healthList.emptyBody")
-			}) : /* @__PURE__ */ (0, q.jsxs)(q.Fragment, { children: [
-				/* @__PURE__ */ (0, q.jsxs)("div", {
+			}) : /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [
+				/* @__PURE__ */ (0, J.jsxs)("div", {
 					className: "flex flex-wrap items-center justify-between gap-2",
-					children: [C.truncated ? /* @__PURE__ */ (0, q.jsx)("span", {
+					children: [w.truncated ? /* @__PURE__ */ (0, J.jsx)("span", {
 						className: "text-body-2-regular text-text-secondary",
 						children: H("manage:healthList.loadedCount", {
-							loaded: C.items.length,
-							count: C.count
+							loaded: w.items.length,
+							count: w.count
 						})
-					}) : null, /* @__PURE__ */ (0, q.jsx)(n, {
+					}) : null, /* @__PURE__ */ (0, J.jsx)(n, {
 						size: "small",
 						variant: "secondary",
-						...j(E.busy === "copy"),
-						onClick: () => I(C.items),
+						...A(E.busy === "copy"),
+						onClick: () => I(w.items),
 						children: H("manage:healthList.copyList")
 					})]
 				}),
-				E.error ? /* @__PURE__ */ (0, q.jsx)(v, {
+				E.error ? /* @__PURE__ */ (0, J.jsx)(v, {
 					tone: "error",
 					children: E.error
 				}) : null,
-				S.isError ? /* @__PURE__ */ (0, q.jsx)(y, {
+				S.isError ? /* @__PURE__ */ (0, J.jsx)(y, {
 					titleKey: "manage:healthList.loadFailed",
 					query: S
 				}) : null,
-				/* @__PURE__ */ (0, q.jsx)(o, {
+				/* @__PURE__ */ (0, J.jsx)(o, {
 					preferenceId: `diagnostics-health-${r}`,
 					label: D,
 					title: H("manage:healthList.tableTitle"),
@@ -220,15 +221,15 @@ function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
 					busy: S.isFetching,
 					filters: {
 						values: u,
-						facets: C.column_facets ?? {},
+						facets: w.column_facets ?? {},
 						onChange: d
 					},
-					items: C.items,
+					items: w.items,
 					columns: z,
 					rowId: (e) => String(e.id),
-					rowLabel: J,
-					selected: O,
-					onSelected: M,
+					rowLabel: Y,
+					selected: j,
+					onSelected: N,
 					contextOperations: (e) => [
 						{
 							id: "open",
@@ -252,17 +253,17 @@ function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
 						}
 					],
 					actions: () => [],
-					controls: (e) => /* @__PURE__ */ (0, q.jsxs)(q.Fragment, { children: [/* @__PURE__ */ (0, q.jsx)(n, {
+					controls: (e) => /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsx)(n, {
 						size: "small",
 						variant: "secondary",
-						...j(E.busy === "copy"),
+						...A(E.busy === "copy"),
 						onClick: () => I(e),
 						children: H("manage:healthList.copySelected")
-					}), /* @__PURE__ */ (0, q.jsx)(n, {
+					}), /* @__PURE__ */ (0, J.jsx)(n, {
 						size: "small",
 						variant: "secondary",
 						disabled: S.isFetching,
-						...j(E.busy === "ignore"),
+						...A(E.busy === "ignore"),
 						onClick: () => L(e),
 						children: R
 					})] })
@@ -272,21 +273,21 @@ function ge({ group: e, groupKey: r, openItem: i, receipt: l }) {
 	});
 }
 // src/react/diagnostics/scraping-export.tsx
-var Y = "/api/diagnostics/exports", X = ["diagnostic-export"], _e = fe((e) => ["running", "cancelling"].includes(e?.status || "") ? 1e3 : !1);
-function Z({ kind: t, codes: i = "", children: a }) {
+var X = "/api/diagnostics/exports", Z = ["diagnostic-export"], ge = de((e) => ["running", "cancelling"].includes(e?.status || "") ? 1e3 : !1);
+function _e({ kind: t, codes: i = "", children: a }) {
 	let o = U(), s = W({
-		queryKey: X,
-		queryFn: ({ signal: e }) => k(Y, e),
-		refetchInterval: _e
+		queryKey: Z,
+		queryFn: ({ signal: e }) => O(X, e),
+		refetchInterval: ge
 	}), c = s.data, l = o.busy === "start", u = o.busy === "cancel", d = !l && c?.kind === t ? c : void 0, f = c?.status === "running" || c?.status === "cancelling", p = d?.status === "cancelling", m = p ? 0 : d?.total, h = H(t === "support" ? "manage:diagnosticsExport.downloadReport" : "manage:diagnosticsExport.exportFetchLog"), g = (e) => {
-		ie.setQueryData(X, e);
+		B.setQueryData(Z, e);
 	}, _ = () => void o.run("start", async (n) => {
-		let r = await fetch(Y, {
+		let r = await fetch(X, {
 			method: "POST",
 			signal: n,
 			credentials: "same-origin",
 			headers: {
-				...await I(),
+				...await F(),
 				"Content-Type": "application/json"
 			},
 			body: JSON.stringify({
@@ -297,32 +298,32 @@ function Z({ kind: t, codes: i = "", children: a }) {
 		if (!r.ok) throw new e(a?.detail || a?.error || H("manage:diagnosticsExport.startFailed"), r.status, a);
 		if (!a || !a.job_id) throw Error(H("manage:diagnosticsExport.statusNotFound"));
 		return a;
-	}, g), y = /* @__PURE__ */ (0, q.jsx)(n, {
+	}, g), y = /* @__PURE__ */ (0, J.jsx)(n, {
 		type: "button",
 		variant: "secondary",
 		disabled: !c || f,
 		leadingIcon: l ? G : void 0,
-		...j(l),
+		...A(l),
 		onClick: _,
 		children: h
 	});
-	return /* @__PURE__ */ (0, q.jsxs)("div", {
+	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: "flex w-full min-w-0 flex-col gap-3",
 		children: [
-			/* @__PURE__ */ (0, q.jsxs)("div", {
+			/* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "flex flex-wrap justify-end gap-2",
 				children: [
 					t === "support" ? y : null,
-					d && f ? /* @__PURE__ */ (0, q.jsx)(n, {
+					d && f ? /* @__PURE__ */ (0, J.jsx)(n, {
 						type: "button",
 						variant: "secondary",
 						disabled: p,
 						leadingIcon: u ? G : void 0,
-						...j(u),
-						onClick: () => void o.run("cancel", (e) => A(`${Y}/${d.job_id}/cancel`, {}, "POST", e), g),
+						...A(u),
+						onClick: () => void o.run("cancel", (e) => k(`${X}/${d.job_id}/cancel`, {}, "POST", e), g),
 						children: H("manage:diagnosticsExport.cancelExport")
 					}) : null,
-					d?.status === "complete" && d.download_url ? /* @__PURE__ */ (0, q.jsx)(r, {
+					d?.status === "complete" && d.download_url ? /* @__PURE__ */ (0, J.jsx)(r, {
 						variant: "secondary",
 						href: d.download_url,
 						children: H("manage:diagnosticsExport.downloadFile")
@@ -331,9 +332,9 @@ function Z({ kind: t, codes: i = "", children: a }) {
 					a
 				]
 			}),
-			d && f ? /* @__PURE__ */ (0, q.jsx)(E, {
+			d && f ? /* @__PURE__ */ (0, J.jsx)(T, {
 				embedded: t === "scraping",
-				kind: O("diagnostic-export", d.stage_code),
+				kind: D("diagnostic-export", d.stage_code),
 				value: d.done || 0,
 				total: m,
 				label: m ? H("manage:diagnosticsExport.progress", {
@@ -346,30 +347,30 @@ function Z({ kind: t, codes: i = "", children: a }) {
 					!p && d.files ? H("manage:diagnosticsExport.fileCount", { count: d.files }) : ""
 				].filter(Boolean).join(" · ")
 			}) : null,
-			d?.status === "complete" ? /* @__PURE__ */ (0, q.jsx)("p", {
+			d?.status === "complete" ? /* @__PURE__ */ (0, J.jsx)("p", {
 				role: "status",
 				className: "text-right text-body-2-regular text-text-secondary",
 				children: H("manage:diagnosticsExport.completedSize", { size: ((d.bytes || 0) / 1024 / 1024).toFixed(2) })
 			}) : null,
-			d?.status === "cancelled" ? /* @__PURE__ */ (0, q.jsx)(v, {
+			d?.status === "cancelled" ? /* @__PURE__ */ (0, J.jsx)(v, {
 				tone: "neutral",
 				children: H("manage:diagnosticsExport.canceled")
 			}) : null,
-			s.isError ? /* @__PURE__ */ (0, q.jsx)(v, {
+			s.isError ? /* @__PURE__ */ (0, J.jsx)(v, {
 				tone: "error",
 				title: H("manage:diagnosticsExport.progressNotFound"),
-				action: /* @__PURE__ */ (0, q.jsx)(n, {
+				action: /* @__PURE__ */ (0, J.jsx)(n, {
 					type: "button",
 					variant: "secondary",
-					...j(s.isFetching),
+					...A(s.isFetching),
 					onClick: () => {
 						s.refetch();
 					},
 					children: H("manage:diagnosticsExport.reload")
 				}),
-				children: R(s.error)
+				children: L(s.error)
 			}) : null,
-			o.error || d?.status === "failed" ? /* @__PURE__ */ (0, q.jsx)(v, {
+			o.error || d?.status === "failed" ? /* @__PURE__ */ (0, J.jsx)(v, {
 				tone: "error",
 				children: o.error || d?.error
 			}) : null
@@ -377,27 +378,27 @@ function Z({ kind: t, codes: i = "", children: a }) {
 	});
 }
 function ve() {
-	let [e, t] = (0, K.useState)("");
-	return /* @__PURE__ */ (0, q.jsx)(d, {
+	let [e, t] = (0, q.useState)("");
+	return /* @__PURE__ */ (0, J.jsx)(d, {
 		layout: "stack",
 		labelledBy: "scraping-export-title",
-		footer: /* @__PURE__ */ (0, q.jsx)(Z, {
+		footer: /* @__PURE__ */ (0, J.jsx)(_e, {
 			kind: "scraping",
 			codes: e
 		}),
-		children: /* @__PURE__ */ (0, q.jsxs)("div", {
+		children: /* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "flex min-w-0 flex-col gap-4",
 			"aria-label": H("manage:diagnosticsExport.exportFetchLog"),
 			children: [
-				/* @__PURE__ */ (0, q.jsx)(f, {
+				/* @__PURE__ */ (0, J.jsx)(f, {
 					id: "scraping-export-title",
 					children: H("manage:diagnosticsExport.fetchLogTitle")
 				}),
-				/* @__PURE__ */ (0, q.jsx)("p", {
+				/* @__PURE__ */ (0, J.jsx)("p", {
 					className: "text-body-2-regular text-text-secondary",
 					children: H("manage:diagnosticsExport.fetchLogHint")
 				}),
-				/* @__PURE__ */ (0, q.jsx)(m, {
+				/* @__PURE__ */ (0, J.jsx)(m, {
 					label: H("manage:diagnosticsExport.codesLabel"),
 					name: "scraping-codes",
 					value: e,
@@ -432,82 +433,82 @@ var ye = {
 		"version"
 	]],
 	[H("manage:diagnostics.groupTasks"), ["tasks"]]
-], Q = (e) => new Date(e).toLocaleString(B), $ = /* @__PURE__ */ new Set([
+], Q = (e) => new Date(e).toLocaleString(z), Se = /* @__PURE__ */ new Set([
 	"warning",
 	"failed",
 	"unknown"
 ]);
-function Se({ status: e }) {
-	return /* @__PURE__ */ (0, q.jsx)(i, {
+function Ce({ status: e }) {
+	return /* @__PURE__ */ (0, J.jsx)(i, {
 		variant: "caption",
 		"data-diagnostic-status": e,
 		color: e === "failed" ? "rose" : e === "ok" ? "lime" : e === "warning" || e === "stale" ? "yellow" : "neutral",
 		children: ye[e] ?? H("manage:shared.notFound")
 	});
 }
-function Ce({ name: e, check: t, compact: n = !1 }) {
-	let i = t.target === "/settings/library" && (e === "security" || e === "port") ? se("network") : t.target, a = n ? "h4" : "h3", o = M(t);
-	return /* @__PURE__ */ (0, q.jsxs)("div", {
+function we({ name: e, check: t, compact: n = !1 }) {
+	let i = t.target === "/settings/library" && (e === "security" || e === "port") ? oe("network") : t.target, a = n ? "h4" : "h3", o = j(t);
+	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		"data-diagnostic-check": e,
-		className: F("flex flex-col gap-4 border-b border-separator-border pr-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between", n ? "py-3" : "py-5"),
-		children: [/* @__PURE__ */ (0, q.jsxs)("div", {
-			className: F("flex min-w-0 flex-1 flex-col", n ? "gap-1" : "gap-2"),
+		className: P("flex flex-col gap-4 border-b border-separator-border pr-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between", n ? "py-3" : "py-5"),
+		children: [/* @__PURE__ */ (0, J.jsxs)("div", {
+			className: P("flex min-w-0 flex-1 flex-col", n ? "gap-1" : "gap-2"),
 			children: [
-				/* @__PURE__ */ (0, q.jsxs)("div", {
+				/* @__PURE__ */ (0, J.jsxs)("div", {
 					className: "flex flex-wrap items-center gap-3",
-					children: [/* @__PURE__ */ (0, q.jsx)(a, {
-						className: F("text-text-primary", n ? "text-body-2-medium" : "text-body-medium"),
+					children: [/* @__PURE__ */ (0, J.jsx)(a, {
+						className: P("text-text-primary", n ? "text-body-2-medium" : "text-body-medium"),
 						children: o.label
-					}), /* @__PURE__ */ (0, q.jsx)(Se, { status: t.status })]
+					}), /* @__PURE__ */ (0, J.jsx)(Ce, { status: t.status })]
 				}),
-				/* @__PURE__ */ (0, q.jsx)("p", {
+				/* @__PURE__ */ (0, J.jsx)("p", {
 					"data-check-reason": !0,
-					className: F("text-body-2-regular break-words", n ? "text-text-secondary" : "text-text-primary"),
+					className: P("text-body-2-regular break-words", n ? "text-text-secondary" : "text-text-primary"),
 					children: o.reason
 				}),
-				o.action ? /* @__PURE__ */ (0, q.jsx)("p", {
+				o.action ? /* @__PURE__ */ (0, J.jsx)("p", {
 					className: "text-body-2-regular text-text-secondary",
 					children: H("manage:diagnostics.suggestedFixText", { action: o.action })
 				}) : null
 			]
-		}), i ? /* @__PURE__ */ (0, q.jsx)("div", {
+		}), i ? /* @__PURE__ */ (0, J.jsx)("div", {
 			className: "shrink-0 self-end sm:self-auto",
-			children: /* @__PURE__ */ (0, q.jsx)(r, {
+			children: /* @__PURE__ */ (0, J.jsx)(r, {
 				size: "small",
 				variant: "secondary",
 				href: i,
-				children: i.startsWith("/settings/") ? H("manage:diagnostics.openSection", { section: P(i) }) : be[i] ?? H("manage:diagnostics.openRelated")
+				children: i.startsWith("/settings/") ? H("manage:diagnostics.openSection", { section: N(i) }) : be[i] ?? H("manage:diagnostics.openRelated")
 			})
 		}) : null]
 	});
 }
-function we({ source: e }) {
-	return /* @__PURE__ */ (0, q.jsx)("article", {
+function $({ source: e }) {
+	return /* @__PURE__ */ (0, J.jsx)("article", {
 		"data-diagnostic-source": e.source,
-		children: /* @__PURE__ */ (0, q.jsx)(S, { children: /* @__PURE__ */ (0, q.jsxs)(w, { children: [
-			/* @__PURE__ */ (0, q.jsxs)("div", {
+		children: /* @__PURE__ */ (0, J.jsx)(x, { children: /* @__PURE__ */ (0, J.jsxs)(C, { children: [
+			/* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "flex flex-wrap items-center justify-between gap-2",
-				children: [/* @__PURE__ */ (0, q.jsxs)("h3", {
+				children: [/* @__PURE__ */ (0, J.jsxs)("h3", {
 					className: "flex min-w-0 items-center gap-2 text-body-medium text-text-primary",
-					children: [/* @__PURE__ */ (0, q.jsx)(C, { source: e.source }), e.label]
-				}), /* @__PURE__ */ (0, q.jsx)(Se, { status: e.status })]
+					children: [/* @__PURE__ */ (0, J.jsx)(S, { source: e.source }), e.label]
+				}), /* @__PURE__ */ (0, J.jsx)(Ce, { status: e.status })]
 			}),
-			/* @__PURE__ */ (0, q.jsx)(pe, {
-				text: N(e, "reason"),
+			/* @__PURE__ */ (0, J.jsx)(fe, {
+				text: M(e, "reason"),
 				className: "text-body-regular text-text-primary"
 			}),
-			/* @__PURE__ */ (0, q.jsx)(s, {
+			/* @__PURE__ */ (0, J.jsx)(s, {
 				summary: H("manage:diagnostics.sessionDetails"),
-				children: /* @__PURE__ */ (0, q.jsxs)(u, { children: [
-					/* @__PURE__ */ (0, q.jsx)(l, {
+				children: /* @__PURE__ */ (0, J.jsxs)(u, { children: [
+					/* @__PURE__ */ (0, J.jsx)(l, {
 						term: H("manage:diagnostics.lastSuccess"),
 						children: e.last_success_at ? Q(e.last_success_at) : H("manage:diagnostics.noSuccessYet")
 					}),
-					e.last_check_at ? /* @__PURE__ */ (0, q.jsxs)(l, {
+					e.last_check_at ? /* @__PURE__ */ (0, J.jsxs)(l, {
 						term: H("manage:diagnostics.lastChecked"),
 						children: [Q(e.last_check_at), e.elapsed_s !== void 0 && e.elapsed_s !== null ? H("manage:diagnostics.checkDuration", { seconds: e.elapsed_s.toFixed(2) }) : ""]
 					}) : null,
-					/* @__PURE__ */ (0, q.jsx)(l, {
+					/* @__PURE__ */ (0, J.jsx)(l, {
 						term: H("manage:diagnostics.pausedUntil"),
 						children: e.cooldown_until ? Q(e.cooldown_until) : H("manage:diagnostics.notPaused")
 					})
@@ -518,30 +519,30 @@ function we({ source: e }) {
 }
 function Te({ sources: e }) {
 	let t = e.filter((e) => e.status === "ok" || e.status === "unchecked" || e.status === "disabled"), n = e.filter((e) => !t.includes(e));
-	return /* @__PURE__ */ (0, q.jsxs)("section", {
+	return /* @__PURE__ */ (0, J.jsxs)("section", {
 		id: "diagnostics-sessions",
 		"data-guide-target": "sessions",
 		"aria-label": H("manage:diagnostics.sourceSessions"),
 		className: "flex min-w-0 flex-col gap-3",
 		children: [
-			/* @__PURE__ */ (0, q.jsxs)("div", {
+			/* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "flex flex-wrap items-center justify-between gap-2",
-				children: [/* @__PURE__ */ (0, q.jsx)("h2", {
+				children: [/* @__PURE__ */ (0, J.jsx)("h2", {
 					className: "px-3 text-title-3-medium text-text-primary",
 					children: H("manage:diagnostics.sourceSessions")
-				}), /* @__PURE__ */ (0, q.jsx)(r, {
+				}), /* @__PURE__ */ (0, J.jsx)(r, {
 					size: "small",
 					variant: "secondary",
 					href: "/sources",
 					children: H("manage:diagnostics.openSources")
 				})]
 			}),
-			n.map((e) => /* @__PURE__ */ (0, q.jsx)(we, { source: e }, e.source)),
-			t.length ? /* @__PURE__ */ (0, q.jsx)(s, {
+			n.map((e) => /* @__PURE__ */ (0, J.jsx)($, { source: e }, e.source)),
+			t.length ? /* @__PURE__ */ (0, J.jsx)(s, {
 				findable: !0,
 				summary: H("manage:diagnostics.otherSources", { count: t.length }),
 				contentClassName: "gap-3",
-				children: t.map((e) => /* @__PURE__ */ (0, q.jsx)(we, { source: e }, e.source))
+				children: t.map((e) => /* @__PURE__ */ (0, J.jsx)($, { source: e }, e.source))
 			}) : null
 		]
 	});
@@ -549,26 +550,26 @@ function Te({ sources: e }) {
 function Ee(e) {
 	let t = W({
 		queryKey: a,
-		queryFn: ({ signal: e }) => z(e),
+		queryFn: ({ signal: e }) => R(e),
 		staleTime: 1e4
-	}), r = U(), { checked: i, checkFailed: o } = me(), [c, l] = (0, K.useState)(""), u = () => void r.run("refresh", async () => {
+	}), r = U(), { checked: i, checkFailed: o } = pe(), [c, l] = (0, q.useState)(""), u = () => void r.run("refresh", async () => {
 		let e = await t.refetch();
 		if (e.error) throw e.error;
 	}, () => {
 		l(""), i(H("manage:diagnostics.reportRefreshed"));
 	}, (e) => {
-		let t = R(e);
+		let t = L(e);
 		l(t), o(H("manage:diagnostics.checkAgain"), t);
-	}), d = r.busy === "refresh", f = /* @__PURE__ */ (0, q.jsx)("div", {
+	}), d = r.busy === "refresh", f = /* @__PURE__ */ (0, J.jsx)("div", {
 		id: "diagnostics-report",
 		"data-guide-target": "report",
-		children: /* @__PURE__ */ (0, q.jsx)(Z, {
+		children: /* @__PURE__ */ (0, J.jsx)(_e, {
 			kind: "support",
-			children: /* @__PURE__ */ (0, q.jsx)(n, {
+			children: /* @__PURE__ */ (0, J.jsx)(n, {
 				variant: "secondary",
 				leadingIcon: d ? G : void 0,
 				onClick: u,
-				...j(d),
+				...A(d),
 				children: H("manage:diagnostics.checkAgain")
 			})
 		})
@@ -581,16 +582,16 @@ function Ee(e) {
 	}, h = {
 		id: "diagnostics-scraping",
 		label: H("manage:diagnosticsExport.fetchLogTitle")
-	}, g = /* @__PURE__ */ (0, q.jsx)("div", {
+	}, g = /* @__PURE__ */ (0, J.jsx)("div", {
 		id: h.id,
-		children: /* @__PURE__ */ (0, q.jsx)(ve, {})
+		children: /* @__PURE__ */ (0, J.jsx)(ve, {})
 	}), _ = t.data;
-	if (!_ && t.isPending) return /* @__PURE__ */ (0, q.jsx)("div", {
+	if (!_ && t.isPending) return /* @__PURE__ */ (0, J.jsx)("div", {
 		role: "status",
 		"aria-label": H("manage:diagnostics.loading"),
-		dangerouslySetInnerHTML: { __html: L() }
+		dangerouslySetInnerHTML: { __html: I() }
 	});
-	if (!_) return /* @__PURE__ */ (0, q.jsxs)(x, {
+	if (!_) return /* @__PURE__ */ (0, J.jsxs)(K, {
 		inline: !0,
 		label: H("settings:configurationPage.contents"),
 		entries: [
@@ -600,16 +601,16 @@ function Ee(e) {
 		],
 		children: [
 			f,
-			/* @__PURE__ */ (0, q.jsx)(T, {}),
-			/* @__PURE__ */ (0, q.jsx)(v, {
+			/* @__PURE__ */ (0, J.jsx)(w, {}),
+			/* @__PURE__ */ (0, J.jsx)(v, {
 				tone: "error",
 				title: H("manage:diagnostics.loadFailed"),
-				children: c || (t.error ? R(t.error) : H("manage:diagnostics.reportNotFound"))
+				children: c || (t.error ? L(t.error) : H("manage:diagnostics.reportNotFound"))
 			}),
 			g
 		]
 	});
-	let y = Object.entries(_.checks).filter(([, e]) => $.has(e.status)), C = Object.entries(_.checks).filter(([, e]) => !$.has(e.status)), E = [
+	let y = Object.entries(_.checks).filter(([, e]) => Se.has(e.status)), S = Object.entries(_.checks).filter(([, e]) => !Se.has(e.status)), T = [
 		p,
 		...y.length ? [{
 			id: "diagnostics-attention",
@@ -620,7 +621,7 @@ function Ee(e) {
 			id: "diagnostics-health",
 			label: H("manage:diagnostics.collectionHealth")
 		},
-		...C.length ? [{
+		...S.length ? [{
 			id: "diagnostics-checks",
 			label: H("manage:diagnostics.systemChecks")
 		}] : [],
@@ -630,59 +631,59 @@ function Ee(e) {
 			label: H("manage:diagnostics.sourceSessions")
 		}
 	];
-	return /* @__PURE__ */ (0, q.jsxs)(x, {
+	return /* @__PURE__ */ (0, J.jsxs)(K, {
 		inline: !0,
 		label: H("settings:configurationPage.contents"),
-		entries: E,
+		entries: T,
 		children: [
 			f,
-			c ? /* @__PURE__ */ (0, q.jsx)(v, {
+			c ? /* @__PURE__ */ (0, J.jsx)(v, {
 				tone: "error",
 				children: c
 			}) : null,
-			y.length ? /* @__PURE__ */ (0, q.jsx)(b, {
+			y.length ? /* @__PURE__ */ (0, J.jsx)(b, {
 				id: "diagnostics-attention",
 				guide: "attention",
 				title: H("manage:diagnostics.attentionTitle", { count: y.length }),
-				children: y.map(([e, t]) => /* @__PURE__ */ (0, q.jsx)(Ce, {
+				children: y.map(([e, t]) => /* @__PURE__ */ (0, J.jsx)(we, {
 					name: e,
 					check: t
 				}, e))
 			}) : null,
-			/* @__PURE__ */ (0, q.jsx)(T, {}),
-			/* @__PURE__ */ (0, q.jsx)(b, {
+			/* @__PURE__ */ (0, J.jsx)(w, {}),
+			/* @__PURE__ */ (0, J.jsx)(b, {
 				id: "diagnostics-health",
 				guide: "health",
 				title: H("manage:diagnostics.collectionHealth"),
-				children: /* @__PURE__ */ (0, q.jsxs)(w, { children: [_.library.issue_at ? /* @__PURE__ */ (0, q.jsx)("p", {
+				children: /* @__PURE__ */ (0, J.jsxs)(C, { children: [_.library.issue_at ? /* @__PURE__ */ (0, J.jsx)("p", {
 					className: "text-body-2-regular text-text-secondary",
 					children: H("manage:diagnostics.healthRecordedAtTime", { time: Q(_.library.issue_at) })
-				}) : null, Object.entries(_.library.groups).map(([t, n]) => /* @__PURE__ */ (0, q.jsx)(ge, {
+				}) : null, Object.entries(_.library.groups).map(([t, n]) => /* @__PURE__ */ (0, J.jsx)(he, {
 					groupKey: t,
 					group: n,
 					...e
 				}, t))] })
 			}),
-			C.length ? /* @__PURE__ */ (0, q.jsx)("section", {
+			S.length ? /* @__PURE__ */ (0, J.jsx)("section", {
 				id: "diagnostics-checks",
 				"aria-label": H("manage:diagnostics.systemChecks"),
-				children: /* @__PURE__ */ (0, q.jsx)(s, {
+				children: /* @__PURE__ */ (0, J.jsx)(s, {
 					findable: !0,
-					summary: H("manage:diagnostics.otherChecks", { count: C.length }),
+					summary: H("manage:diagnostics.otherChecks", { count: S.length }),
 					contentClassName: "gap-5",
 					children: xe.map(([e, t]) => {
-						let n = C.filter(([e]) => t.some((t) => t === e));
-						return n.length ? /* @__PURE__ */ (0, q.jsxs)("section", {
+						let n = S.filter(([e]) => t.some((t) => t === e));
+						return n.length ? /* @__PURE__ */ (0, J.jsxs)("section", {
 							"aria-label": e,
 							"data-diagnostic-group": "",
 							className: "flex min-w-0 flex-col gap-2",
-							children: [/* @__PURE__ */ (0, q.jsxs)("h3", {
+							children: [/* @__PURE__ */ (0, J.jsxs)("h3", {
 								className: "flex items-center gap-2 px-3 text-body-medium text-text-primary",
-								children: [e, /* @__PURE__ */ (0, q.jsx)("span", {
+								children: [e, /* @__PURE__ */ (0, J.jsx)("span", {
 									className: "text-caption-1-regular text-text-secondary",
 									children: H("manage:diagnostics.groupCount", { count: n.length })
 								})]
-							}), /* @__PURE__ */ (0, q.jsx)(S, { children: n.map(([e, t]) => /* @__PURE__ */ (0, q.jsx)(Ce, {
+							}), /* @__PURE__ */ (0, J.jsx)(x, { children: n.map(([e, t]) => /* @__PURE__ */ (0, J.jsx)(we, {
 								name: e,
 								check: t,
 								compact: !0
@@ -692,10 +693,10 @@ function Ee(e) {
 				})
 			}) : null,
 			g,
-			/* @__PURE__ */ (0, q.jsx)(Te, { sources: _.sources })
+			/* @__PURE__ */ (0, J.jsx)(Te, { sources: _.sources })
 		]
 	});
 }
 export { Ee as DiagnosticsPage };
 
-//# debugId=1b9023af-5138-4501-9e2c-61e7219fc2ca
+//# debugId=ad5207a6-9945-46ff-b11c-a81492d70dc2

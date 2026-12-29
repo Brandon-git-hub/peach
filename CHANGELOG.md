@@ -18,6 +18,7 @@ Entries are written for users to scan: one sentence each, saying where something
 
 ### Removed / 移除
 
+- **Interface**: The AI Assistant, AI connections and AI library tasks are removed in this fork (#6). / **界面**：本分支移除 AI 助手、AI 接入与馆藏 AI 任务（#6）。
 - **Settings**: Community sharing, performer-name contributions and the research study are removed in this fork (#5). / **配置**：本分支移除共建计划、艺名中文名贡献与馆藏研究（#5）。
 - **Settings**: Feature usage statistics and the in-app feedback button are removed (#4). / **配置**：移除功能使用统计与应用内反馈按钮（#4）。
 - **Following**: Following, subscriptions, feeds, taste and wanted pages are removed in this fork (#2). / **关注**：本分支移除关注、订阅、新作、口味与想要页面（#2）。
