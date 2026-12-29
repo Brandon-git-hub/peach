@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/API.md sha256:8bc0e7be621b -->
+<!-- translated-from: docs/dev/API.md sha256:e93bc4cbac40 -->
 
 # API reference
 
@@ -189,7 +189,6 @@ The following endpoints all require local administration, and write requests als
 | POST | `/api/configuration/storage/relocate` | Move the data directory |
 | GET, POST | `/api/configuration/ledger-backups`, `…/backup`, `…/restore` | Database backup and restore |
 | POST | `/api/configuration/smb/test` | Test an SMB share |
-| GET, POST | `/api/configuration/community-sharing` | Participation status of community sharing |
 | GET | `/api/configuration/updates` | Update check results |
 | POST | `/api/configuration/docker-update` | One-click Docker update |
 | POST | `/api/configuration/upgrade-repairs/retry` | Retry failed items of post-upgrade repairs |

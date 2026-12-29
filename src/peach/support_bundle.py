@@ -21,7 +21,7 @@ LOG_NAMES = ("tray.log", "tray-lifecycle.log", "tray-setup.err.log", "tray-setup
              'tray-restart.out.log', 'tray-scan.out.log', 'windows-source-sync.log', 'cloudflare-tunnel.log')
 STATE_NAMES = ('library-processing.json', 'runtime-prepare.json', 'standalone-update.json',
                'automatic-updates.json', 'windows-source-sync.json', 'cloudflare-tunnel.json',
-               'remote-reporting-delivery.json', 'library-sharing-attempt.json', 'media-processing.json')
+               'remote-reporting-delivery.json', 'media-processing.json')
 #: 发现页封面逐番号处理结果的份数上限；每份只有几十字节，排查缺封面靠它们。
 COVER_ATTEMPT_LIMIT = 500
 TAIL_BYTES = 96 * 1024

@@ -18,7 +18,6 @@ concurrency:
 
 env:
   PEACH_SENTRY_DSN: ${{ vars.PEACH_SENTRY_DSN }}
-  PEACH_LIBRARY_SENTRY_DSN: ${{ vars.PEACH_LIBRARY_SENTRY_DSN }}
   PEACH_SOURCE_CACHE_BASE: https://downloads.peach.video/_sources
   PYTHONUTF8: "1"
   PYTHONIOENCODING: "utf-8"
@@ -631,7 +630,6 @@ jobs:
           tags: longmeidao/peach:candidate-${{ matrix.arch }}
           build-args: |
             PEACH_SENTRY_DSN
-            PEACH_LIBRARY_SENTRY_DSN
             PEACH_REQUIRE_REPORTING=1
           # ghcr 包页显示 description；带上这一版的发行说明链接，镜像页能直接点到更新内容。
           labels: |
@@ -646,8 +644,8 @@ jobs:
       - name: 核对镜像内的上报配置与分发标记
         run: >-
           docker run --rm --entrypoint python longmeidao/peach:candidate-${{ matrix.arch }} -c
-          "from peach import library_sharing, remote_reporting, reporting_identity;
-          assert remote_reporting.dsn() and library_sharing.target() and reporting_identity.distribution() == 'docker'"
+          "from peach import remote_reporting, reporting_identity;
+          assert remote_reporting.dsn() and reporting_identity.distribution() == 'docker'"
       - name: 保存已验收镜像与摘要
         run: |
           python scripts/github_release_candidate.py image-record --version '${{ steps.version.outputs.version }}' --arch ${{ matrix.arch }} --destination docker-image-${{ matrix.arch }}.json

@@ -16,10 +16,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from peach import library_sharing, remote_reporting
+from peach import remote_reporting
 from peach.interface_text import dev as t
 
-TARGETS = {"dsn": "PEACH_SENTRY_DSN", "library_dsn": "PEACH_LIBRARY_SENTRY_DSN"}
+TARGETS = {"dsn": "PEACH_SENTRY_DSN"}
 
 
 def reporting_config(*, require: bool = False) -> dict[str, str]:
@@ -32,8 +32,6 @@ def reporting_config(*, require: bool = False) -> dict[str, str]:
                            names=missing))
     if remote_reporting.dsn() != config["dsn"]:
         raise SystemExit(t("write_reporting_config.badDsn"))
-    if library_sharing.target() != config["library_dsn"]:
-        raise SystemExit(t("write_reporting_config.badLibraryDsn"))
     return config
 
 

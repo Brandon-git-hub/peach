@@ -40,11 +40,10 @@ class ConfigurationIsolationTests(unittest.TestCase):
         self.config.path.write_text("[server]\nport = 8900\n", encoding="utf-8")
 
     def test_optional_configuration_readers_fail_independently_with_diagnostic_ids(self):
-        from peach import routes_configuration as routes, remote_reporting, library_sharing
+        from peach import routes_configuration as routes, remote_reporting
 
         readers = (
             ("remote_reporting", remote_reporting, "snapshot", {}),
-            ("library_sharing", library_sharing, "snapshot", {}),
             ("startup", routes.desktop_startup, "snapshot", {}),
             ("uninstall", routes.desktop_uninstall, "snapshot", {}),
             ("storage", routes.data_storage, "snapshot", {}),

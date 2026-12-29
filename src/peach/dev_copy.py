@@ -14,7 +14,6 @@ from .user_messages import UserValueError
 
 def files(root: Path):
     yield root / "web/index.html"
-    yield root / "src/peach/library_sharing.py"
     yield root / "src/peach/library_processing.py"
     yield root / "src/peach/routes_pages.py"
     yield root / "src/peach/onboarding.py"

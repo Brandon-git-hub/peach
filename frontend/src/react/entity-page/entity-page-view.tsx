@@ -36,7 +36,6 @@ import {
   type EntityPageData, type EntityPageProps, type PhotoPage,
 } from './entity-page';
 import { MergeDialog } from './merge-dialog';
-import { NameContributionDialog } from './name-contribution-dialog';
 import { PENDING_REFETCH_MS, usePendingWorkRefetch } from '../components/pending-work';
 import { t } from '../../i18n';
 import { codedText } from '../../core/server-text';
@@ -206,7 +205,6 @@ function EntityLoaded(props: EntityPageProps & { entity: EntityPageData }) {
     await queryClient.invalidateQueries({ queryKey: ['entity-items', kind, name] });
   }, [kind, name]);
   const [merging, setMerging] = useState(false);
-  const [contributingName, setContributingName] = useState(false);
   /* 合并成了：回执，再打开保留的那一份（当前页可能就是被并掉的那份）。 */
   const merged = useCallback((done: EntityMergeResult) => {
     helpers.receipt(t('shell:entityMerge.done', { source: done.source.canonical_name, target: done.target.canonical_name }));
@@ -215,7 +213,6 @@ function EntityLoaded(props: EntityPageProps & { entity: EntityPageData }) {
   }, [actions, helpers, kind, refreshEntity]);
   const heroActions = useMemo<EntityHeroActions>(() => ({
     openEntity: actions.openEntity,
-    ...(kind === 'performer' ? { contributeName: () => setContributingName(true) } : {}),
     ...(MERGE_KINDS.has(kind) && entityId ? { mergeDuplicate: () => setMerging(true) } : {}),
     ...(MERGE_KINDS.has(kind) && entityId ? { deleteProfile: () => {
       const action = deleteProfilesAction(async result => {
@@ -351,8 +348,6 @@ function EntityLoaded(props: EntityPageProps & { entity: EntityPageData }) {
     <>
       <EntityHeroPage key={avatarEpoch} kind={kind} name={name} entity={entity} jav={javPage} actions={heroActions} helpers={heroHelpers} />
       {merging && entityId ? <MergeDialog kind={kind} currentId={Number(entityId)} close={() => setMerging(false)} onMerged={merged} /> : null}
-      {contributingName && entityId ? <NameContributionDialog entityId={Number(entityId)} close={() => setContributingName(false)}
-        saved={() => helpers.receipt(t('catalog:seedName.saved'))} /> : null}
       {createPortal(
         <EntityFilterPage kind={kind} name={name} view={view} views={views} state={filters.state || ''}
           states={props.states} query={filters.q || ''} tags={tags} combo={combo} readout={readout} busy={busy}

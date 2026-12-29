@@ -247,8 +247,6 @@ def measure(config, *, should_stop: Callable[[], bool] = lambda: False,
         capacity = {'managed_cache_bytes': None, 'external_cache_bytes': None, 'capacity_error': str(error)}
     if storage_budget.layout(config, policy) != binding:
         raise UserOSError("errors.dataStorage.layoutChanged")
-    storage_budget.record_history(config, data_bytes=allocated if not allocated_error else None,
-                                  cache_bytes=capacity['managed_cache_bytes'])
     return {
         "root": str(root.resolve()), "layout": binding, "category_version": USAGE_CATEGORY_VERSION,
         "measured_at": time.time(),
@@ -266,7 +264,7 @@ def _backup_plan(live: Path, directory: Path, *, apply: bool = False) -> ledger_
     return ledger_backups.prune(live, apply=apply, keep_recent=1, min_age=timedelta(0), directory=directory)
 
 
-def _remove(path: Path, *, allocations: list[int | None] | None = None) -> tuple[int, int, int]:
+def _remove(path: Path) -> tuple[int, int, int]:
     """删一个文件或整个目录，返回 (删掉的文件数, 字节, 删不掉的文件数)。"""
     removed = size = failed = 0
     if path.is_symlink() or path.is_junction():
@@ -284,15 +282,12 @@ def _remove(path: Path, *, allocations: list[int | None] | None = None) -> tuple
                 try:
                     info = file.stat()
                     length = info.st_size
-                    allocated = _clean_allocation(file, info) if allocations is not None else None
                     file.unlink()
                 except OSError:
                     failed += 1
                     continue
                 removed += 1
                 size += length
-                if allocations is not None:
-                    allocations.append(allocated)
         for folder in reversed(folders):
             try:
                 folder.rmdir()
@@ -302,21 +297,10 @@ def _remove(path: Path, *, allocations: list[int | None] | None = None) -> tuple
     try:
         info = path.stat()
         length = info.st_size
-        allocated = _clean_allocation(path, info) if allocations is not None else None
         path.unlink()
     except OSError:
         return 0, 0, 1
-    if allocations is not None:
-        allocations.append(allocated)
     return 1, length, 0
-
-
-def _clean_allocation(path, info):
-    from .storage_budget import allocated_bytes
-    try:
-        return allocated_bytes(path, info) if info.st_nlink == 1 else 0
-    except OSError:
-        return None
 
 
 def clean(config, category: str) -> dict:
@@ -354,13 +338,9 @@ def clean(config, category: str) -> dict:
         if logs.is_dir():
             targets += [path for path in logs.iterdir() if path.is_file() and _ROTATED_LOG.match(path.name)]
     totals = [0, 0, 0]
-    allocations = [] if category in {'playback', 'thumbnails'} else None
     for target in targets:
-        for index, value in enumerate(_remove(target, allocations=allocations)):
+        for index, value in enumerate(_remove(target)):
             totals[index] += value
-    if allocations and all(amount is not None for amount in allocations):
-        from .storage_budget import record_history
-        record_history(config, data_bytes=None, cache_bytes=None, cleaned_bytes=sum(allocations))
     if totals[0]:
         from .storage_budget import invalidate_measurements
         invalidate_measurements(config)

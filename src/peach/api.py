@@ -519,9 +519,9 @@ class _LedgerActivation:
 
     结构待迁移时服务先开始监听，备份与迁移在后台做，期间需要账本的请求由 `LedgerMigrationGate` 挡下。"""
 
-    def __init__(self, app, settings, contract, services, automatic_updates, sharing):
+    def __init__(self, app, settings, contract, services, automatic_updates):
         self.app, self.settings, self.contract = app, settings, contract
-        self.services, self.automatic_updates, self.sharing = services, automatic_updates, sharing
+        self.services, self.automatic_updates = services, automatic_updates
         if getattr(app.state, "ledger_migration", None) is None:
             app.state.ledger_migration = LedgerMigration()
         self.migration = app.state.ledger_migration
@@ -570,8 +570,6 @@ class _LedgerActivation:
             if not self.automatic_started:
                 self.automatic_updates.start()
                 self.automatic_started = True
-            if ready:
-                self.sharing.start()
             return ready
 
     async def _wait_for_installation(self):
@@ -768,11 +766,7 @@ def create_app(
     # 分叉。活动页在只读端照常能看——读不受影响，只是看到的是写入端那台的记录。
     contract.task_runs.enabled = (
         (sync is None or not sync.read_only) and contract.task_runs.available())
-    from .library_sharing import Service as LibrarySharing
     from . import settings_file
-    sharing = LibrarySharing(settings_file.active(), contract)
-    from .seed_sharing import Service as SeedSharing
-    seed_sharing = SeedSharing(settings_file.active(), contract)
     from .automatic_updates import AutomaticUpdates
     from .routes_configuration import managed_configuration
     automatic_updates = AutomaticUpdates(
@@ -808,8 +802,8 @@ def create_app(
         # 握手要等 cloudflared 连上边缘，断网时会等满 `wait_timeout`；放在后台，本机访问
         # 不等公网入口。连接进度由 `tunnel_manager.snapshot()` 报告。
         tunnel_startup = asyncio.create_task(asyncio.to_thread(_start_tunnel, settings, tunnel_manager))
-        services = (seed_sharing, recovery_service, upgrade_repairs, _app.state.cover_repair)
-        activation = _LedgerActivation(_app, settings, contract, services, automatic_updates, sharing)
+        services = (recovery_service, upgrade_repairs, _app.state.cover_repair)
+        activation = _LedgerActivation(_app, settings, contract, services, automatic_updates)
         _app.state.ledger_activation = activation
         ledger_ready = await _activate_startup_ledger(activation, settings.configured)
         if settings.configured:
@@ -847,8 +841,6 @@ def create_app(
             await asyncio.to_thread(recovery_service.stop)
             await asyncio.to_thread(automatic_updates.stop)
             await asyncio.to_thread(upgrade_repairs.stop)
-            await asyncio.to_thread(sharing.stop)
-            await asyncio.to_thread(seed_sharing.stop)
             await asyncio.to_thread(network_reachability.stop)
             await _stop_warmup(aggregate_warmup)
             # 死链检查和资源对账的后台线程是 daemon，本来挡不住进程退出；这里显式收
@@ -882,8 +874,6 @@ def create_app(
     from .runtime_diagnostics import MediaDeliveryTimings, RuntimeDiagnostics
     app.state.runtime_diagnostics = RuntimeDiagnostics()
     app.state.web_contract = contract
-    app.state.library_sharing = sharing
-    app.state.seed_sharing = seed_sharing
     app.state.repository = repository
     app.state.media_engine = media_engine
     app.state.preview_service = preview_service

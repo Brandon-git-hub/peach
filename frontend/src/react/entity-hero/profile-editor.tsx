@@ -31,7 +31,7 @@ function Copy({ name }: { name: string }) {
 export function ProfileEditor({ kind, entity, portrait, shownPortrait, actions, receipt, close }: {
   kind: string; entity: EntityHeroData; portrait: string;
   shownPortrait?: VisiblePortrait | undefined;
-  actions: Pick<EntityHeroActions, 'openEntity' | 'avatarPicked' | 'contributeName' | 'mergeDuplicate' | 'deleteProfile'>;
+  actions: Pick<EntityHeroActions, 'openEntity' | 'avatarPicked' | 'mergeDuplicate' | 'deleteProfile'>;
   receipt: EntityHeroHelpers['receipt']; close(): void;
 }) {
   const [expected] = useState(() => ({ name: entity.canonical_name, aliases: entity.user_aliases || [],
@@ -147,11 +147,8 @@ export function ProfileEditor({ kind, entity, portrait, shownPortrait, actions, 
           {name.trim() && name.trim() !== expected.name && kind !== 'tag' ? <Note tone="neutral">
             {t('catalog:entityPage.changePrimaryNameBody', { chosen: name.trim(), current: expected.name })}
           </Note> : null}
-          {actions.contributeName || actions.mergeDuplicate || actions.deleteProfile ? <section
+          {actions.mergeDuplicate || actions.deleteProfile ? <section
             data-copy-interact="" className="flex min-w-0 flex-wrap items-center gap-2 pt-1">
-            {actions.contributeName ? <Button size="small" variant="ghost" disabled={dirty || busy}
-              data-copy-key="catalog.seedName.title" onClick={event => { if (!event.altKey) secondary(actions.contributeName!) }}>
-              {t('catalog:seedName.title')}</Button> : null}
             {actions.mergeDuplicate ? <Button data-profile-merge="" size="small" variant="ghost" disabled={dirty || busy}
               data-copy-key="shell.entityMerge.menu" onClick={event => { if (!event.altKey) secondary(actions.mergeDuplicate!) }}>
               {t('shell:entityMerge.menu')}</Button> : null}

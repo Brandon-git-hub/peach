@@ -607,16 +607,6 @@
     "githubKeyHelp": "只输出包含工具链身份的 Actions 缓存键",
     "windowsArch": "Windows 媒体工具只构建 x86_64"
   },
-  "research_archive": {
-    "description": "将已下载的研究 gzip 附件导入独立本机归档，汇总写入私有文件。",
-    "archiveHelp": "显式指定的私有研究归档目录",
-    "importHelp": "导入一份已下载的 gzip 附件",
-    "receivedAtHelp": "来源事件的附件接收时间，须含时区",
-    "instanceHelp": "来自来源事件 tag 的研究实例标识",
-    "summaryHelp": "将最新快照的作品与偏好汇总写入归档目录内 summary.json",
-    "deleteInstanceHelp": "预演按实例删除，--apply 执行",
-    "pruneHelp": "预演清除到期快照，--apply 执行"
-  },
   "sign_release": {
     "description": "给发布目录的 `SHA256SUMS.txt` 写 Ed25519 签名，并用客户端的校验代码核对（ADR-0137）。\n\n私钥从标准输入读，一行一把（32 字节 seed 的 base64）；轮换期同时给新旧两把，签名文件各写一行。\n源码的 `PUBLIC_KEYS` 为空且没给私钥时跳过签名；公钥已随源码发出却没给私钥时拒绝发布，\n否则这一版起的客户端再也装不上新版本。`--generate-key` 供维护者生成正式密钥对。\n",
     "privateKeyMissing": "源码已带发布公钥，缺少签名私钥时不能发布",
@@ -659,10 +649,9 @@
     "willClearSummary": "将清除 {{clear}} 行，保留 {{kept}} 行；相机式番号 {{before}} → {{after}}"
   },
   "write_reporting_config": {
-    "description": "把构建环境里的公开 Sentry DSN 写成包根 `sentry.json`，Windows 与 macOS 打包共用。\n\n只读环境变量 `PEACH_SENTRY_DSN` 与 `PEACH_LIBRARY_SENTRY_DSN`，不读检出里的 `sentry.json`。\n本地构建缺 DSN 时写空值，安装后显示上传服务未配置；发行构建带 `--require`，\n缺失、格式不合法或两项指向同一 Sentry 项目都直接失败，不产出静默的安装包。\n",
+    "description": "把构建环境里的公开 Sentry DSN 写成包根 `sentry.json`，Windows 与 macOS 打包共用。\n\n只读环境变量 `PEACH_SENTRY_DSN`，不读检出里的 `sentry.json`。\n本地构建缺 DSN 时写空值，安装后显示上传服务未配置；发行构建带 `--require`，\n缺失或格式不合法都直接失败，不产出静默的安装包。\n",
     "missingVariables": "发行构建缺少 CI 变量：{{names}}",
     "badDsn": "PEACH_SENTRY_DSN 不是 Sentry 托管服务的公开 DSN",
-    "badLibraryDsn": "PEACH_LIBRARY_SENTRY_DSN 不是公开 DSN，或与错误诊断指向同一 Sentry 项目",
     "requireHelp": "发行构建：两项 DSN 必须齐全且合法"
   },
   "scrub_avatar_watermarks": {

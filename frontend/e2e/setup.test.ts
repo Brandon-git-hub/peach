@@ -163,7 +163,6 @@ describe('首次运行页', { skip: origin && media && dataRoot ? false : '只�
       assert.equal(acceptedResponse.status(), 200, await acceptedResponse.text());
       const answers = acceptedResponse.request().postDataJSON() as Record<string, unknown>;
       assert.equal(answers.interface_language, 'auto');
-      assert.equal('library_sharing' in answers, false);
       assert.deepEqual(JSON.parse(await readFile(join(selectedData, 'secrets/follow/peach-proxy.json'), 'utf8')), {
         mode: 'proxy', proxy: 'socks5h://user:private-proxy@127.0.0.1:17890',
       });

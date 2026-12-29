@@ -5,7 +5,7 @@ import hashlib
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .project_root import PROJECT_ROOT
-from .seed_contributions import Claim, public_text, public_url
+from .seed_claims import Claim, public_text, public_url
 
 DEFAULT_PACK = PROJECT_ROOT / 'resources/seed/metadata.json'
 
@@ -39,7 +39,7 @@ class Pack(BaseModel):
 @lru_cache(maxsize=4)
 def _parsed(raw):
     pack = Pack.model_validate_json(raw)
-    from .seed_contributions import claim_key
+    from .seed_claims import claim_key
     preferred = set()
     for key, fact in pack.facts.items():
         if key != claim_key(fact.claim) or key in pack.withdrawals or fact.claim.field == 'source-result':

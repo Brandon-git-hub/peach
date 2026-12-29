@@ -607,16 +607,6 @@
     "githubKeyHelp": "Only print the Actions cache key, which includes the toolchain identity",
     "windowsArch": "Windows media tools are built for x86_64 only"
   },
-  "research_archive": {
-    "description": "Import downloaded research gzip attachments into a separate local archive and write summaries to private files.",
-    "archiveHelp": "Private research archive directory, given explicitly",
-    "importHelp": "Import one downloaded gzip attachment",
-    "receivedAtHelp": "When the source event's attachment was received; must include a time zone",
-    "instanceHelp": "Research instance ID from the source event tag",
-    "summaryHelp": "Write a summary of videos and preferences from the latest snapshot to summary.json in the archive directory",
-    "deleteInstanceHelp": "Dry-run deleting by instance; --apply to execute",
-    "pruneHelp": "Dry-run removing expired snapshots; --apply to execute"
-  },
   "sign_release": {
     "description": "Write Ed25519 signatures for the release directory's `SHA256SUMS.txt` and check them with the client's verification code (ADR-0137). Private keys are read from standard input, one per line.",
     "privateKeyMissing": "The source already ships release public keys; cannot release without a signing private key",
@@ -659,10 +649,9 @@
     "willClearSummary": "Would clear {{clear}} rows, keep {{kept}}; camera-style codes {{before}} → {{after}}"
   },
   "write_reporting_config": {
-    "description": "Write the public Sentry DSNs from the build environment to `sentry.json` at the package root, shared by Windows and macOS packaging. Release builds pass `--require` and fail if a DSN is missing, malformed, or both point at the same Sentry project.",
+    "description": "Write the public Sentry DSN from the build environment to `sentry.json` at the package root, shared by Windows and macOS packaging. Release builds pass `--require` and fail if the DSN is missing or malformed.",
     "missingVariables": "The release build is missing CI variables: {{names}}",
     "badDsn": "PEACH_SENTRY_DSN is not a public DSN of the hosted Sentry service",
-    "badLibraryDsn": "PEACH_LIBRARY_SENTRY_DSN is not a public DSN, or it points at the same Sentry project as error diagnostics",
     "requireHelp": "Release build: both DSNs must be present and valid"
   },
   "scrub_avatar_watermarks": {

@@ -1,14 +1,13 @@
-<!-- translated-from: docs/guide/DIAGNOSTICS.md sha256:83d05562ae6a -->
+<!-- translated-from: docs/guide/DIAGNOSTICS.md sha256:111f3ef9ca2c -->
 
 # Diagnostics and data sharing
 
-This document is for people who use Peach. It covers how to collect evidence for a problem, what a diagnostics report contains, what Peach sends by default, what optional telemetry shares and how to turn it off, and which records stay on your computer. For steps when the page won't open, the settings file has errors, or you need to export a diagnostics report, see [Troubleshooting](TROUBLESHOOTING.md). For the report format and how reporting is implemented, see [Diagnostics internals](../dev/DIAGNOSTICS_INTERNALS.md).
+This document is for people who use Peach. It covers how to collect evidence for a problem, what a diagnostics report contains, what Peach sends by default, how to turn it off, and which records stay on your computer. For steps when the page won't open, the settings file has errors, or you need to export a diagnostics report, see [Troubleshooting](TROUBLESHOOTING.md). For the report format and how reporting is implemented, see [Diagnostics internals](../dev/DIAGNOSTICS_INTERNALS.md).
 
 | Information | Default | Where it goes | Where to turn it off |
 | --- | --- | --- | --- |
 | Diagnostics report (ZIP) | Created only when you export it | Stays on your computer; you decide who gets it | Don't export it |
 | Version stats and error reports | On | Sentry | Maintenance → Data and privacy → Basic diagnostics |
-| Optional telemetry: collection and preference study, public metadata contributions | Off | A separate Sentry project | Maintenance → Data and privacy → Optional telemetry |
 
 All settings paths below start from **Preferences → Settings**.
 
@@ -69,43 +68,9 @@ Not sent: error message text, variable values, source code snippets, user direct
 
 On the settings page, you can expand the full list of fields and rules. The page also shows the date of the most recent send.
 
-## Optional telemetry
-
-Optional telemetry is off by default. In **Maintenance → Data and privacy → Optional telemetry**, turn on **Send optional telemetry**, review what will be sent, and then choose **Agree and enable**. One confirmation covers all three items: feature usage statistics, the collection and preference study, and public metadata contributions.
-
-- Upgrades keep your existing consent. If an installation consented to only some of the items, it shows the current status, and you can review the full scope and turn on the rest.
-- Turning it off stops uploads for all three items and deletes feature statistics on this computer that haven't been sent yet.
-- Data that was already sent can't be withdrawn with the local switch.
-
-### Collection and preference study
-
-Before you turn it on, the study preview on the settings page lists the actual fields, content, counts, and raw and compressed sizes. The preview doesn't send anything or turn on uploads. If the content is large, you can copy or download the complete local JSON.
-
-After you agree, each computer sends at most one latest snapshot per UTC week. It contains:
-
-- One entry for each video that has a code. If you have a rating, like, dislike, watched mark, watch-later mark, play count, watched percentage, or manual tags for it, those are included; videos without feedback send only the code. Entries without a code are not listed individually.
-- Grouped statistics for performers, creators, labels, series, manual tags, release era, and duration, all totaled on your computer before sending.
-- Collection size: the number of files, the number of files and videos with a code, and the number of entries without a code.
-- Storage: data and cache usage, growth, and cache cleanup over the last 7 and 30 days, plus the number of days with playback.
-
-Not sent: accounts, machine fingerprints, the diagnostics ID, file names, paths, media, URLs, search terms, item-by-item browsing or viewing history, or notes you wrote.
-
-- The study uses another random ID, unrelated to the diagnostics ID. It changes when you turn the study on again.
-- Removing direct identifiers doesn't make the data impossible to identify: the combination of videos, ratings, and preferences could still be matched against other data to identify the source. Sentry also sees the connecting IP address.
-- If the raw data exceeds 100 MiB or the compressed data exceeds 18 MiB, the whole snapshot is skipped. Truncated data is never sent.
-- While the study is on, Peach sends at most one participation status per UTC day, containing only the random study ID, the status, the version, and the date. When you turn it off, Peach sends one opt-out notice with the same content. It is attempted only once and contains no collection, preference, or storage data.
-
-### Public metadata contributions
-
-When this is on, Peach sends video metadata as material for maintainers to review, along with the weekly snapshot: the original text, source IDs, field sources, controlled manual tags, tag mappings, public cover URLs and manual crops, source status, and timings. Images and videos are not uploaded. The local preview is the authoritative list of fields.
-
-The name menu on a person's page has **Contribute a Chinese name**: choose a Japanese stage name the source already has, enter the Chinese name, and submit. A public reference link is optional. Submissions are first saved on your computer and are sent with the weekly snapshot only after you turn on optional telemetry. Changing the display name or adding a personal alias takes effect only on your computer and doesn't become a public translation.
-
-Maintainers review the submitted metadata item by item, and the accepted parts are distributed to all users in later releases. See [Bundled seed data](../dev/SEED.md). Turning sharing off doesn't withdraw data that was already received.
-
 ## What stays on your computer
 
-The following records exist only on the computer running Peach. They are not sent with telemetry and are not stored in the database.
+The following records exist only on the computer running Peach. They are not sent with reports and are not stored in the database.
 
 | Location | Content |
 | --- | --- |
@@ -113,7 +78,5 @@ The following records exist only on the computer running Peach. They are not sen
 | `state/remote-reporting.json` | Your choice for version stats and error reports, and the random technical ID |
 | `state/remote-reporting-frequency.json` | Count summaries for repeated failures, waiting to be sent together |
 | `state/remote-reporting-delivery.json` | The result of the most recent send, without the content that was sent |
-| `state/library-sharing-attempt.json`, `state/research-participation.json` | Send results for study snapshots and participation status |
-| `state/capacity-history.json` | Up to 90 days of storage values, cache cleanup amounts, and dates with playback, with no paths or videos |
 
 Detailed records of browser errors, the browser environment, and playback failures are written only to local logs and are not included in remote reporting. Browsers on the computer running Peach (including the first-time setup page and the sign-in page) can write these records directly; other devices must sign in first.

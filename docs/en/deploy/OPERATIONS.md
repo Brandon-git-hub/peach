@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/OPERATIONS.md sha256:bffadc75ecf0 -->
+<!-- translated-from: docs/deploy/OPERATIONS.md sha256:96b0b3ce67cf -->
 
 # Daily use and maintenance
 
@@ -24,7 +24,7 @@ First-time setup has four steps: welcome, media directories, access, and review.
 3. **Access**: **This device only** or **Devices on the same LAN**.
 4. **Peach proxy**: Follow system, direct, or a custom HTTP/SOCKS proxy. It's used for fetching metadata, covers, and tool downloads. **Advanced** also has the port and the LAN name. In Docker, if you enter a loopback proxy address, the page tells you to use a host address that the container can reach instead.
 5. **Access password** (optional): If you leave it empty, any device that can reach Peach can enter without signing in. For the rules, see the [Security policy](../../../SECURITY.md).
-6. **Whether to scan now** and diagnostic feedback. If you chose to add libraries later, no scan starts. On the review step, **Join the collection and preference study** is off by default. For details, see [Collection and preference study](../guide/DIAGNOSTICS.md#collection-and-preference-study).
+6. **Whether to scan now** and diagnostic feedback. If you chose to add libraries later, no scan starts.
 
 If the first-time setup page appears even though you already have a collection, choose **Use existing data** on the welcome step to reconnect to your original data directory. See [Where the settings file is](CONFIGURATION.md#where-the-settings-file-is).
 

@@ -631,8 +631,6 @@ class CapacityProtectionTests(unittest.TestCase):
         with patch.object(self.budget, 'allocated_bytes', return_value=64):
             data_storage.clean(self.config, 'playback')
         self.assertTrue(kept.is_file())
-        from peach.capacity_history import project
-        self.assertIsNone(project(self.config)['windows']['7d']['cleaned_bytes'])
 
     def test_relocated_directories_invalidate_cached_measurements_within_the_scan_interval(self):
         write(self.root / 'first-cache/transcodes/1-key.mp4', 7)
@@ -750,15 +748,6 @@ class CapacityProtectionTests(unittest.TestCase):
         self.assertEqual(self.budget.load_policy(self.config).external_cache_path, offline)
         with self.assertRaisesRegex(ValueError, '可读取'):
             self.policy(enabled=True, external_cache_path=offline)
-
-    def test_manual_cache_cleanup_records_allocated_bytes_and_excludes_logs(self):
-        from peach.capacity_history import project
-        write(self.root / 'generated/transcodes/1-key.mp4', 1024)
-        write(self.root / 'logs/tray.until-20260101.log', 1024)
-        with patch.object(self.budget, 'allocated_bytes', return_value=64):
-            self.assertEqual(data_storage.clean(self.config, 'playback')['bytes'], 1024)
-            data_storage.clean(self.config, 'logs')
-        self.assertEqual(project(self.config)['windows']['7d']['cleaned_bytes'], 64)
 
     def test_manual_cleanup_invalidates_budget_measurement_before_immediate_retry(self):
         from peach.jobs import DiskSpaceDenied
@@ -1140,11 +1129,10 @@ class CapacityProtectionTests(unittest.TestCase):
             with self.subTest(target=target), self.assertRaisesRegex(ValueError, '独立'):
                 self.policy(external_cache_path=str(target))
 
-    def test_default_request_guard_does_not_walk_data_or_cache_for_research_sampling(self):
+    def test_default_request_guard_does_not_walk_data_or_cache_without_limits(self):
         with patch.object(self.budget, 'data_roots', side_effect=AssertionError('未设置数据上限')), \
                 patch.object(self.budget, 'cache_roots', side_effect=AssertionError('未设置缓存上限')), \
-                patch.object(self.budget, '_files', side_effect=AssertionError('前台不能全树扫描')), \
-                patch.object(self.budget, '_history_due', side_effect=AssertionError('日采样不属于请求')):
+                patch.object(self.budget, '_files', side_effect=AssertionError('前台不能全树扫描')):
             result = self.budget.CapacityGuard(self.config).check(force=True)
         self.assertIsNone(result['data_bytes'])
         self.assertIsNone(result['cache_bytes'])

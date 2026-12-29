@@ -138,22 +138,18 @@ it('编辑草稿随步骤匹配场景标题、说明和操作文字', async () =
   expect(buttonNamed('开始整理', host)).not.toBeNull();
 });
 
-it('首启基础诊断默认选中，馆藏研究由统一的可选遥测设置管理', async () => {
+it('首启基础诊断默认选中', async () => {
   const reporting = { usage: true, errors: true, available: false,
     fields: { usage: '版本与系统', errors: '异常链与错误码' }, notice: '不发送媒体信息' };
-  const librarySharing = { available: false, consent_schema: 5, fields: ['作品编号'], field_codes: [],
-    notice: '每周最多发送一次', notice_code: '' };
-  const { host, sent } = await open({ remote_reporting: reporting, library_sharing: librarySharing, access_enabled: false },
+  const { host, sent } = await open({ remote_reporting: reporting, access_enabled: false },
     { [SETUP_URL]: { status: 200, body: done() } });
   const reportingSwitches = host.querySelectorAll<HTMLInputElement>('input[aria-label="发送版本统计与错误诊断（推荐）"]');
   expect(reportingSwitches).toHaveLength(1);
   expect(reportingSwitches[0]!.checked).toBe(true);
   await click(reportingSwitches[0]!);
-  expect(host.querySelector('input[role="switch"][aria-label="参与馆藏与偏好研究"]')).toBeNull();
   expect([...host.querySelectorAll('[data-status-tone="neutral"]')].filter(node => node.textContent === '上传服务未配置')).toHaveLength(1);
   await submitForm(host);
   expect(sent(SETUP_URL).remote_reporting).toEqual({ usage: false, errors: false });
-  expect(sent(SETUP_URL)).not.toHaveProperty('library_sharing');
 });
 
 /** 这句错误在页面上只有一份，落在一个 `role="alert"` 里，并由框的 `aria-describedby` 指到。 */

@@ -366,10 +366,6 @@
     "v0-59-0": {
       "headline": "Filter your collection and edit video details",
       "items": {
-        "contribute-performer-names": {
-          "body": "Submit Chinese performer names for review or preview the public metadata you can choose to share",
-          "title": "Contribute performer names"
-        },
         "edit-work-details": {
           "body": "Edit metadata beside the title and choose an upload, a video frame or a sample image for the cover",
           "title": "Edit video details and covers"
@@ -541,21 +537,6 @@
         "summary": "Asks rule34.xxx for each item's tag types, upload time, and video length, filling in only what's missing, about one every 2 seconds."
       }
     }
-  },
-  "researchArchive": {
-    "timeRequiresTimezone": "The source receipt time must include a time zone",
-    "duplicateFields": "The research attachment contains duplicate JSON fields",
-    "compressedTooLarge": "The compressed attachment exceeds the 18 MiB limit",
-    "rawTooLarge": "The attachment JSON exceeds the 100 MiB limit",
-    "invalidProjection": "The research attachment fields or projection are invalid",
-    "invalidCapacity": "The research attachment storage projection is invalid",
-    "invalidAttachment": "The research attachment could not be decompressed or parsed",
-    "unsupportedDatabaseVersion": "The research archive database version is unsupported",
-    "nonArchiveDatabase": "The target database contains tables for another purpose",
-    "invalidInstance": "The research instance identifier must contain 32 lowercase hexadecimal characters",
-    "invalidRetention": "The retention period must be a positive number of days",
-    "retentionOutOfRange": "The retention period is outside the supported date range",
-    "storageFailed": "The research archive file operation failed"
   },
   "setup": {
     "firstAccessDenied": "Open Peach on the computer running Peach or on the same LAN to finish setup, or set PEACH_ACCESS_PASSWORD when starting the container."
@@ -1062,7 +1043,6 @@
     },
     "pages": {
       "bodyNotObject": "The request body must be a JSON object.",
-      "librarySharingReview": "Refresh the page and review the current sharing rules before opting in.",
       "needsChanges": "Some fields need changes.",
       "openSetupLocally": "Open setup using this device's local address.",
       "passwordRequired": "Enter an access password.",
@@ -1407,15 +1387,6 @@
     }
   },
   "errors": {
-    "seedSharing": {
-      "invalidChoice": "Choose whether to enable public metadata contributions.",
-      "previewFirst": "Preview the local metadata and confirm the sharing scope first.",
-      "tooLarge": "Metadata exceeds the per-send limit. No sendable preview was created.",
-      "noPerformer": "The performer profile was not found.",
-      "noIdentity": "A verifiable public identity or original Japanese name is missing.",
-      "invalidName": "Enter a valid Chinese name.",
-      "invalidEvidence": "Use a public HTTPS link and remove any account or tracking parameters."
-    },
     "ledger": {
       "writeBusy": "The local database is busy: this write waited more than {{seconds}} s and was not saved. Try again later.",
       "writeCorrupt": "The local database is damaged. Restore a verified copy in Settings → Maintenance → Backups."
@@ -1429,10 +1400,6 @@
     "gfriends": {
       "indexHttpStatus": "Gfriends index returned HTTP {{status}}",
       "indexTooLarge": "Gfriends index exceeds the size limit"
-    },
-    "researchParticipation": {
-      "stateTooLarge": "Research participation state exceeds the size limit on this device",
-      "stateInvalid": "Research participation state is malformed"
     },
     "trayDetached": {
       "venvHomeMissing": "The virtual environment does not name a base interpreter directory: {{path}}",
@@ -2262,12 +2229,6 @@
       "queueFull": "The adding queue is full. Wait for current tasks to finish.",
       "unsupportedPage": "Add from a supported JAV video detail page",
       "searchUnavailable": "Torrent search is unavailable right now. Check the sources in Peach and try again"
-    },
-    "librarySharing": {
-      "choiceNotBoolean": "The collection and taste upload option must be a boolean",
-      "compressedTooLarge": "Collection and taste details exceed 18 MiB after compression, so nothing was sent",
-      "previewFirst": "Review the field and data preview first, then explicitly agree to upload",
-      "tooLarge": "Collection and taste details exceed 100 MiB, so nothing was sent"
     },
     "localPlayback": {
       "invalidCustomPlayer": "The selected player is unavailable. Choose another application.",
@@ -3302,7 +3263,6 @@
       "tunnelStopped": "Stopped the temporary remote link: remote access isn't kept without an access password.",
       "section": {
         "remoteReporting": "Diagnostics settings",
-        "librarySharing": "Collection upload settings",
         "startup": "Startup settings",
         "uninstall": "Uninstall details",
         "storage": "Storage space",
@@ -3578,10 +3538,6 @@
       "tunnel": {
         "title": "Public access connection failed",
         "link": "Open public access settings"
-      },
-      "librarySharing": {
-        "title": "Collection sharing upload failed",
-        "link": "Open optional telemetry settings"
       },
       "automaticUpdates": {
         "title": "Automatic update ran into an error",
@@ -4161,18 +4117,6 @@
       "temporary": "Temporary files",
       "mountUnobserved": "Mount caching and read-ahead aren't measured",
       "mediaReadMissing": "Media read amount unavailable"
-    },
-    "librarySharing": {
-      "field": {
-        "works": "Deduplicated video codes, with ratings, likes, dislikes, watched, watch later, play counts, watch progress and manually added tags from the controlled list; custom note tags aren't uploaded",
-        "preferences": "Counts of favorites, likes, dislikes and watches, and rating distributions, grouped by performers, creators, labels, series, manual tags, decade and length (videos with codes and entries without codes counted separately), plus the names of people and labels you added to favorites",
-        "counts": "Number of files in the collection, videos with codes and entries without codes",
-        "capacity": "Over the last 7 and 30 days: days with observed capacity, days with playback activity, and the days those records cover; current and peak data and cache usage, observed growth, and cache cleanup (automatic and manual combined, excluding backups and logs). Unavailable values are left empty, and missing days aren't filled in",
-        "instance": "A random research instance ID created after you agree, used to link this instance's collection, capacity and participation status; it changes when you turn sharing on again and doesn't use machine fingerprints or diagnostic IDs",
-        "participation": "Whether sharing is on, the contact status (at most once a day), version and last contact time, plus snapshot ID, field version, raw and compressed size, and preparation and delivery status. When you turn it off, the background tries once to send a minimal off status with no snapshot details. Being offline, uninstalling and failed sends don't count as turning it off, and the number of instances isn't the number of people",
-        "version": "Peach version, field version and UTC calendar week"
-      },
-      "notice": "Uploads collection, preference and capacity summaries with direct identifiers removed, and links participation status with a random research instance ID. When on, it makes contact at most once a day; when you turn it off, the background tries once to send a minimal off status and then stops. Days with playback activity don't cover all daily use; capacity and participation status contain no new paths, videos or account details."
     },
     "remoteReporting": {
       "field": {

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/RUNTIME_INTERNALS.md sha256:6ec6007f3ba0 -->
+<!-- translated-from: docs/dev/RUNTIME_INTERNALS.md sha256:0e7ae88b69bf -->
 
 # Runtime internals
 
@@ -18,7 +18,6 @@ Constraints:
 - The "Peach proxy" setting is written to disk before `config.toml` and the first-scan request, so that the tray uses the selected connection method after the switch. Proxy credentials are stored in the local secrets of the selected data directory, and the questions endpoint only returns the connection method and whether an address has been saved.
 - Replication, primary computer mirroring, and SMB are never asked about in first-run setup; they stay off or empty. On Windows, `[media.locations] local` is the selected directory directly and `[media.mounts]` is empty. On macOS, the configured directories are written as `R:\media` (the second onward as `R:\media2`, and so on), and the local directories are written to `[media.mounts] local` in the same order.
 - The web page doesn't show a database path input. The `root` of a `media_dir` row can be omitted, and the server fills it in from the media directory. If the media directory uniquely matches an existing configuration, the original prefix is reused; a new directory gets an automatically generated prefix and uses the directory name as the library name.
-- "Join the collection and preference study" is off by default. Consent is written only when the submission includes `library_sharing: {consent: true, consent_schema}` and the version check passes. If it's omitted, the existing choice in that data directory is kept, and a new directory defaults to off.
 - The interface language from the first step is written into the synced settings when a new database is created, and isn't changed when connecting to an existing database.
 - When the configuration page saves, it first copies the old file to `config.previous.toml`, then writes the new file and leaves a reload marker for the tray to pick up.
 - The standalone package serves HTTP on a high port according to settings: local-only mode binds `127.0.0.1` and doesn't publish mDNS; LAN mode binds dual-stack and publishes `<mdns_name>.local:<port>`. The tray always opens pages and runs health checks over loopback. Source deployments build the HTTP redirect and HTTPS entry points, and wait for the next round if TLS material isn't complete. The mDNS name is passed in through the service spec rather than read at import time.
