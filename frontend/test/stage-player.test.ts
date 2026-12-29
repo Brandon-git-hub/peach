@@ -80,7 +80,6 @@ type StagePlayer = typeof import('../src/react/stage/stage-player');
 let stage: StagePlayer;
 let open = true;
 const settings = { miniplayer: true, seekSeconds: 10 };
-let offline = false;
 let dom: ReturnType<typeof miniplayerDom>;
 const requestClose = vi.fn();
 const expand = vi.fn();
@@ -112,14 +111,13 @@ beforeEach(async () => {
   fake.mounts.length = 0;
   fake.current = null;
   open = true;
-  offline = false;
   settings.miniplayer = true;
   settings.seekSeconds = 10;
   stage = await import('../src/react/stage/stage-player');
   stage.configureStagePlayer({
-    player: { settings: () => settings, loadSourceStatus: async () => ({ local: !offline }),
-      offlineReason: () => '来源未挂载' } as never,
-    sourceOffline: () => offline, expand, openItem: vi.fn(),
+    player: { settings: () => settings,
+      } as never,
+    expand, openItem: vi.fn(),
   }, { isOpen: () => open, requestClose });
   dom = miniplayerDom();
   stage.registerMiniplayer(dom);
@@ -163,7 +161,7 @@ describe('播放墙的共享播放器', () => {
     expect(frame.contains(fake.mounts[0]!.player.el())).toBe(true);
     release();
   });
-  it('计费、在线和脱盘作品不能直接拉流', async () => {
+  it('计费和在线作品不能直接拉流', async () => {
     response();
     const frame = document.body.appendChild(document.createElement('div'));
     const signal = new AbortController().signal;
@@ -171,8 +169,6 @@ describe('播放墙的共享播放器', () => {
       response(extra);
       await expect(stage.mountWallPlayer(item(1), frame, signal)).rejects.toThrow('请打开详情');
     }
-    response(); offline = true;
-    await expect(stage.mountWallPlayer(item(1), frame, signal)).rejects.toThrow('来源未挂载');
     expect(fake.mounts).toHaveLength(0);
   });
   it('离开页面后返回的作品响应不挂播放器', async () => {
@@ -276,12 +272,5 @@ describe('小窗自己的键', () => {
     show(1).leave(true);
     expect(stage.miniplayerTakesCard({ id: 2, location: 'local' } as PlayerItem)).toBe(true);
     expect(stage.miniplayerTakesCard({ id: 2, location: 'local', ...extra } as PlayerItem)).toBe(false);
-  });
-
-  it('来源脱盘或小窗没开时也不接', () => {
-    expect(stage.miniplayerTakesCard({ id: 2, location: 'local' } as PlayerItem)).toBe(false);
-    show(1).leave(true);
-    offline = true;
-    expect(stage.miniplayerTakesCard({ id: 2, location: 'local' } as PlayerItem)).toBe(false);
   });
 });

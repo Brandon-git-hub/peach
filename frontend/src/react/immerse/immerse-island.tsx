@@ -295,7 +295,7 @@ const fetchDraw = (): Promise<ImmerseItem[]> => {
   const at = query;
   return queryClient.fetchQuery({
     queryKey: immerseListKey(at, seed, draw),
-    queryFn: () => fetchImmerseList(at, immerseHost().sourceOffline),
+    queryFn: () => fetchImmerseList(at),
     staleTime: Infinity,
   });
 };
@@ -422,7 +422,7 @@ async function open(startId: number | null): Promise<void> {
         if (error instanceof ItemGone) return null;
         throw error;
       });
-      if (selected?.id && playable(selected as ImmerseItem, (source) => immerseHost().sourceOffline(source))) {
+      if (selected?.id && playable(selected as ImmerseItem)) {
         next = [selected as ImmerseItem, ...next];
       }
     }

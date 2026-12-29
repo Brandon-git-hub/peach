@@ -53,7 +53,6 @@ function shellActions() {
     configurable: () => true,
     surfaceShown: vi.fn(),
     catalog: {
-      defaultLoc: () => 'local,115',
       open: vi.fn((path: string, options?: { entering?: boolean; retitle?: boolean }) => {
         log.push(`open ${path}${options?.entering ? ' entering' : ''}${options?.retitle ? ' retitle' : ''}`);
       }),

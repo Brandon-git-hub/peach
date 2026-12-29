@@ -286,35 +286,6 @@ class ServiceStatusTests(unittest.TestCase):
             "HTTP 异常（无响应） · HTTPS 异常（无响应）",
         )
 
-    def test_mount_failure_names_the_source_without_restarting_the_healthy_service(self):
-        response = Mock(status_code=200)
-        response.json.return_value = {"ok": True, "media_mounts": {
-            "warnings": ["CloudDrive · 115：没有权限读取"]}}
-        spec = ServiceSpec("https", "https://local/healthz", ("noop",), True)
-        popen = Mock()
-        manager = ServiceManager((spec,), popen=popen, health_get=lambda *a, **k: response)
-        manager.start_missing()
-        self.assertEqual(manager.status(), "HTTPS 正常（CloudDrive · 115：没有权限读取）")
-        popen.assert_not_called()
-
-    def test_short_summary_deduplicates_mount_warnings_and_recovers(self):
-        warnings = ["本地磁盘：目录不存在", "CloudDrive · 115：" + "很长的目录/" * 40]
-        response = Mock(status_code=200)
-        response.json.return_value = {"ok": True, "media_mounts": {"warnings": warnings}}
-        manager = self.manager({"http": (False, "未检测"), "https": (False, "未检测")})
-        manager._health_get = lambda *a, **k: response
-        for spec in manager.specs:
-            self.assertTrue(manager.healthy(spec))
-        self.assertEqual(manager.status_summary(), "运行中 · 2 项提醒")
-        self.assertEqual(manager.status_details()[:3], ("HTTP 正常", "HTTPS 正常", warnings[0]))
-        self.assertTrue(manager.status_details()[-1].endswith("…"))
-        self.assertTrue(all(len(line) <= 48 for line in manager.status_details()))
-        response.json.return_value = {"ok": True, "media_mounts": {"warnings": []}}
-        for spec in manager.specs:
-            manager.healthy(spec)
-        self.assertEqual(manager.status_summary(), "运行中")
-        self.assertEqual(manager.status_details(), ("HTTP 正常", "HTTPS 正常"))
-
     def test_short_summary_preserves_service_failures(self):
         manager = self.manager({"http": (True, ""), "https": (False, "状态码 503")})
         self.assertEqual(manager.status_summary(), "部分服务异常")

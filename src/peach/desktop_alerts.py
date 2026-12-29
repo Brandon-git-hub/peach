@@ -34,9 +34,6 @@ def health_faults(payload: dict) -> set[str]:
     issues = set()
     if payload.get("db") in ("corrupt", "unavailable", "missing", "empty"):
         issues.add("database")
-    mounts = payload.get("media_mounts")
-    if isinstance(mounts, dict) and mounts.get("state") == "degraded":
-        issues.add("mounts")
     if payload.get("media_capacity_paused") is True:
         issues.add("capacity")
     return issues

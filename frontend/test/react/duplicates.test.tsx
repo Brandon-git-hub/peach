@@ -39,8 +39,8 @@ const groups = [
 ];
 const data: DuplicatesData = { total: 2, files: 4, reclaimable: 2 * GB, groups };
 const sources: MediaSourcesData = {
-  sources: [{ location: 'local', online: true, roots: [{ online: true }] }, { location: '115', online: false, roots: [{ online: false }] },
-    { location: 'pikpak', online: true, roots: [] }],
+  sources: [{ location: 'local', roots: [{}] }, { location: '115', roots: [{}] },
+    { location: 'pikpak', roots: [] }],
 };
 
 type Confirmation = Parameters<typeof legacyUi.confirmModal>[0];

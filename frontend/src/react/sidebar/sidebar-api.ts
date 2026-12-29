@@ -23,8 +23,6 @@ export interface SidebarChip {
   label: string;
   n: number | null;
   dot?: SidebarDot;
-  /** 来源脱盘：留在名单里但点不了，`title` 说原因。 */
-  offline?: string;
 }
 
 /** 目录与资料页那一份聚合，按组排好。 */

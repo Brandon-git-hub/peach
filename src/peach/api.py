@@ -23,7 +23,6 @@
 import asyncio
 import logging
 import sqlite3
-import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
@@ -52,7 +51,6 @@ from .media import (
     MediaUnavailable,
 )
 from .mdns import create_mdns_publisher
-from .mount_reachability import MountReachability
 from .mp4repair import HeaderRepairStore
 from .previews import (
     COVER_SMALL_THUMB_EDGE,
@@ -475,37 +473,6 @@ async def _activate_startup_ledger(activation, configured: bool) -> bool:
     return ready
 
 
-async def _record_startup_mounts(monitor: MountReachability) -> None:
-    from . import startup_diagnostics
-
-    # 后台探测有结果后再留记录，网页启动无需等待挂载。
-    deadline = time.monotonic() + monitor.timeout + monitor.retry_delay + 1
-    while True:
-        counts = monitor.status_counts()
-        if not counts.get("checking") or time.monotonic() >= deadline:
-            await asyncio.to_thread(startup_diagnostics.mount_results, counts)
-            return
-        await asyncio.sleep(0.25)
-
-
-def _start_mount_monitor(monitor: MountReachability) -> asyncio.Task | None:
-    from . import startup_diagnostics
-
-    with startup_diagnostics.stage("mount_monitor"):
-        monitor.start()
-    return asyncio.create_task(_record_startup_mounts(monitor)) if startup_diagnostics.active() else None
-
-
-async def _stop_startup_mount_report(report: asyncio.Task | None) -> None:
-    if report is None:
-        return
-    report.cancel()
-    try:
-        await report
-    except asyncio.CancelledError:
-        pass
-
-
 def _server_error_headers(request: Request, error: Exception, status_code=500):
     """服务错误按路由模板关联；请求参数、正文与鉴权头留在请求中。"""
     if status_code < 500:
@@ -638,10 +605,9 @@ def _health_payload(request, settings, resolver, browser_transport, *, details: 
     tunnel_state = app.state.tunnel.snapshot()
     from .diagnostics import health_components
     migration = app.state.ledger_migration
-    mounts = app.state.mount_reachability.summary()
     corrupted = app.state.database.corrupted
     repairs = getattr(app.state, "upgrade_repairs", None)
-    components = health_components(settings, mounts, migrating=migration.running, known_corruption=corrupted)
+    components = health_components(settings, migrating=migration.running, known_corruption=corrupted)
     return {"ok": True, "service": "peach-api", "version": __version__,
             "checks": components if details else {
                 key: {"status": value["status"]} for key, value in components.items()
@@ -664,7 +630,6 @@ def _health_payload(request, settings, resolver, browser_transport, *, details: 
             "scheme": "https" if settings.tls_enabled else "http",
             # 采集用的浏览器窗口正等着人点验证的站，供排查时看一眼；窗口本身就是提醒，不另弹通知（ADR-0065）。
             **({
-                "media_mounts": mounts,
                 "media_capacity_paused": bool(repairs and repairs.media_paused()),
                 "mdns_service": mdns.name if mdns is not None else None,
                 "mdns_service_host": mdns.hostname if mdns is not None else None,
@@ -743,9 +708,6 @@ def create_app(
         database=database,
     )
     repository = LedgerRepository(database)
-    from .mount_reachability import source_roots
-    mount_reachability = MountReachability(source_roots())
-    contract.mount_reachability = mount_reachability
     from .network_reachability import NetworkReachability
     from .web_library_processing import retry_after_network_recovery
     network_reachability = NetworkReachability(
@@ -851,9 +813,7 @@ def create_app(
         activation = _LedgerActivation(_app, settings, contract, services, automatic_updates, sharing)
         _app.state.ledger_activation = activation
         ledger_ready = await _activate_startup_ledger(activation, settings.configured)
-        mount_report = None
         if settings.configured:
-            mount_report = _start_mount_monitor(mount_reachability)
             # javdb 的节拍和独立采集脚本共用数据根里的同一个文件，两边同时跑也不超过它的速率上限。
             from .library_processing import share_source_limits
             share_source_limits(settings.follow_state_root)
@@ -881,7 +841,6 @@ def create_app(
             resource_sampling.cancel()
             usage_reporting.cancel()
             await asyncio.gather(usage_reporting, return_exceptions=True)
-            await _stop_startup_mount_report(mount_report)
             # 外部播放器的最后一段观看要赶在账本收尾前落下。
             await asyncio.to_thread(_app.state.playback_trackers.stop)
             await activation.stop()
@@ -894,7 +853,6 @@ def create_app(
             await asyncio.to_thread(upgrade_repairs.stop)
             await asyncio.to_thread(sharing.stop)
             await asyncio.to_thread(seed_sharing.stop)
-            mount_reachability.stop()
             await asyncio.to_thread(network_reachability.stop)
             await _stop_warmup(aggregate_warmup)
             # 死链检查和资源对账的后台线程是 daemon，本来挡不住进程退出；这里显式收
@@ -959,7 +917,6 @@ def create_app(
     app.state.cover_repair = CoverRepair(contract.cover_root, upgrade_repairs.root, contract,
                                          contract.follow_secrets_root, runs=contract.task_runs,
                                          available=lambda: upgrade_repairs.available and contract.task_runs.enabled)
-    app.state.mount_reachability = mount_reachability
     app.state.network_reachability = network_reachability
     from .background_issues import IssueLog
     app.state.background_issues = IssueLog()

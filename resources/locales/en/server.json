@@ -3574,10 +3574,6 @@
         "title": "Media repairs paused for storage capacity",
         "link": "Open repair settings"
       },
-      "mediaMounts": {
-        "title": "Media mounts need attention",
-        "link": "Open system diagnostics"
-      },
       "sourceAuth": {
         "title": "Sign-in expired or required · {{source}}",
         "link": "Open source settings"
@@ -4307,7 +4303,6 @@
         "schema": "Database migrations",
         "tools": "FFmpeg/OpenSSL",
         "security": "Access security",
-        "mediaMounts": "Media mounts",
         "dataRoot": "Data directory",
         "port": "Server port",
         "tasks": "Background tasks",
@@ -4335,9 +4330,6 @@
         "passwordOff": "LAN or public access is on without an access password",
         "passwordOn": "Access password is on",
         "loopbackOnly": "Listening on this device only",
-        "noLocalSources": "No local storage is set up",
-        "sourcesReadable": "Storage is readable",
-        "mountsChecking": "Mount check isn't finished",
         "dataRootDenied": "No permission to write to the data directory",
         "dataRootUnwritable": "The data directory can't be written",
         "dataRootWritable": "Test write and cleanup succeeded",
@@ -4359,7 +4351,6 @@
         "updateTools": "Update media tools",
         "checkAccess": "Check the access password settings on this device",
         "enablePassword": "Turn on the access password in settings",
-        "checkMounts": "Check media directories and mounts",
         "fixDataRootPermission": "Fix write permission for the data directory",
         "checkDataRoot": "Check the data directory and free space",
         "viewFailedTasks": "Review failed tasks in Tasks"
@@ -4407,17 +4398,6 @@
         "replication": "Database replication between two computers (ADR-0017): only one may change the database, the other is read-only.\nSingle-machine and standalone Docker deployments keep enabled = false.\nWhen off, the sync watcher doesn't start, SMB isn't probed, and the desktop tray hides the database menu items.\nshared_root is where the two computers exchange database copies; empty uses peach-sync next to the Peach data directory.\nsmb_* connects to the other computer's shared directory; leave them empty to not connect.",
         "tunnel": "Cloudflare Tunnel is off by default; set an access password before turning it on.\ncloudflared is looked up in this order: the PEACH_CLOUDFLARED environment variable, binary, the bundled\npackage, then PATH. When the variable is set, binary is not read.\nmode = \"quick\" is a temporary link with a random address; \"named\" uses your own named tunnel, only in a source\ncheckout, and needs hostname (the public hostname bound in Cloudflare) and token (the tunnel token).\ntoken is a credential: this file is the only place it's kept. Don't copy it elsewhere or commit it to Git."
       }
-    },
-    "mountReachability": {
-      "ok": "Readable",
-      "permission_denied": "No permission to read",
-      "missing": "Directory doesn't exist",
-      "not_directory": "Target isn't a directory",
-      "unavailable": "Couldn't read the directory",
-      "unmapped": "No mount point set",
-      "checking": "Checking",
-      "timeout": "Check didn't respond",
-      "sourceState": "{{label}}: {{state}}"
     },
     "followDiscovery": {
       "idExact": "Exact match on the site ID",
@@ -4859,7 +4839,6 @@
       "startup": "Peach ran into a startup problem. Check startup diagnostics.",
       "service": "The Peach service is still unavailable. Check system diagnostics.",
       "database": "Peach cannot read the library database. Check system diagnostics.",
-      "mounts": "A library directory is still unavailable. Check your mounts.",
       "capacity": "Storage limits paused some background processing. Check your storage settings."
     },
     "listSeparator": ", ",
@@ -4906,7 +4885,6 @@
       "running": "Running",
       "partial": "Some services have errors",
       "down": "Services are not running",
-      "withWarnings": "{{state}} · {{count}} warnings",
       "waitingSetup": "Waiting for first-time setup"
     },
     "readiness": {

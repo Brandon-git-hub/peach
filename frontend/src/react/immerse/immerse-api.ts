@@ -8,7 +8,6 @@ export interface ImmerseHost {
   seekSeconds(): number;
   resumeRestartPercent?(): number;
   /** 来源脱盘：这样的片子拉不到流，进了片单就是一条黑屏加载中。 */
-  sourceOffline(location: string): boolean;
   /** 标题那一行的纯文本（遗留层 `javDisplayName`）。 */
   displayName(item: Record<string, unknown>): string;
   /** 每换一条：壳用 replace 把 `/immerse?id=` 写进地址栏，刷新落回同一条。 */

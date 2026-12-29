@@ -178,7 +178,7 @@ describe('自动中文字幕设置', () => {
     let auto = false;
     configurePlayer({ stage: () => null, settings: () => ({ ambientMode: false, theaterMode: false, miniplayer: false, detailAutoplay: false,
       javImage: 'cover', seekSeconds: 10, autoChineseSubtitles: auto }), saveSettings: () => {}, toast: () => {},
-    loadSourceStatus: async () => ({}), offlineReason: () => '' });
+    });
     for (const value of [false, true]) {
       auto = value;
       const view = mounted();

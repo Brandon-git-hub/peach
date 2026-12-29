@@ -209,7 +209,6 @@
     "bindListener": "绑定服务端口",
     "assembleWeb": "装配 Web 应用",
     "activateLedger": "启用账本",
-    "mountMonitor": "启动媒体挂载检查",
     "mdns": "发布局域网名称",
     "tls": "检查 HTTPS 文件",
     "httpRedirect": "启动 HTTP 跳转",
@@ -222,15 +221,7 @@
     "empty": "暂无保留的启动记录。",
     "restartRecovery": "异常退出后自动恢复",
     "updateVerification": "更新后验证启动",
-    "workflowProbe": "任务或工作流触发",
-    "mountReady": "可用",
-    "mountMissing": "不存在",
-    "mountDenied": "没有访问权限",
-    "mountNotDirectory": "不是目录",
-    "mountUnmapped": "未映射",
-    "mountChecking": "仍在检查",
-    "mountTimeout": "检查超时",
-    "mountResults": "首轮媒体挂载检查"
+    "workflowProbe": "任务或工作流触发"
   },
   "diagnostics": {
     "attention": "需要关注",
@@ -242,7 +233,7 @@
     "groupConfig": "配置与访问",
     "groupCount": "{{count, number}} 项",
     "groupDatabase": "数据库与迁移",
-    "groupLibraries": "媒体库与挂载",
+    "groupData": "数据目录",
     "groupTasks": "后台任务",
     "groupTools": "工具",
     "healthRecordedAtTime": "处理记录 · {{time}}",

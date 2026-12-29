@@ -103,7 +103,6 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 | `wants.py` 想要清单 | SakuraMedia 的想要与订阅 | 只作行为证据；入库按番号自动对账（ADR-0090） |
 | `jobs.PidFileLock` 批处理进程锁 | portalocker | 没有消费者，按「候选依赖不得空转」不引入 |
 | `record_rehome.py` 个人记录接回新文件 | 文件指纹接回、外键改 `ON DELETE SET NULL` | 消失的文件算不出指纹；番号是唯一跨版本稳定的键（ADR-0087） |
-| `mount_reachability.py` 挂载可达性 | APScheduler 线程执行器、TCP 445 探测 | 调度器不能取消阻塞的文件系统调用；端口连通不能证明共享目录可读 |
 | `keyboard-shortcut.ts` 快捷键 | tinykeys、hotkeys-js、react-hotkeys-hook | 前两者只能替掉匹配几行，录制与按平台显示仍要自写；后者的录制钩子只给 React，全局监听在遗留层 |
 
 保留自研不是永久豁免：约束改变或候选更新时重新做 POC，不因本表结论跳过外部检索。

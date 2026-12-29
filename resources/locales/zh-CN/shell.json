@@ -925,11 +925,6 @@
     "online": "在线",
     "localLabel": "本地"
   },
-  "storageOffline": {
-    "hint": "媒体目录无法访问，请检查目录、读取权限和网盘挂载状态",
-    "other": "无法读取这个来源的媒体目录，请检查目录权限及挂载状态。",
-    "localLabel": "无法读取媒体目录，请检查目录是否存在及读取权限。"
-  },
   "tableColumns": {
     "columns": "显示列",
     "defaultLabel": "表格",

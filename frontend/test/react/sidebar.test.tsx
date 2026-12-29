@@ -99,7 +99,7 @@ const chip = (value: string, n: number | null = 1, extra: Partial<SidebarChip> =
   ({ value, label: value.toUpperCase(), n, ...extra });
 
 const facets = (patch: Partial<SidebarFacets> = {}): SidebarFacets => ({
-  locations: [chip('local', 3), chip('115', 2, { offline: '这块盘没挂上' })],
+  locations: [chip('local', 3), chip('115', 2)],
   regions: [], orientations: [], creators: [], tags: [chip('a', 5), chip('b', 4)], tech: [],
   duration: false, ...patch,
 });
@@ -301,7 +301,7 @@ describe('导航', () => {
 });
 
 describe('筛选分组', async () => {
-  it('按下态照当前语境的筛选画，点下去交给壳；脱盘的来源点不了', async () => {
+  it('按下态照当前语境的筛选画，点下去交给壳', async () => {
     const { scroll, host, render } = await setup();
     render({ content: { kind: 'catalog', key: '1', facets: facets() }, filters: { loc: 'local', tag: 'b' } });
     expect(chipOf(scroll, 'loc', 'local')!.getAttribute('aria-pressed')).toBe('true');
@@ -311,10 +311,6 @@ describe('筛选分组', async () => {
     expect(host.toggleChip).toHaveBeenCalledWith('loc', 'local', true);
     await click(chipOf(scroll, 'tag', 'a'));
     expect(host.toggleChip).toHaveBeenLastCalledWith('tag', 'a', false);
-    const offline = chipOf(scroll, 'loc', '115')!;
-    expect(offline.disabled).toBe(true);
-    expect(offline.hasAttribute('data-offline')).toBe(true);
-    expect(offline.title).toBe('这块盘没挂上');
   });
 
   it('名字放不下被省略时悬停读得到全名', async () => {

@@ -1,5 +1,5 @@
 /* media 域控制器：本域状态与动作，启动由 Application 的生命周期统一安装。 */
-import { loadSourceStatus, preferencesState, wireDrag } from './preferences.js';
+import { preferencesState, wireDrag } from './preferences.js';
 import { receiptsState } from './receipts.js';
 import { immerseApi, loadImmerse, loadStage, stageApi } from '../react/application-residents';
 import { cancelQueueRequest, navigationState, openRoutedPage, requestOverlay } from './navigation.js';
@@ -193,9 +193,8 @@ mediaState.stageHost = {
     settings:()=>preferencesState.appSettings,saveSettings:()=>preferencesState.saveSettings(),
     subscribeSettings:listener=>preferencesState.settingsStore.subscribe(listener),
     toast:(text,options)=>receiptsState.toast({text},options),
-    loadSourceStatus:()=>loadSourceStatus(),offlineReason:key=>preferencesState.offlineReason(key),
+    
   },
-  sourceOffline:key=>preferencesState.sourceOffline(key),
   /* 小窗里的「展开」：同一个播放器搬回这一条的详情，地址与来处照点卡片进来的那一条走。 */
   expand:(kind,id)=>void openItem(id,true),
   openItem:id=>void openItem(id),
@@ -212,8 +211,6 @@ mediaState.itemDetailHelpers = {
   tagLabel:tag=>tagLabel(tag),
   isDurationTag:tag=>DURATION_TAGS.has(tag),
   tagCandidates:()=>(mediaState.facets&&mediaState.facets.tags)||[],
-  sourceOffline:key=>preferencesState.sourceOffline(key),
-  offlineReason:key=>preferencesState.offlineReason(key),
   relatedSkeletonHtml:()=>pageSkeletonHtml(t('shell:skeleton.loadingRecommendations'),{cards:true,className:'related-skeleton'}),
   mixRelated:seedId=>mixRelated(seedId),
   wireDrag:el=>wireDrag(el),
@@ -249,7 +246,6 @@ mediaState.itemDetailActions = {
     if(queue)void openQueue(queue.kind,queue.filterId??queue.playlistId??queue.seedId,it.id,false);
     else void openItem(it.id,false);
   },
-  checkSource:async key=>(await loadSourceStatus(true))[key]??null,
   openEntity:(kind,name)=>openEntity(kind,name),
   openUnowned:()=>goHome({owner:'none'}),
   openRegion:region=>goHome({region:region||'none'}),
@@ -274,7 +270,6 @@ mediaState.immerseHost = {
   filters:()=>mediaState.immerseScope??state,
   seekSeconds:()=>preferencesState.appSettings.seekSeconds,
   resumeRestartPercent:()=>preferencesState.appSettings.resumeRestartPercent,
-  sourceOffline:key=>preferencesState.sourceOffline(key),
   displayName:it=>javDisplayName(it),
   /* 每换一条用 replace 写地址：每划一下都往历史里塞一条，后退键就废了。 */
   route:id=>navigationState.route('/immerse?id='+id,true),

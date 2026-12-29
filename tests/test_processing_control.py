@@ -563,7 +563,7 @@ class ProcessingControlTests(unittest.TestCase):
                 connection.execute("UPDATE asset SET disposal='vanished' WHERE id=1")
             self.assertFalse(q_library_processing(contract, {}).get('archived'), '不对应影片的问题不算解决')
 
-    def test_recovered_paths_and_sources_drop_only_their_pending_issues(self):
+    def test_recovered_paths_drop_only_their_pending_issues(self):
         import json
         from datetime import datetime
         from peach.library_processing import _save, issues_path, state_path
@@ -579,12 +579,9 @@ class ProcessingControlTests(unittest.TestCase):
             paths = dict(connection.execute('SELECT id,path FROM asset'))
         job = Mock()
         job.snapshot.return_value = None
-        monitor = Mock()
         failed_at = 1_800_000_000
         recovered_at = failed_at + 60
-        monitor.sources.return_value = [{'location': 'local', 'state': 'checking', 'checked_at': recovered_at}]
-        contract = SimpleNamespace(db_path=self.db, database=database, library_processing_job=job,
-                                   mount_reachability=monitor)
+        contract = SimpleNamespace(db_path=self.db, database=database, library_processing_job=job)
         log = issues_path(self.config, 'recovery')
         log.parent.mkdir(parents=True, exist_ok=True)
         issues = [{'asset_id': asset_id, 'path': paths[asset_id], 'retryable': True, 'last_failed_at': failed_at,
@@ -609,8 +606,7 @@ class ProcessingControlTests(unittest.TestCase):
             with self.assertRaises(ValueError) as rejected:
                 w_library_processing(contract, {'job_id': 'recovery', 'retry': [2]})
             self.assertEqual(rejected.exception.code, 'api.libraryProcessing.retryItemNotFailed')
-            monitor.sources.return_value = [{'location': 'local', 'state': 'ok', 'checked_at': recovered_at}]
-            self.assertEqual(q_library_processing(contract, {})['issue_count'], 2)
+            self.assertEqual(q_library_processing(contract, {})['issue_count'], 3)
             self.assertEqual(q_library_processing_issues(contract, {'job_id': 'recovery'})['rows'], issues)
         self.assertEqual(log.read_text(encoding='utf-8'), original)
 

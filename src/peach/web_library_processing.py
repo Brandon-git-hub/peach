@@ -390,7 +390,6 @@ def _remaining_retry_ids(contract, previous):
 _ISSUE_PREVIEW = ('asset_id', 'title', 'path', 'message', 'message_code', 'message_params', 'severity')
 _ISSUE_LOG_FIELDS = (*_ISSUE_PREVIEW, 'retryable', 'last_failed_at')
 _ISSUE_LOG: dict = {}
-_ROOT_ISSUES = frozenset({'errors.libraryProcessing.sourceRootOffline', 'errors.libraryProcessing.sourceRootUnreadable'})
 
 
 def _issue_rows(path):
@@ -428,15 +427,6 @@ def _media_seen_again(issue, asset, state):
         return False
 
 
-def _reachable_sources(contract, rows):
-    monitor = getattr(contract, 'mount_reachability', None)
-    if monitor is None or not any(row.get('message_code') in _ROOT_ISSUES for row in rows):
-        return {}
-    # 旧日志只写来源名。该来源所有登记根都有新的成功快照，才能确认是原来失败的根恢复了。
-    return {row['location']: row['checked_at'] for row in monitor.sources()
-            if row['state'] == 'ok' and row['checked_at'] is not None}
-
-
 def _verified_catalog_cover(contract, issue, code):
     from .images import measure_image_file
     from .jav_cover_fetch import CATALOG_UNFINISHED_CODE
@@ -453,17 +443,11 @@ def _verified_catalog_cover(contract, issue, code):
     return cover_settled(path) or cover_verified(path, measure_image_file(path))
 
 
-def _resolved_issue(contract, row, active, reachable, state):
+def _resolved_issue(contract, row, active, state):
     asset_id = row.get('asset_id')
     if type(asset_id) is int:
         asset = active.get(asset_id)
         return asset is None or _media_seen_again(row, asset, state) or _verified_catalog_cover(contract, row, asset[2])
-    if row.get('message_code') in _ROOT_ISSUES:
-        params = row.get('message_params')
-        source = params.get('source') if isinstance(params, dict) else None
-        failed = row.get('last_failed_at') or state.get('completed_at')
-        return (not state.get('directory') and isinstance(source, str)
-                and type(failed) in (int, float) and reachable.get(source, 0) > failed)
     return False
 
 
@@ -484,8 +468,7 @@ def _pending_issue_rows(contract, state):
     if rows is None or len(rows) != state['issue_count']:
         return None
     active = _active_issue_assets(contract, {row['asset_id'] for row in rows if type(row.get('asset_id')) is int})
-    reachable = _reachable_sources(contract, rows)
-    return [row for row in rows if not _resolved_issue(contract, row, active, reachable, state)]
+    return [row for row in rows if not _resolved_issue(contract, row, active, state)]
 
 
 def _project_pending_issues(contract, state):

@@ -996,11 +996,6 @@
     "online": "Online",
     "localLabel": "Local"
   },
-  "storageOffline": {
-    "hint": "Media directory isn't reachable. Check the directory, read permissions, and cloud drive mount.",
-    "other": "Can't read this storage's media directory. Check directory permissions and mount status.",
-    "localLabel": "Can't read the media directory. Check that it exists and is readable."
-  },
   "tableColumns": {
     "columns": "Columns",
     "defaultLabel": "Table",

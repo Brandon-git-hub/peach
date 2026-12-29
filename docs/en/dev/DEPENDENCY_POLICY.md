@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:8557657ef5cc -->
+<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:3cf995c5458a -->
 
 # Dependency and reuse policy
 
@@ -105,7 +105,6 @@ The following are infrastructure rather than product behavior; the rejected cand
 | `wants.py` Wanted list | SakuraMedia's wants and subscriptions | Used only as behavioral evidence; import reconciles automatically by code (ADR-0090) |
 | `jobs.PidFileLock` batch process lock | portalocker | It has no consumer, so it isn't introduced under the rule that candidate dependencies must not sit idle |
 | `record_rehome.py` reattaching personal records to new files | Reattaching by file fingerprint, changing foreign keys to `ON DELETE SET NULL` | A vanished file can't be fingerprinted; the code is the only key stable across versions (ADR-0087) |
-| `mount_reachability.py` mount reachability | APScheduler thread executor, TCP 445 probing | The scheduler can't cancel blocking file system calls; a reachable port doesn't prove a share is readable |
 | `keyboard-shortcut.ts` keyboard shortcuts | tinykeys, hotkeys-js, react-hotkeys-hook | The first two could replace only a few lines of matching, while recording and per-platform display would still be custom; the last one's recording hook works only in React, and global listening is in the legacy layer |
 
 Keeping an in-house implementation isn't a permanent exemption: when the constraints change or a candidate is updated, do the POC again, and don't skip external searching because of this table's conclusions.

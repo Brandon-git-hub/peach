@@ -29,10 +29,6 @@ export interface PlayerHost {
   saveSettings(): void;
   subscribeSettings?(listener: () => void): () => void;
   toast(text: string, options: { timeout?: number; warn?: boolean }): void;
-  /** 各来源此刻在不在线（`/api/sources` 的快照，`false` 就是脱盘）。 */
-  loadSourceStatus(): Promise<Record<string, boolean>>;
-  /** 脱盘时给人看的那一句原因。 */
-  offlineReason(location: string): string;
   /** 舞台元素：氛围光的 `--video-glow`、`data-ambient` 与 `data-theater` 挂在它身上。 */
   stage(): HTMLElement | null;
   togglePictureInPicture?(): void;

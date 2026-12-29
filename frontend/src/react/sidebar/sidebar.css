@@ -79,8 +79,6 @@ html>body{padding-left:var(--railW)}
 [data-sidebar-range] input:hover::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--hover)}
 [data-sidebar-range] input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--tungsten);outline-offset:2px}
 [data-sidebar-range] input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ground);border:2px solid var(--ink);pointer-events:auto;cursor:grab}
-[data-sidebar-chip][data-offline]{opacity:.42;cursor:not-allowed;text-decoration:none}
-[data-sidebar-chip][data-offline] [data-sidebar-count]{text-decoration:none}
 
 /* ── Board UI：玻璃与面板 ── */
 [data-sidebar-drawer][data-sidebar-drawer]{--glass-fill:var(--glass-panel-fill)}

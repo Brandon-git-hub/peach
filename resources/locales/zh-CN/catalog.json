@@ -559,16 +559,11 @@
     "watchLaterTip": "稍后看 · 加入或移出队列"
   },
   "detailGate": {
-    "directoryUnavailable": "媒体目录无法访问",
     "externalPlayerRequested": "已请求打开本地播放器",
     "isoDisc": "ISO 原盘",
     "isoHint": "请使用支持原盘的外部播放器打开。",
     "onlineUnresolved": "没有本地文件，无法播放。",
-    "refreshStatus": "刷新状态",
-    "startStreaming": "点此开始拉流 · {{size}}",
-    "stillUnavailable": "仍无法读取 · 刷新",
-    "sourceStatusFailed": "无法确认目录状态",
-    "sourceStatusUnknown": "服务未返回目录是否在线，请重新刷新状态。"
+    "startStreaming": "点此开始拉流 · {{size}}"
   },
   "detailMedia": {
     "fullVideo": "正片",
@@ -1169,7 +1164,6 @@
   "playerControls": {
     "collapseControls": "收起控件",
     "defaultView": "默认视图",
-    "directoryOffline": "媒体目录无法访问 · {{reason}}",
     "elapsedTooltip": "已播放 {{elapsed}}，总时长 {{duration}}；点击显示剩余时间",
     "exitFullScreen": "退出全屏",
     "expandControls": "展开控件",

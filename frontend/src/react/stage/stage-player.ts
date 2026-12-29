@@ -29,7 +29,6 @@ export interface StageMeta { kind: StageKind; item: PlayerItem; title: string; s
 export interface StagePlayerHost {
   player: Omit<PlayerHost, 'stage'>;
   /** 这个来源此刻是不是脱盘。 */
-  sourceOffline(location: string): boolean;
   /** 小窗里的「展开」：回到这一条的详情，壳负责地址与来处。 */
   expand(kind: StageKind, id: number, mediaIndex: number | null): void;
   /** 小窗接不了的卡片照常打开详情。 */
@@ -187,9 +186,6 @@ export async function mountWallPlayer(summary: PlayerItem, frame: HTMLElement, s
   if (item.medium && item.medium !== 'video') throw new Error(t('catalog:stagePlayer.notPlayable'));
   if (item.location === 'online') throw new Error(t('catalog:stagePlayer.openOnline'));
   if (item.cost === 'metered') throw new Error(t('catalog:stagePlayer.openMetered'));
-  const sources = await stageHost().player.loadSourceStatus();
-  signal.throwIfAborted();
-  if (sources[String(item.root_id || item.location || '')] === false) throw new Error(stageHost().player.offlineReason(String(item.root_id || item.location || '')));
   const metadata: StageMeta = { kind: 'item', item, title: String(item.title || item.name || ''),
     sub: String((item.performers as string[] | undefined)?.[0] || item.creator || t('catalog:shared.uncredited')) };
   setStageMeta(metadata);
@@ -468,7 +464,6 @@ export function miniplayerTakesCard(item: PlayerItem | null | undefined): boolea
   if (item.medium && item.medium !== 'video') return false;
   if (item.cost === 'metered' && item.location !== 'online') return false;
   if (item.location === 'online') return false;
-  if (stageHost().sourceOffline(String(item.root_id || item.location || ''))) return false;
   return true;
 }
 

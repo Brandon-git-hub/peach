@@ -1,6 +1,5 @@
 /* preferences 域控制器：本域状态与动作，启动由 Application 的生命周期统一安装。 */
-import { loadMediaSources } from './../query/media-sources';
-import { buildBars, catalogState, dropOfflineFromDefaultLoc, homePath, loadCatalog, paintCatalogFilter, repaintCatalogGrid, syncCatalogFilterScreen } from './catalog.js';
+import { buildBars, catalogState, homePath, loadCatalog, paintCatalogFilter, repaintCatalogGrid, syncCatalogFilterScreen } from './catalog.js';
 import { appSettingsStore, wireGestureSettings } from './../appearance/settings';
 import { wireTopToolbar } from '../appearance/top-toolbar';
 import { interfaceLanguage, storedInterfaceLanguage, t } from '../i18n';
@@ -32,24 +31,7 @@ import { receiptsState } from './receipts.js';
 import { dropBars } from './../catalog-bars';
 import { applicationEffects } from './effects';
 import { syncPhotoWalls } from './entity.js';
-export const preferencesState = { sourceOnline: undefined, sourceProblems: undefined, sourceOffline: undefined, OFFLINE_HINT: undefined, OFFLINE_REASON: undefined, offlineReason: undefined, settingsStore: undefined, appSettings: undefined, saveSettings: undefined, catalogLoadWaiters: undefined, nextCatalogLoad: undefined, handOff: undefined, settingsEffects: undefined, syncGlassOptics: undefined, placeSidebarHead: undefined, SRCICON: undefined, srcBadge: undefined, emptyState: undefined, CENSOR_KEY: undefined };
-
-export async function loadSourceStatus(throwOnError=false){
-  const effects=applicationEffects;
-  try{
-    const d=await loadMediaSources(effects.signal);
-    if(!effects.isActive)return preferencesState.sourceOnline;
-    const roots=(d.sources||[]).flatMap(s=>s.roots||[]).filter(r=>r.root_id);
-    preferencesState.sourceOnline=Object.fromEntries([...(d.sources||[]).map(s=>[s.location,s.online]),...roots.map(r=>[r.root_id,r.online])]);
-    preferencesState.sourceProblems=Object.fromEntries([...(d.sources||[]).map(s=>[s.location,s.message||'']),...roots.map(r=>[r.root_id,r.message||''])]);
-  }catch(error){
-    if(throwOnError)throw error;
-    return preferencesState.sourceOnline;
-  }
-  document.body.classList.toggle('offline-source',Object.values(preferencesState.sourceOnline).includes(false));
-  dropOfflineFromDefaultLoc();
-  return preferencesState.sourceOnline;
-}
+export const preferencesState = { settingsStore: undefined, appSettings: undefined, saveSettings: undefined, catalogLoadWaiters: undefined, nextCatalogLoad: undefined, handOff: undefined, settingsEffects: undefined, syncGlassOptics: undefined, placeSidebarHead: undefined, SRCICON: undefined, srcBadge: undefined, emptyState: undefined, CENSOR_KEY: undefined };
 
 export function replaceCatalogAddress(){
   const path=navigationState.surfacePath();
@@ -73,8 +55,7 @@ export function sidebarFacets(facetData,context){
   const creators=context.type==='entity'&&context.kind==='creator'
     ?(facetData.creators||[]).filter(row=>row.k!==context.name):facetData.creators;
   return {
-    locations:(facetData.locations||[]).map(row=>({value:row.k,label:LOC[row.k]||row.k,n:row.n??null,dot:sidebarDot(row.k),
-      ...(preferencesState.sourceOffline(row.k)?{offline:preferencesState.OFFLINE_HINT}:{})})),
+    locations:(facetData.locations||[]).map(row=>({value:row.k,label:LOC[row.k]||row.k,n:row.n??null,dot:sidebarDot(row.k)})),
     regions:rows(facetData.regions),orientations:rows(facetData.orientations,row=>orientLabel(row.k)),years:rows(facetData.years),
     creators:rows(creators,row=>entityDisplayName('creator',row.k)),tags:rows(facetData.tags),tech:rows(facetData.tech),
     duration:!!facetData.stats?.duration,
@@ -156,12 +137,6 @@ export function immerseStartId(){
 }
 
 export function installPreferences5() {
-preferencesState.sourceOnline = {};
-preferencesState.sourceProblems = {};
-preferencesState.sourceOffline = key=>preferencesState.sourceOnline[key]===false;
-preferencesState.OFFLINE_HINT = t('shell:storageOffline.hint');
-preferencesState.OFFLINE_REASON = {local:t('shell:storageOffline.localLabel')};
-preferencesState.offlineReason = key=>preferencesState.sourceProblems[key]||preferencesState.OFFLINE_REASON[key]||t('shell:storageOffline.other');
 preferencesState.settingsStore = appSettingsStore();
 preferencesState.appSettings = preferencesState.settingsStore.value;
 wireGestureSettings(preferencesState.settingsStore);

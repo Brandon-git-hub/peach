@@ -5,7 +5,6 @@ import sqlite3
 import socket
 import errno
 import tempfile
-import threading
 import unittest
 from contextlib import closing, redirect_stdout
 from dataclasses import replace
@@ -20,7 +19,6 @@ from peach.settings_file import PeachConfig, ServerSettings
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EMPTY_MOUNTS = {"state": "ok", "sources": [], "warnings": []}
 
 
 class DiagnosticsTests(unittest.TestCase):
@@ -39,7 +37,7 @@ class DiagnosticsTests(unittest.TestCase):
                                       ffmpeg_root=self.root / "tools")
 
     def inspect(self):
-        return diagnostics.report(self.settings, EMPTY_MOUNTS, config=self.config)
+        return diagnostics.report(self.settings, config=self.config)
 
     def test_next_startup_is_consumed_once_and_a_child_shares_the_report(self):
         state = self.root / "state"
@@ -54,11 +52,9 @@ class DiagnosticsTests(unittest.TestCase):
                 with startup_diagnostics.stage("web_startup"):
                     pass
                 startup_diagnostics.finish("completed")
-                startup_diagnostics.mount_results({"missing": 1, "ok": 2})
         report = startup_diagnostics.snapshot(state)
         self.assertFalse(report["pending"])
         self.assertEqual(report["capture"]["status"], "completed")
-        self.assertEqual(report["capture"]["mounts"], {"missing": 1, "ok": 2})
         self.assertEqual([row["role"] for row in report["capture"]["stages"]], ["desktop", "web"])
         self.assertNotIn(ticket, json.dumps(report))
         with startup_diagnostics.recording(state, "supervisor"):
@@ -170,36 +166,6 @@ class DiagnosticsTests(unittest.TestCase):
         with patch.object(diagnostics.distribution, "standalone", return_value=True):
             self.assertEqual(diagnostics.doctor_endpoint(self.config), ("127.0.0.1", 0))
 
-    def test_mount_unknown_and_failure_do_not_claim_online_or_break_service_readiness(self):
-        upgrade(self.db, ROOT / "migrations")
-        for state, expected in (("checking", "unknown"), ("degraded", "warning")):
-            snapshot = {"state": state, "sources": [{"state": "timeout", "online": None}],
-                        "warnings": ["本地磁盘：目录不存在"] if state == "degraded" else []}
-            self.assertEqual(diagnostics.media_mounts(snapshot)["status"], expected)
-        self.assertTrue(health.readiness(self.settings)["ready"])
-
-    def test_doctor_mount_probe_returns_unknown_at_the_deadline_without_waiting_for_io(self):
-        from peach.mount_reachability import MountReachability, MountRoot
-        release = threading.Event()
-        entered = threading.Event()
-
-        def stalled(_path):
-            entered.set()
-            release.wait(5)
-            return "ok"
-
-        monitor = MountReachability([MountRoot("local", "本地磁盘", "R:/private", self.root)], probe=stalled)
-        try:
-            with patch.object(diagnostics, "MountReachability", return_value=monitor), \
-                 patch.object(diagnostics.time, "monotonic", side_effect=[0, 100]):
-                snapshot = diagnostics.probe_mounts([])
-            self.assertTrue(entered.wait(1))
-            self.assertEqual(diagnostics.media_mounts(snapshot)["status"], "unknown")
-            self.assertIsNone(snapshot["sources"][0]["online"])
-        finally:
-            release.set()
-            monitor.stop()
-
     def test_recent_failure_excludes_media_paths_tokens_and_raw_errors(self):
         upgrade(self.db, ROOT / "migrations")
         with closing(sqlite3.connect(self.db)) as connection, connection:
@@ -219,9 +185,9 @@ class DiagnosticsTests(unittest.TestCase):
              patch.object(diagnostics.FFmpegResolver, "ffprobe", return_value=binary), \
              patch.object(diagnostics.settings_file, "active", return_value=self.config), \
              patch.object(diagnostics, 'binary_diagnostics') as inspect:
-            result = diagnostics.health_components(self.settings, EMPTY_MOUNTS)
+            result = diagnostics.health_components(self.settings)
         inspect.assert_not_called()
-        self.assertEqual(set(result), {"database", "schema", "configured", "ffmpeg", "media_mounts", "security"})
+        self.assertEqual(set(result), {"database", "schema", "configured", "ffmpeg", "security"})
         # 原因的原文是 zh-CN，旁边带 code：英文页面与脚本按 code 取译文。
         self.assertTrue(all({"status", "reason"} <= set(value) <= {"status", "reason", "reason_code", "reason_params",
                                                                   "reason_parts"} for value in result.values()))
@@ -232,7 +198,6 @@ class DiagnosticsTests(unittest.TestCase):
         result = {"version": "test", "status": "warning", "checks": {}}
         output = io.StringIO()
         with patch.object(diagnostics, "report", return_value=result), \
-             patch.object(diagnostics, "probe_mounts", return_value=EMPTY_MOUNTS), \
              patch.object(diagnostics.settings_file, "active", return_value=self.config), redirect_stdout(output):
             code = cli.main(["doctor", "--json", "--db", str(self.db)])
         self.assertEqual(code, 0)
@@ -241,15 +206,6 @@ class DiagnosticsTests(unittest.TestCase):
 
     def test_checks_carry_codes_and_render_in_english(self):
         upgrade(self.db, ROOT / "migrations")
-        snapshot = {"state": "degraded", "sources": [{"state": "missing", "online": False}],
-                    "warnings": ["本地磁盘：目录不存在"],
-                    "warning_codes": [{"code": "labels.mountReachability.sourceState",
-                                       "params": {"label": "Local", "state": {"code": "labels.mountReachability.missing"}}}]}
-        mounts = diagnostics.media_mounts(snapshot)
-        self.assertEqual(mounts["reason"], "Local：目录不存在")
-        english = diagnostics.localized(mounts, "en")
-        self.assertEqual((english["label"], english["reason"], english["action"]),
-                         ("Media mounts", "Local: Directory doesn't exist", "Check media directories and mounts"))
         denied = diagnostics.localized(diagnostics.item("dataRoot", "failed", "dataRootDenied",
                                                         action="fixDataRootPermission"), "en")
         self.assertEqual(denied["reason"], "No permission to write to the data directory")
@@ -265,7 +221,6 @@ class DiagnosticsTests(unittest.TestCase):
             "database": diagnostics.item("database", "failed", "databaseMissing", action="checkDatabase")}}
         output = io.StringIO()
         with patch.object(diagnostics, "report", return_value=result), \
-             patch.object(diagnostics, "probe_mounts", return_value=EMPTY_MOUNTS), \
              patch.object(diagnostics.settings_file, "active", return_value=self.config), redirect_stdout(output):
             code = cli.main(["doctor", "--db", str(self.db)])
         self.assertEqual(code, 1)

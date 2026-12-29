@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "742c2573-a24b-4fb5-b9fc-8bf951747f1c", e._sentryDebugIdIdentifier = "sentry-dbid-742c2573-a24b-4fb5-b9fc-8bf951747f1c");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "30b7cfe3-220a-4be2-9959-d835d29e12ed", e._sentryDebugIdIdentifier = "sentry-dbid-30b7cfe3-220a-4be2-9959-d835d29e12ed");
 	} catch {}
 })();
 import { ActionSpinner as e, ApiError as t, BC as n, Button as r, ButtonLink as i, Chip as a, DIAGNOSTICS_KEY as o, DataTable as s, Disclosure as c, EmptyState as l, Fact as u, FactList as d, Fieldset as f, FieldsetTitle as p, Gg as m, Input as h, ItemLibrary as g, LOC as _, LinkButton as v, Note as y, QueryErrorNote as b, Section as x, SectionToc as S, SettingsCard as C, SiteMark as w, Stack as T, StartupCapture as E, TaskProgress as D, Xt as ee, Yt as te, __toESM as O, activityKind as k, apiGet as A, apiSend as j, busyProps as M, checkText$1 as N, codedText as P, configurationSection as F, cx as I, diagnosticHeaders as L, diagnosticsSkeleton as R, errorMessage as z, fetchDiagnostics as B, fmtDur as ne, fmtSize as re, interfaceLanguage as ie, queryClient as ae, require_jsx_runtime as oe, require_react as se, settingsPath as ce, stageText as V, t as H, tl as le, useAction as U, useLibraryFilterOptions as ue, useLibraryTints as de, useQuery as W, useQueryClient as fe, withBackoff as pe } from "./peach-app.js";
@@ -421,7 +421,7 @@ var be = {
 	stale: H("manage:diagnostics.statusStale"),
 	unchecked: H("manage:diagnostics.statusUnchecked")
 }, xe = { "/tasks": H("manage:diagnostics.viewTasks") }, Se = [
-	[H("manage:diagnostics.groupLibraries"), ["media_mounts", "data_root"]],
+	[H("manage:diagnostics.groupData"), ["data_root"]],
 	[H("manage:diagnostics.groupDatabase"), ["database", "schema"]],
 	[H("manage:diagnostics.groupTools"), ["ffmpeg"]],
 	[H("manage:diagnostics.groupConfig"), [
@@ -697,4 +697,4 @@ function Ee(t) {
 }
 export { Ee as DiagnosticsPage };
 
-//# debugId=742c2573-a24b-4fb5-b9fc-8bf951747f1c
+//# debugId=30b7cfe3-220a-4be2-9959-d835d29e12ed

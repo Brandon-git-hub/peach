@@ -48,7 +48,6 @@ export interface DetailPlayerOptions {
   /** 给定片源；不给就按作品的来源解析。 */
   source?: PlayerSource;
   /** 播放出错时要不要查来源状态判脱盘。关注条目的片源不在本机来源里，不查。 */
-  checkSourceStatus?: boolean;
   size?: number | null | undefined;
   poster?: string | undefined;
   qualities?: SourceQuality[] | null;
@@ -263,15 +262,7 @@ export async function mountDetailPlayer(
   player.on(['loadstart', 'progress', 'waiting', 'stalled'], showNet);
   player.on(['canplay', 'playing'], () => { updateNet(); hideNet() });
   player.on('error', () => {
-    if (player.isDisposed()) return;
-    void fallBack(player.error(), mounted).then((switched) => {
-      // 播到一半掉盘时 video 元素只报通用错误；来源状态才分得清脱盘和文件损坏。
-      if (switched || options.checkSourceStatus === false || player.isDisposed()) return;
-      return host.loadSourceStatus().then((status) => {
-        if (status[String(item.root_id || item.location)] !== false || player.isDisposed()) return;
-        player.error({ code: 2, message: t('catalog:playerControls.directoryOffline', { reason: host.offlineReason(String(item.root_id || item.location)) }) });
-      });
-    });
+    if (!player.isDisposed()) void fallBack(player.error(), mounted);
   });
   player.ready(() => {
     enforceDuration();

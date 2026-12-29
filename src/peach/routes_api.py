@@ -349,17 +349,15 @@ def ai_asset_approve(request: Request, asset_id: int, body: dict = Body(...), _a
 
 @router.get("/api/sources")
 def source_health(request: Request, args: dict[str, str] = Depends(require_auth)):
-    """无副作用的来源可达性。前端据此把脱盘来源的筛选置灰。"""
-    rows = request.app.state.mount_reachability.sources()
-    rows.append({"location": "online", "declared": None, "resolved": None,
-                 "mapped": True, "online": True, "state": "ok", "message": ""})
-    return {
-        "ok": True,
-        "sources": rows,
-        "offline": [row["location"] for row in rows if row["online"] is False],
-        "offline_roots": [root["root_id"] for row in rows for root in row.get("roots", [])
-                          if root.get("root_id") and root["online"] is False],
-    }
+    """配置了根目录的来源清单；只读设置，不访问目录。"""
+    from . import media_libraries, settings_file
+    grouped: dict[str, list] = {}
+    for library in media_libraries.libraries(settings_file.active()):
+        for root in library["roots"]:
+            grouped.setdefault(root["location"], []).append(
+                {"root_id": root["root_id"], "library_id": library["id"]})
+    return {"ok": True, "sources": [{"location": location, "roots": roots}
+                                    for location, roots in grouped.items()]}
 
 
 @router.get("/api/libraries")

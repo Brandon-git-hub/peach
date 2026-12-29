@@ -849,7 +849,6 @@ class ErrorReportingTests(unittest.TestCase):
         app.include_router(routes_configuration.router)
         app.dependency_overrides[require_auth] = lambda: {}
         app.state.settings = SimpleNamespace(mdns_name="peach", token='', access_path=self.root / 'access.json')
-        app.state.mount_reachability = SimpleNamespace(summary=lambda: {})
         client = TestClient(app, base_url="http://127.0.0.1", client=("127.0.0.1", 1234))
         path = "/api/diagnostics/client-error"
         self.assertEqual(client.post(path, json={"message": "secret=private-browser"},

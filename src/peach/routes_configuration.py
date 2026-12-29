@@ -69,14 +69,14 @@ def local_only(request: Request) -> None:
 def _diagnostics_report(request: Request):
     from . import diagnostics
     state = request.app.state
-    report = diagnostics.report(state.settings, state.mount_reachability.summary(),
+    report = diagnostics.report(state.settings,
                                 known_corruption=state.database.corrupted)
     return {**report, 'runtime_diagnostics': state.runtime_diagnostics.snapshot()}
 
 
 @router.get("/api/diagnostics")
 def system_diagnostics(request: Request, args: dict[str, str] = Depends(require_auth)):
-    """本机诊断与 doctor JSON 共用报告；媒体来源只读后台快照。"""
+    """本机诊断与 doctor JSON 共用报告。"""
     if not local_client(request):
         raise HTTPException(403, message_fields("api.configuration.openDiagnosticsOnHost"))
     return _diagnostics_report(request)
@@ -303,12 +303,8 @@ def _read_section(result: dict, key: str, reader) -> None:
                               message=f"configuration section {key} could not be read", section=key, error_id=error_id)
 
 
-def snapshot(config, reachability=None, *, include_startup: bool = True) -> dict[str, Any]:
-    """配置页首屏要的一切：当前值、修订号、可写与否，以及这台机器的运行信息。
-
-    所有设置页都等这一份。媒体目录的在线状态读 `reachability`（`MountReachability`）的快照，
-    不在请求里同步列举网盘根：网盘一卡住，整个设置区就停在加载。
-    """
+def snapshot(config, *, include_startup: bool = True) -> dict[str, Any]:
+    """配置页首屏要的一切：当前值、修订号、可写与否，以及这台机器的运行信息。"""
     editable = managed_configuration()
     from . import remote_reporting, library_sharing
     media = config.mounts.get("local") or config.locations.get("local", ())
@@ -338,8 +334,7 @@ def snapshot(config, reachability=None, *, include_startup: bool = True) -> dict
         ("update_job", standalone_update.public),
         ("access", lambda: access.public(access.load(config.directory("secrets") / "access.json"))),
         ("media_sources", lambda: media_configuration.rows(
-            config, windows=os.name == "nt", probe=True,
-            known=media_configuration.reachability_states(reachability))),
+            config, windows=os.name == "nt", probe=True)),
         ("library_count", lambda: len(media_libraries.libraries(config))),
         ("facts", lambda: runtime_fact_entries(config)),
     )
@@ -407,8 +402,7 @@ def read_configuration(request: Request, include_startup: bool = True, _args=Dep
     config = settings_file.load_config()
     if not config.present:
         raise HTTPException(409, message_fields("api.configuration.setupRequired"))
-    result = snapshot(config, getattr(request.app.state, "mount_reachability", None),
-                      include_startup=include_startup)
+    result = snapshot(config, include_startup=include_startup)
     _read_section(result, 'network', lambda: network_payload(request, config))
     sync = getattr(request.app.state, "sync", None)
     result["ledger_read_only"] = bool(sync is not None and sync.read_only)

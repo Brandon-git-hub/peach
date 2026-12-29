@@ -43,10 +43,9 @@ export function immerseQuery(filters: Record<string, string | number | null | un
   return params.toString();
 }
 
-/** 能直接进片单的：不按流量计费、有时长、来源没脱盘。脱盘来源的片子拉不到流，进了片单就是
- *  一条黑屏加载中；详情页有门挡着，这里只能在入口筛掉。 */
-export const playable = (item: ImmerseItem, offline: (location: string) => boolean): boolean =>
-  item.cost !== 'metered' && !!item.duration && !offline(String(item.root_id || item.location || ''));
+/** 能直接进片单的：不按流量计费、有时长。 */
+export const playable = (item: ImmerseItem): boolean =>
+  item.cost !== 'metered' && !!item.duration;
 
 export function shuffle<T>(list: T[], random: () => number = Math.random): T[] {
   for (let i = list.length - 1; i > 0; i--) {
@@ -56,9 +55,9 @@ export function shuffle<T>(list: T[], random: () => number = Math.random): T[] {
   return list;
 }
 
-export async function fetchImmerseList(query: string, offline: (location: string) => boolean): Promise<ImmerseItem[]> {
+export async function fetchImmerseList(query: string): Promise<ImmerseItem[]> {
   const page = await apiGet<{ items?: ImmerseItem[] }>(`/api/items?${query}`);
-  return shuffle((page.items || []).filter((item) => playable(item, offline)));
+  return shuffle((page.items || []).filter(playable));
 }
 
 /** 这一条的详情：和作品详情同一个键，动作键写回之后详情与目录卡读到的是同一份。缓存里已有就不再

@@ -33,8 +33,8 @@ function helpers(patch: Partial<ItemDetailHelpers> = {}): ItemDetailHelpers {
   return {
     badgeHtml: () => '', titleHtml: (shown) => String(shown.name), displayName: (shown) => String(shown.name),
     javImage: () => 'cover',
-    tagLabel: (tag) => tag, isDurationTag: (tag) => tag.startsWith('长片'), tagCandidates: () => [], sourceOffline: () => false,
-    offlineReason: () => '盘没挂上', relatedSkeletonHtml: () => '', mixRelated: async () => [], wireDrag: vi.fn(),
+    tagLabel: (tag) => tag, isDurationTag: (tag) => tag.startsWith('长片'), tagCandidates: () => [],
+    relatedSkeletonHtml: () => '', mixRelated: async () => [], wireDrag: vi.fn(),
     ...patch,
   };
 }
@@ -43,7 +43,7 @@ type ActionMocks = { [K in keyof ItemDetailActions]: Mock<ItemDetailActions[K]> 
 function actions(): ActionMocks {
   return {
     close: vi.fn(), present: vi.fn(), redirect: vi.fn(), openQueueItem: vi.fn(), mountPlayer: vi.fn(() => vi.fn()), reopen: vi.fn(),
-    checkSource: vi.fn(async () => false), openEntity: vi.fn(), openUnowned: vi.fn(), openRegion: vi.fn(),
+    openEntity: vi.fn(), openUnowned: vi.fn(), openRegion: vi.fn(),
     openTag: vi.fn(), addToPlaylist: vi.fn(), saveMix: vi.fn(), openPlaylists: vi.fn(),
     reveal: vi.fn(async () => ''), sync: vi.fn(async () => ({ text: '', removed: [] })), trashChanged: vi.fn(async () => {}),
     toast: vi.fn(), failure: vi.fn(),
@@ -406,12 +406,11 @@ describe('身份与标签', () => {
     expect([ratingText(60), ratingText(0), ratingText(null)]).toEqual(['3 星', '未评分', '未评分']);
   });
 
-  it('播放区挡在前面的说明：没挂载、在线作品、计费来源', () => {
-    expect(mediaGate(item(1), true)).toBe('offline');
-    expect(mediaGate(item(1, { location: 'online' }), false)).toBe('online');
-    expect(mediaGate(item(1, { cost: 'metered' }), false)).toBe('metered');
-    expect(mediaGate(item(1), false)).toBe('');
-    expect(mediaGate(item(1, { name: 'ABC-123.ISO' }), false)).toBe('disc');
+  it('播放区挡在前面的说明：在线作品、计费来源', () => {
+    expect(mediaGate(item(1, { location: 'online' }))).toBe('online');
+    expect(mediaGate(item(1, { cost: 'metered' }))).toBe('metered');
+    expect(mediaGate(item(1))).toBe('');
+    expect(mediaGate(item(1, { name: 'ABC-123.ISO' }))).toBe('disc');
   });
 });
 
@@ -467,15 +466,8 @@ describe('交给壳的', () => {
     expect(host.querySelector('video')).toBeNull();
   });
 
-  it('没挂载与在线拦截不挂播放器；计费来源点了说明才挂，带 autoplay', async () => {
+  it('拦截不挂播放器；计费来源点了说明才挂，带 autoplay', async () => {
     serve();
-    const offline = await show(item(1, { location: 'smb', root_id: 'archive-mount' }),
-      { helpers: helpers({ sourceOffline: () => true }) });
-    expect(offline.host.querySelector('[data-item-gate="offline"]')?.textContent).toContain('盘没挂上');
-    expect(offline.actions.mountPlayer).not.toHaveBeenCalled();
-    await click(offline.host.querySelector('#offlineRetry'));
-    expect(offline.actions.checkSource).toHaveBeenCalledWith('archive-mount');
-    queryClient.clear();
     const metered = await show(item(2, { cost: 'metered' }));
     expect(metered.actions.mountPlayer).not.toHaveBeenCalled();
     const gate = metered.host.querySelector<HTMLButtonElement>('button[data-item-gate="metered"]');

@@ -1,8 +1,7 @@
-/* 来源可达性在 React 页面一侧的用法。数据管理页要知道这次会扫哪几个来源、资源同步那一块出不出现，
- * 
+/* 来源清单在 React 页面一侧的用法。数据管理页要知道这次会扫哪几个来源、资源同步那一块出不出现。
  *
- * 地址、查询键与取数函数和壳共用，声明在 `src/query/media-sources.ts`，按 `@peach/query` 引用，
- * 主包里的实例只有一份。服务端定期探测；页面进入时读取最新快照。 */
+ * 地址、查询键与取数函数声明在 `src/query/media-sources.ts`，按 `@peach/query` 引用，
+ * 主包里的实例只有一份。 */
 import { fetchMediaSources, MEDIA_SOURCES_KEY, type MediaSourcesData, type MediaSourceStatus } from '@peach/query';
 
 import { queryClient } from './query';

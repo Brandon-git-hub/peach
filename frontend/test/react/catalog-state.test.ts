@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  defaultCatalogLoc, homeCatalogState, homePath, initialCatalogFilters, onlineDefaultLoc,
+  homeCatalogState, homePath, initialCatalogFilters,
   resetCatalogFilters, resolveSort, verticalRouting,
 } from '../../src/react/catalog-grid/catalog-state';
 
@@ -60,15 +60,6 @@ describe('目录地址与默认范围', () => {
     expect(homePath({ state: 'ads', tag_match: 'all' })).toBe('/junk-files');
     expect(homePath({ state: 'fresh', sort: 'new', dir: 'desc', tag_match: 'any' }))
       .toBe('/unseen?tag_match=any&sort=new');
-  });
-
-  it('默认范围剔除明确离线来源，全部离线时仍保留原范围', () => {
-    expect(onlineDefaultLoc('local,115,pikpak', { local: true, '115': false })).toBe('local,pikpak');
-    expect(onlineDefaultLoc('local,115', { local: false, '115': false })).toBe('local,115');
-    expect(onlineDefaultLoc('', { local: true })).toBe('');
-    expect(defaultCatalogLoc('local,115', '?loc=', { '115': false })).toBe('local,115');
-    expect(defaultCatalogLoc('', '?loc=', { '115': false })).toBe('');
-    expect(defaultCatalogLoc('local,115', '?q=test', { '115': false })).toBe('local');
   });
 
   it('回收站默认含所有来源并保留显式来源，首页仍使用原有默认范围', () => {

@@ -233,7 +233,6 @@
     "bindListener": "Bind the service port",
     "assembleWeb": "Set up the web application",
     "activateLedger": "Activate the database",
-    "mountMonitor": "Start media mount checks",
     "mdns": "Publish the local network name",
     "tls": "Check HTTPS files",
     "webStartup": "Start the web listener",
@@ -246,15 +245,7 @@
     "empty": "There is no retained startup record.",
     "restartRecovery": "Automatic recovery after an unexpected exit",
     "updateVerification": "Startup verification after an update",
-    "workflowProbe": "Requested by a task or workflow",
-    "mountReady": "Available",
-    "mountMissing": "Missing",
-    "mountDenied": "Access denied",
-    "mountNotDirectory": "Not a directory",
-    "mountUnmapped": "Unmapped",
-    "mountChecking": "Still checking",
-    "mountTimeout": "Timed out",
-    "mountResults": "First media mount check"
+    "workflowProbe": "Requested by a task or workflow"
   },
   "diagnostics": {
     "attention": "Needs attention",
@@ -268,7 +259,7 @@
     "groupCount_one": "{{count, number}} item",
     "groupCount_other": "{{count, number}} items",
     "groupDatabase": "Database & migrations",
-    "groupLibraries": "Libraries & mounts",
+    "groupData": "Data directory",
     "groupTasks": "Background tasks",
     "groupTools": "Tools",
     "healthRecordedAtTime": "Last processed · {{time}}",

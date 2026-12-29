@@ -121,17 +121,6 @@ def _face_models(_state, contract, _config) -> list[Issue]:
                   since=status["failed_at"], retry=status["retry_url"], retry_available=True)]
 
 
-def _media_mounts(state, _contract, _config) -> list[Issue]:
-    monitor = getattr(state, "mount_reachability", None)
-    if monitor is None:
-        return []
-    summary = monitor.summary()
-    if summary["state"] != "degraded":
-        return []
-    return [Issue("media-mounts", "labels.backgroundIssues.mediaMounts.title",
-                  "/settings/diagnostics", "labels.backgroundIssues.mediaMounts.link")]
-
-
 def _source_auth(_state, contract, _config) -> list[Issue]:
     root = getattr(contract, "follow_secrets_root", None)
     if root is None:
@@ -162,7 +151,6 @@ Provider = Callable[[Any, Any, Any], Iterable[Issue]]
 
 PROVIDERS: tuple[Provider, ...] = (
     _network,
-    _media_mounts,
     _media_capacity,
     _source_auth,
     _tunnel,
