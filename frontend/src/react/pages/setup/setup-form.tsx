@@ -21,7 +21,7 @@ import { Note } from '../../components/note';
 import { ConfigurationChoice, ConfigurationInput } from '../../components/configuration-fields';
 import { busyProps } from '../../settings/busy-props';
 import {
-  FolderField, FolderFieldLine, FolderRow, FolderSearchIcon, isCloudSource, MediaReadPolicy, MediaReadPolicyHelp,
+  FolderField, FolderFieldLine, FolderRow, FolderSearchIcon, MediaReadPolicy, 
   SourceSelect, useFolderRows,
 } from '../../settings/folder-rows';
 import { LibraryIconPicker, libraryAutoChoice } from '../../settings/library-icon-picker';
@@ -29,7 +29,7 @@ import { AUTO_STAGES, LibraryColorPicker, PresetSelect, StageChooser, type Stage
 import { PasswordPair } from '../../settings/password-pair';
 import { isLoopbackProxy, ProxyAddressField, ProxyModeSelect } from '../../settings/peach-proxy-fields';
 import { ReportingChoices } from '../../settings/remote-reporting-settings';
-import { Disclosure, ErrorText, ExternalLink, Fact, FactList, Help, SourceMark } from '../../settings/section';
+import { Disclosure, ErrorText, Fact, FactList, Help, SourceMark } from '../../settings/section';
 import { CardGroup, GroupTitle } from '../auth-card';
 import {
   describeFailure, pickFolder, SetupRequestError, submitSetup,
@@ -276,7 +276,6 @@ export function SetupForm({ setup, onDone, onRestore }: { setup: SetupQuestions;
   const dataRootError = dataRoot ? text(errors[dataRoot.key]) || pickError : '';
 
   const filled = folders.rows.map((row) => row.path.trim()).filter(Boolean);
-  const cloud = folders.rows.some((row) => isCloudSource(row.location));
   const libraries = [...new Map(folders.rows.map(row => [row.library_id, row])).values()];
   const editLibrary = (row: SetupFolder, patch: Partial<SetupFolder>) => folders.rows.forEach((other, index) => {
     if (other.library_id === row.library_id) folders.edit(index, patch);
@@ -394,17 +393,6 @@ export function SetupForm({ setup, onDone, onRestore }: { setup: SetupQuestions;
           }}>
             {t('shell:setupForm.addLibrary')}
           </Button>
-          {cloud ? (
-            <>
-              <MediaReadPolicyHelp />
-              <Help>{setup.cloud.help}<ExternalLink href={setup.cloud.link.url}>{setup.cloud.link.label}</ExternalLink></Help>
-              {setup.cloud.dependencies.map((dependency) => (
-                <Help key={dependency.name}>
-                  {dependency.message}<ExternalLink href={dependency.download_url}>{dependency.download_label}</ExternalLink>
-                </Help>
-              ))}
-            </>
-          ) : null}
           {media.help.map((line) => <Help key={line}>{line}</Help>)}
           </>}
         </CardGroup>

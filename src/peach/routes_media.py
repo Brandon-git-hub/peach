@@ -188,7 +188,6 @@ def _hls_plan(state, asset_id: int, session: str = "", conversion: bool | None =
 
     要重编码的片源按固定 6 秒切，时长先看账本，账本没记或记成负数就用 ffprobe 报的；
     探测也拿不到才放弃，否则浏览器只能退回 `/stream`，那条路要先把整部片转完才出第一个字节。
-    原样封装的 HLS 仍要账本时长与关键帧表。
 
     要转换的片源先问 `hls_mode`：H.264 8 位视频按关键帧切、码流原样复制（MKV 读 Cues，MP4 读
     `stss`），音轨不兼容时只转音轨；读不到关键帧就退回按 6 秒重编码。`force_transcode` 是播放器
@@ -216,11 +215,7 @@ def _hls_plan(state, asset_id: int, session: str = "", conversion: bool | None =
                 return asset, source, plan, mode
         plan = state.hls_service.conversion_plan(duration) if duration > 0 else []
         return (asset, source, plan, "transcode") if plan else None
-    # 播放列表和分片端点显式请求 HLS，不受默认播放方式影响。
-    if state.media_engine.plan_for(asset, mode="hls").protocol != "hls" or duration <= 0:
-        return None
-    plan = state.hls_service.plan(source, duration, stat=source_stat)
-    return None if not plan else (asset, source, plan, "copy")
+    return None
 
 
 def _session_plan(state, asset_id: int, session: str, force_transcode: bool = False):
@@ -440,7 +435,7 @@ def stream(request: Request, id: int, session: str = "", decode: str = "", origi
 
 
 @router.get("/api/stream-plan")
-def stream_plan(request: Request, id: int, session: str = "", mode: str = "", decode: str = "",
+def stream_plan(request: Request, id: int, session: str = "", decode: str = "",
                 args: dict[str, str] = Depends(require_auth)):
     started = time.monotonic()
     state = request.app.state
@@ -451,8 +446,7 @@ def stream_plan(request: Request, id: int, session: str = "", mode: str = "", de
     if session:
         state.playback_loudness.note_activity()
     asset = state.media_engine.asset(id)
-    plan = state.media_engine.plan_for(asset, mode=mode or "auto")
-    # 只有真的能读出关键帧才宣告 HLS，否则客户端会拿到一个必然 404 的播放列表。
+    plan = state.media_engine.plan_for(asset)
     source_path, source_stat = state.media_engine.filesystem.located(asset)
     located = time.monotonic()
     if source_path.suffix.lower() in DISC_SUFFIXES:
@@ -468,7 +462,7 @@ def stream_plan(request: Request, id: int, session: str = "", mode: str = "", de
         source_path, session=session, registry=state.stream_sessions, decode=capabilities, stat=source_stat)
     original_mime = "video/x-matroska" if source_path.suffix.lower() == ".mkv" else "video/mp4"
     resolved = (_hls_plan(state, id, session, conversion, located=(asset, source_path, source_stat))
-                if conversion or plan.protocol == "hls" else None)
+                if conversion else None)
     if resolved and session:
         state.hls_session_plans.put(session, id, resolved)
         result = {

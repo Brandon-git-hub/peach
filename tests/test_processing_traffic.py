@@ -1,11 +1,9 @@
 """馆藏任务按目录的连接分账，代理保护决定自动读取范围。"""
 import gzip
 import json
-import sqlite3
 import subprocess
 import tempfile
 import unittest
-from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -26,8 +24,8 @@ class ProcessingTrafficTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
         self.config = PeachConfig(self.root, self.root / 'config.toml', present=True,
-            locations={'mounted': ('A:\\Cloud', 'B:\\Cloud'), 'local': ('R:\\Media',)},
-            media_costs={'A:\\Cloud': 'metered', 'B:\\Cloud': 'free'})
+            locations={'local': ('A:\\Cloud', 'B:\\Cloud', 'R:\\Media')},
+            media_costs={'A:\\Cloud': 'metered', 'B:\\Cloud': 'metered'})
         self.db = fresh_ledger(self.root)
 
     def test_mounted_reads_count_as_unknown_route_bytes(self):
@@ -85,21 +83,6 @@ class ProcessingTrafficTests(unittest.TestCase):
         self.assertEqual(restored.snapshot()['used_bytes'], 125)
         self.assertEqual(ProcessingTraffic(self.config, self.db, 'collect').snapshot()['used_bytes'], 0)
 
-    def test_same_provider_roots_have_independent_proxy_estimates_and_selection(self):
-        with closing(sqlite3.connect(self.db)) as connection, connection:
-            for path in ('A:\\Cloud\\a.mp4', 'B:\\Cloud\\b.mp4'):
-                connection.execute('INSERT INTO asset(location,path,name,medium,size) VALUES(?,?,?,?,?)',
-                                   ('mounted', path, 'video.mp4', 'video', 1024**3))
-        scan = ProcessingTraffic(self.config, self.db, 'scan').snapshot()
-        drives = {row['root']: row for row in scan['sources']}
-        self.assertEqual(drives['A:\\Cloud']['estimated_max_bytes'], 0)
-        self.assertGreater(drives['B:\\Cloud']['estimated_max_bytes'], 0)
-        self.assertEqual(scan['metered_estimated_max_bytes'], 0)
-        self.assertEqual(scan['estimated_max_bytes'], sum(row['estimated_max_bytes'] for row in scan['sources']))
-        selected = ProcessingTraffic(self.config, self.db, 'scan', [1]).snapshot()
-        self.assertFalse(selected['unknown_files'])
-        self.assertEqual(selected['estimated_max_bytes'], 0)
-
     def test_http_route_and_media_statistics_accumulate_without_cross_task_leak(self):
         traffic = ProcessingTraffic(self.config, self.db, 'collect')
         with traffic.bind():
@@ -131,9 +114,9 @@ class ProcessingTrafficTests(unittest.TestCase):
         self.assertEqual(set(self.root.rglob('*')), before)
 
     def test_mount_alias_and_longest_root_own_the_read(self):
-        config = replace(self.config, locations={'mounted': ('A:\\Cloud', 'A:\\Cloud\\Direct')},
-            mounts={'mounted': ('/mnt/cloud', '/mnt/direct')},
-            media_costs={'A:\\Cloud': 'metered', 'A:\\Cloud\\Direct': 'free'})
+        config = replace(self.config, locations={'local': ('A:\\Cloud', 'A:\\Cloud\\Direct')},
+            mounts={'local': ('/mnt/cloud', '/mnt/direct')},
+            media_costs={'A:\\Cloud': 'metered', 'A:\\Cloud\\Direct': 'metered'})
         traffic = ProcessingTraffic(config, self.db, 'metadata')
         with traffic.bind():
             record_media_read('a:\\cloud\\DIRECT\\a.nfo', 100)
@@ -143,17 +126,8 @@ class ProcessingTrafficTests(unittest.TestCase):
         self.assertEqual(result['used_bytes'], 175)
         self.assertEqual((result['metered_used_bytes'], result['unknown_route_used_bytes']), (0, 175))
 
-    def test_plan_uses_scanned_workload_without_an_asset_id_parameter_list(self):
-        traffic = ProcessingTraffic(self.config, self.db, 'scan')
-        rows = [dict(location='mounted', path='B:\\Cloud\\a.mp4', size=1024**3,
-                     duration=None, snapshot_path=None)]
-        with patch('peach.processing_traffic_plan.sqlite3.connect', side_effect=AssertionError('重复查询')):
-            traffic.refresh_plan(rows)
-        self.assertGreater(traffic.snapshot()['estimated_max_bytes'], 0)
-        self.assertEqual(traffic.snapshot()['metered_estimated_max_bytes'], 0)
-
     def _video(self, **values):
-        return dict(id=1, location='mounted', path='A:\\Cloud\\ABW-001.mp4', name='ABW-001.mp4',
+        return dict(id=1, location='local', path='A:\\Cloud\\ABW-001.mp4', name='ABW-001.mp4',
                     code='ABW-001', size=1024**3, duration=3600, snapshot_path=None, **values)
 
     def test_download_plan_deduplicates_releases_and_ignores_creator_files(self):
@@ -331,8 +305,8 @@ class ProcessingTrafficTests(unittest.TestCase):
         subprocess.run([str(ffmpeg.path), '-y', '-v', 'error', '-f', 'lavfi', '-i',
                         'color=c=black:s=320x180:r=5:d=1', '-c:v', 'mpeg4', str(source)],
                        capture_output=True, check=True, timeout=20)
-        config = replace(self.config, locations={'mounted': ('A:\\Cloud',)},
-                         mounts={'mounted': (str(self.root),)})
+        config = replace(self.config, locations={'local': ('A:\\Cloud',)},
+                         mounts={'local': (str(self.root),)})
         traffic = ProcessingTraffic(config, self.db, 'collect')
         with traffic.bind():
             self.assertGreater(probe_file(str(ffprobe.path), str(source))[0], 0)
@@ -388,21 +362,3 @@ class ProcessingTrafficTests(unittest.TestCase):
                     traffic.mark('metadata-proxy', '外部采集器流量未取得')
                 traffic.finish_work('metadata', code, successful=number != 1)
         self.assertEqual(traffic.plan.history.samples, {})
-
-    def test_successful_probe_average_is_separate_for_each_drive_and_frame(self):
-        traffic = ProcessingTraffic(self.config, self.db, 'scan')
-        with traffic.bind():
-            for _ in range(3):
-                media_statistics('B:\\Cloud\\a.mp4', 'Statistics: 1024 bytes read', kind='probe', successful=True)
-                media_statistics('B:\\Cloud\\a.mp4', 'Statistics: 9000 bytes read', kind='frame', successful=True)
-                media_statistics('B:\\Cloud\\a.mp4', 'Statistics: 999999 bytes read', kind='probe')
-        row = {**self._video(), 'path': 'B:\\Cloud\\a.mp4', 'duration': None}
-        traffic.refresh_plan([row])
-        key = traffic._media_key(row['path'])
-        self.assertEqual(traffic.plan.units['media:' + row['path']][key], 1024)
-        traffic.snapshot(finished=True)
-        restored = ProcessingTraffic(self.config, self.db, 'scan')
-        restored.refresh_plan([row])
-        self.assertEqual(restored.plan.units['media:' + row['path']][key], 1024)
-        self.assertEqual(restored.plan.history.average(key + ':frame', 0), 9000)
-        self.assertEqual(restored.plan.history.average(traffic._media_key('A:\\Cloud\\a.mp4') + ':probe', 8), 8)

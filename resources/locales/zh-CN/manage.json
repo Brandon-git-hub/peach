@@ -54,9 +54,8 @@
     "videoGone": "作品已不在账本中"
   },
   "backgroundIssues": {
-    "loadFailed": "后台服务问题读取失败",
-    "detectedAt": "发现于 {{time}}",
     "loadFailed": "后台问题读取失败",
+    "detectedAt": "发现于 {{time}}",
     "retryFailed": "{{moment}}\n没有重试：{{error}}",
     "since": "自 {{time}} 起",
     "title": "需要处理"
@@ -1114,8 +1113,7 @@
     "idle": "未使用",
     "network": "网络",
     "sampling": "采样中",
-    "unavailable": "读数不可用",
-    "viaCloudDrive": "网盘读取"
+    "unavailable": "读数不可用"
   },
   "taskStatus": {
     "canceling": "正在取消",

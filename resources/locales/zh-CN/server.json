@@ -223,10 +223,6 @@
     "v0-57-0": {
       "headline": "更稳、更快，新增容量保护",
       "items": {
-        "cloud-display-repair": {
-          "body": "为免撑大网盘缓存，网盘里的视频没有自动补测",
-          "title": "网盘视频可以手动补测尺寸"
-        },
         "display-dimensions": {
           "body": "后台修正横竖屏判断",
           "title": "补测视频尺寸"
@@ -439,10 +435,6 @@
       "dangling-candidates": {
         "summary": "资产删除后留下的候选改挂到同一文件的新编号，对不上的撤下",
         "title": "失效的复核候选"
-      },
-      "display-cloud": {
-        "summary": "要逐部读取网盘里的视频，网盘缓存和流量会增加，确认后才开始",
-        "title": "网盘视频显示尺寸"
       },
       "display-local": {
         "summary": "重新读取本机与局域网视频的文件头，修正横竖屏判断",
@@ -1001,7 +993,6 @@
       "rollbackFailed": "馆藏路径更新失败，文件未能移回原处。请核对源路径和目标路径。{{error}}",
       "targetExists": "目标位置已存在同名项。",
       "sourceMissing": "文件或目标目录已不存在，请刷新后再试。",
-      "unverified": "未能确认存储端的操作结果，请刷新目录核对。",
       "operationFailed": "文件操作失败。{{error}}",
       "trashMissing": "文件回收站中没有这条记录。",
       "restoreInBrowser": "此文件在文件回收站中，请从浏览文件打开文件回收站并还原。"
@@ -2092,7 +2083,6 @@
       "foreignKeyFailed": "更新已有资料时关联校验失败",
       "receiptNeedsPrepare": "更新后的处理记录需要重新准备，请重试",
       "primaryOnly": "更新后自动处理只在本机写入端可用",
-      "displayRepairNotReady": "显示尺寸补测还没准备好，请稍后再试",
       "mediaRepairIncomplete": "影片升级补全未完成，请在任务中心查看后重试",
       "resumeAfterRestart": "服务重启后继续",
       "displayBackupNoSpace": "显示尺寸补测备份空间不足，已暂停本批媒体",
@@ -2552,12 +2542,10 @@
       "writerOnly": "推送发现只在允许修改数据库的设备上可用"
     },
     "organize": {
-      "unverifiedBatch": "来源 {{locations}} 的挂载改名无法核验云端结果，整批未执行；须经官方核验通道（如 organize_library_dirs.py --pikpak-webdav）",
       "scopeNotDirectory": "整理路径必须是目录路径",
       "scopeTraversal": "整理路径不能包含上级目录跳转或空字符",
       "scopeNotAbsolute": "整理路径须为所选来源内的绝对目录路径，不能包含上级目录跳转",
       "scopeOutsideLocation": "整理路径不在所选来源内",
-      "unverifiedRename": "来源 {{location}} 的挂载改名无法核验云端结果，须经官方核验通道",
       "smbSameRootOnly": "SMB 整理仅支持同一媒体根目录",
       "rowChanged": "数据库里这一行已经变了"
     },
@@ -4176,7 +4164,6 @@
       "readingMissing": "执行端没有返回资源读数",
       "transferMissing": "执行端没有返回传输读数",
       "network": {
-        "cloudMount": "网盘挂载的缓存与预读无法按任务取得实际网速",
         "smb": "SMB 的缓存与预读无法按任务取得实际网速",
         "fingerprint": "浏览器指纹传输流量未观测"
       }
@@ -5134,10 +5121,7 @@
           "standaloneWindowsHelp": "其他设备访问时需带上 Peach 的服务端口，例如 http://peach.local:8900。若 Windows 防火墙弹出提示，请允许 Peach 在专用网络上通信。"
         }
       },
-      "posixMediaNote": "填写这台设备实际读取媒体的文件夹；Docker 部署填写容器内目录，例如 /media。",
-      "cloudHelp": "请先将 CloudDrive2 或 OpenList 中的网盘挂载为本机文件夹；Windows 读取 NAS 共享时，请先映射为盘符，再选择对应文件夹。本机安装提示仅适用于在本机运行 CloudDrive。文件操作需要挂载工具和网盘账号授予写入权限；光鸭云盘的上传、建文件夹、改名和移动需要 CloudDrive2 v1.1.0 或更高版本，删除和复制暂不支持。",
-      "cloudHelpLink": "挂载帮助",
-      "mountMissing": "未检测到 {{name}}。"
+      "posixMediaNote": "填写这台设备实际读取媒体的文件夹；Docker 部署填写容器内目录，例如 /media。"
     },
     "login": {
       "title": "登录 Peach",

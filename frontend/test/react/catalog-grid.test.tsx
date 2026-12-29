@@ -580,7 +580,6 @@ describe('作品卡', () => {
     [{ location: '115' }, false, '还没抽帧', 'previews'],
     [{ location: 'pikpak', cost: 'metered' }, false, '流量保护 · 同步时不抽帧', 'previews'],
     [{ location: 'online' }, false, '在线来源不抽帧', ''],
-    [{ location: 'local', name: 'a.strm' }, false, 'STRM 不抽帧', ''],
     [{ location: 'local', name: 'a.ISO' }, false, 'ISO 不抽帧', ''],
   ] as [Partial<MediaItem>, boolean, string, string][])('没有图时按条目给出具体原因和补图操作 %j', (fields, frameOnly, reason, fix) => {
     expect(missingArtwork({ name: 'a.mp4', ...fields } as MediaItem, frameOnly)).toMatchObject({ reason, fix });

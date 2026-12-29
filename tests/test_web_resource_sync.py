@@ -102,11 +102,11 @@ class PurgeMissingTests(unittest.TestCase):
         con = sqlite3.connect(self.db_path)
         sep = chr(92)
         rows = [
-            (1, "115", self.LEDGER_DIR + sep + "001.jpg", "001.jpg"),
-            (2, "115", self.LEDGER_DIR + sep + "002.jpg", "002.jpg"),
-            (3, "115", self.LEDGER_DIR + sep + "003.jpg", "003.jpg"),
+            (1, "local", self.LEDGER_DIR + sep + "001.jpg", "001.jpg"),
+            (2, "local", self.LEDGER_DIR + sep + "002.jpg", "002.jpg"),
+            (3, "local", self.LEDGER_DIR + sep + "003.jpg", "003.jpg"),
             # 同来源但另一个目录，任何情况下都不该被这次对账碰到。
-            (4, "115", self.OTHER_DIR + sep + "a.mp4", "a.mp4"),
+            (4, "local", self.OTHER_DIR + sep + "a.mp4", "a.mp4"),
         ]
         con.executemany(
             "INSERT INTO asset(id,location,path,name,medium,size) "
@@ -128,7 +128,7 @@ class PurgeMissingTests(unittest.TestCase):
         # 这台机器上真实的 `R:\media` 与网盘挂载。
         for module in (rm_sync, web_batch):
             declared = mock.patch.object(module, "LOCATION_ROOT_DECLARATIONS",
-                                         {"115": (str(self.mount),)})
+                                         {"local": (str(self.mount),)})
             declared.start()
             self.addCleanup(declared.stop)
         read_in_process(self)
@@ -151,7 +151,7 @@ class PurgeMissingTests(unittest.TestCase):
             return (self.root / "local").joinpath(*windows.parts[1:])
         return Path(raw)
 
-    def _synced(self, online=lambda location: location == "115"):
+    def _synced(self, online=lambda location: location == "local"):
         """账本路径映射到临时目录；删除那一侧（`web_batch`）要跟着映射，否则它去问真实的 B:。"""
         stack = contextlib.ExitStack()
         stack.enter_context(mock.patch.object(rm_sync, "translate_ledger_path", self._translate))
@@ -225,7 +225,7 @@ class PurgeMissingTests(unittest.TestCase):
         with self.contract.write_transaction() as connection:
             connection.executemany(
                 "INSERT INTO asset(id,location,path,name,medium,size,code) "
-                "VALUES(?,'115',?,?,'video',10,'ABC-123')",
+                "VALUES(?,'local',?,?,'video',10,'ABC-123')",
                 [(5, self.LEDGER_DIR + sep + "ABC-123.mp4", "ABC-123.mp4"),
                  (6, self.OTHER_DIR + sep + "ABC-123.mkv", "ABC-123.mkv")])
             connection.execute("INSERT INTO asset_preference(profile_id,asset_id,liked,reason,updated_at) "
@@ -246,7 +246,7 @@ class PurgeMissingTests(unittest.TestCase):
         """回执的撤销走 batch restore：两档都还原；这一趟之前就进回收站的行不在名单里。"""
         with self.contract.write_transaction() as connection:
             connection.execute("INSERT INTO asset(id,location,path,name,medium,size,disposal) "
-                               "VALUES(5,'115',?,'005.jpg','image',10,'trash')",
+                               "VALUES(5,'local',?,'005.jpg','image',10,'trash')",
                                (self.LEDGER_DIR + chr(92) + "005.jpg",))
         result = self._run()
         self.assertEqual(sorted(x["id"] for x in result["items"]), [2, 3])
@@ -331,7 +331,7 @@ class PurgeMissingTests(unittest.TestCase):
         with self._synced():
             scan = finish_scan(self.contract)
             self.assertEqual((scan["missing"], scan["purge"], scan["vanish"]), (2, 1, 1))
-            source = next(row for row in scan["sources"] if row["location"] == "115")
+            source = next(row for row in scan["sources"] if row["location"] == "local")
             self.assertEqual((source["missing"], source["vanish"]), (2, 1))
             self.assertEqual(scan["cache"]["files"], 1)
             result = rm_sync.w_resource_sync_apply(
@@ -346,47 +346,28 @@ class PurgeMissingTests(unittest.TestCase):
         self.assertFalse(transcode.exists())
         # 已消失的行不再进下一轮的候选，也不计入来源总数。
         self.assertEqual((again["missing"], again["vanish"]), (0, 0))
-        self.assertEqual(next(row for row in again["sources"] if row["location"] == "115")["total"], 2)
+        self.assertEqual(next(row for row in again["sources"] if row["location"] == "local")["total"], 2)
 
     def test_full_sync_lists_each_directory_once_instead_of_stating_every_file(self):
         real_scandir = os.scandir
         with mock.patch.object(rm_sync, "translate_ledger_path", self._translate), \
-             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "115"), \
+             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "local"), \
              mock.patch.object(rm_sync.os, "scandir", wraps=real_scandir) as scandir:
             preview = rm_sync.w_resource_sync_scan(self.contract)
 
         self.assertEqual(preview["missing"], 2)
         # 两个账本目录各列一次，再遍历来源树的根、父目录和两个子目录。
         self.assertEqual(scandir.call_count, 6)
-        source = next(row for row in preview["sources"] if row["location"] == "115")
+        source = next(row for row in preview["sources"] if row["location"] == "local")
         self.assertEqual(source["total"], 4)
         self.assertEqual(source["unreadable"], 0)
-
-    def test_sync_checks_local_and_cloud_files_in_mixed_library(self):
-        with self.contract.write_transaction() as connection:
-            connection.execute("INSERT INTO asset(id,location,path,name,medium,size) "
-                               "VALUES(5,'local','R:\\missing.mp4','missing.mp4','video',10)")
-        local = self.root / "local"
-        local.mkdir()
-        declared = {'local': (str(local),), '115': (str(self.mount),)}
-        with mock.patch.object(rm_sync, 'LOCATION_ROOT_DECLARATIONS', declared), \
-             mock.patch.object(web_batch, 'LOCATION_ROOT_DECLARATIONS', declared), \
-             self._synced(online=lambda _location: True):
-            preview = rm_sync.w_resource_sync_scan(self.contract)
-            self.assertEqual([source['location'] for source in preview['sources']], ['local', '115'])
-            self.assertEqual(preview['missing'], 3)
-            scan = finish_scan(self.contract)
-            result = rm_sync.w_resource_sync_apply(
-                self.contract, {'confirm': True, 'clean_cache': False, 'scan_id': scan['scan_id']})
-        self.assertEqual((result['purged'], result['vanished']), (2, 1))
-        self.assertEqual(self.ids(), [1, 2, 4])
 
     def _add_removed_folder_row(self):
         """这一行原先在一个媒体目录下，那个目录已从设置里移除、盘上也删掉了；所在的盘还在。"""
         (self.root / "local").mkdir()
         with self.contract.write_transaction() as connection:
             connection.execute("INSERT INTO asset(id,location,path,name,medium,size) "
-                               "VALUES(5,'115','R:\\strm\\CESD-499.strm','CESD-499.strm','video',10)")
+                               "VALUES(5,'local','R:\\strm\\CESD-499.strm','CESD-499.strm','video',10)")
 
     def test_rows_under_a_removed_media_folder_are_cleaned_with_the_rest(self):
         self._add_removed_folder_row()
@@ -460,12 +441,12 @@ class PurgeMissingTests(unittest.TestCase):
 
     def test_full_sync_skips_an_unreadable_directory_instead_of_trashing_it(self):
         with mock.patch.object(rm_sync, "translate_ledger_path", self._translate), \
-             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "115"), \
+             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "local"), \
              mock.patch.object(rm_sync.os, "scandir", side_effect=PermissionError("offline")):
             preview = rm_sync.w_resource_sync_scan(self.contract)
 
         self.assertEqual(preview["missing"], 0)
-        source = next(row for row in preview["sources"] if row["location"] == "115")
+        source = next(row for row in preview["sources"] if row["location"] == "local")
         # 两个账本目录加来源根：同一个目录只数一次。
         self.assertEqual(source["unreadable"], 3)
         self.assertEqual(preview["empty"], 0)
@@ -512,7 +493,7 @@ class PurgeMissingTests(unittest.TestCase):
         self.contract.stream_root = self.root / "stream-segments"
         self.contract.resource_cleanup_enabled = True
         with mock.patch.object(rm_sync, "translate_ledger_path", self._translate), \
-             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "115"):
+             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "local"):
             preview = rm_sync.w_resource_sync_scan(self.contract)
         self.assertEqual(preview["missing"], 2)
         self.assertTrue(shared.is_file())
@@ -564,7 +545,7 @@ class PurgeMissingTests(unittest.TestCase):
         """逐条 is_file() 在云挂载上每条都是一次往返；已删路径没有负缓存，最贵。"""
         real_scandir = os.scandir
         with mock.patch.object(rm_sync, "translate_ledger_path", self._translate), \
-             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "115"), \
+             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "local"), \
              mock.patch.object(rm_sync.os, "scandir", wraps=real_scandir) as scandir:
             result = rm_sync.w_purge_missing(self.contract, {"id": 1})
         self.assertEqual(result["removed"], 2)
@@ -576,7 +557,7 @@ class PurgeMissingTests(unittest.TestCase):
         改动前这里逐条 `is_file()`，读不了会被当成全部缺失、整目录误入回收站。
         """
         with mock.patch.object(rm_sync, "translate_ledger_path", self._translate), \
-             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "115"), \
+             mock.patch.object(rm_sync, "source_is_online", lambda loc: loc == "local"), \
              mock.patch.object(rm_sync.os, "scandir", side_effect=PermissionError("busy")):
             result = rm_sync.w_purge_missing(self.contract, {"id": 1})
         self.assertEqual(result["removed"], 0)
@@ -593,14 +574,14 @@ class PurgeMissingTests(unittest.TestCase):
              mock.patch.object(rm_sync, "_missing_resource_ids",
                                return_value=([1, 2, 3], 0)), \
              mock.patch.object(rm_sync, "source_is_online", return_value=True):
-            rows = rm_sync.vanished_asset_rows(self.contract, "115")
+            rows = rm_sync.vanished_asset_rows(self.contract, "local")
             directory = rm_sync.w_purge_missing(self.contract, {"id": 1})
         self.assertEqual(rows, [], "逐条问过一遍三个文件都在，一条都不该判失效")
         self.assertEqual(directory['removed'], 0)
 
     def test_a_file_that_is_really_gone_survives_the_second_look(self):
         with mock.patch.object(rm_sync, "translate_ledger_path", self._translate):
-            rows = rm_sync.vanished_asset_rows(self.contract, "115")
+            rows = rm_sync.vanished_asset_rows(self.contract, "local")
         self.assertEqual([int(row["id"]) for row in rows], [2, 3])
 
 
@@ -617,7 +598,6 @@ class ResourceSyncCleanupTests(unittest.TestCase):
         self.root = Path(self.tmp.name).resolve()
         self.db_path = fresh_ledger(self.root)
         self.mount = self.root / "mount"
-        offline = self.root / "offline"  # 不存在：这个来源没挂上
         self.keep = self.mount / "keep"
         self.keep.mkdir(parents=True)
         (self.keep / "a.mp4").write_bytes(b"keep")
@@ -628,12 +608,11 @@ class ResourceSyncCleanupTests(unittest.TestCase):
         self.unreadable.mkdir()
         (self.unreadable / "e.mp4").write_bytes(b"keep")
         rows = [
-            (1, "115", self.keep / "a.mp4", None),
-            (2, "115", self.mount / "gone" / "b.mp4", None),
-            (3, "115", self.keep / "c.mp4", "trash"),
-            (4, "pikpak", offline / "d.mp4", None),
+            (1, "local", self.keep / "a.mp4", None),
+            (2, "local", self.mount / "gone" / "b.mp4", None),
+            (3, "local", self.keep / "c.mp4", "trash"),
             # 所在目录的枚举会报找不到，逐条问一次它却在：不能按枚举判它没了。
-            (5, "115", self.unreadable / "e.mp4", None),
+            (5, "local", self.unreadable / "e.mp4", None),
         ]
         con = sqlite3.connect(self.db_path)
         con.executemany(
@@ -652,7 +631,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
             poster.write_bytes(b"poster")
         self.contract.poster_root = posters
         self.contract.resource_cleanup_enabled = True
-        declared = {"115": (str(self.mount),), "pikpak": (str(offline),)}
+        declared = {"local": (str(self.mount),)}
         for module in (rm_sync, web_batch):
             patcher = mock.patch.object(module, "LOCATION_ROOT_DECLARATIONS", declared)
             patcher.start()
@@ -692,14 +671,12 @@ class ResourceSyncCleanupTests(unittest.TestCase):
 
         self.assertEqual(scan["status"], "complete")
         sources = {source["location"]: source for source in scan["sources"]}
-        cloud = sources["115"]
+        cloud = sources["local"]
         # 空文件夹：empty、empty/nested、release/文宣，以及只装着它的 release。
         self.assertEqual((cloud["missing"], cloud["empty"], cloud["unreadable"]), (2, 4, 1))
         self.assertEqual((scan["missing"], scan["empty"], scan["unreadable"]), (2, 4, 1))
-        self.assertFalse(sources["pikpak"]["online"])
-        self.assertEqual((sources["pikpak"]["missing"], sources["pikpak"]["total"]), (0, 1))
         self.assertEqual(scan["cache"]["files"], 1)
-        self.assertEqual(self.ids(), [1, 2, 3, 4, 5], "检查只报数不删")
+        self.assertEqual(self.ids(), [1, 2, 3, 5], "检查只报数不删")
         self.assertTrue(self.hollow.is_dir())
         self.assertTrue((self.mount / "empty" / "nested").is_dir())
         self.assertTrue(self.orphan_poster.is_file())
@@ -718,7 +695,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
         self.assertEqual((result["dirs_removed"], result["dir_errors"]), (4, 0))
         self.assertEqual((result["cache_removed"], result["unreadable"]), (1, 1))
         # 在库的 2 与回收站里的 3 都删；文件还在的 1、5 和离线来源上的 4 一条不碰。
-        self.assertEqual(self.ids(), [1, 4, 5])
+        self.assertEqual(self.ids(), [1, 5])
         self.assertEqual((self.keep / "a.mp4").read_bytes(), b"keep")
         self.assertEqual((self.unreadable / "e.mp4").read_bytes(), b"keep")
         self.assertFalse((self.mount / "empty").exists())
@@ -742,7 +719,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
             self.assertEqual((scan["purge"], scan["vanish"]), (2, 0))
             result = self.apply(scan)
         self.assertEqual((result["purged"], result["vanished"]), (2, 0))
-        self.assertEqual(self.ids(), [1, 4, 5])
+        self.assertEqual(self.ids(), [1, 5])
 
     def test_a_vanished_row_with_one_other_version_in_the_library_is_reattached(self):
         """新版本先入库、旧文件后消失：执行清理标已消失的同时当场接回，记自动接回批次。"""
@@ -754,7 +731,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
             scan = finish_scan(self.contract)
             result = self.apply(scan)
         self.assertEqual((result["purged"], result["vanished"], result["reattached"]), (1, 0, 1))
-        self.assertEqual(self.ids(), [1, 4, 5])
+        self.assertEqual(self.ids(), [1, 5])
         with self.contract.read_connection() as connection:
             self.assertEqual([r[0] for r in connection.execute("SELECT asset_id FROM watch_queue")], [1])
             self.assertEqual([tuple(r) for r in connection.execute(
@@ -771,7 +748,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
                     "INSERT INTO watch_queue(profile_id,asset_id,added_at) VALUES('default',2,'2026-01-01')")
             result = self.apply(scan)
         self.assertEqual((result["purged"], result["vanished"]), (1, 1))
-        self.assertEqual(self.ids(), [1, 2, 4, 5])
+        self.assertEqual(self.ids(), [1, 2, 5])
 
     def test_a_file_back_on_disk_since_the_check_keeps_its_row(self):
         scan = finish_scan(self.contract)
@@ -781,7 +758,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
         result = self.apply(scan)
 
         self.assertEqual(result["purged"], 1)
-        self.assertEqual(self.ids(), [1, 2, 4, 5])
+        self.assertEqual(self.ids(), [1, 2, 5])
         self.assertEqual((self.mount / "gone" / "b.mp4").read_bytes(), b"back")
 
     def test_purge_never_deletes_a_file_that_answers_present_at_the_last_moment(self):
@@ -805,7 +782,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
             result = self.apply(scan)
 
         self.assertEqual((result["purged"], result["dirs_removed"]), (0, 0))
-        self.assertEqual(self.ids(), [1, 2, 3, 4, 5])
+        self.assertEqual(self.ids(), [1, 2, 3, 5])
         self.assertTrue((self.mount / "empty" / "nested").is_dir())
 
     def test_apply_only_accepts_the_latest_completed_check(self):
@@ -821,7 +798,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "confirmation"):
             rm_sync.w_resource_sync_apply(self.contract, {"scan_id": new["scan_id"]})
         self.assertIsNone(self.contract.resource_apply_job.snapshot(), "过期的检查不开执行任务")
-        self.assertEqual(self.ids(), [1, 2, 3, 4, 5])
+        self.assertEqual(self.ids(), [1, 2, 3, 5])
 
     def test_a_check_that_was_applied_reports_applied_and_cannot_run_again(self):
         """清过的那一轮不再拿旧读数冒充现状：状态带 `applied`，同一个 `scan_id` 不能再执行。"""
@@ -887,7 +864,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
 
         self.assertLess(time.monotonic() - started, 50)
         self.assertEqual(state["status"], "complete")
-        cloud = next(source for source in state["result"]["sources"] if source["location"] == "115")
+        cloud = next(source for source in state["result"]["sources"] if source["location"] == "local")
         # keep 读不了：a.mp4 与回收站里的 c.mp4 都不判失效，keep 也不算空；只剩 gone/b.mp4。
         self.assertEqual((cloud["missing"], cloud["unreadable"], cloud["empty"]), (1, 1, 4))
         self.assertEqual(state["vanished_ids"], [2])
@@ -989,7 +966,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
         self.assertEqual(result["purged"], 1)
         self.assertEqual([(item["id"], item["reason_code"]) for item in result["blocked"]],
                          [(2, "errors.mediaIo.readTimedOut")])
-        self.assertEqual(self.ids(), [1, 2, 4, 5])
+        self.assertEqual(self.ids(), [1, 2, 5])
 
     def test_apply_keeps_a_row_when_its_source_drops_while_asking(self):
         """问的途中来源掉线：那一刻答的「不在」不作数，这个来源上的这一批都保留。"""
@@ -1002,7 +979,7 @@ class ResourceSyncCleanupTests(unittest.TestCase):
         self.assertEqual([(item["id"], item["reason_code"]) for item in result["blocked"]],
                          [(2, "errors.webBatch.storageOffline"), (3, "errors.webBatch.storageOffline")])
         self.assertEqual(result["purged"], 0)
-        self.assertEqual(self.ids(), [1, 2, 3, 4, 5])
+        self.assertEqual(self.ids(), [1, 2, 3, 5])
 
     def test_purge_removes_empty_parents_up_to_but_not_including_the_source_root(self):
         deep = self.mount / "creator" / "release"

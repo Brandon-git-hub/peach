@@ -10,7 +10,7 @@ from contextvars import ContextVar
 from pathlib import PureWindowsPath
 
 from . import interface_text
-from .media_sources import CLOUD_LOCATIONS, cost_for
+from .media_sources import cost_for
 
 #: 资料来源那几行的显示名（ADR-0159），与媒体库行的库名并列。
 METADATA_LABEL = 'labels.processingTraffic.metadata'
@@ -90,7 +90,7 @@ class ProcessingTraffic:
             for root in roots:
                 remote = any(value.get('transport') == 'smb' and _key(value['root']) == _key(root)
                              for value in config.storage_roots.values())
-                network = remote or location in CLOUD_LOCATIONS or cost_for(location, root, config) == 'metered'
+                network = remote or cost_for(location, root, config) == 'metered'
                 connection = 'unknown' if network and not remote else 'direct'
                 self.rows[f'{location}:{_key(root)}'] = dict(
                     label=config.library_names.get(root) or root, root=root, location=location,

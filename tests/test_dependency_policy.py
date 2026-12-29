@@ -318,7 +318,6 @@ class DependencyPolicyTests(unittest.TestCase):
             "numpy": "numpy",
             "objc": "pyobjc-framework-Cocoa",
             "opencc": "opencc",
-            "p115client": "p115client",
             "psutil": "psutil",
             "pydantic": "pydantic",
             "pystray": "pystray",

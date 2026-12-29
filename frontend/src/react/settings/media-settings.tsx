@@ -22,7 +22,6 @@ import { Note } from '../components/note';
 import { cardClass } from '../components/card';
 import { queryClient } from '../query';
 import { RESTART_REDIRECT_MS } from '../restart-redirect';
-import { CloudDriveGuide } from './clouddrive-guide';
 import { CONFIGURATION_KEY, fetchConfiguration } from './configuration';
 import { MEDIA_PROCESSING_KEY, fetchMediaProcessing } from '../settings-panel/settings-data';
 import { ConfigurationContents } from './configuration-contents';
@@ -31,7 +30,7 @@ import { CodePatternSettings } from './code-pattern-settings';
 import { MediaProcessingSettings, PlaybackTranscodeSettings } from './media-processing-settings';
 import { TaskSpeedSettings } from './service-preferences';
 import {
-  FolderField, FolderFieldLine, FolderRow, isCloudSource, MEDIA_SOURCES, MediaReadPolicy, MediaReadPolicyHelp, SourceSelect, sourceMark,
+  FolderField, FolderFieldLine, FolderRow, MEDIA_SOURCES, MediaReadPolicy, SourceSelect, sourceMark,
   useFolderRows,
 } from './folder-rows';
 import { sourceDefaultCost, type SourceCost } from '../../core/media-sources';
@@ -45,7 +44,7 @@ import { useLibraryTints } from '../components/library-tint';
 import { useOrderedLibraries } from '../components/library-order';
 import { LIBRARY_FOLDER_HELP } from './library-policy-copy';
 import {
-  ErrorText, ExternalLink, Fact, FactList, Footer, Help, Section, SourceMark, Stack,
+  ErrorText, Fact, FactList, Footer, Help, Section, SourceMark, Stack,
 } from './section';
 import { busyProps, useAction } from './use-action';
 import { bodyFieldErrors } from '../../core/server-text';
@@ -116,15 +115,14 @@ const fieldErrorsOf = (cause: unknown): FieldErrors | null => {
 /* 能编辑时挂载状态标在每个文件夹行上；只读时没有那张表，单列一块。 */
 export function MediaSettings({ data, receipt }: ConfigurationGroupProps) {
   const available = !data.section_errors?.media_sources && !data.section_errors?.library_count;
-  const cloud = !!data.media_sources?.some(row => isCloudSource(row.location));
   // 首屏骨架照这一屏的结构排：每个媒体库几个文件夹、有没有网盘。
   useEffect(() => {
     if (available && data.editable) {
       const counts = new Map<string, number>();
       for (const row of initialRows(data)) counts.set(row.library_id, (counts.get(row.library_id) ?? 0) + 1);
-      rememberShape('media', { folders: [...counts.values()], cloud });
+      rememberShape('media', { folders: [...counts.values()] });
     }
-  }, [data, cloud, available]);
+  }, [data, available]);
   return <ConfigurationContents entries={[
     available && { id: 'library-folders', label: t('settings:libraryFolders.title'),
       content: data.editable ? <MediaForm data={data} receipt={receipt} /> : <Note tone="neutral" title={t('settings:mediaLibraries.readOnly')}>{data.notice}</Note> },
@@ -243,8 +241,6 @@ function MediaForm({ data, receipt }: ConfigurationGroupProps) {
     );
   }
 
-  const cloud = rows.some((row) => isCloudSource(row.location));
-  const missing = cloud ? (data.mount_dependencies ?? []).filter((dependency) => !dependency.available) : [];
   return (
     <Section guide="media" title={t('settings:libraryFolders.title')} onSubmit={submit}>
       <Stack>
@@ -384,12 +380,6 @@ function MediaForm({ data, receipt }: ConfigurationGroupProps) {
         {/* 「添加媒体库」新建一组，名称、图标、来源色与处理方式都单独设。 */}
         <Button variant="secondary" className="self-start" onClick={add}>{t('settings:mediaLibraries.addLibrary')}</Button>
         <Help>{LIBRARY_FOLDER_HELP}</Help>
-        {cloud ? <><MediaReadPolicyHelp /><CloudDriveGuide /></> : null}
-        {missing.map((dependency) => (
-          <Help key={dependency.name}>
-            {t('settings:mediaLibraries.dependencyMissingName', { name: dependency.name })}{t('shell:format.sentenceGap')}<ExternalLink href={dependency.download_url}>{t('settings:shared.download')} {dependency.name}</ExternalLink>
-          </Help>
-        ))}
         <Checkbox isSelected={scanNow} onChange={setScanNow}>{t('settings:mediaLibraries.scanAfterSave')}</Checkbox>
         {failure ? <Note tone="error" title={t('settings:shared.notSaved')}>{failure}</Note> : null}
       </Stack>

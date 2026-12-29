@@ -852,7 +852,7 @@ class SetupJsonContractTests(_SetupHttpCase):
         self.assertEqual(data["windows"], NATIVE_WINDOWS)
         self.assertFalse(data["standalone"])
         self.assertEqual([row["value"] for row in data["media_sources"]],
-                         ["local", "115", "pikpak", "guangya", "onedrive", "mounted"])
+                         ["local"])
         self.assertEqual(data["media_source_default"], "local")
         if NATIVE_WINDOWS:
             self.assertIsNone(data["media_root"])
@@ -861,21 +861,8 @@ class SetupJsonContractTests(_SetupHttpCase):
             self.assertIsNone(data["media_root"])
             self.assertEqual(by_key["media_dir"]["help"][-1],
                              "填写这台设备实际读取媒体的文件夹；Docker 部署填写容器内目录，例如 /media。")
-        self.assertEqual(data["cloud"]["link"]["url"], "https://www.clouddrive2.com/help.html")
-        self.assertEqual((data["cloud"]["link"]["label"], data["cloud"]["link"]["label_code"]),
-                         ("挂载帮助", "pages.setup.cloudHelpLink"))
-        self.assertEqual(data["cloud"]["help"], interface_text.text(f"server:{data['cloud']['help_code']}"))
         # 默认对局域网开放，所以访问密码开关第一次出现就开着；扫描默认勾上，导入历史默认不勾。
         self.assertEqual((data["access_enabled"], data["scan_now"]), (True, True))
-
-    def test_setup_preserves_explicit_proxy_protection_for_a_mounted_source(self):
-        rows = self._rows(self.media, location="onedrive")
-        rows[0]["cost"] = "free"
-        self._submit(media_dir=rows, scan_now=False)
-        loaded = self._loaded()
-        self.assertEqual(set(loaded.locations), {"onedrive"})
-        self.assertEqual(set(loaded.media_costs.values()), {"free"})
-        self.assertEqual(loaded.media_costs[next(iter(loaded.locations["onedrive"]))], "free")
 
     def test_setup_saves_local_processing_for_the_first_scan(self):
         rows = self._rows(self.media)
@@ -931,17 +918,6 @@ class SetupJsonContractTests(_SetupHttpCase):
                 rows[0].update(library_policy=policy, library_stages=stages)
                 errors = self._errors(self._body(media_dir=rows))
                 self.assertTrue(errors["media_dir"])
-
-    def test_the_questions_list_missing_mount_software_with_download_links(self):
-        rows = [{"name": "CloudDrive", "available": True, "download_url": "https://www.clouddrive2.com/download.html"},
-                {"name": "WinFsp", "available": False, "download_url": "https://winfsp.dev/rel/"}]
-        with mock.patch("peach.media_configuration.mount_dependencies", return_value=rows):
-            data = self._send("GET", self.QUESTIONS).json()
-        self.assertEqual(data["cloud"]["dependencies"], [{
-            "name": "WinFsp", "message": "未检测到 WinFsp。", "message_code": "pages.setup.mountMissing",
-            "message_params": {"name": "WinFsp"}, "download_url": "https://winfsp.dev/rel/",
-            "download_label": "下载 WinFsp", "download_label_code": "labels.downloadNamed",
-            "download_label_params": {"name": "WinFsp"}}])
 
     def test_the_standalone_package_gets_its_own_address_form_in_the_questions(self):
         with mock.patch.object(distribution, "standalone", return_value=True):
@@ -1283,28 +1259,6 @@ class StandaloneConfigurationTests(_Case):
                                      missing and not installable)
                     self.assertEqual(fact.get('install_tool') == 'ffmpeg', missing and installable)
 
-    def test_mount_downloads_follow_os_and_detected_installation(self):
-        from peach.media_configuration import mount_dependencies
-        from peach.routes_pages import missing_mount_dependencies
-
-        def names(*, windows):
-            return [row['download_label'] for row in missing_mount_dependencies(windows=windows)]
-        with mock.patch("peach.media_configuration._windows_installed_names", return_value=[]), mock.patch(
-                "peach.media_configuration.shutil.which", return_value=None):
-            windows = mount_dependencies(system='win32')
-            self.assertEqual([row['name'] for row in windows], ['CloudDrive', 'WinFsp'])
-            self.assertTrue(all(not row['available'] for row in windows))
-            self.assertIn('下载 WinFsp', names(windows=True))
-            self.assertNotIn('下载 macFUSE', names(windows=True))
-        with mock.patch("peach.media_configuration._windows_installed_names", return_value=['clouddrive', 'winfsp 2026']):
-            self.assertTrue(all(row['available'] for row in mount_dependencies(system='win32')))
-            self.assertEqual(names(windows=True), [])
-        with mock.patch("peach.media_configuration.Path.is_dir", return_value=False), mock.patch(
-                "peach.media_configuration.shutil.which", return_value=None):
-            self.assertEqual([row['name'] for row in mount_dependencies(system='darwin')], ['CloudDrive', 'macFUSE'])
-            self.assertIn('下载 macFUSE', names(windows=False))
-            self.assertNotIn('下载 WinFsp', names(windows=False))
-
     def setUp(self):
         super().setUp()
         from dataclasses import replace
@@ -1479,38 +1433,6 @@ class StandaloneConfigurationTests(_Case):
                              f"Duplicates {duplicate['params']['other']}")
             self.assertEqual(codes["port"], {"code": "errors.onboarding.portInvalid", "params": {}})
         self.assertEqual(before, self.config.path.read_bytes())
-
-    def test_cloud_configuration_saves_all_sources_and_requests_configured_scan(self):
-        from peach.routes_configuration import revision
-        with self.client() as client:
-            response = client.post('/api/configuration', headers={'X-Token': 'test-token'}, json={
-                'revision': revision(self.config), 'port': 9123, 'scan_now': True,
-                'media_sources': [
-                    {'location': '115', 'path': str(self.media), 'root': 'B:/'},
-                ]})
-            self.assertEqual(response.status_code, 200, response.text)
-            saved = settings_file.load_config()
-            self.assertEqual(set(saved.locations), {'115'})
-            self.assertEqual(onboarding.take_first_scan_request(saved), 'configured')
-            snapshot = client.get('/api/configuration', headers={'X-Token': 'test-token'}).json()
-            self.assertEqual(snapshot['media_sources'][0]['location'], '115')
-            self.assertTrue(snapshot['media_sources'][0]['online'])
-            self.assertFalse((saved.directory('database') / 'ledger.db').exists())
-
-    def test_cloud_configuration_roundtrips_per_root_proxy_protection(self):
-        from peach.routes_configuration import revision
-        with self.client() as client:
-            for location, cost in (("onedrive", "free"), ("mounted", "metered"), ("guangya", "free")):
-                current = settings_file.load_config()
-                response = client.post('/api/configuration', headers={'X-Token': 'test-token'}, json={
-                    'revision': revision(current), 'port': 9123,
-                    'media_sources': [{'location': location, 'path': str(self.media), 'root': 'O:/', 'cost': cost}]})
-                self.assertEqual(response.status_code, 200, response.text)
-                saved = settings_file.load_config()
-                self.assertIn(cost, saved.media_costs.values())
-                snapshot = client.get('/api/configuration', headers={'X-Token': 'test-token'}).json()
-                self.assertEqual(snapshot['media_sources'][0]['cost'], cost)
-                self.assertFalse((saved.directory('database') / 'ledger.db').exists())
 
     def test_settings_reject_unauthenticated_remote_cross_origin_and_stale_forms(self):
         from peach.routes_configuration import revision

@@ -95,7 +95,6 @@
     "test_frontend_build": 0.538,
     "test_fsutil": 0.01,
     "test_genre_taxonomy": 0.036,
-    "test_guangya_sources": 1.937,
     "test_hardware_transcode": 0.612,
     "test_http": 2.347,
     "test_interaction": 0.002,

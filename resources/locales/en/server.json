@@ -223,10 +223,6 @@
     "v0-57-0": {
       "headline": "More stable, faster, with storage limits",
       "items": {
-        "cloud-display-repair": {
-          "body": "Cloud drive videos weren't re-measured automatically, to keep the cloud drive cache small",
-          "title": "Re-measure cloud drive videos manually"
-        },
         "display-dimensions": {
           "body": "Fixes portrait and landscape detection in the background",
           "title": "Re-measure video dimensions"
@@ -439,10 +435,6 @@
       "dangling-candidates": {
         "summary": "Candidates left by deleted assets move to the file's new ID. Ones that don't match are withdrawn.",
         "title": "Stale review candidates"
-      },
-      "display-cloud": {
-        "summary": "Reads each cloud drive video, which adds cloud drive cache and traffic. Starts after you confirm.",
-        "title": "Cloud drive video dimensions"
       },
       "display-local": {
         "summary": "Rereads file headers of local and LAN videos to fix portrait and landscape detection.",
@@ -1001,7 +993,6 @@
       "rollbackFailed": "The catalog update and move back both failed. Check the source and destination paths. {{error}}",
       "targetExists": "An item with the same name already exists at the destination.",
       "sourceMissing": "The file or destination directory no longer exists. Refresh and try again.",
-      "unverified": "The storage result could not be verified. Refresh the directory to check what changed.",
       "operationFailed": "The file operation failed. {{error}}",
       "trashMissing": "This entry is missing from the file trash.",
       "restoreInBrowser": "This file is in the file trash. Open it from Browse files to restore the item."
@@ -2092,7 +2083,6 @@
       "foreignKeyFailed": "The relationship check failed while updating existing metadata",
       "receiptNeedsPrepare": "The post-update processing record needs to be prepared again. Try again",
       "primaryOnly": "Post-update processing is only available when this device is the primary computer",
-      "displayRepairNotReady": "Display size re-measurement isn't ready yet. Try again later",
       "mediaRepairIncomplete": "The video upgrade fill-in didn't finish. Check Tasks, then try again",
       "resumeAfterRestart": "Continues after the service restarts",
       "displayBackupNoSpace": "Not enough space for the backup before re-measuring display sizes, so this batch of media is paused",
@@ -2552,12 +2542,10 @@
       "writerOnly": "Push discovery is only available on devices allowed to change the database."
     },
     "organize": {
-      "unverifiedBatch": "Renames on the mounted {{locations}} can't be verified in the cloud, so the whole batch was not run. Use the official verified channel (for example organize_library_dirs.py --pikpak-webdav)",
       "scopeNotDirectory": "The organize path must be a directory path.",
       "scopeTraversal": "The organize path can't contain parent-directory jumps or null characters.",
       "scopeNotAbsolute": "The organize path must be an absolute directory path inside the selected location, without parent-directory jumps.",
       "scopeOutsideLocation": "The organize path isn't inside the selected location.",
-      "unverifiedRename": "Renames on the mounted {{location}} can't be verified in the cloud. Use the official verified channel.",
       "smbSameRootOnly": "SMB organizing only works within the same media root directory.",
       "rowChanged": "This row has changed in the database."
     },
@@ -4176,7 +4164,6 @@
       "readingMissing": "Resource readings from the running device unavailable",
       "transferMissing": "Transfer readings from the running device unavailable",
       "network": {
-        "cloudMount": "Cloud drive mount caching and read-ahead hide the real speed per task",
         "smb": "SMB caching and read-ahead hide the real speed per task",
         "fingerprint": "Data usage through the browser fingerprint transport isn't measured"
       }
@@ -5134,10 +5121,7 @@
           "standaloneWindowsHelp": "Include the Peach service port when connecting from another device, for example http://peach.local:8900. If Windows Firewall prompts you, allow Peach on private networks."
         }
       },
-      "posixMediaNote": "Enter the directory this device actually reads media from. For Docker deployments, enter the directory inside the container, for example /media.",
-      "cloudHelp": "First mount the cloud drive from CloudDrive2 or OpenList as a directory on this device. To read a NAS share on Windows, map it to a drive letter first, then choose the matching directory. The install hint only applies when CloudDrive runs on this device. File operations need write permission from the mount tool and the cloud drive account. Uploading, creating directories, renaming and moving on Guangya Cloud need CloudDrive2 v1.1.0 or later; deleting and copying aren't supported yet.",
-      "cloudHelpLink": "Mount help",
-      "mountMissing": "{{name}} not detected."
+      "posixMediaNote": "Enter the directory this device actually reads media from. For Docker deployments, enter the directory inside the container, for example /media."
     },
     "login": {
       "title": "Sign in to Peach",

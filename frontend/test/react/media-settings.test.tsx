@@ -1,10 +1,7 @@
-import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CONFIGURATION_URL, PICK_FOLDER_URL } from '../../src/configuration-endpoints';
 import type { ConfigurationData } from '../../src/react/bundle';
-import { CloudDriveGuide } from '../../src/react/settings/clouddrive-guide';
-import { MEDIA_SOURCE_ICONS } from '../../src/ui-kit/media-source-icons';
 import { MediaSettings } from '../../src/react/settings/media-settings';
 import { MEDIA_PROCESSING_KEY } from '../../src/react/settings-panel/settings-data';
 import { queryClient } from '../../src/react/query';
@@ -48,20 +45,6 @@ it('媒体表单保留重启提示，访问端口由网络分区管理', async (
   expect(host.querySelector('#configPort')).toBeNull();
   expect(host.textContent).toContain('保存后 Peach 会重新启动');
   expect(host.querySelector('form')).not.toBeNull();
-});
-
-it('网盘来源缺依赖时给新窗口下载链接，已装的不提示', async () => {
-  const host = await open({
-    media_sources: [{ location: '115', root: 'B:\\', path: 'B:\\' }],
-    mount_dependencies: [
-      { name: 'CloudDrive', available: false, download_url: 'https://www.clouddrive2.com/download.html' },
-      { name: 'WinFsp', available: true, download_url: 'https://winfsp.dev/rel/' },
-    ],
-  });
-  const link = host.querySelector('a[href="https://www.clouddrive2.com/download.html"]');
-  expect(link?.getAttribute('target')).toBe('_blank');
-  expect(link?.querySelector('svg')).not.toBeNull();
-  expect(host.textContent).not.toContain('下载 WinFsp');
 });
 
 it('局域网 HTTP 页面没有 randomUUID 时，旧目录补上媒体库身份并照常打开', async () => {
@@ -204,38 +187,10 @@ describe('媒体目录', () => {
       root_id: 'root-one', root: 'D:\\JAV', path: 'F:\\JAV', change_mode: 'relocate',
     });
   });
-  it.each([['guangya', '光鸭云盘'], ['onedrive', 'OneDrive'], ['mounted', '其他已挂载网盘']])(
-    '%s 来源回填名称、挂载帮助和现有图标，保存带上来源', async (location, label) => {
-    const fetcher = fetchMock(200, { saved: true, url: '/', revision: 'rev-2' });
-    vi.stubGlobal('fetch', fetcher);
-    const host = await open({ windows: true, media_sources: [
-      { location, root: 'G:\\Movies', path: 'G:\\Movies', online: true },
-    ] });
-    expect(paths(host)[0]?.value).toBe('G:\\Movies');
-    expect(host.textContent).toContain(label);
-    expect(host.textContent).not.toContain('（只读）');
-    if (location === 'mounted') expect(host.querySelector('use[href="#i-database"]')).not.toBeNull();
-    else expect(host.querySelector('img')?.getAttribute('src')).toBe(MEDIA_SOURCE_ICONS[location]);
-    expect(host.textContent).toContain('CloudDrive2 v1.1.0');
-    await submit(host.querySelector('form'));
-    expect(sentBody(fetcher).media_sources).toMatchObject([
-      { location, root: 'G:\\Movies', path: 'G:\\Movies', library: '', library_icon: '',
-        cost: location === 'guangya' ? 'free' : 'metered' },
-    ]);
-  });
-
-  it('Windows 只填本机路径，选了网盘才出 CloudDrive 帮助', async () => {
-    const host = await open({ windows: true, media_sources: [{ location: 'local', root: 'D:/', path: 'D:/' }] });
-    expect(host.textContent).not.toContain('Windows 中的对应路径');
-    expect(host.textContent).not.toContain('挂载帮助');
-    await choose(rows(host)[0]?.querySelector('[aria-haspopup="listbox"]'), 'CloudDrive · 115');
-    expect(host.textContent).toContain('挂载帮助');
-  });
-
   it('其它系统每行只展示媒体目录和各自的访问状态', async () => {
     const host = await open({ windows: false, media_sources: [
-      { location: '115', root: 'B:/', path: '/Volumes/115', online: true },
-      { location: 'pikpak', root: 'A:/', path: '/Volumes/PikPak', online: false },
+      { location: 'local', root: 'B:/', path: '/Volumes/115', online: true },
+      { location: 'local', root: 'A:/', path: '/Volumes/PikPak', online: false },
       { location: 'local', root: 'D:/', path: '/Volumes/Media' },
     ] });
     expect(rows(host)).toHaveLength(3);
@@ -254,15 +209,15 @@ describe('媒体目录', () => {
     const fetcher = fetchMock(200, { saved: true, url: '/', revision: 'rev-2' });
     vi.stubGlobal('fetch', fetcher);
     const host = await open({ windows: false, media_sources: [
-      { location: '115', root: 'B:\\', path: '/Volumes/115', online: false, library: '收藏', library_icon: 'heart' },
-      { location: 'pikpak', root: 'A:\\', path: '/Volumes/PikPak', online: true },
+      { location: 'local', root: 'B:\\', path: '/Volumes/115', online: false, library: '收藏', library_icon: 'heart' },
+      { location: 'local', root: 'A:\\', path: '/Volumes/PikPak', online: true },
     ] });
     expect(paths(host).map((input) => input.value)).toEqual(['/Volumes/115', '/Volumes/PikPak']);
     await submit(host.querySelector('form'));
     await settle();
     expect(sentBody(fetcher).media_sources).toMatchObject([
-      { location: '115', root: 'B:\\', path: '/Volumes/115', library: '收藏', library_icon: 'heart', cost: 'free' },
-      { location: 'pikpak', root: 'A:\\', path: '/Volumes/PikPak', library: '', library_icon: '', cost: 'metered' },
+      { location: 'local', root: 'B:\\', path: '/Volumes/115', library: '收藏', library_icon: 'heart', cost: 'free' },
+      { location: 'local', root: 'A:\\', path: '/Volumes/PikPak', library: '', library_icon: '', cost: 'free' },
     ]);
   });
 
@@ -270,32 +225,15 @@ describe('媒体目录', () => {
     const fetcher = fetchMock(200, { saved: true, url: '/', revision: 'rev-2' });
     vi.stubGlobal('fetch', fetcher);
     const host = await open({ windows: true, media_sources: [
-      { location: 'onedrive', root: 'O:\\Movies', path: 'O:\\Movies', cost: 'metered' },
+      { location: 'local', root: 'O:\\Movies', path: 'O:\\Movies', cost: 'metered' },
     ] });
     const policy = rows(host)[0]?.querySelector('[data-media-read-policy] [aria-haspopup="listbox"]');
     expect(policy?.textContent).toContain('流量保护');
     await choose(policy, '正常读取');
     await submit(host.querySelector('form'));
     expect(sentBody(fetcher).media_sources).toMatchObject([
-      { location: 'onedrive', root: 'O:\\Movies', path: 'O:\\Movies', library: '', library_icon: '', cost: 'free' },
+      { location: 'local', root: 'O:\\Movies', path: 'O:\\Movies', library: '', library_icon: '', cost: 'free' },
     ]);
-  });
-
-  it('切换到网盘来源后必须明确选择读取策略才能保存', async () => {
-    const fetcher = fetchMock(200, { saved: true, url: '/', revision: 'rev-2' });
-    vi.stubGlobal('fetch', fetcher);
-    const host = await open({ windows: true, media_sources: [
-      { location: 'local', root: 'O:\\Movies', path: 'O:\\Movies', cost: 'free' },
-    ] });
-    await choose(rows(host)[0]?.querySelector('[aria-haspopup="listbox"]'), 'CloudDrive · PikPak');
-    const policy = rows(host)[0]?.querySelector('[data-media-read-policy] [aria-haspopup="listbox"]');
-    expect(policy?.textContent).toContain('选择读取策略');
-    await submit(host.querySelector('form'));
-    expect(fetcher).not.toHaveBeenCalled();
-    expect(host.textContent).toContain('请选择媒体读取策略');
-    await choose(policy, '正常读取');
-    await submit(host.querySelector('form'));
-    expect(sentBody(fetcher).media_sources[0]).toMatchObject({ location: 'pikpak', cost: 'free' });
   });
 
   it('一行一个文件夹，只有一行时没有移除键', async () => {
@@ -413,40 +351,4 @@ describe('保存', () => {
     expect(host.querySelector('form')).not.toBeNull();
     expect(buttonNamed('保存配置', host)?.getAttribute('aria-busy'), '失败后忙态要撤掉').toBeNull();
   });
-});
-
-it('CloudDrive 建议按硬盘分三档，页内只留怎么填，原理链到仓库文档', async () => {
-  const host = await mount(<CloudDriveGuide />);
-  const tiers = host.querySelectorAll('[aria-label="按缓存所在硬盘分档"] > li');
-  expect(tiers).toHaveLength(3);
-  expect([...tiers[0]!.querySelectorAll('dt')].map((dt) => dt.textContent))
-    .toEqual(['缓存上限', '读取长度（默认 / 最小）', '同时处理视频']);
-  expect(host.textContent).toContain('256 / 128 KB');
-  expect(host.textContent).toContain('上限不要填 0');
-  expect(host.querySelector('details')?.open).toBe(false);
-  expect([...host.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
-    'https://www.clouddrive2.com/help.html',
-    'https://github.com/peach-mitao/peach/blob/master/docs/guide/CLOUDDRIVE.md',
-  ]);
-});
-
-it('折叠开合走共用 Collapse：点开长到内容高度，收起时高度收回 0 并锁住正文', async () => {
-  vi.useFakeTimers();
-  const host = await mount(<CloudDriveGuide />);
-  const details = host.querySelector('details')!;
-  const summary = details.querySelector('summary')!;
-  const body = document.getElementById(summary.getAttribute('aria-controls')!)!;
-  expect(body.parentElement).toBe(details);
-  expect(body.inert).toBe(true);
-  await click(summary);
-  expect(details.open).toBe(true);
-  expect(summary.getAttribute('aria-expanded')).toBe('true');
-  expect(body.classList.contains('ui-fcollapse')).toBe(true);
-  expect(body.inert).toBe(false);
-  await act(async () => { vi.advanceTimersByTime(260); });
-  expect(body.style.height).toBe('auto');
-  await click(summary);
-  expect(summary.getAttribute('aria-expanded')).toBe('false');
-  expect(body.style.height).toBe('0px');
-  expect(body.inert).toBe(true);
 });

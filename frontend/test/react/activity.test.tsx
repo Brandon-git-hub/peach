@@ -287,16 +287,6 @@ it('资源采样中和未取得分别显示，原因优先说明，不把null填
   expect(metrics.querySelector('[data-task-resource="network"]')?.getAttribute('title')).toMatch(/^挂载盘传输无法准确归属/);
 });
 
-it('从网盘挂载读取时网络写网盘读取，仍不报告零值', async () => {
-  const { host } = await open(payload({ running: [run({ resources: resources({
-    network: { state: 'unavailable', bytes_per_second: null, high: false, via: 'cloud',
-      reason: '网盘挂载的缓存与预读无法按任务取得实际网速' },
-  }) })] }));
-  const network = host.querySelector('[data-task-resources="1"] [data-task-resource="network"]')!;
-  expect(network.textContent).toBe('网络 网盘读取');
-  expect(network.hasAttribute('data-resource-idle')).toBe(false);
-  expect(network.getAttribute('title')).toMatch(/^网盘挂载的缓存与预读/);
-});
 
 it('真实零读数写成未使用，高占用由该指标的真实high状态强调', async () => {
   const { host } = await open(payload({ running: [run({ resources: resources({

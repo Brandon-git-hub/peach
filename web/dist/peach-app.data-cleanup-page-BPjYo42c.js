@@ -1,14 +1,14 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "86ab1da1-f5f8-4322-9818-ddc5e1277dce", e._sentryDebugIdIdentifier = "sentry-dbid-86ab1da1-f5f8-4322-9818-ddc5e1277dce");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "37cebfed-dd4c-4ca0-9eb1-fdac1169fecc", e._sentryDebugIdIdentifier = "sentry-dbid-37cebfed-dd4c-4ca0-9eb1-fdac1169fecc");
 	} catch {}
 })();
 import { AnimatedNumber as e, BATCH_DELETE_TEXT as t, BC as n, Button as r, ButtonLink as i, CLEANUP_ENTRY as a, CLEANUP_ENTRY_GRID as o, CLEANUP_HASH_REDIRECTS as s, CLEANUP_TOOLS as c, Chip as l, ColumnFilterAvatar as u, DIRECTORY_TEMPLATE_ERROR as d, DUPLICATES_KEY as f, DataTable as p, Fieldset as m, FieldsetTitle as h, IDLE_REPAIR as g, IconButton as _, ImageWithFallback as v, IndexSearch as y, Input as b, JUNK_KEY as x, LEGACY_AVATAR_IMG as S, LINKS_KEY as C, LINK_CHECK_KEY as w, LINK_KINDS as T, LINK_PRUNE_KEY as ee, LOC as E, LibraryLabel as D, LibraryProcessingCard as O, M6 as te, MEDIA_REPAIR_KEY as k, MEDIA_REPAIR_URL as A, MEDIA_SOURCES_KEY as ne, MEDIA_SOURCE_ICONS as re, Note as j, ORGANIZE_KEY as M, ORGANIZE_PARAMETER_HINT as ie, ORGANIZE_SCOPE_HINT as ae, ORGANIZE_TEXT as N, ORPHAN_RECORDS_KEY as P, ORPHAN_RECORDS_TEXT as F, PERFORMER_DELETE_KEY as I, PLAIN_STAT_STRIP as oe, PlainStat as L, Progress as se, QUALITY_GOALS_KEY as R, QueryErrorNote as z, RECORD_LABELS as ce, REPAIR_CARD_TEXT as le, REPAIR_LIBRARIES_KEY as ue, RESOURCE_APPLY_KEY as de, RESOURCE_SCAN_KEY as fe, RESOURCE_SYNC_TEXT as pe, RESULT_PANEL as B, RESULT_SECTION as me, REVIEW_COUNTS_KEY as V, SOURCE_LABELS as he, SectionHeading as ge, Select as _e, SelectItem as ve, SiteMark as ye, SourceLabel as be, SourceMark as xe, StatusLabel as Se, TRASH_KEY as Ce, TaskProgress as H, Wt as we, __toESM as Te, activityKind as U, apiSend as Ee, applyConfirmText as De, applyLeftovers as Oe, applyPlanText as ke, applyText as Ae, attachOrphan as je, baseName as Me, busyProps as W, candidateText as Ne, checkLine as Pe, cleanupToolSkeletonHtml as Fe, codedText as Ie, confirmModal as Le, cx as Re, dZ as ze, deletePerformerVideos as Be, entityDisplayName as Ve, entityFaceImg as He, entityPath as Ue, errorMessage as G, esc as We, fetchDeletePerformers as Ge, fetchDeletePlan as Ke, fetchDuplicates as qe, fetchJunkSummary as Je, fetchLinkCheck as Ye, fetchLinkPrune as Xe, fetchLinkStats as Ze, fetchMediaRepair as Qe, fetchMediaSources as $e, fetchOrganize as et, fetchOrganizeExample as tt, fetchOrphanRecords as nt, fetchQualityGoals as rt, fetchRepairLibraries as it, fetchResourceApply as at, fetchResourceScan as ot, fetchReviewCounts as st, fetchTrashSummary as ct, firstGrapheme as lt, fmtSize as K, hasChanges as ut, hasResourceRoots as dt, jobText as q, junkBreakdown as ft, ks as pt, linkLabel as mt, missingToolText as ht, organizeOutcome as gt, peachHistory$1 as _t, pickOrganizeFolder as vt, plainStatClass as yt, planSummary as bt, previewOrganize as xt, pruneText as St, purgeCount as Ct, purgeOrphan as wt, queryClient as J, recordsText as Tt, rememberTemplates as Et, require_jsx_runtime as Dt, require_react as Ot, reviewSummary as kt, runBulkAction as At, scanLine as jt, serverLabel as Mt, sourceMeta as Nt, spriteGlyph as Y, stageText as Pt, startLinkCheck as Ft, startLinkPrune as It, startOrganize as Lt, startResourceApply as Rt, startResourceScan as zt, statusLine as Bt, t as X, useAction as Vt, useEntityNames as Ht, useMutation as Ut, useOrderedLibraries as Wt, useQuery as Z, withOrganizeJob as Gt } from "./peach-app.js";
 import { Page as Kt } from "./peach-app.page-QAncjzM1.js";
 import { useBackgroundJob as qt } from "./peach-app.background-job-21Spu89y.js";
 import { ErrorExcerpt as Jt } from "./peach-app.error-excerpt-Ugft6I5o.js";
-import { FolderSearchIcon as Yt } from "./peach-app.folder-rows-CDuIppaT.js";
+import { FolderSearchIcon as Yt } from "./peach-app.folder-rows-Bi1XC3Wn.js";
 import { ConnectionStatus as Xt } from "./peach-app.connection-status-BrXhLGSm.js";
 // src/react/data-cleanup/cleanup-entry-card.tsx
 var Q = /* @__PURE__ */ Te(Ot(), 1), $ = Dt(), Zt = Y("chevron-right");
@@ -2004,4 +2004,4 @@ function qn({ toast: e, open: t, navigate: n }) {
 }
 export { qn as DataCleanupPage, Ln as DataCleanupToolPage };
 
-//# debugId=86ab1da1-f5f8-4322-9818-ddc5e1277dce
+//# debugId=37cebfed-dd4c-4ca0-9eb1-fdac1169fecc

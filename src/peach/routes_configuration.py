@@ -341,7 +341,6 @@ def snapshot(config, reachability=None, *, include_startup: bool = True) -> dict
             config, windows=os.name == "nt", probe=True,
             known=media_configuration.reachability_states(reachability))),
         ("library_count", lambda: len(media_libraries.libraries(config))),
-        ("mount_dependencies", media_configuration.mount_dependencies),
         ("facts", lambda: runtime_fact_entries(config)),
     )
     for key, reader in readers:
@@ -949,8 +948,6 @@ def _release_notice_facts(request: Request, connection) -> dict:
     javdb = json.loads(row[0]) if row else {}
     if hidden := len(javdb.get('hidden') or ()) + len(javdb.get('disabled_feeds') or ()):
         facts['javdb_entries'] = {'count': hidden}
-    if service.available and (cloud := service.cloud_display_videos()):
-        facts['display_cloud_pending'] = {'count': cloud}
     return facts
 
 
@@ -1010,7 +1007,6 @@ def _repair_center(request: Request) -> dict:
     covers = getattr(request.app.state, 'cover_repair', None)
     with request.app.state.web_contract.read_connection() as connection:
         result = repair_center.snapshot(connection, receipt, backup_directories=directories,
-                                        cloud_pending=service.cloud_display_videos() if service.available else 0,
                                         confirm_pending=legacy_repairs.confirm_pending(
                                             connection, service.contract,
                                             revision=(str(service.contract.db_path),
@@ -1025,22 +1021,6 @@ def read_repair_center(request: Request, _args=Depends(require_auth)):
     """「修复与迁移」：各项修复的结果、修复前的备份，以及等用户确认的项。"""
     local_only(request)
     return _repair_center(request)
-
-
-@router.post('/api/configuration/repairs/display-cloud')
-async def include_cloud_display_dimensions(request: Request, _args=Depends(require_auth)):
-    """网盘视频的显示尺寸不在升级时自动补测，由用户在「修复与迁移」里确认后开始。"""
-    import asyncio
-    from .api import _installation_in_progress
-    local_only(request)
-    same_origin(request)
-    try:
-        if await asyncio.to_thread(_installation_in_progress, request.app.state.settings.db_path):
-            raise UserValueError('api.configuration.updateInstalling')
-        await asyncio.to_thread(request.app.state.upgrade_repairs.include_cloud_display_dimensions)
-        return _repair_center(request)
-    except (ValueError, OSError, Timeout) as exc:
-        raise HTTPException(409, error_detail(exc)) from exc
 
 
 @router.post('/api/configuration/repairs/{item}')

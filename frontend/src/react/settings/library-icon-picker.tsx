@@ -24,7 +24,7 @@ export const LIBRARY_ICON_CHOICES = [
   ['camera', t('settings:libraryIcons.photoShoot')], ['video', t('settings:libraryIcons.videos')], ['film', t('settings:libraryIcons.movies')], ['image', t('settings:libraryIcons.imageSets')], ['gamepad-2', t('settings:libraryIcons.games')], ['star', t('settings:libraryIcons.favorites')], ['tags', t('settings:libraryIcons.topics')],
 ] as const;
 
-/** 不另选时的字形与说法：网盘库跟着来源走（115、PikPak 的站标），本地路径没有什么可识别，就是默认磁盘。 */
+/** 不另选时的字形与说法：来源有站标就跟着来源走，本地路径没有什么可识别，就是默认磁盘。 */
 export function libraryAutoChoice(kind: string): [string, string] {
   const mark = kind !== 'local' ? MEDIA_SOURCE_ICONS[kind] : '';
   return mark ? [mark, t('settings:libraryIcons.auto')] : ['hard-drive', t('settings:libraryIcons.default')];

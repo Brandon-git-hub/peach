@@ -111,7 +111,7 @@ class LegacyRepairTests(LedgerCase):
         self.service.prepare()
         self.assertEqual(self.rows('SELECT label FROM entity_link WHERE id=?', (proper,)), [('官方博客',)])
         with self.database.read_connection() as connection:
-            center = repair_center.snapshot(connection, {}, cloud_pending=0)
+            center = repair_center.snapshot(connection, {})
         self.assertEqual(next(item['changed'] for item in center['items'] if item['id'] == 'entity-links'), 4)
         self.assertIn('entity-link-values', [row['rule'] for row in center['history']])
 
@@ -261,7 +261,7 @@ class ConfirmedRepairTests(LedgerCase):
         with self.database.read_connection() as connection:
             pending = legacy_repairs.confirm_pending(connection, self.contract)
             return {item['id']: item for item in repair_center.snapshot(
-                connection, {}, cloud_pending=0, confirm_pending=pending)['items']}
+                connection, {}, confirm_pending=pending)['items']}
 
     def performer_link(self, asset_id, entity_id, source='javinizer:javdb:performer'):
         self.execute("INSERT INTO asset_entity(asset_id,entity_id,role,source,confidence,metadata_json,"

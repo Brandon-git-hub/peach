@@ -115,8 +115,6 @@ def plan(connection, root):
     owner, index, _ = resolve_root(canonical_root + '\\_', location_roots())
     if not owner or index < 0 or not root_online(translate_ledger_path(canonical_root)):
         raise ValueError(t('space_media_names.directoryOffline'))
-    if organize.unverified_location(owner):
-        raise ValueError(t('space_media_names.unverifiedNoPlan', location=owner))
     language = model()
     result, claimed = [], set()
     for row in connection.execute('SELECT id,path,name,size FROM asset WHERE location=? AND disposal IS NULL AND medium=\'video\' ORDER BY id', (owner,)):
@@ -208,8 +206,6 @@ def main(argv=None):
             location, index, _ = resolve_root(str(source), location_roots())
             if location != row['location'] or index < 0 or not root_online(translate_ledger_path(str(source.parent))):
                 raise ValueError(t('space_media_names.fileOffline'))
-            if organize.unverified_location(location):
-                raise ValueError(t('space_media_names.unverifiedNotRun', location=location))
             if asset_id in seen or held is None or tuple(held) != (str(source), int(row['size'])):
                 raise ValueError(t('space_media_names.reviewStale'))
             if str(source.parent).casefold() != str(PureWindowsPath(args.root)).casefold() or source.parent != target.parent:

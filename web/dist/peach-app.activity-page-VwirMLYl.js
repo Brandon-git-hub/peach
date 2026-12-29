@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "26e20e42-e213-432b-b17c-a3492e1532a9", e._sentryDebugIdIdentifier = "sentry-dbid-26e20e42-e213-432b-b17c-a3492e1532a9");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "c9659251-0e19-4bd1-9e1d-9a079b405962", e._sentryDebugIdIdentifier = "sentry-dbid-c9659251-0e19-4bd1-9e1d-9a079b405962");
 	} catch {}
 })();
 import { ActionSpinner as e, AnimatedNumber as t, BackgroundIssues as n, Button as r, Chip as i, DataTableFooter as a, Disclosure as o, EmptyState as s, Gg as c, HN as l, IndexSearch as u, IssueRow as d, LinkButton as f, NameLink as p, Note as m, OV as h, ProcessingMode as g, QueryErrorNote as _, RUNNING_POLL_MS as v, TASKS_KEY as y, TRIGGER_LABELS as b, TaskIcon as x, TaskProgress as S, TaskStage as C, __toESM as w, activityKind as T, apiGet as E, busyProps as D, cardClass as O, codedText as k, confirmModal as ee, controlTask as te, cx as A, elapsedText as j, errorMessage as M, fetchTasks as ne, fmtSize as re, foldByKind as ie, foldRoutine as ae, followupDetail as oe, followupTally as N, groupFollowups as se, hasResultProblems as ce, i2 as le, interfaceLanguage as ue, isActive as P, isRoutine as de, latestOfKind as fe, momentText as F, pollInterval as pe, problemDestination as me, progressLabel as he, progressText as I, readableErrorHeadline as L, require_jsx_runtime as ge, require_react as _e, runError as R, setTaskSpeed as ve, statusLabel as ye, summaryItems as be, t as z, taskIssues as xe, taskName as B, taskRunSectionsSkeleton as Se, taskSubject as V, uo as Ce, useMutation as H, useMutationState as we, useQuery as U, useQueryClient as Te, withBackoff as W } from "./peach-app.js";
@@ -216,7 +216,7 @@ var Le = {
 	}
 };
 function Re(e) {
-	return e.state === "sampling" ? z("manage:taskResources.sampling") : e.via === "cloud" ? z("manage:taskResources.viaCloudDrive") : z("manage:taskResources.unavailable");
+	return e.state === "sampling" ? z("manage:taskResources.sampling") : z("manage:taskResources.unavailable");
 }
 function ze(e, t) {
 	return t === 0 ? z("manage:taskResources.idle") : e === "network" ? `${re(t)}/s` : `${t.toLocaleString(ue, { maximumFractionDigits: 1 })}%`;
@@ -240,7 +240,6 @@ function Be({ run: e, active: n = P(e) || !!e.control }) {
 				title: l || void 0,
 				"data-task-resource": e,
 				"data-resource-state": n.state,
-				"data-resource-via": n.via,
 				"data-resource-high": s || void 0,
 				"data-resource-idle": o && a === 0 || void 0,
 				"data-copy-ignore": "",
@@ -772,4 +771,4 @@ function Qe() {
 }
 export { Ze as ActivityPage };
 
-//# debugId=26e20e42-e213-432b-b17c-a3492e1532a9
+//# debugId=c9659251-0e19-4bd1-9e1d-9a079b405962

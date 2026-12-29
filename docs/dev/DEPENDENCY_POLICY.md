@@ -177,7 +177,6 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 | `rm-suggest.py`、`scripts/suggest.py`、`moods.json` | `scripts/taste_history.py` 与馆藏页筛选 | 排序与心情筛选留在应用端 |
 | 各写库脚本私有的 `--database`、`--backup-dir` 与自写备份 | `src/peach/scripting.py` | 写入参数只有 `--db`、`--apply`、`--backup` 一套；`--apply` 必须同时给 `--backup` |
 | `rm-trafficwatch.py` | `scripts/traffic_watch.py` | 只停止任务拥有的进程树 |
-| `rm-sha1.py` | `scripts/sync_sha1_115.py` | 复用 Provider 哈希，不盲目重算网盘媒体 |
 | `import_performer_portraits.py` | `scripts/audit_performer_portraits.py`、`scripts/localize_performer_names.py` | 后继只产 CSV，不写头像文件 |
 | `normalize_code_suffix.py` | `catalog_rules.jav_display_metadata`、`scripts/audit_jav_display.py`、`scripts/audit_code_creators.py` | 紧凑番号只随发行证据恢复；全库审计只读 |
 | `dedupe_performer_creator.py` | `scripts/merge_duplicate_identities.py` | 后继判据覆盖跨 kind、同 kind 与真子集三轮 |

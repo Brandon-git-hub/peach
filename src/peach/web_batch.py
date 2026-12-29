@@ -362,14 +362,11 @@ def _is_rclone_mount(path: Path) -> bool:
     return len(visible) == 1 and visible[0][3] == "fuse.rclone"
 
 
-def _quarantine_media(original: Path, *, location: str | None = None) -> Path:
+def _quarantine_media(original: Path) -> Path:
     """同目录改名不支持时，小文件先保留本地完整备份再删除原文件。"""
     from .smb_media import SmbResource
     key = uuid.uuid4().hex
-    name = (f'peach-purge-{key}.peach-quarantine'
-            if location == 'pikpak'
-            else f'.{original.name}.peach-purge-{key}.tmp')
-    quarantine = original.with_name(name)
+    quarantine = original.with_name(f'.{original.name}.peach-purge-{key}.tmp')
     if isinstance(original, SmbResource):
         original.rename(quarantine)
         return quarantine
@@ -737,10 +734,9 @@ def stage_purge(rows, *, missing_only: bool = False, deferred_direct: list | Non
                         # 删了就收不回来：过了期限才删成的，这一行留着，资源同步下次按已消失处理。
                         _changed_within_deadline(key, original.unlink, None)
                     else:
-                        location = row['location'] if 'location' in row.keys() else None
                         # 撤回可能在循环走到后面几行时才跑：路径要绑定在这一行上。
                         quarantine = _changed_within_deadline(
-                            key, partial(_quarantine_media, original, location=location),
+                            key, partial(_quarantine_media, original),
                             partial(_restore_one, original))
                         staged = (original, quarantine)
             except OSError as error:

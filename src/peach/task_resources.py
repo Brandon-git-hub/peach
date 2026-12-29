@@ -125,15 +125,10 @@ def media_input(path):
     if CURRENT.get() is None:
         return
     from . import settings_file
-    from .platform import resolve_root
-    from .media_sources import CLOUD_LOCATIONS
     from .smb_media import resolve, source_identity
     raw = str(source_identity(path))
     config = settings_file.active()
-    location, _index, _tail = resolve_root(raw, config.locations)
-    if location in CLOUD_LOCATIONS:
-        unobserved_network('labels.taskResources.network.cloudMount', via='cloud')
-    elif resolve(raw, config) is not None:
+    if resolve(raw, config) is not None:
         unobserved_network('labels.taskResources.network.smb')
 
 

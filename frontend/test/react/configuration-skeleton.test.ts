@@ -30,7 +30,7 @@ describe('随配置变化的分区按上次记录的结构画', () => {
     const first = card(draw('媒体库与入库'), '媒体库与目录');
     expect(first.querySelectorAll('[data-library-block]')).toHaveLength(1);
     expect(first.querySelectorAll('[data-folder-row]')).toHaveLength(1);
-    rememberShape('media', { folders: [3, 1], cloud: true });
+    rememberShape('media', { folders: [3, 1] });
     const root = draw('媒体库与入库');
     expect([...card(root, '媒体库与目录').querySelectorAll('[data-library-block]')].map(block => block.querySelectorAll('[data-folder-row]').length)).toEqual([3, 1]);
     expect(sections(root)).toEqual(['媒体库与目录', '番号识别规则', '视频预览', '视频播放']);
@@ -43,7 +43,7 @@ describe('随配置变化的分区按上次记录的结构画', () => {
   });
 
   it('骨架里没有按像素记下的正文高度', () => {
-    rememberShape('media', { folders: [1], cloud: false });
+    rememberShape('media', { folders: [1] });
     for (const name of ['媒体库与入库', '来源与订阅', '网络与访问', '应用与维护']) {
       expect(configurationContentSkeleton(name)).not.toMatch(/--skeleton-h|--remembered-h/);
     }

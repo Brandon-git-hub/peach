@@ -19,39 +19,27 @@ class MediaSourceCostTests(unittest.TestCase):
                        "onedrive": ("O:/Public", "O:/Private"), "mounted": ("M:/",)},
             media_costs={"g:/movies": "metered", "G:/Movies/Direct": "free", "O:/Public": "free"})
 
-    def test_registry_has_mount_sources_and_proxy_defaults(self):
-        self.assertTrue({"onedrive", "guangya", "mounted"}.issubset(media_sources.SCANNABLE_LOCATIONS))
-        self.assertEqual(media_sources.SOURCE_COSTS["guangya"], "free")
-        self.assertEqual(media_sources.SOURCE_COSTS["115"], "free")
-        self.assertEqual(media_sources.SOURCE_COSTS["pikpak"], "metered")
-        self.assertEqual(media_sources.SOURCE_COSTS["onedrive"], "metered")
-        roots, _, errors = media_configuration.validate([
-            {"location": "onedrive", "path": "O:/", "cost": "free"},
-            {"location": "mounted", "path": "M:/", "cost": "metered"}], windows=True)
-        self.assertEqual(errors, [])
-        self.assertEqual(set(roots), {"onedrive", "mounted"})
-
     def test_minimal_configuration_objects_use_source_defaults(self):
-        for config in (SimpleNamespace(locations={"115": ("B:/",)}), SimpleNamespace()):
-            self.assertEqual(media_sources.cost_for("115", "B:\\film.mp4", config), "free")
+        for config in (SimpleNamespace(locations={"local": ("B:/",)}), SimpleNamespace()):
+            self.assertEqual(media_sources.cost_for("local", "B:\\film.mp4", config), "free")
             expression, params = media_sources.cost_sql(config=config)
             with sqlite3.connect(":memory:") as connection:
                 value = connection.execute(
-                    f"SELECT {expression} FROM (SELECT '115' AS location,'B:\\film.mp4' AS path)", params).fetchone()[0]
+                    f"SELECT {expression} FROM (SELECT 'local' AS location,'B:\\film.mp4' AS path)", params).fetchone()[0]
             self.assertEqual(value, "free")
 
     def test_longest_root_directory_boundary_and_unknown_paths(self):
         cases = [
             ("guangya", "G:\\Movies\\film.mp4", "metered"),
             ("guangya", "g:\\movies\\Direct\\film.mp4", "free"),
-            ("guangya", "G:\\MoviesOther\\film.mp4", "free"),
+            ("guangya", "G:\\MoviesOther\\film.mp4", "metered"),
             ("onedrive", "O:\\Public\\film.mp4", "free"),
             ("onedrive", "O:\\Private\\film.mp4", "metered"),
             ("onedrive", "O:\\Outside\\film.mp4", "metered"),
             ("mounted", "M:\\film.mp4", "metered"),
             ("unknown", "X:\\film.mp4", "metered"),
             ("local", "R:\\film.mp4", "free"),
-            ("115", "B:\\film.mp4", "free"),
+            ("retired", "B:\\film.mp4", "metered"),
         ]
         expression, params = media_sources.cost_sql("a.location", "a.path", config=self.config)
         with sqlite3.connect(":memory:") as connection:

@@ -31,7 +31,7 @@ type PreviewItem = Pick<MediaItem, 'id' | 'name' | 'medium' | 'disposal' | 'loca
 const pictured = (item: PreviewItem, javImage: string, frames: boolean) =>
   Boolean((frames && item.is_jav ? frameArtwork(item, false) : cardArtwork(item, 'small', false, javImage)).html);
 
-/** 同步能补上图的缺图影片。番号作品补得到发行封面，所以 STRM 与流量保护目录里的也算；竖屏格
+/** 同步能补上图的缺图影片。番号作品补得到发行封面，所以流量保护目录里的也算；竖屏格
  *  要的是视频帧，封面画不进去，番号就不再替它们开脱。 */
 export function missingPreviewIds(items: PreviewItem[], javImage: string, frames = false): number[] {
   const cover = (item: PreviewItem) => !frames && !!item.code;

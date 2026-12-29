@@ -46,7 +46,6 @@ Optional groups from `[project.optional-dependencies]`, plus the isolated Linux 
 | opencv-python-headless | Apache-2.0 | Face, text and QR code detection (`vision` group, OCR environment) | [opencv/opencv-python](https://github.com/opencv/opencv-python) |
 | numpy | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | Image buffers for OpenCV (`vision` group, OCR environment) | [numpy/numpy](https://github.com/numpy/numpy) |
 | pyobjc-framework-Vision | MIT | macOS text recognition (`vision` group) | [ronaldoussoren/pyobjc](https://github.com/ronaldoussoren/pyobjc) |
-| p115client | MIT | 115 file listing in a maintenance script (`maintenance-115` group) | [ChenyangGao/p115client](https://github.com/ChenyangGao/p115client) |
 | opencc | Apache-2.0 | Traditional and Simplified Chinese conversion (`naming` group) | [BYVoid/OpenCC](https://github.com/BYVoid/OpenCC) |
 | wordninja-enhanced | MIT | Splitting English media file names (`naming` group) | [timminator/wordninja-enhanced](https://github.com/timminator/wordninja-enhanced) |
 | rapidocr | Apache-2.0 | Linux text recognition, isolated subprocess | [RapidAI/RapidOCR](https://github.com/RapidAI/RapidOCR) |

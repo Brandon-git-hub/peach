@@ -232,7 +232,14 @@
     "names": "本机中文名候选：待采纳 {{pending}} 项，当前版本已收录 {{adopted}} 项，已撤销 {{withdrawn}} 项。",
     "refresh": "刷新状态",
     "download": "下载完整预览",
-    "status": { "queued": "等待发送", "accepted": "接收端已接受", "failed": "发送未完成", "unknown": "发送结果未知", "blocked": "发送已停止", "waiting-data": "暂无可分享资料" }
+    "status": {
+      "queued": "等待发送",
+      "accepted": "接收端已接受",
+      "failed": "发送未完成",
+      "unknown": "发送结果未知",
+      "blocked": "发送已停止",
+      "waiting-data": "暂无可分享资料"
+    }
   },
   "accessAddress": {
     "alternateIp": "备用 IP 地址",
@@ -425,27 +432,6 @@
     "version": "版本",
     "checkFailed": "检查未通过",
     "saved": "已保存本地下载配置"
-  },
-  "cloudDriveGuide": {
-    "cacheHelp": "缓存按所在硬盘和可用内存选起步值，再根据播放表现调整。",
-    "cacheLimit": "缓存上限",
-    "cacheSettingsTip": "缓存上限和清理方式填在 CloudDrive「设置」里，清理方式选 LRU。上限不要填 0，系统盘至少留 40 GiB；填完重开设置页确认存住了。",
-    "cacheTypesTip": "Buffer Cache 占内存，磁盘缓存和文件夹缓存占硬盘，改一个管不住另外两个。",
-    "concurrentVideos": "同时处理视频",
-    "fullGuide": "完整配置与调优说明",
-    "mountFirst": "先用 CloudDrive2 或 OpenList 将网盘挂载为本机文件夹，再选择该文件夹。",
-    "mountHelp": "挂载帮助",
-    "readLength": "读取长度（默认 / 最小）",
-    "readLengthTip": "读取长度和下载线程填在每个网盘各自的下载设置里，线程都从 2 开始。",
-    "tasksOne": "1 个",
-    "tasksOneToTwo": "1–2 个",
-    "tasksTwoPlus": "2 个起步",
-    "tierHdd": "机械硬盘，或内存 8 GB 以内",
-    "tierNvme": "NVMe SSD，内存 16 GB 以上",
-    "tierSata": "SATA SSD，内存 8–16 GB",
-    "tiersLabel": "按缓存所在硬盘分档",
-    "title": "CloudDrive 设置帮助",
-    "writeAccess": "文件操作需要挂载工具和网盘账号的写入权限。光鸭云盘需要 CloudDrive2 v1.1.0 或更高版本，暂不支持删除和复制。"
   },
   "cloudProxy": {
     "accountForm": "{{name}} 代理",
@@ -702,7 +688,6 @@
     "readDataSaver": "流量保护",
     "readNormal": "正常读取",
     "readPolicy": "读取策略",
-    "readPolicyHelp": "读取策略选「流量保护」时，会限制自动读取视频。",
     "readPolicyNumbered": "媒体读取策略 {{index}}",
     "removeDirectory": "移除这个文件夹",
     "storage": "来源",
@@ -1029,7 +1014,6 @@
     "changeTypeLabel": "目录变更方式 {{index}}",
     "changeTypePlaceholder": "选择目录变更方式",
     "dependencyMissing": "未检测到",
-    "dependencyMissingName": "未检测到 {{name}}。",
     "directoriesLabel": "{{name}} 的文件夹",
     "directoryLabel": "媒体目录 {{index}}",
     "goToCollection": "进入馆藏",

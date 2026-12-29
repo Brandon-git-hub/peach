@@ -3047,37 +3047,6 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.headers["content-range"], "bytes 0-9/10")
         self.assertEqual(response.headers["content-length"], "10")
 
-    async def test_remote_stream_plan_and_hls_playlist_are_segmented(self):
-        con = sqlite3.connect(self.db)
-        con.execute("UPDATE asset SET location='115', duration=13.5, path=? WHERE id=1",
-                    (str(self.hls_file),))
-        con.commit()
-        con.close()
-
-        # 默认计划是标准 Range：HLS 的 TS 分片装不下浏览器能解的 HEVC，见 ADR-0016。
-        default_plan = await self.client.get(
-            "/api/stream-plan?id=1&session=hls-test&t=secret",
-        )
-        self.assertEqual(default_plan.status_code, 200)
-        self.assertEqual(default_plan.json()["protocol"], "range")
-        self.assertIn("/stream?id=1", default_plan.json()["src"])
-
-        plan = await self.client.get(
-            "/api/stream-plan?id=1&session=hls-test&mode=hls&t=secret",
-        )
-        self.assertEqual(plan.status_code, 200)
-        self.assertEqual(plan.json()["protocol"], "hls")
-        self.assertEqual(plan.json()["segment_seconds"], 6)
-        self.assertIn("/stream/hls/1/index.m3u8?session=hls-test", plan.json()["src"])
-
-        with patch.object(self.app.state.hls_service, 'plan', side_effect=AssertionError('recomputed plan')):
-            playlist = await self.client.get(
-                "/stream/hls/1/index.m3u8?session=hls-test&t=secret",
-            )
-        self.assertEqual(playlist.status_code, 200)
-        self.assertEqual(playlist.headers["content-type"], "application/vnd.apple.mpegurl")
-        self.assertEqual(playlist.text.count("#EXTINF:"), 3)
-
     async def test_playback_loudness_reads_and_prepares_only_local_video(self):
         with patch.object(self.app.state.playback_loudness, "result", return_value=(-4.25, "ready")) as lookup:
             path = "/api/playback-loudness?id=1&t=secret"
@@ -3293,10 +3262,14 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_hls_segment_is_generated_for_one_requested_time_slice(self):
         con = sqlite3.connect(self.db)
-        con.execute("UPDATE asset SET location='115', duration=13.5, path=? WHERE id=1",
+        con.execute("UPDATE asset SET duration=13.5, path=? WHERE id=1",
                     (str(self.hls_file),))
         con.commit()
         con.close()
+        for name, value in (('requires_conversion', True), ('hls_mode', 'copy')):
+            patcher = patch.object(self.app.state.transcode_service, name, return_value=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
         segment = self.root / "segment.ts"
         segment.write_bytes(b"one segment")
 
@@ -3326,10 +3299,14 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         """播放列表算好的计划记在会话上：之后每个分片不再读账本、问画像、排进计划执行器。"""
         from peach import routes_media
         con = sqlite3.connect(self.db)
-        con.execute("UPDATE asset SET location='115', duration=13.5, path=? WHERE id=1",
+        con.execute("UPDATE asset SET duration=13.5, path=? WHERE id=1",
                     (str(self.hls_file),))
         con.commit()
         con.close()
+        for name, value in (('requires_conversion', True), ('hls_mode', 'copy')):
+            patcher = patch.object(self.app.state.transcode_service, name, return_value=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
         segment = self.root / "segment.ts"
         segment.write_bytes(b"one segment")
 

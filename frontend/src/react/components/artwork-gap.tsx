@@ -2,7 +2,7 @@
  *
  * 两种来路：卡片本来就没有可画的图（`missingArtwork`，按条目字段推），或者有图但取失败了
  * （`failedArtwork`，再取一次读服务端说的原因）。补图的判据跟着服务端（`preview_readable`）：
- * 在线来源、STRM 与 ISO 不抽帧；开了流量保护的目录同步时跳过，卡上点「补全预览」先弹一次确认，
+ * 在线来源与 ISO 不抽帧；开了流量保护的目录同步时跳过，卡上点「补全预览」先弹一次确认，
  * 确认后这一部带着授权抽帧。番号作品的官方封面走「当场取这一部」（`/api/jav/cover`，详情页
  * 「立即重试」同一个接口）。 */
 import { useEffect, useState, type MouseEvent } from 'react';

@@ -16,7 +16,6 @@ from . import media_io
 from .discovery_rules import FILE_BROWSER_TRASH, file_browser_trash_path, system_directory
 from .fsutil import atomic_write_text
 from .media_folders import path_predicate
-from .media_sources import CLOUD_LOCATIONS
 from .user_messages import UserFacingError, UserOSError, UserValueError, error_fields, nested_message
 from .web_media_directory import media_roots, relative_parts
 
@@ -150,13 +149,10 @@ def _with_path_change(contract, root, changed, source, target, directory, operat
 
 @contextmanager
 def _writer(root, sample):
-    """挂载上的改名与建目录。PikPak 挂载回报成功时云端未必真的改了，不在这里动。"""
-    if root['location'] == 'pikpak':
-        raise UserOSError('api.fileBrowser.unverified')
-    cloud = root['location'] in CLOUD_LOCATIONS
+    """挂载上的改名与建目录。"""
     with media_io.MountWorker() as worker:
         def native(action, source, target, directory):
-            worker.call('change_directory', root['mount'], cloud, action, source, target, directory, timeout=15)
+            worker.call('change_directory', root['mount'], action, source, target, directory, timeout=15)
 
         yield native
 

@@ -997,10 +997,8 @@
     "localLabel": "Local"
   },
   "storageOffline": {
-    "drive115": "Can't read the 115 media directory. Check directory permissions and that the cloud drive mount tool is running.",
     "hint": "Media directory isn't reachable. Check the directory, read permissions, and cloud drive mount.",
     "other": "Can't read this storage's media directory. Check directory permissions and mount status.",
-    "pikpak": "Can't read the PikPak media directory. Check directory permissions and that the cloud drive mount tool is running.",
     "localLabel": "Can't read the media directory. Check that it exists and is readable."
   },
   "tableColumns": {

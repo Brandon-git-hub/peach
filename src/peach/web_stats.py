@@ -58,7 +58,7 @@ def w_search_history(contract: WebContract, body):
 
 #: 有显示名的存储卷种类：`taste.volume.<种类>.name`，一个来源有几个根时用 `.numbered` 带序号。
 #: 不在这里的来源代号原样显示。
-STORAGE_KINDS = ("system", "local", "115", "pikpak")
+STORAGE_KINDS = ("system", "local")
 #: 每个根的在线与容量探测期限（秒）；网盘挂载卡住时这一行按离线显示。
 VOLUME_PROBE_SECONDS = 10.0
 

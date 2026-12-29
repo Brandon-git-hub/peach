@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:548e4be22853 -->
+<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:8557657ef5cc -->
 
 # Dependency and reuse policy
 
@@ -179,7 +179,6 @@ When you can't find an old script, check this table first: its capability has us
 | `rm-suggest.py`, `scripts/suggest.py`, `moods.json` | `scripts/taste_history.py` and the collection page filters | Ranking and mood filtering stay in the application |
 | Private `--database` and `--backup-dir` options and custom backups in individual database-writing scripts | `src/peach/scripting.py` | There's only one set of write options: `--db`, `--apply`, `--backup`; `--apply` must be given together with `--backup` |
 | `rm-trafficwatch.py` | `scripts/traffic_watch.py` | Stops only process trees owned by the task |
-| `rm-sha1.py` | `scripts/sync_sha1_115.py` | Reuse provider hashes; don't blindly recompute hashes for cloud-drive media |
 | `import_performer_portraits.py` | `scripts/audit_performer_portraits.py`, `scripts/localize_performer_names.py` | The successors only produce CSVs and don't write avatar files |
 | `normalize_code_suffix.py` | `catalog_rules.jav_display_metadata`, `scripts/audit_jav_display.py`, `scripts/audit_code_creators.py` | Compact codes are restored only with release evidence; whole-library audits are read-only |
 | `dedupe_performer_creator.py` | `scripts/merge_duplicate_identities.py` | The successor's criteria cover three passes: cross-kind, same-kind, and proper subset |
