@@ -65,7 +65,6 @@
 | 首次设置、登录、错误页外框（`frontend/src/react/pages/auth-card.tsx`） | Auth Card | 自写（参照公开外观） | 最宽 560px，保留目录增删、来源选择、可选密码、高级设置等表单 | [页面对照](../reference-snapshots/boardui-pages-measured.md#首次设置页2026-09-10) |
 | 扫描与采集键（`ProcessingActions`） | Split Button 外观、`menu-styles.ts` | 自写 | 触发键是 `iconOnly` 的 `Button`，面板用 React Aria `Popover`；`DropdownTrigger` 套不进 `Button` 的档位 | `frontend/src/react/boardui/ORIGIN.md` |
 | 常驻处理任务、三档处理强度 | Agent Progress、Composer Panel Effort（公开演示） | 自写 | 进度由服务端真实阶段推进，不把计时当作完成 | [扫描任务控件](../reference-snapshots/processing-task-controls.md) |
-| 安装后教程卡 | NotificationViewport、Announcement；RareUI Task List | 自写 | 任务按实际状态自动打勾，不可手动勾选 | [安装后教程](../reference-snapshots/rareui-boardui-post-setup-tutorial.md) |
 | 窄屏搜索框形变 | 无（参照 liquid-gooey） | 自写 | 轮廓弹性形变，不用裁切或透明度代替 | [搜索形变](../reference-snapshots/liquid-gooey-search-measured.md) |
 | 视频播放器、照片灯箱、沉浸队列 | 无直接替代 | 自写 | 保留专用交互，只统一外围卡片与控件 | — |
 

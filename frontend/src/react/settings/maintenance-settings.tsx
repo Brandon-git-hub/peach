@@ -1,14 +1,14 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { confirmModal } from '@peach/legacy/ui';
 
-import { SettingsCard, SettingsRow } from '@/components/application/settings/settings-rows';
+import { SettingsRow } from '@/components/application/settings/settings-rows';
 import { Button } from '@/components/base/buttons/button';
 import { Select, SelectItem } from '@/components/base/select/select';
 import { Switch } from '@/components/base/switch/switch';
 
 import { apiSend } from '../../api';
 import type {
-  AutomaticUpdateState, ConfigurationFact, ConfigurationGroupProps, ConfigurationProps, UninstallState,
+  AutomaticUpdateState, ConfigurationFact, ConfigurationGroupProps, UninstallState,
 } from '../bundle';
 import { PathLine } from '../components/path-line';
 import { SectionToc, type TocEntry } from '../components/section-toc';
@@ -36,7 +36,7 @@ function MaintenanceGroup({ entry, children }: { entry: TocEntry; children: Reac
 }
 
 export function MaintenanceSettings(
-  { data, receipt, reopenTutorial, active }: ConfigurationGroupProps & Pick<ConfigurationProps, 'reopenTutorial'> & { active: boolean },
+  { data, receipt, active }: ConfigurationGroupProps & { active: boolean },
 ) {
   const updates = { id: 'maintenance-updates', label: t('settings:maintenanceGroups.updates') };
   const runtime = { id: 'maintenance-runtime', label: t('settings:maintenanceGroups.runtime') };
@@ -56,30 +56,18 @@ export function MaintenanceSettings(
         {data.storage ? <BackgroundWorkSettings receipt={receipt} /> : null}
         {data.storage ? <StorageSettings initial={data.storage} receipt={receipt} active={active} /> : null}
         <Facts facts={data.facts} receipt={receipt} />
-        <TutorialSettings receipt={receipt} reopenTutorial={reopenTutorial} />
       </MaintenanceGroup>
       {data.storage ? <MaintenanceGroup entry={backups}>
         <LedgerBackupSettings receipt={receipt} />
         <RetentionSettings receipt={receipt} />
       </MaintenanceGroup> : null}
       {data.remote_reporting ? <MaintenanceGroup entry={privacy}>
-        <Section guide="diagnostics-reporting" title={t('settings:dataSharing.diagnosticsTitle')}>
+        <Section title={t('settings:dataSharing.diagnosticsTitle')}>
           <RemoteReportingSettings initial={data.remote_reporting} receipt={receipt} />
         </Section>
       </MaintenanceGroup> : null}
       {data.uninstall ? <UninstallSettings uninstall={data.uninstall} receipt={receipt} /> : null}
     </SectionToc>
-  );
-}
-
-/** 恢复账本共享的教程入口，保留首次设置与章节进度。 */
-export function TutorialSettings({ reopenTutorial }: ConfigurationProps) {
-  return (
-    <section aria-label={t('settings:tour.guidedTour')} className="w-full"><SettingsCard>
-      <Rows><SettingsRow label={t('settings:tour.guidedTour')} description={t('settings:tour.reopenDescription')}>
-        <Button variant="secondary" onClick={() => void reopenTutorial()}>{t('settings:tour.reopen')}</Button>
-      </SettingsRow></Rows>
-    </SettingsCard></section>
   );
 }
 
@@ -97,7 +85,7 @@ export function AutomaticUpdates({ initial, receipt }: { initial: AutomaticUpdat
 
   const checkHelp = t(initial.available ? 'settings:autoUpdate.autoCheckHelp' : 'settings:automaticUpdates.needsTray');
   return (
-    <Section id="automaticUpdates" guide="automatic-updates" title={t('settings:autoUpdate.title')} onSubmit={submit}>
+    <Section id="automaticUpdates" title={t('settings:autoUpdate.title')} onSubmit={submit}>
       <Rows>
         <SettingsRow label={t('settings:autoUpdate.autoCheck')} description={checkHelp}>
           <Switch aria-label={t('settings:autoUpdate.autoCheck')} isSelected={mode !== 'off'} isDisabled={!initial.available}
@@ -135,7 +123,7 @@ function Facts({ facts: loaded, receipt }: { facts: ConfigurationFact[]; receipt
     receipt(serverText(result) || result.message);
   });
   return (
-    <Section guide="facts" title={t('settings:runtimeInfo.title')}>
+    <Section title={t('settings:runtimeInfo.title')}>
       <FactList>
         {facts.map(({ term, value, install_tool: tool, download_url: url, download_label: label }) => (
           <Fact key={term} term={term}>
@@ -179,7 +167,7 @@ export function UninstallSettings(
   const status = accepted || codedText(uninstall, 'message');
   const paths = [...new Set([uninstall.data_root, ...uninstall.directories])];
   return (
-    <Section id="uninstallPeach" guide="uninstall" title={t('settings:uninstall.title')}>
+    <Section id="uninstallPeach" title={t('settings:uninstall.title')}>
       {uninstall.available ? <Stack><Help>{t('settings:uninstall.help')}</Help></Stack> : null}
       <Rows>
         <SettingsRow label={t('settings:uninstall.full')} description={t('settings:uninstall.fullHelp')}>

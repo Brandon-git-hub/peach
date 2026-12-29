@@ -193,7 +193,6 @@
     "immersiveTitle": "Immersive mode · Shuffle play",
     "navigationTitle": "Navigation and filters",
     "openPreferences": "Open preferences",
-    "openTutorial": "Open guided tour",
     "openWall": "Open video wall",
     "searchLabel": "Search videos, actresses, studios, or tags",
     "selectMode": "Selection mode",
@@ -578,20 +577,6 @@
     "korea": "Korean",
     "other": "Other",
     "western": "Western"
-  },
-  "releaseNotice": {
-    "automatic": "Runs automatically after update",
-    "changelog": "Full changelog",
-    "close": "Close what's new",
-    "dialogLabel": "What's new",
-    "dismiss": "Got it",
-    "goToSettings": "Go to settings",
-    "itemCount_one": "{{count, number}} item",
-    "itemCount_other": "{{count, number}} items",
-    "missed": "You also missed {{versions}}",
-    "recentVersions": "Recent versions",
-    "saveFailed": "Couldn't save. Try again later.",
-    "viewItem": "View {{title}}"
   },
   "requestError": {
     "badGateway": "The Peach service didn't return a result. Try again later; if it keeps failing, check the Peach log.",

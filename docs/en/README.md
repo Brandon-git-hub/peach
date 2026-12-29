@@ -1,4 +1,4 @@
-<!-- translated-from: docs/README.md sha256:4eb88ab50147 -->
+<!-- translated-from: docs/README.md sha256:e334a24ee242 -->
 
 # Peach documentation
 
@@ -25,7 +25,7 @@ For people who use Peach: how features work and what to do when something goes w
 | [External players and VR](guide/EXTERNAL_PLAYERS.md) | Open videos in an external player |
 | [Directory browsing](guide/DIRECTORY_BROWSING.md) | Browse the collection by folder |
 | [JAV discovery and Wanted](guide/JAV_DISCOVERY.md) | Get recommendations by taste, and use the Wanted list to search for downloads on a schedule |
-| [Interface: notifications, the guided tour, and customization](guide/INTERFACE.md) | Notifications with browser and desktop alerts, the guided tour, how to use the toolbar, navigation, table columns, drag-to-select, context menus, and find boxes, and where these settings are saved |
+| [Interface: notifications and customization](guide/INTERFACE.md) | Notifications with browser and desktop alerts, how to use the toolbar, navigation, table columns, drag-to-select, context menus, and find boxes, and where these settings are saved |
 | [Rosters](guide/ROSTER.md) | Create performers, studios, series, agencies, and tags; assign videos by search or folder; edit names, aliases, descriptions, and images |
 | [Managing tags](guide/TAG_MANAGEMENT.md) | Merge, rename, and hide tags |
 | [Taste](guide/TASTE.md) | Which records the taste profile reads, and how to import browser history |
@@ -71,7 +71,6 @@ Frontend and interface:
 | [Interface component contracts](dev/UI_COMPONENT_CONTRACTS.md) | Which component to use and how each state looks |
 | [BoardUI mapping](dev/BOARD_UI.md) | The BoardUI entry for each control, and intentional differences |
 | [Interface preview for acceptance](dev/UI_PREVIEW.md) | Start an interface preview for someone to confirm |
-| [Guided tour](dev/ONBOARDING.md) | How the tour center is implemented and maintained |
 
 Metadata fetching and media:
 

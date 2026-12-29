@@ -12,7 +12,7 @@ export function SourceSettings({ data, receipt, issues }: ConfigurationGroupProp
     {issues}
     <ConfigurationContents entries={[
       { id: 'sources-link', label: t('settings:sourceSettings.sourcesLink'), content:
-        <div data-guide-target="sources"><ButtonLink href="/sources" variant="secondary">{t('settings:sourceSettings.sourcesLink')}</ButtonLink></div> },
+        <div><ButtonLink href="/sources" variant="secondary">{t('settings:sourceSettings.sourcesLink')}</ButtonLink></div> },
       { id: 'sources-scraping-browser', label: t('settings:scrapingBrowser.title'), content: <ScrapingBrowserSettings receipt={receipt} /> },
       { id: 'sources-covers', label: t('settings:coverFallback.title'), content: <CoverFallbackSettings receipt={receipt} /> },
       data.entry_links && { id: 'sources-entry-links', label: t('settings:entryLinks.title'),

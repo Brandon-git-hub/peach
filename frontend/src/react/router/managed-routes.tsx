@@ -122,8 +122,7 @@ const configurationRoute = (path: ConfigurationPath): ManagedRoute<ManagedOpenPr
   },
   page: (open, actions) => {
     const { ConfigurationPage, DiagnosticsPage } = configurationPage.get();
-    return <ConfigurationPage receipt={message => actions.receipt(message)}
-      reopenTutorial={actions.reopenTutorial} section={path === '/settings/diagnostics' ? 'diagnostics' : open.section ?? ''}
+    return <ConfigurationPage receipt={message => actions.receipt(message)} section={path === '/settings/diagnostics' ? 'diagnostics' : open.section ?? ''}
       diagnostics={<DiagnosticsPage openItem={actions.openItem} receipt={message => actions.receipt(message)} />} />;
   },
 });

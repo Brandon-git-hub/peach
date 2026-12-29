@@ -47,7 +47,6 @@ import { fetchJavDetail, javDetailKey } from '../jav-detail/jav-detail';
 import { busyProps } from '../settings/use-action';
 import { LIBRARY_PROCESSING_URL } from '../library-processing/library-processing';
 import { ExternalPlayback } from './external-playback';
-import { isPlayerGuidePreview } from '../../player/guide-preview';
 import { queryClient } from '../query';
 import { LibraryCompletionPrompt, missingPreviewIds } from '../library-processing/library-completion';
 import {
@@ -124,7 +123,7 @@ function Detail(props: ItemDetailProps & { item: DetailItem; queue: DetailQueue 
     apiSend(PLAYLIST_URL, { action: 'progress', id: queue.playlistId, asset_id: item.id }).catch(() => {});
   }, []);
 
-  const gate = isPlayerGuidePreview() ? '' : mediaGate(item);
+  const gate = mediaGate(item);
   /* 播完按「播完之后」接：下一卷、队列下一条，或同一条从头再播。 */
   const continueQueue = (video: HTMLVideoElement | null) => {
     const next = queueNext(queue, item.id, appSettingsStore().value.afterPlayback);

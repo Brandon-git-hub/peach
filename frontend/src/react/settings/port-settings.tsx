@@ -61,12 +61,12 @@ export function PortSettings({ data, receipt }: ConfigurationGroupProps) {
       else action.setError(errorMessage(cause));
     });
   };
-  if (saved) return <Section guide="port" title={t('settings:accessUrls.title')}><Stack>
+  if (saved) return <Section title={t('settings:accessUrls.title')}><Stack>
     <Note tone="success" title={t('settings:shared.configSaved')}>{t('settings:accessAddress.restarting')}
       <LinkButton href={saved.url} size="small">{t('settings:accessAddress.backToNetwork')}</LinkButton>
     </Note>
   </Stack></Section>;
-  return <Section guide="port" title={t('settings:accessUrls.title')} onSubmit={editable ? submit : undefined}><Stack>
+  return <Section title={t('settings:accessUrls.title')} onSubmit={editable ? submit : undefined}><Stack>
     {network ? <>
       <Address label={t('settings:accessAddress.localUrl')} value={network.local_url} receipt={receipt} />
       {network.lan_url || network.ip_url ? <>

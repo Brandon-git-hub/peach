@@ -17,7 +17,6 @@ import { AnimatedNumber } from '../components/animated-number';
 import { Progress } from '../components/progress';
 import { StatusLabel } from '../components/status-label';
 import { DockerUpdateProgress, useDockerUpdate } from './docker-update';
-import { RELEASE_NOTICE_EVENT } from '../release-notice';
 import { CommandSteps, Disclosure, ErrorText, ExternalLink, Fact, FactList, Footer, Help, Section, Stack } from './section';
 import { busyProps, useAction } from './use-action';
 import { useCheckReceipt } from './use-check-receipt';
@@ -162,7 +161,7 @@ export function ReleaseUpdates({ initial, initialJob }: { initial: ReleaseState;
     ? `${((job.downloaded || 0) / 1048576).toFixed(1)} / ${(job.total / 1048576).toFixed(1)} MB`
     : `${job.progress}%`;
   return (
-    <Section id="releaseUpdates" guide="updates" title={t('settings:releaseUpdates.check')} aside={<StatusLabel tone={error || data.state === 'error' || job.state === 'error' || container.job.state === 'timeout' ? 'error' : running || rebuilding ? 'progress' : container.job.state === 'done' ? 'success' : data.state === 'available' ? 'warning' : data.state === 'unchecked' ? 'neutral' : 'success'}>
+    <Section id="releaseUpdates" title={t('settings:releaseUpdates.check')} aside={<StatusLabel tone={error || data.state === 'error' || job.state === 'error' || container.job.state === 'timeout' ? 'error' : running || rebuilding ? 'progress' : container.job.state === 'done' ? 'success' : data.state === 'available' ? 'warning' : data.state === 'unchecked' ? 'neutral' : 'success'}>
       {error || data.state === 'error' || job.state === 'error' ? t('settings:releaseUpdates.checkIncomplete') : container.job.state === 'timeout' ? t('settings:releaseUpdates.updateIncomplete') : running ? t('settings:releaseUpdates.preparing') : rebuilding ? t('settings:releaseUpdates.updating') : container.job.state === 'done' ? t('settings:releaseUpdates.updated') : job.state === 'ready' ? t('settings:releaseUpdates.readyToInstall') : data.state === 'available' ? t('settings:releaseUpdates.updateAvailable') : data.state === 'unchecked' ? t('settings:releaseUpdates.notChecked') : t('settings:releaseUpdates.checkDone')}</StatusLabel>}>
       <FactList>
         <Fact term={t('settings:releaseUpdates.currentVersion')}>{container.job.state === 'done' ? container.job.version : data.current_version}</Fact>
@@ -207,7 +206,6 @@ export function ReleaseUpdates({ initial, initialJob }: { initial: ReleaseState;
         <ExternalLink href="https://github.com/peach-mitao/peach">GitHub</ExternalLink>
         <ExternalLink href={data.release_url || RELEASES_URL}>{t('settings:releaseUpdates.releasePage')}</ExternalLink>
       </div>}>
-        <Button variant="ghost" onClick={() => document.dispatchEvent(new Event(RELEASE_NOTICE_EVENT))}>{t('settings:releaseUpdates.whatsNew')}</Button>
         <Button variant={job.state === 'ready' || oneClick || (data.state === 'available' && testBuild) ? 'secondary' : 'primary'}
           disabled={running || rebuilding} onClick={check} {...busyProps(action.busy === 'check')}>{t('settings:releaseUpdates.check')}</Button>
         {container.job.state === 'done'

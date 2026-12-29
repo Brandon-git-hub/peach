@@ -105,7 +105,7 @@ describe('设置面板', () => {
     const page = await context.newPage();
     const problems: string[] = [];
     page.on('pageerror', error => problems.push(error.message));
-    const buttons = ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter', 'tutorialBtn'];
+    const buttons = ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter'];
     const toolbar = page.locator('header.top');
     const getOrder = () => toolbar.locator('button').evaluateAll((nodes, ids) =>
       nodes.map(node => node.id).filter(id => ids.includes(id)), buttons);
@@ -119,10 +119,10 @@ describe('设置面板', () => {
       assert.deepEqual(await getOrder(), buttons);
       assert.equal(await resetMenu.count(), 0);
       await list.locator('[data-sidebar-key="notificationCenter"][data-sidebar-move="-1"]').click();
-      const reordered = ['immerseBtn', 'wallBtn', 'selectMode', 'notificationCenter', 'density', 'tutorialBtn'];
+      const reordered = ['immerseBtn', 'wallBtn', 'selectMode', 'notificationCenter', 'density'];
       assert.deepEqual(await getOrder(), reordered);
       await hideNotifications.click();
-      const hiddenLast = ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'tutorialBtn', 'notificationCenter'];
+      const hiddenLast = ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter'];
       assert.deepEqual((await stored(page)).topToolbar, { order: hiddenLast, hidden: ['notificationCenter'] });
       assert.equal(await resetMenu.count(), 0);
       await page.locator('#settingsClose').click();

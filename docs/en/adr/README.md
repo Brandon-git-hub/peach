@@ -1,4 +1,4 @@
-<!-- translated-from: docs/adr/README.md sha256:f224cf180833 -->
+<!-- translated-from: docs/adr/README.md sha256:b947da3ffc9c -->
 
 # Architecture decision records (ADR)
 
@@ -123,6 +123,7 @@ Each ADR belongs to exactly one group. The "Relations" column only lists superse
 | [0184](../../adr/0184-local-media-sources-only.md) | This fork keeps only local disk media sources | Accepted | Media comes only from local disks and system-mounted folders; cloud sources, STRM and mount monitoring are removed. | Amends 0089, 0174 |
 | [0185](../../adr/0185-remove-community-sharing.md) | This fork removes community sharing, seed contributions, and research participation | Accepted | No collection, preference, or public metadata is sent out and daily capacity aggregates are removed; shipped data packs still load. | Amends 0109, 0112, 0113, 0157, 0173, 0175 |
 | [0186](../../adr/0186-remove-ai-assistant.md) | This fork removes the AI Assistant and model connections | Accepted | All AI features and model connections are removed; the ledger and stored translations are kept as they are. | Amends 0180, 0153 |
+| [0187](../../adr/0187-remove-help-and-tutorial.md) | This fork removes help excerpts, the guided tour, and release notices | Accepted | In-app guidance and upgrade notices are removed, releases no longer require a notice, and the ledger is kept as it is. | Amends 0152 |
 
 ### Writing to the ledger, review, and ledger maintenance
 

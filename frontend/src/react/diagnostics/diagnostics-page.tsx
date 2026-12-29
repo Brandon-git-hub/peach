@@ -92,7 +92,7 @@ function SourceSession({ source }: { source: DiagnosticReport['sources'][number]
 function SourceSessions({ sources }: { sources: DiagnosticReport['sources'] }) {
   const other = sources.filter(source => source.status === 'ok' || source.status === 'unchecked' || source.status === 'disabled');
   const abnormal = sources.filter(source => !other.includes(source));
-  return <section id="diagnostics-sessions" data-guide-target="sessions" aria-label={t('manage:diagnostics.sourceSessions')} className="flex min-w-0 flex-col gap-3">
+  return <section id="diagnostics-sessions" aria-label={t('manage:diagnostics.sourceSessions')} className="flex min-w-0 flex-col gap-3">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="px-3 text-title-3-medium text-text-primary">{t('manage:diagnostics.sourceSessions')}</h2>
       <ButtonLink size="small" variant="secondary" href="/sources">{t('manage:diagnostics.openSources')}</ButtonLink>
@@ -121,7 +121,7 @@ export function DiagnosticsPage(props: DiagnosticsProps) {
     checkFailed(t('manage:diagnostics.checkAgain'), message);
   });
   const refreshing = action.busy === 'refresh';
-  const report = <div id="diagnostics-report" data-guide-target="report">
+  const report = <div id="diagnostics-report">
     <DiagnosticExportAction kind="support">
       <Button variant="secondary" leadingIcon={refreshing ? ActionSpinner : undefined} onClick={refresh} {...busyProps(refreshing)}>{t('manage:diagnostics.checkAgain')}</Button>
     </DiagnosticExportAction>
@@ -154,11 +154,11 @@ export function DiagnosticsPage(props: DiagnosticsProps) {
   return <SectionToc inline label={t('settings:configurationPage.contents')} entries={entries}>
       {report}
       {refreshError ? <Note tone="error">{refreshError}</Note> : null}
-      {attention.length ? <Section id="diagnostics-attention" guide="attention" title={t('manage:diagnostics.attentionTitle', { count: attention.length })}>
+      {attention.length ? <Section id="diagnostics-attention" title={t('manage:diagnostics.attentionTitle', { count: attention.length })}>
         {attention.map(([key, check]) => <Check key={key} name={key} check={check} />)}
       </Section> : null}
       <StartupCapture />
-      <Section id="diagnostics-health" guide="health" title={t('manage:diagnostics.collectionHealth')}><Stack>
+      <Section id="diagnostics-health" title={t('manage:diagnostics.collectionHealth')}><Stack>
         {data.library.issue_at ? <p className="text-body-2-regular text-text-secondary">{t('manage:diagnostics.healthRecordedAtTime', { time: moment(data.library.issue_at) })}</p> : null}
         {Object.entries(data.library.groups).map(([key, group]) => <HealthList key={key} groupKey={key} group={group} {...props} />)}
       </Stack></Section>

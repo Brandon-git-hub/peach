@@ -15,8 +15,6 @@ import { t } from '../../i18n';
 
 interface SectionProps {
   title: string;
-  /** 导览跟随组件身份，不依赖可编辑的标题文案。 */
-  guide?: string;
   icon?: ReactNode;
   id?: string;
   /** 跟着标题走的次要内容（来源站点的外链）。标题占剩下的宽度，它靠右。 */
@@ -28,7 +26,7 @@ interface SectionProps {
 
 /* 分区里的说明、报错与读数常带长 URL、堆栈和无空格路径：整个分区按 `overflow-wrap:anywhere`
    就地折断（属性会继承，行内说明、Help 与读数都跟着走），不把卡片撑出横向滚动。 */
-export function Section({ title, guide, icon, id, aside, onSubmit, children }: SectionProps) {
+export function Section({ title, icon, id, aside, onSubmit, children }: SectionProps) {
   const label = icon ? <span className="inline-flex items-center gap-1.5">{icon}{title}</span> : title;
   const body = (
     <>
@@ -43,8 +41,8 @@ export function Section({ title, guide, icon, id, aside, onSubmit, children }: S
     </>
   );
   return onSubmit
-    ? <form id={id} data-guide-target={guide} aria-label={title} noValidate onSubmit={onSubmit} className="flex w-full flex-col gap-2 wrap-anywhere">{body}</form>
-    : <section id={id} data-guide-target={guide} aria-label={title} className="flex w-full flex-col gap-2 wrap-anywhere">{body}</section>;
+    ? <form id={id} aria-label={title} noValidate onSubmit={onSubmit} className="flex w-full flex-col gap-2 wrap-anywhere">{body}</form>
+    : <section id={id} aria-label={title} className="flex w-full flex-col gap-2 wrap-anywhere">{body}</section>;
 }
 
 /** 设置行组：内部由行画线，相邻行组由共享样式补齐边界。 */

@@ -40,7 +40,7 @@ export function CodePatternSettings({ receipt }: { receipt(message: string): voi
   };
 
   return (
-    <Section guide="codes" title={t('settings:codePatterns.title')} onSubmit={submit}>
+    <Section title={t('settings:codePatterns.title')} onSubmit={submit}>
       <Stack>
         <Help>{t('settings:codePatterns.help')}</Help>
         <Textarea id="codePatternSetting" aria-label={t('settings:codePatterns.title')} rows={3} autoResize maxRows={12}

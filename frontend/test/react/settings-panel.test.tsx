@@ -89,7 +89,7 @@ function shellActions(): ShellActions {
     openItem: vi.fn(), openEntity: vi.fn(), openTag: vi.fn(), navigate: vi.fn(),
     playSavedFilter: vi.fn(),
     openManage: vi.fn(), managePath: vi.fn(() => ''), receipt: vi.fn(), toast: vi.fn(),
-    failure: vi.fn(), revealSource: vi.fn(async () => ''), reopenTutorial: vi.fn(async () => {}),
+    failure: vi.fn(), revealSource: vi.fn(async () => ''),
     routeReview: vi.fn(),
     srcBadge: () => '', routeIndex: vi.fn(),
     savePeopleLayout: vi.fn(), exitSelectMode: vi.fn(), personAvatar: vi.fn(() => ({ html: '', face: '' })),
@@ -121,7 +121,7 @@ const settings = (): PanelSettings => ({
    homeShortsLimit: 18, homeTiers: true, homePreviewOnly: false, containHomeScroll: false,
   completionPrompt: true, searchRecommendations: true, ingestNotices: true, ingestToasts: true, browserNotices: false,
   notificationLimits: { ...NOTIFICATION_DEFAULTS },
-  topToolbar: { order: ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter', 'tutorialBtn'], hidden: [] },
+  topToolbar: { order: ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter'], hidden: [] },
 });
 
 /** 壳 `settingsHost()` 交进来的那一份。 */

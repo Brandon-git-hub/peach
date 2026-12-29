@@ -27,7 +27,7 @@ export function StartupSettingsSection({ active, initial, receipt }: {
   });
   if (query.data) return <StartupSettings startup={query.data} receipt={receipt} />;
   if (!active) return null;
-  return <Section guide="startup" title={t('settings:startup.title')}>
+  return <Section title={t('settings:startup.title')}>
     {query.isError ? <Note tone="error" action={
       <Button variant="secondary" size="small" {...busyProps(query.isFetching)} onClick={() => void query.refetch()}>
         {t('settings:shared.reload')}
@@ -57,7 +57,7 @@ export function StartupSettings({ startup, receipt }: { startup: StartupState; r
   };
 
   return (
-    <Section guide="startup" title={t('settings:startup.title')} onSubmit={submit}>
+    <Section title={t('settings:startup.title')} onSubmit={submit}>
       <Rows>
         <SettingsRow label={t('settings:startup.launchAtStartup')} description={t('settings:startup.launchAtStartupHelp')}>
           <Switch aria-label={t('settings:startup.launchAtStartup')} isSelected={enabled} isDisabled={!startup.available} onChange={setEnabled} />

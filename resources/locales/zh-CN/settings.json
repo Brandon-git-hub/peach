@@ -1013,8 +1013,7 @@
     "updateReady": "更新已准备好",
     "updated": "已更新",
     "updating": "正在更新",
-    "watchtowerHint": "需先用 Compose 的 watchtower profile 启动 Watchtower。启用步骤见 Docker 部署说明。",
-    "whatsNew": "本版更新说明"
+    "watchtowerHint": "需先用 Compose 的 watchtower profile 启动 Watchtower。启用步骤见 Docker 部署说明。"
   },
   "remoteAccess": {
     "hostname": "公开主机名",
@@ -1153,7 +1152,6 @@
     "disabled": "已停用",
     "download": "下载",
     "duration": "时长",
-    "enable": "启用",
     "enabled": "已启用",
     "failed": "失败",
     "fileSize": "体积",
@@ -1209,7 +1207,6 @@
     "selectMode": "多选",
     "density": "卡片密度",
     "notifications": "通知中心",
-    "tutorial": "新手教程",
     "pickButton": "选择要添加的按钮",
     "allShown": "全部按钮都已显示"
   },
@@ -1379,11 +1376,6 @@
     "off": "关闭",
     "precise": "每 10 秒一张",
     "title": "时间轴缩略图"
-  },
-  "tour": {
-    "guidedTour": "新手教程",
-    "reopen": "重新打开",
-    "reopenDescription": "在所有设备上恢复右上角教程入口，保留已读进度"
   },
   "transcoding": {
     "mode": "转码方式",

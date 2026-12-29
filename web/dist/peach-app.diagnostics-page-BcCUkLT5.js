@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "ad5207a6-9945-46ff-b11c-a81492d70dc2", e._sentryDebugIdIdentifier = "sentry-dbid-ad5207a6-9945-46ff-b11c-a81492d70dc2");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "6c43fbe8-d121-4889-a01f-f36a6b51725e", e._sentryDebugIdIdentifier = "sentry-dbid-6c43fbe8-d121-4889-a01f-f36a6b51725e");
 	} catch {}
 })();
 import { ApiError as e, BC as t, Button as n, ButtonLink as r, Chip as i, DIAGNOSTICS_KEY as a, DataTable as o, Disclosure as s, EmptyState as c, Fact as l, FactList as u, Fieldset as d, FieldsetTitle as f, Gg as p, Input as m, ItemLibrary as h, LOC as g, LinkButton as _, Note as v, QueryErrorNote as y, Section as b, SettingsCard as x, SiteMark as S, Stack as C, StartupCapture as w, TaskProgress as T, Xt as ee, Yt as te, __toESM as E, activityKind as D, apiGet as O, apiSend as k, busyProps as A, checkText$1 as j, codedText as M, configurationSection as N, cx as P, diagnosticHeaders as F, diagnosticsSkeleton as I, errorMessage as L, fetchDiagnostics as R, fmtDur as ne, fmtSize as re, interfaceLanguage as z, queryClient as B, require_jsx_runtime as ie, require_react as ae, settingsPath as oe, stageText as V, t as H, tl as se, useAction as U, useLibraryFilterOptions as ce, useLibraryTints as le, useQuery as W, useQueryClient as ue, withBackoff as de } from "./peach-app.js";
@@ -521,7 +521,6 @@ function Te({ sources: e }) {
 	let t = e.filter((e) => e.status === "ok" || e.status === "unchecked" || e.status === "disabled"), n = e.filter((e) => !t.includes(e));
 	return /* @__PURE__ */ (0, J.jsxs)("section", {
 		id: "diagnostics-sessions",
-		"data-guide-target": "sessions",
 		"aria-label": H("manage:diagnostics.sourceSessions"),
 		className: "flex min-w-0 flex-col gap-3",
 		children: [
@@ -562,7 +561,6 @@ function Ee(e) {
 		l(t), o(H("manage:diagnostics.checkAgain"), t);
 	}), d = r.busy === "refresh", f = /* @__PURE__ */ (0, J.jsx)("div", {
 		id: "diagnostics-report",
-		"data-guide-target": "report",
 		children: /* @__PURE__ */ (0, J.jsx)(_e, {
 			kind: "support",
 			children: /* @__PURE__ */ (0, J.jsx)(n, {
@@ -643,7 +641,6 @@ function Ee(e) {
 			}) : null,
 			y.length ? /* @__PURE__ */ (0, J.jsx)(b, {
 				id: "diagnostics-attention",
-				guide: "attention",
 				title: H("manage:diagnostics.attentionTitle", { count: y.length }),
 				children: y.map(([e, t]) => /* @__PURE__ */ (0, J.jsx)(we, {
 					name: e,
@@ -653,7 +650,6 @@ function Ee(e) {
 			/* @__PURE__ */ (0, J.jsx)(w, {}),
 			/* @__PURE__ */ (0, J.jsx)(b, {
 				id: "diagnostics-health",
-				guide: "health",
 				title: H("manage:diagnostics.collectionHealth"),
 				children: /* @__PURE__ */ (0, J.jsxs)(C, { children: [_.library.issue_at ? /* @__PURE__ */ (0, J.jsx)("p", {
 					className: "text-body-2-regular text-text-secondary",
@@ -699,4 +695,4 @@ function Ee(e) {
 }
 export { Ee as DiagnosticsPage };
 
-//# debugId=ad5207a6-9945-46ff-b11c-a81492d70dc2
+//# debugId=6c43fbe8-d121-4889-a01f-f36a6b51725e

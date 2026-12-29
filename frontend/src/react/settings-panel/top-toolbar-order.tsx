@@ -11,7 +11,6 @@ const DETAILS = {
   selectMode: { glyph: 'square-check-big', label: 'selectMode' },
   density: { glyph: 'layout-grid', label: 'density' },
   notificationCenter: { glyph: 'bell', label: 'notifications' },
-  tutorialBtn: { glyph: 'compass', label: 'tutorial' },
 } as const;
 
 export function TopToolbarOrder({ host }: { host: SettingsEditorHost }) {

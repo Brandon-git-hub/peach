@@ -54,7 +54,7 @@ export function EntryLinksForm({ initial, receipt }: {
   };
 
   return (
-    <Section guide="entry-links" title={t('settings:entryLinks.title')} onSubmit={submit}>
+    <Section title={t('settings:entryLinks.title')} onSubmit={submit}>
       <Stack>
         <Help>{ENTRY_LINKS_HELP}</Help>
         {sites.map((site) => (

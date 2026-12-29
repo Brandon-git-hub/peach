@@ -836,57 +836,6 @@ def client_updates(request: Request, _args=Depends(require_auth)):
     return result
 
 
-def _release_notice_facts(request: Request, connection) -> dict:
-    """公告条目的显示条件：只看本机回执，不发外部请求。读不到的一项按不显示处理。"""
-    from . import system_file_repair
-    from .display_dimensions_repair import progress
-    facts: dict[str, Any] = {}
-    service = request.app.state.upgrade_repairs
-    done, total = progress(connection) if service.available else (0, 0)
-    if total:
-        facts['display_reprobe'] = {'done': done, 'total': total}
-    row = connection.execute(
-        'SELECT result_json FROM ledger_upgrade_repair WHERE json_type(result_json,?) IS NOT NULL '
-        'ORDER BY applied_at DESC LIMIT 1', (f'$."{system_file_repair.RULE}"',)).fetchone()
-    isolated = json.loads(row[0])[system_file_repair.RULE].get('isolated') if row else None
-    if isolated:
-        facts['system_files'] = {'count': len(isolated) if isinstance(isolated, list) else int(isolated)}
-    # 乱码人物补修（`metadata_text_repair.RECEIPT_KEY`）把解除的关联逐行记在升级回执顶层。
-    row = connection.execute(
-        "SELECT result_json FROM ledger_upgrade_repair WHERE json_type(result_json,'$.garbled_people') IS NOT NULL "
-        'ORDER BY applied_at DESC LIMIT 1').fetchone()
-    unlinked = json.loads(row[0])['garbled_people'].get('links') if row else None
-    if unlinked:
-        facts['garbled_performers'] = {'count': len(unlinked)}
-    # JavDB 入口补修（`upgrade_repairs.JAVDB_RECORDS_KEY`）的回执行 id 带规则号，结果里逐项记下收起的入口与停用的订阅。
-    row = connection.execute(
-        "SELECT result_json FROM ledger_upgrade_repair WHERE id GLOB 'javdb-actor-records-*' "
-        'ORDER BY applied_at DESC LIMIT 1').fetchone()
-    javdb = json.loads(row[0]) if row else {}
-    if hidden := len(javdb.get('hidden') or ()) + len(javdb.get('disabled_feeds') or ()):
-        facts['javdb_entries'] = {'count': hidden}
-    return facts
-
-
-@router.get('/api/release-notice')
-def read_release_notice(request: Request, _args=Depends(require_auth)):
-    from . import release_notice
-    with request.app.state.web_contract.read_connection() as connection:
-        return release_notice.snapshot(connection, facts=_release_notice_facts(request, connection))
-
-
-@router.post('/api/release-notice')
-def acknowledge_release_notice(request: Request, body: dict[str, Any] = Body(default_factory=dict),
-                               _args=Depends(require_auth)):
-    from . import __version__, release_notice
-    same_origin(request)
-    if body.get('version') != __version__:
-        raise HTTPException(409, message_fields('api.configuration.newVersionInstalled'))
-    with request.app.state.web_contract.write_transaction() as connection:
-        release_notice.acknowledge(connection, __version__)
-    return {'ok': True, 'seen': __version__}
-
-
 @router.post('/api/configuration/upgrade-repairs/retry')
 async def retry_upgrade_repairs(request: Request, _args=Depends(require_auth)):
     import asyncio

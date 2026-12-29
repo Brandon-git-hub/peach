@@ -131,7 +131,6 @@ Application（bootstrap.tsx → application.tsx）
 | `frontend/src/core/`、`frontend/src/ui-kit/` | 共享工具函数与共享控件；`@peach/legacy/*` 是指向它们的源码别名 |
 | `frontend/src/player/` | 播放器，基于随仓库自托管的 Video.js |
 | `frontend/src/i18n/` | 界面文字翻译入口，见 [I18N.md](I18N.md) |
-| `frontend/src/onboarding/` | 安装后教程的目录、状态与驱动（`guide-*.ts`） |
 | `frontend/src/dev/` | 本机开发工具（[界面标注](#界面标注)），不进产物 |
 | `frontend/src/api.ts` | 带 `AbortSignal` 的取数封装 |
 | `frontend/test/` | vitest 用例；`test/react/` 直接挂组件，挂载助手在 `test/react/render.tsx` |
@@ -266,7 +265,6 @@ npm --prefix frontend run build:agentation   # 在要用它的那份检出里构
 | `d3-sankey` | 口味页桑基图的布局计算 |
 | `motion` | 界面动效与全站减少动效设置 |
 | `sonner` | 全站 Toast 的堆叠与交互 |
-| `driver.js` | 安装后教程的逐步指引 |
 | `diff` | 复核页逐字比较两段文字 |
 | `@zumer/snapdom` | 反馈时截取页面画面 |
 | `skullet` | 关注管理页读数的等待态占位 |

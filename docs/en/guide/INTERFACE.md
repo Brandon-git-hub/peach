@@ -1,8 +1,8 @@
-<!-- translated-from: docs/guide/INTERFACE.md sha256:12c33b549887 -->
+<!-- translated-from: docs/guide/INTERFACE.md sha256:7c77bac54383 -->
 
-# Interface: notifications, the guided tour, and customization
+# Interface: notifications and customization
 
-This document is for people who use the Peach web interface day to day. It covers how to check notifications and set up alerts, how to use the guided tour, and how to adjust the toolbar, navigation, tables, selection, and find boxes to suit you. For switching between cards and list in the video area, see [Directory browsing](DIRECTORY_BROWSING.md#cards-and-list). For the first-time setup page, see [Daily use and maintenance](../deploy/OPERATIONS.md#first-time-setup-page).
+This document is for people who use the Peach web interface day to day. It covers how to check notifications and set up alerts, and how to adjust the toolbar, navigation, tables, selection, and find boxes to suit you. For switching between cards and list in the video area, see [Directory browsing](DIRECTORY_BROWSING.md#cards-and-list). For the first-time setup page, see [Daily use and maintenance](../deploy/OPERATIONS.md#first-time-setup-page).
 
 Where each setting is saved, and whether it carries over to another device, is listed in [Where settings are saved](#where-settings-are-saved) at the end.
 
@@ -68,79 +68,19 @@ To stop them, turn off **Browser task notifications**, or revoke the notificatio
 
 An alert appears only after a fault has lasted for a while, and each fault is announced only once until it recovers. The alert tells you where to look, such as startup diagnostics, system diagnostics, mount status, or storage settings. When you turn the switch off, the tray or menu bar stops showing fault notifications.
 
-## Guided tour
-
-The guided tour uses highlights and callouts on the page to walk you through Peach's entry points and settings, one step at a time. A tour only highlights and explains; it doesn't change your settings or data for you.
-
-### Open the tour
-
-The compass button in the top toolbar opens the **Guided tour** window. The first time you open Peach, a tip next to the compass says **Open the guided tour here**:
-
-- **Open tour**: opens the tour window.
-- **Not now** or the close button: dismisses the tip for now. The compass stays.
-- **Finish tour**: ends the whole tour right away; see [Finish and reopen the tour](#finish-and-reopen-the-tour).
-
-### Choose a tour
-
-The tour window has three tabs at the top:
-
-| Tab | Contents |
-| --- | --- |
-| Get started | Connect media directories, check the first scan, and open your collection. **More ways to connect** adds Follow creators, Taste and history, and Phone access, plus Review when there are items to review |
-| Interface tour | The **Get to know Peach** quick tour, a few steps covering search, navigation, work details, and preferences; the remaining chapters are grouped by topic |
-| Settings tour | **Make Peach your own** starts with appearance and navigation; the remaining settings are grouped by topic |
-
-Topics and chapters in the two tours:
-
-| Tab | Topic | Chapters |
-| --- | --- | --- |
-| Interface tour | Find and discover | Find and play (including directory mode, the player, subtitles, and external players), Browse by people and topics, JAV and new releases |
-| Interface tour | Save and follow | Save what you like, Follow creators, Know your collection |
-| Interface tour | Watching and devices | Focused viewing, Phones and other devices |
-| Interface tour | Import and organize | Add videos from outside, Organize and maintain |
-| Settings tour | Appearance and playback | Appearance, Playback, Content |
-| Settings tour | Search and sources | Search, JAV, Feeds |
-| Settings tour | Media and downloads | Library, Downloads |
-| Settings tour | Connection and maintenance | Network, Maintenance, Diagnostics |
-
-- To jump to a chapter, type a feature or setting name in **Search tours**.
-- The **This page: …** button next to **Explore by topic** starts the chapter for the current page. If you open the tour on a JAV page, it points to **JAV and new releases**; in directory mode, it points to **Find and play**.
-- Each chapter shows its step count. A chapter you've partly read shows **Resume · N steps** and continues from where you stopped. A finished chapter is marked **Completed**; click it to go through it again.
-
-Before you start a tour, close any open details or dialog. For chapters about the player, also close the mini player. If a settings form has unsaved changes, save or discard them before you start a chapter that switches pages.
-
-### During a tour
-
-- **How to get there** in the callout tells you where you normally open that entry point.
-- Use **Back** and **Next** to move through the steps. The last step is **Finish chapter**.
-- If an entry point isn't shown on the current page (for example, there's no content yet, you don't have permission, or it's still loading), the callout says so. Click **Next** to skip it. The step is recorded as unfinished, and you can come back to it later.
-- **Skip chapter**, the close button (**End tour**), pressing Esc, or clicking outside the highlighted area all end the chapter and return you to the tour window. Your progress is kept.
-- If you go to another page on your own during a tour, the tour ends and doesn't return to the tour window.
-
-### Finish and reopen the tour
-
-The whole tour ends in either of these cases:
-
-- You finish every step of the **Get to know Peach** quick tour.
-- You click **Finish tour** at the bottom of the tour window or in the first-time tip.
-
-After that, the compass button is hidden on all devices. To see the tour again, open **Preferences → Settings → Maintenance** and click **Reopen** in the **Guided tour** row. The compass button comes back on all devices, your progress is kept, and the tour window opens.
-
-Tour progress is saved in Peach, and all devices connected to the same Peach share it. If progress can't be saved, the window says "Couldn't save tour progress, so other devices won't see it." Click **Reload** to continue.
-
 ## Customize the toolbar and navigation
 
 Toolbar and navigation settings are in **Preferences → Appearance → Navigation items and order**. In each list, drag a row to change the order, or use the move up and move down buttons on the row. With a keyboard, select a row and press Alt with an arrow key to move it.
 
 ### Top toolbar
 
-**Top toolbar** lists the **Immersive mode**, **Video wall**, **Select mode**, **Card density**, **Notifications**, and **Guided tour** buttons:
+**Top toolbar** lists the **Immersive mode**, **Video wall**, **Select mode**, **Card density**, and **Notifications** buttons:
 
 - Drag, or move up and down, to change the order of the buttons. **Hide** removes a button from the top toolbar; you can hide all of them.
 - To put a hidden button back, choose it in **Choose a button to add** and click **Add**.
 - The more button next to the list has **Restore default order for Top toolbar**, which puts the shown buttons back in their default order. Hidden buttons aren't added back.
 
-If you hide the **Notifications** button, notifications are still created and alerts are unaffected; **Notification settings** is still in **Appearance**. If you hide the **Guided tour** button, [reopening the tour](#finish-and-reopen-the-tour) won't bring it back; show it again here.
+If you hide the **Notifications** button, notifications are still created and alerts are unaffected; **Notification settings** is still in **Appearance**.
 
 ### Sidebar
 
@@ -237,7 +177,6 @@ Peach has no personal accounts. In the table below, "Current browser" means the 
 | Read and hidden notifications | Current browser | Not kept |
 | Notification center content, Import toasts, Browser task notifications | Current browser | Not kept |
 | Desktop fault alerts | The computer running Peach | Applies only to that computer's tray or menu bar |
-| Guided tour progress and whether it's finished | Peach database | Shared by all devices |
 | Top toolbar | Current browser | Not kept |
 | Sidebar, sidebar filters, menus and tabs, library order, filters and sorting | Peach database, with a copy in the current browser | Shared by all devices; if syncing fails, the change applies only in the current browser |
 | Table column widths, visible columns, column order | Peach database, saved per table | Shared by all devices |

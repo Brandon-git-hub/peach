@@ -23,7 +23,7 @@
 | [外部播放器与 VR](guide/EXTERNAL_PLAYERS.md) | 用外部播放器打开影片 |
 | [目录浏览](guide/DIRECTORY_BROWSING.md) | 按文件夹浏览馆藏 |
 | [JAV 发现与想要](guide/JAV_DISCOVERY.md) | 按口味推荐作品，用「想要」清单定时查资源 |
-| [界面：通知、新手教程与自定义](guide/INTERFACE.md) | 通知中心与浏览器、桌面提醒，新手教程，工具栏、导航、表格列、框选、右键菜单和查找框的用法，各项设置保存在哪里 |
+| [界面：通知与自定义](guide/INTERFACE.md) | 通知中心与浏览器、桌面提醒，工具栏、导航、表格列、框选、右键菜单和查找框的用法，各项设置保存在哪里 |
 | [名册](guide/ROSTER.md) | 新建艺人、厂牌、系列、事务所和标签，按搜索或文件夹归类视频，编辑名称、别名、简介与档案图片 |
 | [管理标签](guide/TAG_MANAGEMENT.md) | 合并、改名与隐藏标签 |
 | [口味](guide/TASTE.md) | 口味画像读哪些记录，怎么导入浏览器历史 |
@@ -69,7 +69,6 @@
 | [界面组件契约](dev/UI_COMPONENT_CONTRACTS.md) | 用哪个组件、哪个状态怎么表现 |
 | [BoardUI 对照](dev/BOARD_UI.md) | 各控件对应的 BoardUI 条目与主动差异 |
 | [界面验收预览](dev/UI_PREVIEW.md) | 起一份给人确认的界面预览 |
-| [新手教程](dev/ONBOARDING.md) | 教程中心的实现与维护 |
 
 资料采集与媒体：
 

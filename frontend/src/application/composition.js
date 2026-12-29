@@ -8,7 +8,6 @@ import { applyFilterStateInPlace, buildBars, catalogState, clearCatalogGrid, gri
 import { routeReview } from './playlists.js';
 import { navigationState, requestOverlay, syncNavigation, syncRouteChrome } from './navigation.js';
 import { receiptsState } from './receipts.js';
-import { reopenPostSetupTutorial } from './tutorial.js';
 import { runtimeConfigurable, selectMode, state, writeShell } from './../shell/index';
 import { indexPath, indexState, showIndexContainer, showIndexTags } from './index.js';
 import { censorOn, preferencesState, wireAllDrag } from './preferences.js';
@@ -72,7 +71,6 @@ compositionState.shellActions = {
   toast:(message,options)=>receiptsState.toast(message,options),
   failure:receiptsState.actionFailure,
   revealSource:revealForIsland,
-  reopenTutorial:reopenPostSetupTutorial,
   routeReview,
   srcBadge:(location,cost)=>preferencesState.srcBadge(location,cost),
   /* 索引页：同一页换 search 由壳认领、不重挂；后退前进到另一份 search 时路由树的索引元素按地址重开。 */

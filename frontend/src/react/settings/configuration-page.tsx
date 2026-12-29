@@ -23,7 +23,7 @@ import { rememberShape } from '../../configuration-skeleton';
 import { busyProps } from './use-action';
 import { t } from '../../i18n';
 
-export function ConfigurationPage({ receipt, reopenTutorial, section = '', diagnostics }: ConfigurationProps & { diagnostics?: ReactElement }) {
+export function ConfigurationPage({ receipt, section = '', diagnostics }: ConfigurationProps & { diagnostics?: ReactElement }) {
   const config = useQuery({
     queryKey: CONFIGURATION_KEY, queryFn: ({ signal }) => fetchConfiguration(signal),
   });
@@ -37,7 +37,7 @@ export function ConfigurationPage({ receipt, reopenTutorial, section = '', diagn
       </div>
     );
   }
-  return <ConfigurationGroups data={data} receipt={receipt} reopenTutorial={reopenTutorial} section={section} diagnostics={diagnostics}
+  return <ConfigurationGroups data={data} receipt={receipt} section={section} diagnostics={diagnostics}
     refreshing={config.isFetching} reload={() => { void config.refetch({ cancelRefetch: false }); }} />;
 }
 
@@ -61,7 +61,7 @@ let tabSequence = 0;
 /* 页签条是一个 tablist，方向键在整排里走、首尾相接，Home／End 到两头，挪到哪一格就选中哪一格、焦点跟过去。
    分区地址与选中项同步，表单保持挂载。 */
 function ConfigurationGroups(
-  { data, receipt, reopenTutorial, section, diagnostics, reload, refreshing }: Required<ConfigurationProps> & {
+  { data, receipt, section, diagnostics, reload, refreshing }: Required<ConfigurationProps> & {
     data: ConfigurationData; diagnostics?: ReactElement; reload(): void; refreshing: boolean;
   },
 ) {
@@ -124,7 +124,7 @@ function ConfigurationGroups(
       id: 'maintenance', title: CONFIGURATION_SECTIONS.maintenance,
       body: (active) => <>
         {issues(['startup', 'uninstall', 'storage', 'remote_reporting', 'updates', 'update_job', 'automatic_updates', 'facts'])}
-        <MaintenanceSettings {...group} active={active} reopenTutorial={reopenTutorial} />
+        <MaintenanceSettings {...group} active={active} />
       </>,
     },
     { id: 'diagnostics', title: CONFIGURATION_SECTIONS.diagnostics, body: active => active ? diagnostics : undefined },

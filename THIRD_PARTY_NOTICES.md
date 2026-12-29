@@ -66,7 +66,6 @@ Runtime dependencies from `frontend/package.json`, bundled into `web/dist/`.
 | clsx | MIT | Class name composition for charts | [lukeed/clsx](https://github.com/lukeed/clsx) |
 | d3-sankey | BSD-3-Clause | Flow chart layout on the taste page | [d3/d3-sankey](https://github.com/d3/d3-sankey) |
 | diff | BSD-3-Clause | Character diffs on the review page | [kpdecker/jsdiff](https://github.com/kpdecker/jsdiff) |
-| driver.js | MIT | Guided interface tours | [kamranahmedse/driver.js](https://github.com/kamranahmedse/driver.js) |
 | i18next | MIT | Interface translation | [i18next/i18next](https://github.com/i18next/i18next) |
 | motion | MIT | Interface animation | [motiondivision/motion](https://github.com/motiondivision/motion) |
 | react | MIT | Interface rendering | [facebook/react](https://github.com/facebook/react) |

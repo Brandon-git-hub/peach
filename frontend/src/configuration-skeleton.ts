@@ -256,8 +256,7 @@ const maintenance = () => {
       + (storageRows ? Array.from({ length: storageRows }, () => controlRow(text('6em'), '', text('4em'))).join('') : stack(help(t('settings:diskUsage.emptyHelp')), true))
       + (storageNotes ? stack(help(text('80%')).repeat(storageNotes), true) : ''),
     button(t('settings:diskUsage.changeLocation'), 'secondary') + button(storageRows ? t('settings:diskUsage.measureAgain') : t('settings:diskUsage.measure'))) : '')
-    + section(t('settings:runtimeInfo.title'), facts(runtime.length ? runtime : RUNTIME_FACTS))
-    + `<section aria-label="${t('settings:tour.guidedTour')}" class="w-full"><div class="flex w-full flex-col rounded-2xl bg-background-secondary-default pl-3">${controlRow(t('settings:tour.guidedTour'), t('settings:tour.reopenDescription'), button(t('settings:tour.reopen'), 'secondary'))}</div></section>`;
+    + section(t('settings:runtimeInfo.title'), facts(runtime.length ? runtime : RUNTIME_FACTS));
   const backupCards = ledgerBackupsSkeleton() + section(t('settings:retention.title'),
     row(t('settings:retention.backups'), t('settings:retention.backupsHelp'), 'ui-configuration-skeleton-select')
     + row(t('settings:retention.logs'), t('settings:retention.logsHelp'), 'ui-configuration-skeleton-select'));
