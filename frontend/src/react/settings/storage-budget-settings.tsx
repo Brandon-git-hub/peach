@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/base/buttons/button';
 import { SettingsRow } from '@/components/application/settings/settings-rows';
 import { Switch } from '@/components/base/switch/switch';
 import { Input } from '@/components/base/input/input';
 import { ConfigurationInput } from '../components/configuration-fields';
-import { apiGet, apiSend, errorMessage } from '../../api';
+import { apiSend } from '../../api';
 import type { StoragePolicy, StorageState } from '../bundle';
 import { ErrorText, Footer, Help, Rows, Section, Stack } from './section';
 import { busyProps, useAction } from './use-action';
@@ -34,27 +34,8 @@ export function StorageBudgetSettings({ initial, after, receipt }: {
 }) {
   const [policy, setPolicy] = useState(initial.policy);
   const action = useAction(codedText(initial, 'error'));
-  const [cacheRead, setCacheRead] = useState('');
   const [drafts, setDrafts] = useState<Partial<Record<Limit, string>>>({});
   const validation = useFieldValidation<Limit>();
-  useEffect(() => {
-    if (!policy?.enabled || initial.policy?.external_cache_path) return;
-    const controller = new AbortController();
-    setCacheRead(t('settings:storageLimits.readingCloudDrive'));
-    void apiGet<{ path?: string; configured?: boolean }>('/api/configuration/storage/external-cache', controller.signal).then(result => {
-      if (controller.signal.aborted) return;
-      const path = result.path;
-      if (!path) {
-        setCacheRead(t('settings:storageLimits.cloudDriveMissing'));
-        return;
-      }
-      setPolicy(current => current && !current.external_cache_path ? { ...current, external_cache_path: path } : current);
-      setCacheRead(t('settings:storageLimits.cacheDetected'));
-    }).catch(cause => {
-      if (!controller.signal.aborted) setCacheRead(t('settings:storageLimits.cacheReadFailed', { error: errorMessage(cause) }));
-    });
-    return () => controller.abort();
-  }, [policy?.enabled, initial.policy?.external_cache_path]);
   const update = <K extends keyof StoragePolicy>(key: K, value: StoragePolicy[K]) =>
     setPolicy(current => current ? { ...current, [key]: value } : current);
   const check = initial.last_check;
@@ -83,7 +64,7 @@ export function StorageBudgetSettings({ initial, after, receipt }: {
     if (!validation.check(event.currentTarget, errors)) return;
     const updated = { ...policy, ...Object.fromEntries(fields.map(key => [key, Number(limit(key).value)])) };
     void action.run('save', signal => apiSend<StorageState>('/api/configuration/storage/policy', updated, 'POST', signal),
-      result => { setDrafts({}); setPolicy(result.budget?.policy ?? updated); setCacheRead(''); after(result); receipt(t('settings:storageLimits.saved')); });
+      result => { setDrafts({}); setPolicy(result.budget?.policy ?? updated); after(result); receipt(t('settings:storageLimits.saved')); });
   }}>
     <Rows>
       <SettingsRow label={t('settings:storageLimits.enable')} description={t('settings:storageLimits.enableHelp')}>
@@ -104,7 +85,7 @@ export function StorageBudgetSettings({ initial, after, receipt }: {
       </> : null}
     </Rows>
     {policy.enabled ? <Stack divided>
-      <Input label={t('settings:storageLimits.externalCache')} hint={cacheRead || t('settings:storageLimits.externalCacheHelp')}
+      <Input label={t('settings:storageLimits.externalCache')} hint={t('settings:storageLimits.externalCacheHelp')}
         value={policy.external_cache_path} size="small" className="w-full" placeholder={t('settings:shared.notSet')}
         onChange={value => update('external_cache_path', value)} isDisabled={Boolean(action.busy)} />
       {policy.external_cache_path ? <Rows>

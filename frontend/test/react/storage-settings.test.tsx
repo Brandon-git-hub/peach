@@ -177,24 +177,6 @@ it('关闭容量保护隐藏限制并保存开关，重新开启保留原设置'
   expect(host.querySelector<HTMLInputElement>('input[aria-label="Peach 数据上限（GiB）"]')?.value).toBe('80');
 });
 
-it('空目录自动读取 CloudDrive，填入表单后由保存写入设置', async () => {
-  const policy = { enabled: true, minimum_free_gib: 0, data_max_gib: 0, cache_max_gib: 0,
-    auto_clean: true, external_cache_path: '', external_cache_max_gib: 0 };
-  const storage = { ...measured, budget: { policy, last_check: null, error: '' } };
-  const fetcher = vi.fn(async (path: string, _options?: RequestInit) => ({ ok: true, json: async () =>
-    path.endsWith('/external-cache') ? { path: '/detected-cache' } : storage }));
-  vi.stubGlobal('fetch', fetcher);
-  const host = await mount(<StorageSettings initial={storage} receipt={vi.fn()} />);
-  await settle();
-  const directory = [...host.querySelectorAll('input')].find(input =>
-    [...(input.labels ?? [])].some(label => label.textContent === '外部缓存目录'));
-  expect(directory?.value).toBe('/detected-cache');
-  expect(fetcher).toHaveBeenCalledTimes(1);
-  await submit(host.querySelector('#storageBudgetSettings'));
-  await settle();
-  expect(JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body))).toEqual({ ...policy, external_cache_path: '/detected-cache' });
-});
-
 it('服务端迁移选择数据目录，确认前不提交迁移', async () => {
   const seen = confirmWith(false);
   const fetcher = fetchMock(200, { mode: 'manual', path: '/data', editable: true, container: false });

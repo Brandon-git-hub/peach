@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "fca42f12-4006-44f9-95ef-7b33ab2091df", e._sentryDebugIdIdentifier = "sentry-dbid-fca42f12-4006-44f9-95ef-7b33ab2091df");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "d80efe49-046a-41b1-96a6-d467eaf41b6a", e._sentryDebugIdIdentifier = "sentry-dbid-d80efe49-046a-41b1-96a6-d467eaf41b6a");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t, n) => () => {
@@ -7188,17 +7188,14 @@ var We = "peach.settings.v1", Ge = {
 	storageLimits: {
 		autoClean: "Clean up caches automatically",
 		autoCleanHelp: "When space is needed, removes the oldest playback caches and thumbnails first. Playing a video whose cache was cleared may require downloading it again.",
-		cacheDetected: "Detected automatically. Save settings to apply.",
 		cacheLimit: "Peach cache limit",
 		cacheLimitHelp: "Playback, online media, and thumbnail caches",
-		cacheReadFailed: "{{error}}. You can enter it manually.",
-		cloudDriveMissing: "CloudDrive isn't configured. Enter the cache directory manually.",
 		dataLimit: "Peach data limit",
 		dataLimitHelp: "Fetching and repairs pause at the limit; playback is unaffected",
 		enable: "Enable storage limits",
 		enableHelp: "Over a limit, old caches are cleaned up first, then background tasks pause. Playback is affected only when the disk runs out of space.",
 		externalCache: "External cache directory",
-		externalCacheHelp: "Detected from CloudDrive on the computer running Peach, or enter it manually. Never cleaned up automatically.",
+		externalCacheHelp: "Enter a cache directory manually. It isn't cleaned automatically.",
 		externalCacheLimit: "External cache limit",
 		externalCacheLimitGib: "External cache limit (GiB)",
 		externalCacheLimitHelp: "Repairs pause at the limit. Leave empty to check free disk space only.",
@@ -7207,7 +7204,6 @@ var We = "peach.settings.v1", Ge = {
 		invalidLimit: "Enter a whole number from 0 to 1048576.",
 		loadFailed: "Couldn't load storage limits",
 		pausedWithReasons: "{{reasons}}. Adjust the limits or clean up, then retry repairs in Tasks.",
-		readingCloudDrive: "Reading the CloudDrive cache directory…",
 		reservedSpace: "Reserved disk space",
 		reservedSpaceHelp: "Leave empty to reserve 5% automatically (min 1 GiB, max 40 GiB)",
 		saved: "Storage limits saved",
@@ -15008,17 +15004,14 @@ var We = "peach.settings.v1", Ge = {
 	storageLimits: {
 		autoClean: "自动清理缓存",
 		autoCleanHelp: "需要腾出空间时优先清理最旧的播放缓存和缩略图。之后再播放被清理的缓存视频时，可能要重新下载。",
-		cacheDetected: "已自动读取，保存配置后生效",
 		cacheLimit: "Peach 缓存上限",
 		cacheLimitHelp: "播放、网络媒体与缩略图缓存",
-		cacheReadFailed: "{{error}}；可手动填写。",
-		cloudDriveMissing: "CloudDrive 未配置，可手动填写缓存目录",
 		dataLimit: "Peach 数据上限",
 		dataLimitHelp: "达到上限暂停刮削与补修，不影响播放",
 		enable: "启用容量保护",
 		enableHelp: "超限先清理旧缓存，仍超限只暂停后台任务；磁盘空间不足时才影响播放",
 		externalCache: "外部缓存目录",
-		externalCacheHelp: "自动读取运行 Peach 的电脑上的 CloudDrive，也可手动填写；不自动清理",
+		externalCacheHelp: "手动填写缓存目录；不自动清理",
 		externalCacheLimit: "外部缓存上限",
 		externalCacheLimitGib: "外部缓存上限（GiB）",
 		externalCacheLimitHelp: "达到上限暂停补修，留空只检查磁盘余量",
@@ -15027,7 +15020,6 @@ var We = "peach.settings.v1", Ge = {
 		invalidLimit: "请输入 0 到 1048576 之间的整数。",
 		loadFailed: "容量设置加载失败",
 		pausedWithReasons: "{{reasons}}。调整或清理后，在任务中心重试补修。",
-		readingCloudDrive: "正在读取 CloudDrive 缓存目录…",
 		reservedSpace: "磁盘保留空间",
 		reservedSpaceHelp: "留空自动保留 5%，最低 1 GiB、最高 40 GiB",
 		saved: "已保存容量保护设置",
@@ -59470,4 +59462,4 @@ Rt(), EF();
 var OF = document.getElementById("peach-page"), kF = OF ? DF[OF.dataset.page ?? ""] : void 0;
 OF && kF && (0, qt.createRoot)(OF).render(/* @__PURE__ */ (0, G.jsx)(C3, { children: /* @__PURE__ */ (0, G.jsx)(kF, { data: { ...OF.dataset } }) }));
 
-//# debugId=fca42f12-4006-44f9-95ef-7b33ab2091df
+//# debugId=d80efe49-046a-41b1-96a6-d467eaf41b6a
