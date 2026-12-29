@@ -9,13 +9,11 @@ import socket
 import sqlite3
 import sys
 import tempfile
-import time
 from contextlib import closing
 
 from . import __version__, access, distribution, interface_text, listening, settings_file
 from .ffmpeg import FFmpegResolver, binary_diagnostics
 from .health import inspect_database
-from .mount_reachability import MountReachability, PROBE_TIMEOUT
 
 #: 诊断项的显示名、原因与修法都是 `labels.diagnostics` 下的 code（ADR-0159）。
 _LABEL = "labels.diagnostics.label."
@@ -156,26 +154,13 @@ def security(settings):
                 details={"exposed": exposed, "protected": protected})
 
 
-def media_mounts(snapshot):
-    if not snapshot["sources"]:
-        return item("mediaMounts", "disabled", "noLocalSources")
-    states = {"ok": "ok", "degraded": "warning", "checking": "unknown"}
-    ok = snapshot["state"] == "ok"
-    # 快照的每条警告另有 `{code, params}`（`warning_codes`）；只有原文的警告原样作为一段。
-    codes = snapshot.get("warning_codes") or [None] * len(snapshot["warnings"])
-    warnings = [] if ok else [coded or {"text": text} for text, coded in zip(snapshot["warnings"], codes)]
-    return item("mediaMounts", states[snapshot["state"]], "sourcesReadable" if ok else "mountsChecking",
-                reason_parts=joined(warnings), action="checkMounts" if not ok else "", target="/settings/library",
-                details=snapshot)
-
-
-def component_checks(settings, snapshot, *, config=None, validate_config=True, inspect_tools=True, migrating=False,
+def component_checks(settings, *, config=None, validate_config=True, inspect_tools=True, migrating=False,
                      known_corruption=False):
     config = config or settings_file.active()
     database, schema = ((item("database", "unknown", "databaseMigrating"), item("schema", "unknown", "databaseMigrating"))
                         if migrating else database_checks(settings, known_corruption=known_corruption))
     checks = {"database": database, "schema": schema, "configured": configuration(config, settings.configured, validate=validate_config),
-              "media_mounts": media_mounts(snapshot), "security": security(settings)}
+              "security": security(settings)}
     checks["ffmpeg"] = tools(settings, inspect=inspect_tools)
     return checks
 
@@ -227,24 +212,10 @@ def recent_failure(path):
                 target="/tasks", details={"id": row[0], "finished_at": safe_time})
 
 
-def probe_mounts(roots):
-    monitor = MountReachability(roots)
-    deadline = time.monotonic() + PROBE_TIMEOUT + 1.5
-    try:
-        while True:
-            monitor.tick()
-            snapshot = monitor.summary()
-            if all(row["state"] != "checking" for row in snapshot["sources"]) or time.monotonic() >= deadline:
-                return snapshot
-            time.sleep(0.05)
-    finally:
-        monitor.stop()
-
-
-def report(settings, snapshot, *, config=None, known_corruption=False):
+def report(settings, *, config=None, known_corruption=False):
     from . import library_diagnostics
     config = config or settings_file.active()
-    checks = component_checks(settings, snapshot, config=config, known_corruption=known_corruption)
+    checks = component_checks(settings, config=config, known_corruption=known_corruption)
     checks.update(data_root=writable_root(config.data_root), port=port_status(settings.host, settings.port),
                   tasks=recent_failure(settings.db_path),
                   version=item("version", "ok", "versions",
@@ -257,9 +228,9 @@ def report(settings, snapshot, *, config=None, known_corruption=False):
             "sources": library_diagnostics.sources(settings, config)}
 
 
-def health_components(settings, snapshot, *, migrating=False, known_corruption=False):
+def health_components(settings, *, migrating=False, known_corruption=False):
     """公开健康检查的分项。`migrating`：服务启动时正在迁移账本，数据库两项不打开账本，记为正在更新。"""
-    checks = component_checks(settings, snapshot, validate_config=False, inspect_tools=False,
+    checks = component_checks(settings, validate_config=False, inspect_tools=False,
                               migrating=migrating, known_corruption=known_corruption)
     # 公开健康检查只保留分项原因与它的 code；工具路径与详细修法由本机诊断提供。
     fields = ("status", "reason", "reason_code", "reason_params", "reason_parts")

@@ -204,10 +204,10 @@ class PreparationTests(unittest.TestCase):
             remote = _RemoteSession(config, None, _MissCache(root / 'misses.json'), retrying=False)
             states = []
             with patch.object(metadata_amane, 'ensure') as prepare:
-                remote.prepare([({'id': 1, 'path': 'R:/media/a.strm'}, 'FC2-PPV-1234567', False, {})],
+                remote.prepare([({'id': 1, 'path': 'R:/media/a.iso'}, 'FC2-PPV-1234567', False, {})],
                                lambda path: {'metadata'}, lambda **state: states.append(state))
                 self.assertEqual(prepare.call_count, 0)
-                remote.prepare([({'id': 2, 'path': 'R:/media/b.strm'}, 'SSIS-057', False, {})],
+                remote.prepare([({'id': 2, 'path': 'R:/media/b.mp4'}, 'SSIS-057', False, {})],
                                lambda path: {'metadata'}, lambda **state: states.append(state))
                 self.assertEqual(prepare.call_count, 1)
                 prepare.call_args.kwargs['progress']()

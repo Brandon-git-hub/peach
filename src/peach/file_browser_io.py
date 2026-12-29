@@ -22,8 +22,8 @@ def _checked(boundary, parts):
     return path
 
 
-def change_directory(root, cloud, action, source, destination, directory):
-    boundary, _ = resolve_directory(root, [root], cloud)
+def change_directory(root, action, source, destination, directory):
+    boundary, _ = resolve_directory(root, [root])
     target_parent = _checked(boundary, destination[:-1])
     if not target_parent.is_dir():
         raise NotADirectoryError(str(target_parent))

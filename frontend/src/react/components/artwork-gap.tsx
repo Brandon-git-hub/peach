@@ -2,7 +2,7 @@
  *
  * 两种来路：卡片本来就没有可画的图（`missingArtwork`，按条目字段推），或者有图但取失败了
  * （`failedArtwork`，再取一次读服务端说的原因）。补图的判据跟着服务端（`preview_readable`）：
- * 在线来源、STRM 与 ISO 不抽帧；开了流量保护的目录同步时跳过，卡上点「补全预览」先弹一次确认，
+ * 在线来源与 ISO 不抽帧；开了流量保护的目录同步时跳过，卡上点「补全预览」先弹一次确认，
  * 确认后这一部带着授权抽帧。番号作品的官方封面走「当场取这一部」（`/api/jav/cover`，详情页
  * 「立即重试」同一个接口）。 */
 import { useEffect, useState, type MouseEvent } from 'react';
@@ -29,7 +29,7 @@ export interface ArtworkGap {
   fix: ArtworkFix;
 }
 
-type GapItem = Pick<MediaItem, 'is_jav' | 'code' | 'location' | 'duration' | 'name' | 'cost'> & { path?: string; is_strm?: boolean };
+type GapItem = Pick<MediaItem, 'is_jav' | 'code' | 'location' | 'duration' | 'name' | 'cost'> & { path?: string };
 
 /** 卡上一张图都没有。番号作品缺的是官方封面（竖屏格除外，那里只用视频帧），其余缺的是抽帧。
  *  右下角时长角标已经写了「尚未探查」那类状态，这里说的是图为什么没有。 */
@@ -37,7 +37,6 @@ export function missingArtwork(item: GapItem, frameOnly: boolean): ArtworkGap {
   if (item.is_jav && item.code && !frameOnly) return { key: 'cover-missing', reason: t('shell:artworkGap.coverPending'), fix: 'cover' };
   const path = String(item.path || item.name || '').toLowerCase();
   const none = (key: string, reason: string, fix: ArtworkFix = ''): ArtworkGap => ({ key, reason, fix });
-  if (item.is_strm || path.endsWith('.strm')) return none('strm', t('shell:artworkGap.strmSkipped'));
   if (path.endsWith('.iso')) return none('iso', t('shell:artworkGap.isoSkipped'));
   if (item.location === 'online') return none('online', t('shell:artworkGap.onlineSkipped'));
   if (item.cost === 'metered') return none('metered', t('shell:artworkGap.meteredSkipped'), 'previews');

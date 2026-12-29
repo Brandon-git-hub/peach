@@ -323,24 +323,20 @@ def _archive_scraping(archive, config, entries, *, progress, cancelled, include_
 
 
 def _shared_report_fields(report):
-    """诊断包保留系统检查与近期样本，媒体挂载明细留在本机诊断页。"""
+    """诊断包保留系统检查与近期样本。"""
     if not report:
         return {}
     checks = {key: {field: value.get(field) for field in ("status", "reason", "action")}
-              for key, value in report.get("checks", {}).items() if key != "media_mounts"}
+              for key, value in report.get("checks", {}).items()}
     detail_fields = {'database': ('state',), 'schema': ('schema', 'version', 'pending', 'mismatched', 'unknown_versions'),
                      'security': ('exposed', 'protected'), 'port': ('port', 'state'), 'tasks': ('id', 'finished_at')}
     for key, names in detail_fields.items():
         if key in checks:
             details = report['checks'][key].get('details', {})
             checks[key]['details'] = {name: details[name] for name in names if name in details}
-    mounts = report.get('checks', {}).get('media_mounts', {}).get('details', {})
     source_fields = ('source', 'status', 'reason', 'last_check_at', 'elapsed_s', 'last_success_at', 'cooldown_until')
     facts = {
         'checks': checks,
-        'mounts': {'state': mounts.get('state'), 'sources': [
-            {key: row.get(key) for key in ('state', 'online', 'message', 'checked_at')}
-            for row in mounts.get('sources', []) if isinstance(row, dict)]},
         'sources': [{key: row.get(key) for key in source_fields}
                     for row in report.get('sources', []) if isinstance(row, dict)],
     }

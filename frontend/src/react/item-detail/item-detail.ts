@@ -285,8 +285,6 @@ export interface ItemDetailHelpers {
   /** 标签选择器里的全部候选（目录的标签读数）。 */
   tagCandidates(): TagCount[];
   /** 来源此刻是不是没挂载。 */
-  sourceOffline(location: string): boolean;
-  offlineReason(location: string): string;
   /** 「接着看」那一排的骨架（遗留层 `pageSkeletonHtml`），和壳里别处的是同一份。 */
   relatedSkeletonHtml(): string;
   /** Mix 的相关作品，每个种子只取一次，和目录里 Mix 卡的悬停翻页共用。 */
@@ -318,8 +316,6 @@ export interface ItemDetailActions {
   mountPlayer(frame: HTMLElement, item: DetailItem, media: null, options?: { autoplay?: boolean }): () => void;
   /** 盘回来了：按正常路径重开这一条，不在半路挂播放器。 */
   reopen(): void;
-  /** 重新检测一个来源挂没挂上。 */
-  checkSource(location: string): Promise<boolean | null>;
   openEntity(kind: string, name: string): void;
   openUnowned(): void;
   openRegion(region: string): void;
@@ -480,12 +476,11 @@ export const sameOrder = (a: readonly number[], b: readonly number[]) =>
 
 /* ── 播放区 ── */
 
-export type MediaGate = 'offline' | 'online' | 'metered' | 'disc' | '';
+export type MediaGate = 'online' | 'metered' | 'disc' | '';
 
-/** 播放区此刻挡在视频前面的是哪一种说明：来源没挂载、在线作品反查不到关注条目、计费来源要
+/** 播放区此刻挡在视频前面的是哪一种说明：在线作品反查不到关注条目、计费来源要
  *  点一下才拉流。保存过的在线作品照常播（壳在取数时已经把它转去关注详情）。 */
-export function mediaGate(item: DetailItem, offline: boolean): MediaGate {
-  if (offline) return 'offline';
+export function mediaGate(item: DetailItem): MediaGate {
   if (String(item.name || '').toLowerCase().endsWith('.iso')) return 'disc';
   if (item.location === 'online') return 'online';
   if (item.cost === 'metered' && item.location !== 'online') return 'metered';

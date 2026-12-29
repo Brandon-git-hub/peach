@@ -26,7 +26,7 @@ const STATUS: Record<string, string> = { ok: t('manage:diagnostics.statusOk'), w
   stale: t('manage:diagnostics.statusStale'), unchecked: t('manage:diagnostics.statusUnchecked') };
 const TARGET_LABELS: Record<string, string> = { '/tasks': t('manage:diagnostics.viewTasks') };
 const SECTIONS = [
-  [t('manage:diagnostics.groupLibraries'), ['media_mounts', 'data_root']],
+  [t('manage:diagnostics.groupData'), ['data_root']],
   [t('manage:diagnostics.groupDatabase'), ['database', 'schema']],
   [t('manage:diagnostics.groupTools'), ['ffmpeg']],
   [t('manage:diagnostics.groupConfig'), ['configured', 'security', 'port', 'version']],

@@ -116,7 +116,7 @@ function ConfigurationGroups(
     || networkKeys.some(key => data.section_errors?.[key]));
   const groups: Group[] = [
     { id: 'library', title: CONFIGURATION_SECTIONS.library, body: () => <>
-      {issues(['media_sources', 'library_count', 'mount_dependencies'])}
+      {issues(['media_sources', 'library_count'])}
       <MediaSettings {...group} />
     </> },
     { id: 'sources', title: CONFIGURATION_SECTIONS.subscriptions, body: active => <SourceSettings {...group} active={active} issues={issues(['entry_links'])} /> },

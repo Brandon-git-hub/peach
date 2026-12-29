@@ -482,79 +482,6 @@ class DesktopSmokeTests(unittest.TestCase):
             self.assertIn("setup failed", failure)
 
 
-class Sha1SyncOptionsTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.script = load_script("sync_sha1_115")
-
-    def test_import_does_not_create_files_or_connect_to_ledger(self):
-        with mock.patch("pathlib.Path.mkdir") as mkdir, \
-                mock.patch("pathlib.Path.open") as open_path, \
-                mock.patch("sqlite3.connect") as connect, \
-                mock.patch.dict(sys.modules, {"p115client": None}):
-            load_script("sync_sha1_115")
-        mkdir.assert_not_called()
-        open_path.assert_not_called()
-        connect.assert_not_called()
-
-    def test_default_paths_follow_configured_data_directories(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            with mock.patch.dict("os.environ", {}, clear=True), \
-                    mock.patch.object(self.script, "SECRETS_DIR", root / "secrets"), \
-                    mock.patch.object(self.script, "REVIEW_DIR", root / "review"):
-                args = self.script.parse_args([])
-            self.assertEqual(args.cookie_file, root / "secrets" / "115-cookies.txt")
-            self.assertEqual(args.dupes_out, root / "review" / "115-sha1-duplicates.csv")
-            self.assertEqual(args.deprioritize_dir, [])
-            self.assertFalse((root / "secrets").exists())
-            self.assertFalse((root / "review").exists())
-
-    def test_explicit_paths_override_environment_defaults(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            environment = {"PEACH_115_COOKIE_FILE": str(root / "env-cookie.txt"),
-                           "PEACH_115_DUPES_OUT": str(root / "env-report.csv")}
-            with mock.patch.dict("os.environ", environment):
-                defaults = self.script.parse_args([])
-                explicit = self.script.parse_args([
-                    "--cookie-file", str(root / "cli-cookie.txt"),
-                    "--dupes", "--dupes-out", str(root / "cli-report.csv"),
-                    "--deprioritize-dir", "incoming", "--deprioritize-dir", "temporary"])
-            self.assertEqual(defaults.cookie_file, root / "env-cookie.txt")
-            self.assertEqual(defaults.dupes_out, root / "env-report.csv")
-            self.assertEqual(explicit.cookie_file, root / "cli-cookie.txt")
-            self.assertEqual(explicit.dupes_out, root / "cli-report.csv")
-            self.assertTrue(explicit.dupes)
-            self.assertEqual(explicit.deprioritize_dir, ["incoming", "temporary"])
-
-    def test_directory_preference_requires_exact_component_and_explicit_opt_in(self):
-        score = self.script.duplicate_score
-        self.assertEqual(score(r"B:\云下载\a.mp4"), score(r"B:\library\a.mp4"))
-        self.assertLess(score(r"B:\Incoming\a.mp4", ["incoming"]),
-                        score(r"B:\incoming-archive\a.mp4", ["incoming"]))
-        self.assertEqual(score("B:/Incoming/a.mp4", ["incoming"]),
-                         score(r"B:\Incoming\a.mp4", ["incoming"]))
-
-    def test_report_uses_selected_path_and_preference_without_mutating_assets(self):
-        with tempfile.TemporaryDirectory() as directory, closing(sqlite3.connect(":memory:")) as conn:
-            root = Path(directory).resolve()
-            conn.execute("CREATE TABLE asset (id INTEGER, path TEXT, size INTEGER, hash TEXT, location TEXT)")
-            assets = [(1, r"B:\incoming\a.mp4", 1024**3, "sha-a", "115"),
-                      (2, r"B:\library\b.mp4", 1024**3, "sha-a", "115"),
-                      (3, r"R:\a.mp4", 1024**3, "sha-a", "local"),
-                      (4, r"B:\single.mp4", 1024, "sha-b", "115")]
-            conn.executemany("INSERT INTO asset VALUES (?, ?, ?, ?, ?)", assets)
-            output = root / "review" / "custom.csv"
-            self.assertEqual(self.script.write_duplicate_report(conn, output, ["incoming"]),
-                             (1, 1024**3))
-            with output.open(encoding=self.script.ENCODING, newline="") as stream:
-                rows = list(csv.DictReader(stream))
-            self.assertEqual([(row["action"], row["path"]) for row in rows],
-                             [("keep", r"B:\library\b.mp4"), ("delete", r"B:\incoming\a.mp4")])
-            self.assertEqual(conn.execute("SELECT * FROM asset ORDER BY id").fetchall(), assets)
-
-
 @unittest.skipUnless(sys.platform == "win32" and shutil.which("pwsh"), "需要 Windows PowerShell 7")
 class LocalTlsDirectoryTests(unittest.TestCase):
     def resolve_directory(self, root, override=""):
@@ -827,33 +754,6 @@ class LibraryDirectoryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.script = load_script('organize_library_dirs')
 
-    def test_directory_plan_includes_mounted_cloud_sources(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            ledger = fresh_ledger(root)
-            locations = ('guangya', 'onedrive', 'mounted')
-            roots = {location: [rf'G:\{location}'] for location in locations}
-            sources = {location: rf'G:\{location}\1pon_092415_001-fhd' for location in locations}
-            with closing(sqlite3.connect(ledger)) as db:
-                for asset_id, location in enumerate(locations, 1):
-                    db.execute('INSERT INTO asset(id,location,path,name,medium,code,studio) VALUES(?,?,?,?,?,?,?)',
-                        (asset_id, location, sources[location] + r'\film.mp4', 'film.mp4',
-                         'video', '092415-001', '一本道'))
-                db.commit()
-            with mock.patch.object(self.script, 'DATABASE_PATH', ledger), \
-                    mock.patch.object(self.script, 'OUT', root), \
-                    mock.patch.object(self.script, 'location_roots', return_value=roots), \
-                    mock.patch.object(self.script, 'root_online', return_value=True), redirect_stdout(io.StringIO()):
-                self.script.build_plan('rehome', 'mounted')
-            plan = json.loads((root / 'rehome-mounted-manifest.json').read_text(encoding='utf-8'))
-            self.assertEqual({op['source'] for op in plan['operations']}, set(sources.values()))
-
-    def test_template_cli_accepts_mounted_cloud_sources(self):
-        script = load_script('organize_media')
-        for location in ('guangya', 'onedrive', 'mounted'):
-            with self.subTest(location=location):
-                self.assertEqual(script.build_parser().parse_args(['--location', location]).location, location)
-
     def test_release_pack_with_unattributed_images(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
@@ -865,11 +765,11 @@ class LibraryDirectoryTests(unittest.TestCase):
                         (2, '1pon-092415-001-fhd2_(new).mp4', 'video', '一本道'),
                         (3, r'img\001.jpg', 'image', None)):
                     db.execute('INSERT INTO asset(id,location,path,name,medium,code,studio) VALUES(?,?,?,?,?,?,?)',
-                               (aid, '115', source + '\\' + tail, tail, medium, '092415-001', studio))
+                               (aid, 'local', source + '\\' + tail, tail, medium, '092415-001', studio))
                 db.commit()
             with mock.patch.object(self.script, 'DATABASE_PATH', ledger), \
                     mock.patch.object(self.script, 'OUT', root), \
-                    mock.patch.object(self.script, 'location_roots', return_value={'115': ['B:\\']}), \
+                    mock.patch.object(self.script, 'location_roots', return_value={'local': ['B:\\']}), \
                     mock.patch.object(self.script, 'root_online', return_value=True), redirect_stdout(io.StringIO()):
                 self.script.build_plan('rehome', 'example')
                 plan = json.loads((root / 'rehome-example-manifest.json').read_text(encoding='utf-8'))
@@ -882,7 +782,7 @@ class LibraryDirectoryTests(unittest.TestCase):
                     self.assertEqual(op['entities'], self.script.entity_guard(db, source))
                 with closing(sqlite3.connect(ledger)) as db:
                     db.execute('INSERT INTO asset(id,location,path,name,medium) VALUES(4,?,?,?,?)',
-                               ('115', source + r'\unknown.mp4', 'unknown.mp4', 'video'))
+                               ('local', source + r'\unknown.mp4', 'unknown.mp4', 'video'))
                     db.commit()
                 self.script.build_plan('rehome', 'mixed')
                 mixed = json.loads((root / 'rehome-mixed-manifest.json').read_text(encoding='utf-8'))
@@ -925,28 +825,6 @@ class LibraryDirectoryTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             self.script.self_check()
 
-    def test_pikpak_collapse_staging_preserves_complete_recovery(self):
-        script = self.script
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            source, target = r'P:\outer\outer', r'P:\outer'
-            def translate(path):
-                return root.joinpath(*PureWindowsPath(path).parts[1:]) if PureWindowsPath(path).drive.casefold() == 'p:' else Path(path)
-            translate(source).mkdir(parents=True)
-            media = translate(source) / 'film.mp4'
-            media.write_bytes(b'media')
-            with mock.patch.object(script, 'translate_ledger_path', side_effect=translate), \
-                    mock.patch.object(script, 'location_roots', return_value={'pikpak': ('P:\\',)}):
-                for steps in (0, 1, 2):
-                    pairs, state = script.collapse_moves(source, target)
-                    self.assertTrue(Path(state['temporary']).name.startswith('peach-organize-'))
-                    entry = dict(moves=pairs, collapse=state)
-                    for old, new in pairs[:steps]:
-                        script.organize._rename(old, new)
-                    self.assertEqual(script.restore_entry(entry), [])
-                    self.assertEqual(media.read_bytes(), b'media')
-                    self.assertFalse(Path(state['temporary']).exists())
-
     def test_fc_short_parts_require_matching_parent_and_publisher(self):
         row = dict(code=None, studio=None, name='@fc1780822_1.mp4',
                    path=r'B:\MVP\FC2 collection\FC-1780822耐久黑田4K\@fc1780822_1.mp4')
@@ -969,10 +847,10 @@ class LibraryDirectoryTests(unittest.TestCase):
             translate(source + r'\film.mp4').write_bytes(b'film')
             with closing(sqlite3.connect(ledger)) as db:
                 db.execute('INSERT INTO asset(id,location,path,name,medium) VALUES(1,?,?,?,?)',
-                           ('115',source+r'\film.mp4','film.mp4','video'))
+                           ('local',source+r'\film.mp4','film.mp4','video'))
                 db.commit()
             with mock.patch.object(script, 'DATABASE_PATH', ledger), mock.patch.object(script, 'OUT', root), \
-                    mock.patch.object(script, 'location_roots', return_value={'115':['B:\\']}), \
+                    mock.patch.object(script, 'location_roots', return_value={'local':['B:\\']}), \
                     mock.patch.object(script, 'translate_ledger_path', side_effect=translate), \
                     redirect_stdout(io.StringIO()):
                 script.build_plan('flatten', 'example')
@@ -1000,20 +878,20 @@ class LibraryDirectoryTests(unittest.TestCase):
             with closing(sqlite3.connect(ledger)) as db:
                 db.row_factory = sqlite3.Row
                 db.execute('INSERT INTO asset(id,location,path,name,medium,code) VALUES(1,?,?,?,?,?)',
-                           ('115', film, 'FC2-PPV-1234567.mp4', 'video', 'FC2-PPV-1234567'))
+                           ('local', film, 'FC2-PPV-1234567.mp4', 'video', 'FC2-PPV-1234567'))
                 db.execute('INSERT INTO asset(id,location,path,name,medium) VALUES(2,?,?,?,?)',
-                           ('115', source + r'\unknown.mp4', 'unknown.mp4', 'video'))
+                           ('local', source + r'\unknown.mp4', 'unknown.mp4', 'video'))
                 db.execute("INSERT INTO asset_subtitle(id,asset_id,location,path,name,format,pairing,first_seen,last_seen) VALUES(1,1,?,?,?,'srt','exact','2026-10-07','2026-10-07')",
-                           ('115', subtitle, PureWindowsPath(subtitle).name))
+                           ('local', subtitle, PureWindowsPath(subtitle).name))
                 db.execute('INSERT INTO asset(id,location,path,name,medium) VALUES(3,?,?,?,?)',
-                           ('115', subtitle, PureWindowsPath(subtitle).name, 'other'))
+                           ('local', subtitle, PureWindowsPath(subtitle).name, 'other'))
                 db.commit()
                 op = script.operation('files', source, target, script.snapshots(db, source, [1, 3]), '已知作品')
                 op['subtitles'] = script.subtitles(db, source)
                 op['entities'] = script.entity_guard(db, source, [1, 3])
                 db.execute("CREATE TRIGGER refuse_path BEFORE UPDATE OF path ON asset BEGIN SELECT RAISE(ABORT,'refuse'); END")
                 db.commit()
-            payload = dict(format=1, stage='rehome', roots={'115': ['B:\\']}, operations=[op])
+            payload = dict(format=1, stage='rehome', roots={'local': ['B:\\']}, operations=[op])
             script.save(root / 'rehome-example-manifest.json', payload)
             with mock.patch.object(script, 'DATABASE_PATH', ledger), mock.patch.object(script, 'OUT', root), \
                     mock.patch.object(script, 'translate_ledger_path', side_effect=translate), \
@@ -1066,13 +944,13 @@ class LibraryDirectoryTests(unittest.TestCase):
             db.row_factory = sqlite3.Row
             for aid, name, _ in rows:
                 db.execute('INSERT INTO asset(id,location,path,name,medium) VALUES(?,?,?,?,?)',
-                           (aid, '115', source + '\\' + name, name, medium_of(name)))
+                           (aid, 'local', source + '\\' + name, name, medium_of(name)))
             db.commit()
             ids = [aid for aid, _, moving in rows if moving]
             op = script.operation('files', source, target, script.snapshots(db, source, ids), '已知作品')
             op['subtitles'], op['entities'] = [], script.entity_guard(db, source, ids)
         script.save(root / f'rehome-{stem}-manifest.json',
-                    dict(format=1, stage='rehome', roots={'115': ['B:\\']}, operations=[op]))
+                    dict(format=1, stage='rehome', roots={'local': ['B:\\']}, operations=[op]))
         with mock.patch.object(script, 'DATABASE_PATH', ledger), mock.patch.object(script, 'OUT', root), \
                 mock.patch.object(script, 'translate_ledger_path', side_effect=translate), \
                 mock.patch.object(script, 'root_online', return_value=True), \
@@ -1122,7 +1000,7 @@ class LibraryDirectoryTests(unittest.TestCase):
                 root=Path(directory).resolve()
                 ledger=fresh_ledger(root)
                 operations=[script.operation('rename',rf'A:\source{i}',rf'A:\creators\source{i}',[],'已确认归属') for i in range(len(outcomes))]
-                script.save(root/'rehome-circuit-manifest.json',dict(format=1,stage='rehome',roots={'pikpak':['A:\\']},operations=operations))
+                script.save(root/'rehome-circuit-manifest.json',dict(format=1,stage='rehome',roots={'local':['A:\\']},operations=operations))
                 calls=[]
                 def backend(db,payload,op,stage,receipt,path,deadline,retry,*,calls=calls,outcomes=outcomes):
                     index=len(calls);calls.append(op['key'])
@@ -1133,30 +1011,9 @@ class LibraryDirectoryTests(unittest.TestCase):
                     receipt['failures'].append(dict(key=op['key'],source=op['source'],error=str(error)))
                     return error
                 with mock.patch.object(script,'DATABASE_PATH',ledger),mock.patch.object(script,'OUT',root), \
-                        mock.patch.object(script,'execute_operation',side_effect=backend),redirect_stdout(io.StringIO()), \
-                        script.organize.verified_renames('pikpak', lambda source, target: None):
-                    script.run_apply('rehome',root/'backup.db',100,20,location='pikpak',batch='circuit')
+                        mock.patch.object(script,'execute_operation',side_effect=backend),redirect_stdout(io.StringIO()):
+                    script.run_apply('rehome',root/'backup.db',100,20,location='local',batch='circuit')
                 self.assertEqual(len(calls),expected)
-
-    def test_pikpak_operations_are_refused_and_other_locations_still_apply(self):
-        script = self.script
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            ledger = fresh_ledger(root)
-            operations = [script.operation('rename', r'A:\source', r'A:\creators\source', [], '已确认归属'),
-                          script.operation('rename', r'B:\source', r'B:\creators\source', [], '已确认归属')]
-            script.save(root/'rehome-mixed-manifest.json',
-                        dict(format=1, stage='rehome', roots={'pikpak': ['A:\\'], '115': ['B:\\']}, operations=operations))
-            with mock.patch.object(script, 'DATABASE_PATH', ledger), mock.patch.object(script, 'OUT', root), \
-                    mock.patch.object(script, 'execute_operation') as backend, redirect_stdout(io.StringIO()):
-                for location in (None, 'pikpak'):
-                    with self.subTest(location=location), self.assertRaisesRegex(ValueError, 'pikpak'):
-                        script.run_apply('rehome', root/'backup.db', 10, 20, location=location, batch='mixed')
-                backend.assert_not_called()
-                self.assertFalse((root/'backup.db').exists())
-                backend.return_value = None
-                script.run_apply('rehome', root/'backup.db', 10, 20, location='115', batch='mixed')
-                self.assertEqual([c.args[2]['source'] for c in backend.call_args_list], [r'B:\source'])
 
     def _provider_batch(self, root, outcome):
         """两条 115 目录操作；`outcome(source)` 决定第一条的改名结果。"""
@@ -1171,13 +1028,13 @@ class LibraryDirectoryTests(unittest.TestCase):
                 translate(source + r'\film.mp4').parent.mkdir(parents=True)
                 translate(source + r'\film.mp4').write_bytes(b'film')
                 db.execute('INSERT INTO asset(id,location,path,name,medium) VALUES(?,?,?,?,?)',
-                           (aid, '115', source + r'\film.mp4', 'film.mp4', 'video'))
+                           (aid, 'local', source + r'\film.mp4', 'film.mp4', 'video'))
                 db.commit()
                 op = script.operation('rename', source, rf'B:\dst\src{aid}', script.snapshots(db, source), '已确认归属')
                 op['subtitles'], op['entities'] = [], script.entity_guard(db, source)
                 operations.append(op)
         script.save(root/'rehome-provider-manifest.json',
-                    dict(format=1, stage='rehome', roots={'115': ['B:\\']}, operations=operations))
+                    dict(format=1, stage='rehome', roots={'local': ['B:\\']}, operations=operations))
         calls = []
         def rename(old, new):
             calls.append(translate(old).name)
@@ -1240,13 +1097,13 @@ class LibraryDirectoryTests(unittest.TestCase):
             with closing(sqlite3.connect(ledger)) as db:
                 for aid,name in [(1,'known.mp4'),(2,'unknown.mp4')]:
                     db.execute('INSERT INTO asset(id,location,path,name,medium) VALUES(?,?,?,?,?)',
-                               (aid,'115',source+'\\'+name,name,'video'))
+                               (aid,'local',source+'\\'+name,name,'video'))
                 db.execute("INSERT INTO entity(id,kind,canonical_name,normalized_name,created_at,updated_at) VALUES(9,'creator','account','account','2026-10-07','2026-10-07')")
                 db.execute("INSERT INTO asset_entity(asset_id,entity_id,role,source) VALUES(1,9,'creator','test')")
                 write_claim(db,entity_id=9,facet='identity',value='unknown',source='test',evidence='归属关系存在，身份待复核')
                 db.commit()
             with mock.patch.object(script,'DATABASE_PATH',ledger), mock.patch.object(script,'OUT',root), \
-                    mock.patch.object(script,'location_roots',return_value={'115':['B:\\']}), \
+                    mock.patch.object(script,'location_roots',return_value={'local':['B:\\']}), \
                     mock.patch.object(script,'root_online',return_value=True), redirect_stdout(io.StringIO()):
                 script.build_plan('rehome','mixed-creators')
             plan=json.loads((root/'rehome-mixed-creators-manifest.json').read_text(encoding='utf-8'))
@@ -1267,7 +1124,7 @@ class LibraryDirectoryTests(unittest.TestCase):
             for aid, path, code, studio in rows:
                 name = PureWindowsPath(path).name
                 db.execute('INSERT INTO asset(id,location,path,name,medium,code,studio) VALUES(?,?,?,?,?,?,?)',
-                           (aid, '115', path, name, 'video', code, studio))
+                           (aid, 'local', path, name, 'video', code, studio))
             entities = {name: eid for eid, name in enumerate(dict.fromkeys(name for _, name in creators), 100)}
             for name, eid in entities.items():
                 db.execute("INSERT INTO entity(id,kind,canonical_name,normalized_name,created_at,updated_at) VALUES(?,'creator',?,?,'2026-10-09','2026-10-09')",
@@ -1276,7 +1133,7 @@ class LibraryDirectoryTests(unittest.TestCase):
                 db.execute("INSERT INTO asset_entity(asset_id,entity_id,role,source) VALUES(?,?,'creator','test')", (aid, entities[name]))
             db.commit()
         with mock.patch.object(script, 'DATABASE_PATH', ledger), mock.patch.object(script, 'OUT', root), \
-                mock.patch.object(script, 'location_roots', return_value={'115': ['B:\\']}), \
+                mock.patch.object(script, 'location_roots', return_value={'local': ['B:\\']}), \
                 mock.patch.object(script, 'root_online', return_value=True), redirect_stdout(io.StringIO()):
             script.build_plan('rehome', 'example')
         return json.loads((root / 'rehome-example-manifest.json').read_text(encoding='utf-8'))
@@ -1322,12 +1179,12 @@ class LibraryDirectoryTests(unittest.TestCase):
             with closing(sqlite3.connect(ledger)) as db:
                 db.row_factory = sqlite3.Row
                 db.execute('INSERT INTO asset(id,location,path,name,medium) VALUES(1,?,?,?,?)',
-                           ('115', source + r'\fhd2.mp4', 'fhd2.mp4', 'video'))
+                           ('local', source + r'\fhd2.mp4', 'fhd2.mp4', 'video'))
                 db.commit()
                 op = script.operation('rename', source, target, script.snapshots(db, source), '等价目录')
                 op['subtitles'], op['entities'] = [], script.entity_guard(db, source)
             script.save(root / 'rehome-merge-manifest.json',
-                        dict(format=1, stage='rehome', roots={'115': ['B:\\']}, operations=[op]))
+                        dict(format=1, stage='rehome', roots={'local': ['B:\\']}, operations=[op]))
             with mock.patch.object(script, 'DATABASE_PATH', ledger), mock.patch.object(script, 'OUT', root), \
                     mock.patch.object(script, 'translate_ledger_path', side_effect=translate), \
                     mock.patch.object(script, 'root_online', return_value=True), \
@@ -1858,11 +1715,11 @@ class OperationalScriptTests(unittest.TestCase):
             connection.executemany(
                 "INSERT INTO asset VALUES(?,?,?,?,?,?,?)",
                 [
-                    (1, "115", r"B:\云下载\bbsxv.xyz-DOCP-324\极道世界.mp4",
+                    (1, "local", r"B:\云下载\bbsxv.xyz-DOCP-324\极道世界.mp4",
                      "极道世界.mp4", 75281679, 28.08, "video"),
-                    (2, "115", r"B:\云下载\bbsxv.xyz-DOCP-324\最新情报.wmv",
+                    (2, "local", r"B:\云下载\bbsxv.xyz-DOCP-324\最新情报.wmv",
                      "最新情报.wmv", 90867046, 90.92, "video"),
-                    (3, "115", r"B:\创作者\luckydog22\www.98T.la@luckydog22\469.avi",
+                    (3, "local", r"B:\创作者\luckydog22\www.98T.la@luckydog22\469.avi",
                      "469.avi", 16 * 1024**2, 92.0, "video"),
                 ],
             )
@@ -1941,10 +1798,10 @@ class OperationalScriptTests(unittest.TestCase):
 
     def test_filename_cleanup_keeps_collision_media_with_a_numbered_suffix(self):
         rows = [
-            (1, "115", r"B:\番号\ABW-234\ABW-234.mp4", "ABW-234.mp4", "ABW-234"),
-            (2, "115", r"B:\番号\ABW-234\hhd800.com@abw-0234.mp4",
+            (1, "local", r"B:\番号\ABW-234\ABW-234.mp4", "ABW-234.mp4", "ABW-234"),
+            (2, "local", r"B:\番号\ABW-234\hhd800.com@abw-0234.mp4",
              "hhd800.com@abw-0234.mp4", "ABW-234"),
-            (3, "115", r"B:\番号\FC2\fc2 3098987.mp4",
+            (3, "local", r"B:\番号\FC2\fc2 3098987.mp4",
              "fc2 3098987.mp4", "FC2PPV-3098987"),
         ]
         plan = self.clean_names.build_plan(rows)
@@ -1956,9 +1813,9 @@ class OperationalScriptTests(unittest.TestCase):
 
     def test_filename_cleanup_normalises_compact_code_only_with_release_evidence(self):
         plan = self.clean_names.build_plan([
-            (1, "115", r"B:\番号\PBD390\PBD00390.mp4",
+            (1, "local", r"B:\番号\PBD390\PBD00390.mp4",
              "PBD00390.mp4", "PBD390", 1),
-            (2, "115", r"B:\账号\RAIKUN325\raikun325.mp4",
+            (2, "local", r"B:\账号\RAIKUN325\raikun325.mp4",
              "raikun325.mp4", "RAIKUN325", 0),
         ])
         self.assertEqual([(row["id"], row["new"], row["new_code"]) for row in plan],
@@ -2049,7 +1906,7 @@ class OperationalScriptTests(unittest.TestCase):
             connection = sqlite3.connect(db)
             connection.execute(
                 "INSERT INTO asset(id,location,path,name,medium,code) VALUES(?,?,?,?,?,?)",
-                (1, "115", r"B:\番号\_未知厂牌\259LUXU-1468\release title\259LUXU-1468.mp4",
+                (1, "local", r"B:\番号\_未知厂牌\259LUXU-1468\release title\259LUXU-1468.mp4",
                  video.name, "video", "259LUXU-1468"),
             )
             connection.commit(); connection.close()
@@ -2950,14 +2807,14 @@ class OperationalScriptTests(unittest.TestCase):
         self.assertEqual(rewritten[:1], b"y", "陈旧产物必须被真正覆盖")
         self.assertIsNone(snapshots[1], "没点名的待抽项不该被这一趟带走")
 
-    def test_sheets_obeys_preview_mode_and_never_extracts_pointer_or_disc_frames(self):
+    def test_sheets_obeys_preview_mode_and_never_extracts_disc_frames(self):
         with mock.patch.object(self.sheets, "metadata_only", return_value=True), \
                 mock.patch.object(self.sheets.FFmpegResolver, "ffmpeg") as resolver:
             with self.assertRaisesRegex(self.sheets.JobPolicyError, "视频预览生成已关闭"):
                 self.sheets.run(self.sheets.build_parser().parse_args([]))
             resolver.assert_not_called()
         with mock.patch.object(self.sheets, "_capture_frame") as capture:
-            for source in ("movie.strm", "movie.ISO"):
+            for source in ("movie.iso", "movie.ISO"):
                 self.assertEqual(self.sheets.make_sheet("ffmpeg", source, 60, Path("unused.jpg"), 9),
                                  (False, "unsupported_source"))
             capture.assert_not_called()
@@ -3911,7 +3768,7 @@ class FlattenReleaseDirTests(unittest.TestCase):
         connection = sqlite3.connect(db)
         for index, path in enumerate(paths, 1):
             connection.execute(
-                "INSERT INTO asset(id,location,path,name,medium) VALUES(?,'115',?,?,'video')",
+                "INSERT INTO asset(id,location,path,name,medium) VALUES(?,'local',?,?,'video')",
                 (index, path, PureWindowsPath(path).name))
         connection.commit()
         return connection
@@ -4061,7 +3918,7 @@ class FlattenReleaseDirTests(unittest.TestCase):
             for name in ("TRE-080.mp4", "TRE-080.srt", "poster.jpg"):
                 (inner / name).write_bytes(name.encode())
             connection = self._ledger(root, [r"B:\TRE-080\TRE-080\TRE-080.mp4"])
-            connection.execute("INSERT INTO asset_subtitle(asset_id,location,path,name,language,format,size,mtime,pairing,first_seen,last_seen) VALUES(1,'115',?,'TRE-080.srt','zh','srt',1,0,'exact','now','now')",
+            connection.execute("INSERT INTO asset_subtitle(asset_id,location,path,name,language,format,size,mtime,pairing,first_seen,last_seen) VALUES(1,'local',?,'TRE-080.srt','zh','srt',1,0,'exact','now','now')",
                                (r"B:\TRE-080\TRE-080\TRE-080.srt",))
             connection.commit(); connection.close()
             args = self.flatten.build_parser().parse_args([
@@ -4131,7 +3988,7 @@ class FlattenReleaseDirTests(unittest.TestCase):
             (source / "a.mp4").write_bytes(b"media")
             (source / "a.srt").write_bytes(b"subtitle")
             connection = self._ledger(root, [r"B:\same\same\a.mp4"])
-            connection.execute("INSERT INTO asset_subtitle(asset_id,location,path,name,format,pairing,first_seen,last_seen) VALUES(1,'115',?,'a.srt','srt','exact','now','now')",
+            connection.execute("INSERT INTO asset_subtitle(asset_id,location,path,name,format,pairing,first_seen,last_seen) VALUES(1,'local',?,'a.srt','srt','exact','now','now')",
                                (r"B:\same\same\a.srt",))
             connection.execute("CREATE TRIGGER blocked_subtitle BEFORE UPDATE ON asset_subtitle BEGIN SELECT RAISE(ABORT,'blocked subtitle'); END")
             connection.commit()
@@ -4284,7 +4141,7 @@ class ApplyMetadataTagsTests(unittest.TestCase):
             upgrade(db, MIGRATIONS)
             connection = sqlite3.connect(db)
             connection.executemany(
-                "INSERT INTO asset(id,location,path,name,medium,code) VALUES(?,'115',?,?,'video','TRE-080')",
+                "INSERT INTO asset(id,location,path,name,medium,code) VALUES(?,'local',?,?,'video','TRE-080')",
                 [(1, r"B:\TRE-080.mp4", "TRE-080.mp4"),
                  (2, r"B:\TRE-080-2.mp4", "TRE-080-2.mp4")])
             connection.commit()

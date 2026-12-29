@@ -99,30 +99,6 @@ def _setup_text(code: str, params: dict | None = None) -> dict[str, object]:
 _POSIX_MEDIA_NOTE = "pages.setup.posixMediaNote"
 
 
-#: 有一行媒体来源选了云盘时，媒体库底下出现的那句提示和它的帮助链接。
-_CLOUD_HELP = "pages.setup.cloudHelp"
-_CLOUD_HELP_URL = "https://www.clouddrive2.com/help.html"
-_CLOUD_HELP_LABEL = "pages.setup.cloudHelpLink"
-
-
-def missing_mount_dependencies(*, windows: bool) -> list[dict[str, object]]:
-    """云盘挂载缺的软件：每项一句「未检测到」和它的下载入口，由 `/api/setup/questions` 交给首启页。
-
-    `message`、`download_label` 是 zh-CN 原句，旁边的 `<键>_code`、`<键>_params` 给页面按当前语言渲染。"""
-    from .media_configuration import mount_dependencies
-    rows = []
-    for row in mount_dependencies(system='win32' if windows else 'darwin'):
-        if row['available']:
-            continue
-        message = _setup_text("pages.setup.mountMissing", {"name": row["name"]})
-        label = _setup_text("labels.downloadNamed", {"name": row["name"]})
-        rows.append({"name": row["name"], "message": message["text"], "message_code": message["code"],
-                     "message_params": message["params"], "download_url": row["download_url"],
-                     "download_label": label["text"], "download_label_code": label["code"],
-                     "download_label_params": label["params"]})
-    return rows
-
-
 def _media_dir_values(values: Mapping[str, object], default: str) -> list[str]:
     """提交里的媒体目录：提交的是几行就几行，一行都没有就一行默认值。"""
     raw = values.get("media_dir")
@@ -520,10 +496,6 @@ def setup_questions(request: Request):
         "media_sources": [{"value": value, "label": label} for value, label in SOURCE_OPTIONS],
         "media_source_default": "local",
         "media_root": None,
-        "cloud": {"help": interface_text.text(f"server:{_CLOUD_HELP}"), "help_code": _CLOUD_HELP,
-                  "link": {"url": _CLOUD_HELP_URL, "label": interface_text.text(f"server:{_CLOUD_HELP_LABEL}"),
-                           "label_code": _CLOUD_HELP_LABEL},
-                  "dependencies": missing_mount_dependencies(windows=windows)},
         "access_enabled": _access_on_by_default(asked),
         "scan_now": True,
         "peach_proxy": peach_proxy.describe(settings_file.active().directory("secrets")),

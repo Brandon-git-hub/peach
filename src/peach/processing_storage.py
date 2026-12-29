@@ -45,7 +45,7 @@ class ProcessingStorage:
         local_documents = set()
         previews = set()
         from .media_processing_policy import metadata_only
-        from .strm import skip_background_read
+        from .catalog_rules import skip_background_read
         enabled = not metadata_only(plan.config.directory('state'))
         for row in plan.assets:
             path = str(row['path'])

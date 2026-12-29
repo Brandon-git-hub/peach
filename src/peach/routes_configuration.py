@@ -69,14 +69,14 @@ def local_only(request: Request) -> None:
 def _diagnostics_report(request: Request):
     from . import diagnostics
     state = request.app.state
-    report = diagnostics.report(state.settings, state.mount_reachability.summary(),
+    report = diagnostics.report(state.settings,
                                 known_corruption=state.database.corrupted)
     return {**report, 'runtime_diagnostics': state.runtime_diagnostics.snapshot()}
 
 
 @router.get("/api/diagnostics")
 def system_diagnostics(request: Request, args: dict[str, str] = Depends(require_auth)):
-    """本机诊断与 doctor JSON 共用报告；媒体来源只读后台快照。"""
+    """本机诊断与 doctor JSON 共用报告。"""
     if not local_client(request):
         raise HTTPException(403, message_fields("api.configuration.openDiagnosticsOnHost"))
     return _diagnostics_report(request)
@@ -303,12 +303,8 @@ def _read_section(result: dict, key: str, reader) -> None:
                               message=f"configuration section {key} could not be read", section=key, error_id=error_id)
 
 
-def snapshot(config, reachability=None, *, include_startup: bool = True) -> dict[str, Any]:
-    """配置页首屏要的一切：当前值、修订号、可写与否，以及这台机器的运行信息。
-
-    所有设置页都等这一份。媒体目录的在线状态读 `reachability`（`MountReachability`）的快照，
-    不在请求里同步列举网盘根：网盘一卡住，整个设置区就停在加载。
-    """
+def snapshot(config, *, include_startup: bool = True) -> dict[str, Any]:
+    """配置页首屏要的一切：当前值、修订号、可写与否，以及这台机器的运行信息。"""
     editable = managed_configuration()
     from . import remote_reporting, library_sharing
     media = config.mounts.get("local") or config.locations.get("local", ())
@@ -338,10 +334,8 @@ def snapshot(config, reachability=None, *, include_startup: bool = True) -> dict
         ("update_job", standalone_update.public),
         ("access", lambda: access.public(access.load(config.directory("secrets") / "access.json"))),
         ("media_sources", lambda: media_configuration.rows(
-            config, windows=os.name == "nt", probe=True,
-            known=media_configuration.reachability_states(reachability))),
+            config, windows=os.name == "nt", probe=True)),
         ("library_count", lambda: len(media_libraries.libraries(config))),
-        ("mount_dependencies", media_configuration.mount_dependencies),
         ("facts", lambda: runtime_fact_entries(config)),
     )
     for key, reader in readers:
@@ -408,8 +402,7 @@ def read_configuration(request: Request, include_startup: bool = True, _args=Dep
     config = settings_file.load_config()
     if not config.present:
         raise HTTPException(409, message_fields("api.configuration.setupRequired"))
-    result = snapshot(config, getattr(request.app.state, "mount_reachability", None),
-                      include_startup=include_startup)
+    result = snapshot(config, include_startup=include_startup)
     _read_section(result, 'network', lambda: network_payload(request, config))
     sync = getattr(request.app.state, "sync", None)
     result["ledger_read_only"] = bool(sync is not None and sync.read_only)
@@ -949,8 +942,6 @@ def _release_notice_facts(request: Request, connection) -> dict:
     javdb = json.loads(row[0]) if row else {}
     if hidden := len(javdb.get('hidden') or ()) + len(javdb.get('disabled_feeds') or ()):
         facts['javdb_entries'] = {'count': hidden}
-    if service.available and (cloud := service.cloud_display_videos()):
-        facts['display_cloud_pending'] = {'count': cloud}
     return facts
 
 
@@ -1010,7 +1001,6 @@ def _repair_center(request: Request) -> dict:
     covers = getattr(request.app.state, 'cover_repair', None)
     with request.app.state.web_contract.read_connection() as connection:
         result = repair_center.snapshot(connection, receipt, backup_directories=directories,
-                                        cloud_pending=service.cloud_display_videos() if service.available else 0,
                                         confirm_pending=legacy_repairs.confirm_pending(
                                             connection, service.contract,
                                             revision=(str(service.contract.db_path),
@@ -1025,22 +1015,6 @@ def read_repair_center(request: Request, _args=Depends(require_auth)):
     """「修复与迁移」：各项修复的结果、修复前的备份，以及等用户确认的项。"""
     local_only(request)
     return _repair_center(request)
-
-
-@router.post('/api/configuration/repairs/display-cloud')
-async def include_cloud_display_dimensions(request: Request, _args=Depends(require_auth)):
-    """网盘视频的显示尺寸不在升级时自动补测，由用户在「修复与迁移」里确认后开始。"""
-    import asyncio
-    from .api import _installation_in_progress
-    local_only(request)
-    same_origin(request)
-    try:
-        if await asyncio.to_thread(_installation_in_progress, request.app.state.settings.db_path):
-            raise UserValueError('api.configuration.updateInstalling')
-        await asyncio.to_thread(request.app.state.upgrade_repairs.include_cloud_display_dimensions)
-        return _repair_center(request)
-    except (ValueError, OSError, Timeout) as exc:
-        raise HTTPException(409, error_detail(exc)) from exc
 
 
 @router.post('/api/configuration/repairs/{item}')

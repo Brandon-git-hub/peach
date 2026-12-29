@@ -44,10 +44,8 @@ Movie demo data; see [asset credits and licenses](https://peach.video/en/credits
 ## Features
 
 - **Metadata scraping**: recognize video codes, read NFO files and fill titles, performers, studios and covers from multiple sources while keeping your edits.
-- **Local and cloud libraries**: browse local drives, SMB, mounted cloud storage and PikPak libraries together, or browse by folder to search, rename and move files.
+- **Local libraries**: browse local drives, SMB shares and mounted folders together, or browse by folder to search, rename and move files.
 - **Playback and history**: web and external players, subtitles, playback speed, rotation, resume, picture-in-picture and timeline previews.
-- **Follows and discovery**: track performer and creator updates, discover titles and manage a want list.
-- **Cloud and local download**: search by video code or submit a magnet link to 115, PikPak or qBittorrent, then organize completed downloads into your library.
 - **Library management**: create performers, studios, series and tags and file videos under them in bulk; manage duplicates, versions and parts; permanently delete videos by performer while keeping profiles and photos. Metadata and watch history are stored locally.
 - **AI Assistant**: connect your own AI service account (Claude, OpenAI, DeepSeek, OpenCode or a compatible endpoint) to search your library in natural language, translate titles and descriptions, get tag suggestions to confirm, and ask how to use Peach in the same chat.
 - **Task center**: pause, resume or cancel local background tasks and view their CPU, GPU and download activity where available.

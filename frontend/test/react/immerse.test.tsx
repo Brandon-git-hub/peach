@@ -14,7 +14,7 @@ import { seekVideoBy, toggleVideoPlayback } from '../../src/player/playback';
 import type { BatchDockApi, BatchDockHost } from '../../src/react/batch-dock/batch-dock-api';
 import { catalogKey, type GridPage } from '../../src/react/catalog-grid/catalog-grid';
 import {
-  FIT_TOLERANCE, extendList, fitMode, immerseQuery, isWide, ownerOf, playable, scrubRatio, swipeDelta, swipeSpan, tapSide,
+  FIT_TOLERANCE, extendList, fitMode, immerseQuery, isWide, ownerOf, scrubRatio, swipeDelta, swipeSpan, tapSide,
   type ImmerseItem,
 } from '../../src/react/immerse/immerse';
 import type { ImmerseApi, ImmerseHost } from '../../src/react/immerse/immerse-api';
@@ -133,7 +133,6 @@ function makeHost(): HostMock {
   return {
     filters: vi.fn<ImmerseHost['filters']>(() => ({ q: '', orient: 'portrait', thumb: '0' })),
     seekSeconds: vi.fn<ImmerseHost['seekSeconds']>(() => 10),
-    sourceOffline: vi.fn<ImmerseHost['sourceOffline']>((location) => location === 'gone'),
     displayName: vi.fn<ImmerseHost['displayName']>((item) => `片名 ${String(item.name)}`),
     route: vi.fn<ImmerseHost['route']>(),
     closed: vi.fn<ImmerseHost['closed']>(),
@@ -274,21 +273,6 @@ describe('片单与起播', () => {
     const query = new URLSearchParams(immerseQuery({ q: '', orient: 'portrait', tag: '剧情', jav: null }));
     expect(Object.fromEntries(query)).toEqual({ tag: '剧情', sort: 'rand', limit: '60', offset: '0', count: '0', thumb: '' });
     expect(extendList([row(1), row(2)], [row(2), row(3)]).map((item) => item.id)).toEqual([1, 2, 3]);
-  });
-
-  it('片单不收按流量计费、没有时长与来源脱盘的片子', async () => {
-    const offline = (location: string) => location === 'gone';
-    expect(playable(row(1), offline)).toBe(true);
-    expect(playable(row(2, { cost: 'metered' }), offline)).toBe(false);
-    expect(playable(row(3, { duration: 0 }), offline)).toBe(false);
-    expect(playable(row(4, { location: 'gone' }), offline)).toBe(false);
-    const rootOffline = (key: string) => key === 'root-offline';
-    expect(playable(row(5, { location: 'local', root_id: 'root-offline' }), rootOffline)).toBe(false);
-    expect(playable(row(6, { location: 'local', root_id: 'root-online' }), rootOffline)).toBe(true);
-    serve({ draws: [[row(1, { location: 'gone' }), row(2)]] });
-    await open();
-    expect(current().item.id).toBe(2);
-    expect(meta()).toBe('· 1:00 · 竖屏 · 1/1');
   });
 
   it('起播那一条在这一批里就从它放起，详情只取它自己那一份', async () => {

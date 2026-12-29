@@ -22,15 +22,13 @@ CONTAINER_MS_ENV = "PEACH_STARTUP_CONTAINER_MS"
 MAX_STAGES = 40
 SLOW_START_MS = 30_000
 REASONS = ("restart_recovery", "update_verification", "workflow_probe")
-MOUNT_ISSUES = {"permission_denied", "missing", "not_directory", "unavailable", "unmapped", "timeout", "checking"}
 ROLES = {"desktop", "supervisor", "web"}
 STAGES = {
     "container_preparation", "configuration", "desktop_services", "desktop_dependencies",
     "ledger_migration", "launch_services", "access", "bind_listener", "assemble_web",
-    "activate_ledger", "mount_monitor", "mdns", "tls", "web_startup", "http_redirect",
+    "activate_ledger", "mdns", "tls", "web_startup", "http_redirect",
 }
 STATES = {"capturing", "completed", "failed", "interrupted"}
-MOUNT_STATES = {"ok", "permission_denied", "missing", "not_directory", "unavailable", "unmapped", "checking", "timeout"}
 _current: ContextVar[tuple[Path, str, str] | None] = ContextVar("startup_capture", default=None)
 _log = logging.getLogger(__name__)
 
@@ -81,8 +79,7 @@ def _retain(run: dict) -> bool:
         if end - run["started_at"] >= SLOW_START_MS:
             return True
     return (run.get("reason") in REASONS or status in {"failed", "interrupted"}
-            or any(row.get("status") in {"failed", "unavailable"} for row in run.get("stages", []))
-            or bool(MOUNT_ISSUES.intersection(run.get("mounts", {}))))
+            or any(row.get("status") in {"failed", "unavailable"} for row in run.get("stages", [])))
 
 
 def snapshot(state: Path) -> dict:
@@ -104,9 +101,6 @@ def snapshot(state: Path) -> dict:
             capture = {"status": _status(run), "stages": stages}
             if run.get("reason") in REASONS:
                 capture["reason"] = run["reason"]
-            if isinstance(run.get("mounts"), dict):
-                capture["mounts"] = {key: count for key, count in run["mounts"].items()
-                                     if key in MOUNT_STATES and type(count) is int and count > 0}
             for key in ("started_at", "finished_at"):
                 if type(run.get(key)) is int:
                     capture[key] = run[key]
@@ -217,10 +211,6 @@ def redirect_failed(state: Path, inherited: str, elapsed_ms: int) -> None:
         _update(update, include_completed=True)
     finally:
         _current.reset(token)
-
-
-def mount_results(counts: dict[str, int]) -> None:
-    _update(lambda run, _role: run.update(mounts=counts), include_completed=True)
 
 
 @contextmanager

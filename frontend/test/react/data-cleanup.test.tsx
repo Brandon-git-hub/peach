@@ -105,11 +105,11 @@ function confirmWith(answer: boolean) {
 const wrap = (element: ReactElement) => mount(<QueryClientProvider client={queryClient}>{element}</QueryClientProvider>);
 
 const withRoots: MediaSourcesData = {
-  sources: [{ location: 'local', online: true, roots: [{ online: true }] }, { location: '115', online: false, roots: [{ online: false }] },
-    { location: 'online', online: true }],
+  sources: [{ location: 'local', roots: [{}] }, { location: '115', roots: [{}] },
+    { location: 'online' }],
 };
 const withoutRoots: MediaSourcesData = {
-  sources: [{ location: 'local', online: true, roots: [] }, { location: 'online', online: true }],
+  sources: [{ location: 'local', roots: [] }, { location: 'online' }],
 };
 
 const organizeIdle: OrganizeData = {

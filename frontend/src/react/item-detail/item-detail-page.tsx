@@ -125,7 +125,7 @@ function Detail(props: ItemDetailProps & { item: DetailItem; queue: DetailQueue 
     apiSend(PLAYLIST_URL, { action: 'progress', id: queue.playlistId, asset_id: item.id }).catch(() => {});
   }, []);
 
-  const gate = isPlayerGuidePreview() ? '' : mediaGate(item, helpers.sourceOffline(String(item.root_id || item.location || '')));
+  const gate = isPlayerGuidePreview() ? '' : mediaGate(item);
   /* 播完按「播完之后」接：下一卷、队列下一条，或同一条从头再播。 */
   const continueQueue = (video: HTMLVideoElement | null) => {
     const next = queueNext(queue, item.id, appSettingsStore().value.afterPlayback);
@@ -221,8 +221,7 @@ function MediaFrame({ item, gate, helpers, actions, autoplay, onEnded }: {
               {t('catalog:shared.retryNow')}
             </Button>
           }>{source.error ? requestErrorMessage(source.error) : source.data?.message || t('shell:artworkGap.previewNotFound')}</Note>}</div> : null}
-      {gate === 'offline' ? <OfflineGate item={item} badge={badge} helpers={helpers} actions={actions} />
-        : gate === 'disc' ? (
+      {gate === 'disc' ? (
           <div role="status" data-item-gate="disc">
             <b>{t('catalog:detailGate.isoDisc')}</b>
             <span>{t('catalog:detailGate.isoHint')}</span>
@@ -240,43 +239,6 @@ function MediaFrame({ item, gate, helpers, actions, autoplay, onEnded }: {
             <span>{t('catalog:detailGate.startStreaming', { size: sizeText(item.size) })}</span>
           </button>
         ) : null}
-    </div>
-  );
-}
-
-function OfflineGate({ item, badge, helpers, actions }: {
-  item: DetailItem; badge: string; helpers: ItemDetailHelpers; actions: ItemDetailActions;
-}) {
-  const [checking, setChecking] = useState(false);
-  const [still, setStill] = useState(false);
-  const [problem, setProblem] = useState('');
-  const source = String(item.root_id || item.location || '');
-  const retry = async () => {
-    setChecking(true);
-    setProblem('');
-    setStill(false);
-    try {
-      const online = await actions.checkSource(source);
-      if (online === true) actions.reopen();
-      else if (online === false) setStill(true);
-      else setProblem(t('catalog:detailGate.sourceStatusUnknown'));
-    } catch (error) {
-      setProblem(requestErrorMessage(error));
-    } finally {
-      setChecking(false);
-    }
-  };
-  return (
-    <div id="offlineGate" role="status" data-item-gate="offline">
-      <Html html={badge} />
-      <b>{t('catalog:detailGate.directoryUnavailable')}</b>
-      <span>{helpers.offlineReason(source)}</span>
-      <button className="chip" id="offlineRetry" type="button" disabled={checking} onClick={() => void retry()}>
-        {still ? t('catalog:detailGate.stillUnavailable') : t('catalog:detailGate.refreshStatus')}
-      </button>
-      {problem ? <Note tone="error" className="w-full max-w-md" title={
-        <span data-copy-key="catalog.detailGate.sourceStatusFailed">{t('catalog:detailGate.sourceStatusFailed')}</span>
-      }>{problem}</Note> : null}
     </div>
   );
 }

@@ -349,7 +349,6 @@ class ServiceManager:
         self._last_health: dict[str, tuple[bool, str]] = {
             spec.name: (False, tray_text("tray.health.notChecked")) for spec in specs
         }
-        self._mount_warnings: dict[str, tuple[str, ...]] = {}
         self._desktop_health_faults: dict[str, set[str]] = {}
         # 拉起取证：诊断包要答得出「为什么拉起、拉起后多久才应答」。`_launched_at` 记本托盘
         # 拉起子进程的时刻，`_awaiting_ready` 是拉起后还没通过过健康检查的服务，
@@ -364,7 +363,6 @@ class ServiceManager:
         # HTTP 代理，httpx 默认读它（urllib.getproxies 在 macOS 走系统配置），于是
         # 探测 http://127.0.0.1 的请求被送进代理、由代理回 503——服务明明活着，
         # 状态却显示「未运行」。实测 Stash 开着时就是这样，HTTPS 探测不受影响。
-        warnings: tuple[str, ...] = ()
         error = ""
         try:
             response = self._health_get(
@@ -377,11 +375,6 @@ class ServiceManager:
             ok = response.status_code == 200 and payload.get("ok") is True
             detail = "" if ok else tray_text("tray.health.statusCode", code=response.status_code)
             error = "" if ok else f"HTTP {response.status_code}"
-            if ok and isinstance(payload.get("media_mounts"), dict):
-                values = payload["media_mounts"].get("warnings", [])
-                if isinstance(values, list):
-                    warnings = tuple(value for value in values if isinstance(value, str) and value.strip())
-                    detail = _clauses(value[:120] for value in warnings[:3])
         except (httpx.HTTPError, OSError, ValueError, AttributeError) as exc:
             # 日志只记异常类名：超时（ConnectTimeout/ReadTimeout）和没在听（ConnectError）
             # 由类名分得开，异常文本里的地址不进日志。
@@ -389,7 +382,6 @@ class ServiceManager:
         ready_after = None
         with self._lock:
             self._last_health[spec.name] = (ok, detail)
-            self._mount_warnings[spec.name] = warnings
             if ok:
                 self._desktop_health_faults[spec.name] = desktop_alerts.health_faults(payload)
                 self._failures.pop(spec.name, None)
@@ -454,19 +446,17 @@ class ServiceManager:
         return " · ".join(parts)
 
     def status_summary(self) -> str:
-        """两种托盘共用的短状态；同一个挂载提醒不因 HTTP/HTTPS 重复计数。"""
+        """两种托盘共用的短状态。"""
         with self._lock:
             healthy = sum(self._last_health[spec.name][0] for spec in self.specs)
-            warnings = set(value for spec in self.specs
-                           for value in self._mount_warnings.get(spec.name, ()))
             state = tray_text(("tray.status.running" if healthy == len(self.specs) else "tray.status.partial")
                               if healthy else "tray.status.down")
             if self.waiting_for_startup():
                 state = tray_text("tray.health.starting")
-        return tray_text("tray.status.withWarnings", state=state, count=len(warnings)) if warnings else state
+        return state
 
     def status_details(self) -> tuple[str, ...]:
-        """服务与挂载分行呈现，避免一行堆入所有来源。"""
+        """每个服务一行。"""
         with self._lock:
             services = []
             for spec in self.specs:
@@ -475,9 +465,7 @@ class ServiceManager:
                 if not ok and spec.name in self.starting_services():
                     state = tray_text("tray.health.starting")
                 services.append(menu_text(f"{spec.name.upper()} {state}"))
-            warnings = dict.fromkeys(value for spec in self.specs
-                                     for value in self._mount_warnings.get(spec.name, ()))
-        return tuple(services + [menu_text(value) for value in warnings])
+        return tuple(services)
 
     def replace_specs(
         self, specs: tuple[ServiceSpec, ...], *, log_dir: Path | None = None,
@@ -495,7 +483,6 @@ class ServiceManager:
             if extra_env is not None:
                 self._extra_env = dict(extra_env)
             self._last_health = {spec.name: (False, tray_text("tray.health.notChecked")) for spec in self.specs}
-            self._mount_warnings.clear()
             self._failures.clear()
 
     def child_environment(self) -> dict[str, str]:

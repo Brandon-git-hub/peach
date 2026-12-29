@@ -50,8 +50,6 @@ const host = (seekSeconds = 10): PlayerHost => ({
   settings: () => ({ ambientMode: false, theaterMode: false, seekSeconds, miniplayer: true, detailAutoplay: false, javImage: 'cover' }),
   saveSettings: () => {},
   toast: () => {},
-  loadSourceStatus: async () => ({}),
-  offlineReason: () => '',
   stage: () => null,
 });
 

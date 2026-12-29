@@ -19,6 +19,7 @@ Entries are written for users to scan: one sentence each, saying where something
 ### Removed / 移除
 
 - **Following**: Following, subscriptions, feeds, taste and wanted pages are removed in this fork (#2). / **关注**：本分支移除关注、订阅、新作、口味与想要页面（#2）。
+- **Library**: Cloud drives, PikPak, STRM files and offline-folder status are removed in this fork; only local folders remain (#3). / **馆藏**：本分支移除网盘、PikPak、STRM 和目录离线状态，只保留本地目录（#3）。
 
 ### Changed / 变更
 

@@ -46,7 +46,6 @@ Optional groups from `[project.optional-dependencies]`, plus the isolated Linux 
 | opencv-python-headless | Apache-2.0 | Face, text and QR code detection (`vision` group, OCR environment) | [opencv/opencv-python](https://github.com/opencv/opencv-python) |
 | numpy | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | Image buffers for OpenCV (`vision` group, OCR environment) | [numpy/numpy](https://github.com/numpy/numpy) |
 | pyobjc-framework-Vision | MIT | macOS text recognition (`vision` group) | [ronaldoussoren/pyobjc](https://github.com/ronaldoussoren/pyobjc) |
-| p115client | MIT | 115 file listing in a maintenance script (`maintenance-115` group) | [ChenyangGao/p115client](https://github.com/ChenyangGao/p115client) |
 | opencc | Apache-2.0 | Traditional and Simplified Chinese conversion (`naming` group) | [BYVoid/OpenCC](https://github.com/BYVoid/OpenCC) |
 | wordninja-enhanced | MIT | Splitting English media file names (`naming` group) | [timminator/wordninja-enhanced](https://github.com/timminator/wordninja-enhanced) |
 | rapidocr | Apache-2.0 | Linux text recognition, isolated subprocess | [RapidAI/RapidOCR](https://github.com/RapidAI/RapidOCR) |
@@ -208,7 +207,6 @@ Peach talks to these services or follows these formats. No code is copied from t
 
 | Name | License | Used for | Source |
 | --- | --- | --- | --- |
-| CloudDrive2 | n/a (service); the official proto subset in the repository is unverified | Mounted cloud drives, cloud downloads, proxy settings | [clouddrive2.com](https://www.clouddrive2.com/) |
 | Gfriends | n/a (no license declared; read remotely, not redistributed) | Avatar candidate index | [gfriends/gfriends](https://github.com/gfriends/gfriends) |
 | Jav-Actors-Mapping | n/a (no license declared; private input, not redistributed) | Performer name mapping | [li-peifeng/Jav-Actors-Mapping](https://github.com/li-peifeng/Jav-Actors-Mapping) |
 | r18.dev | n/a (service) | Metadata and first avatars | [r18.dev](https://r18.dev/) |
@@ -222,7 +220,6 @@ Peach talks to these services or follows these formats. No code is copied from t
 | Docker Registry HTTP API | n/a (specification) | Checking for container image updates | [distribution spec](https://distribution.github.io/distribution/spec/api/) |
 | Tampermonkey GM API | n/a (specification) | Userscript storage and requests | [tampermonkey.net](https://www.tampermonkey.net/documentation.php) |
 | qBittorrent WebAPI v2 | n/a (specification) | Local downloads | [qBittorrent wiki](https://github.com/qbittorrent/qBittorrent/wiki) |
-| WebDAV (RFC 4918) | n/a (specification) | PikPak moves | [RFC 4918](https://www.rfc-editor.org/rfc/rfc4918) |
 | WebVTT | n/a (specification) | Subtitles | [W3C WebVTT](https://www.w3.org/TR/webvtt1/) |
 | Kodi, Jellyfin and Plex naming and NFO conventions | n/a (specification) | Local NFO import, multi-part and extras naming | [Kodi wiki](https://kodi.wiki/view/NFO_files/Movies) |
 | Schema.org Person and Role | n/a (specification) | Occupation and role model | [schema.org](https://schema.org/Person) |
@@ -257,7 +254,6 @@ Peach consulted these projects for protocols, data models or algorithms at pinne
 | BtbN FFmpeg-Builds | MIT | Cross-compiling AMF and libvpl | [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) |
 | CleanFnOS | n/a (no license declared) | fnOS recycle bin path | [kyeo-hub/CleanFnOS](https://github.com/kyeo-hub/CleanFnOS) |
 | HackBrowserData | MIT | Browser profile locations | [moonD4rk/HackBrowserData](https://github.com/moonD4rk/HackBrowserData) |
-| OpenList | AGPL-3.0 | STRM behavior | [OpenListTeam/OpenList](https://github.com/OpenListTeam/OpenList) |
 | Open Claude UI | MIT | Design guidelines | [Caho1/open-claude-ui](https://github.com/Caho1/open-claude-ui) |
 | Base UI | MIT | Interaction patterns | [mui/base-ui](https://github.com/mui/base-ui) |
 | use-gesture | MIT | Rubber-band formula | [pmndrs/use-gesture](https://github.com/pmndrs/use-gesture) |

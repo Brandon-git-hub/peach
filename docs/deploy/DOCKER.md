@@ -24,7 +24,6 @@ CloudDrive2 与 Peach 分别运行：
 
 - NAS 已有 CloudDrive2 时直接复用；全新机器按 [CloudDrive2 官方 Docker 指南](https://www.clouddrive2.com/docker.html) 安装并绑定网盘。先完成 CloudDrive2 挂载，再启动 Peach。
 - 让 Peach 容器也能读到 CloudDrive2 之后才挂上的网盘目录，需要 Linux 宿主机支持 FUSE，并把 CloudDrive2 的挂载目录配置为可共享挂载变化；Compose 里的 `rslave` 让这些变化进入 Peach 容器。这一机制不适用于 Docker Desktop，见 [Docker 挂载传播说明](https://docs.docker.com/engine/storage/bind-mounts/#configure-bind-propagation)。Peach 容器本身不需要 FUSE 或特权模式。
-- 需要云下载或自动发现新文件时，Peach 里的 CloudDrive2 地址填同一容器网络的服务名或可达的宿主机地址；容器里的 `127.0.0.1` 只指向 Peach 自己。
 
 NAS 的 SMB 共享也可以作为 [SMB 媒体来源](../guide/SMB.md)直接连接，按账号权限读写，不用挂进媒体目录；Peach 数据卷仍单独保留。
 

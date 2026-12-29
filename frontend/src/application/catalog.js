@@ -1,4 +1,4 @@
-import { CATALOG_ANY_FIELDS, CATALOG_ANY_KEYS, initialCatalogFilters, resetCatalogFilters, homeCatalogState, homePath as pathForCatalog, onlineDefaultLoc as defaultLocations, resolveSort, verticalRouting } from '../react/catalog-grid/catalog-state';
+import { CATALOG_ANY_FIELDS, CATALOG_ANY_KEYS, initialCatalogFilters, resetCatalogFilters, homeCatalogState, homePath as pathForCatalog, resolveSort, verticalRouting } from '../react/catalog-grid/catalog-state';
 import { isColumnRange, readColumnFilters } from '../column-filters';
 import { CatalogController } from '../react/catalog-grid/catalog-controller';
 import { catalogListScope, entityWorksListKey } from '../react/catalog-grid/catalog-grid';
@@ -40,13 +40,6 @@ import { restoringPage } from '../history/page-navigation';
 import { joinList, t as tr } from '../i18n';
 import { confirmBody } from '../react/components/bulk-action';
 export const catalogState = { barsRequestSeq: undefined, barsPendingSeq: undefined, barsRendered: undefined, catalogFilterProps: undefined, catalogFilterMounting: undefined, lastCount: undefined, catalogTagRows: undefined, catalogTopsPages: undefined, initialParams: undefined, resolveSort: undefined, initialCatalogUrl: undefined, initialParam: undefined, HOME_QUERY_KEYS: undefined, searchValueSnapshot: undefined, cancelSearchDissolve: undefined, rememberSearchValue: undefined, clearSearchField: undefined, mixRelatedCache: undefined, reduceMotion: undefined, tagList: undefined, tagPressed: undefined, withTagToggled: undefined, gridHelpers: undefined, gridActions: undefined, topsQueryParams: undefined, facetCountsSeq: undefined, VIEW_PILLS: undefined, catalogViews: undefined, TAGS_FIRST: undefined, catalogOnScreen: undefined, COMBO_LABELS: undefined, hideCatalogCombo: undefined, junkQueueHelpers: undefined, junkQueueActions: undefined };
-
-export function dropOfflineFromDefaultLoc(){
-  if(catalogState.initialParams.has('loc'))return;
-  state.loc=onlineDefaultLoc(state.loc);notifyShell();
-}
-
-export function onlineDefaultLoc(loc) { return defaultLocations(loc,preferencesState.sourceOnline) }
 
 export function homePath(filters=state) { return pathForCatalog(filters) }
 

@@ -132,7 +132,7 @@ def run(args: argparse.Namespace) -> int:
         if args.limit:
             sql += " LIMIT ?"
             parameters += (args.limit,)
-        from peach.strm import background_rows
+        from peach.catalog_rules import background_rows
         tasks = background_rows(connection.execute(sql, parameters).fetchall(), 1)
         connection.close()
         isolated = junk.isolate(args.db, asset_ids=[row[0] for row in tasks])

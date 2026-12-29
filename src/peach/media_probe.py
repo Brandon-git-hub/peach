@@ -26,7 +26,7 @@ from pathlib import PureWindowsPath
 from .jobs import ACTIVE_ASSET_SQL
 from .media_io import resolve_case_insensitive
 from .media_sources import cost_for
-from .strm import skip_background_read
+from .catalog_rules import skip_background_read
 from .processing_control import current_control, checkpoint
 from .catalog_rules import is_local_extra
 from .catalog_vocabulary import LANDSCAPE, LENGTH_BANDS, PORTRAIT, QUALITY_BANDS
@@ -78,7 +78,7 @@ def probe_file(ffprobe: str, path: str, timeout: float = TIMEOUT_SECONDS) -> tup
     media_input(path)
     from .processing_traffic import CURRENT as TRAFFIC, media_statistics
     if skip_background_read(path):
-        raise UserValueError('errors.mediaProbe.strmIsoNotProbed')
+        raise UserValueError('errors.mediaProbe.isoNotProbed')
     from .smb_media import input_url
     path = input_url(path)
     result = run_task_process(

@@ -525,8 +525,7 @@ def restore(pairs):
     return failures
 
 def staging_name(source):
-    prefix = 'peach-organize-' if resolve_root(source, location_roots())[0] == 'pikpak' else '.peach-organize-'
-    return prefix + hashlib.sha256(source.encode()).hexdigest()[:20]
+    return '.peach-organize-' + hashlib.sha256(source.encode()).hexdigest()[:20]
 
 
 def collapse_moves(source, target):
@@ -852,10 +851,6 @@ def run_apply(stage, backup, limit, seconds, location=None, retry_failed=False, 
         raise ValueError(t('organize_library_dirs.unsupportedPlan'))
     receipt_path = OUT/f'{stem}-receipt.json'
     receipt = json.loads(receipt_path.read_text(encoding='utf-8')) if receipt_path.exists() else dict(entries=[],failures=[])
-    blocked = sorted({owner for _,owner in pending_operations(payload,receipt,retry_failed,skip_collapses,location)
-                      if organize.unverified_location(owner)})
-    if blocked:
-        raise ValueError(t('organize_library_dirs.applyUnverified', locations='、'.join(blocked)))
     lock = PidFileLock(OUT/'directory-job.lock')
     lock.acquire()
     db = None
@@ -977,9 +972,6 @@ def run_rollback(stage, batch=None, backup=None, location=None, apply=False):
         return plan
     if backup is None:
         raise ValueError(t('organize_library_dirs.applyNeedsBackup'))
-    blocked = sorted({owner for *_, owner, _ in candidates if organize.unverified_location(owner)})
-    if blocked:
-        raise ValueError(t('organize_library_dirs.revertUnverified', locations='、'.join(blocked)))
     lock = PidFileLock(OUT/'directory-job.lock')
     lock.acquire()
     db = None

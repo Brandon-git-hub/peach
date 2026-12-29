@@ -38,6 +38,7 @@ from . import (
     social_links, subtitles,
     timeline_sheets, web_timeline_thumbnails,
 )
+from .catalog_rules import DISC_SUFFIXES
 from .playback_loudness import local_video
 from .config import GENERATED_DIR, PROJECT_ROOT
 from .entities import resolve_entity_id
@@ -187,7 +188,6 @@ def _hls_plan(state, asset_id: int, session: str = "", conversion: bool | None =
 
     要重编码的片源按固定 6 秒切，时长先看账本，账本没记或记成负数就用 ffprobe 报的；
     探测也拿不到才放弃，否则浏览器只能退回 `/stream`，那条路要先把整部片转完才出第一个字节。
-    原样封装的 HLS 仍要账本时长与关键帧表。
 
     要转换的片源先问 `hls_mode`：H.264 8 位视频按关键帧切、码流原样复制（MKV 读 Cues，MP4 读
     `stss`），音轨不兼容时只转音轨；读不到关键帧就退回按 6 秒重编码。`force_transcode` 是播放器
@@ -215,11 +215,7 @@ def _hls_plan(state, asset_id: int, session: str = "", conversion: bool | None =
                 return asset, source, plan, mode
         plan = state.hls_service.conversion_plan(duration) if duration > 0 else []
         return (asset, source, plan, "transcode") if plan else None
-    # 播放列表和分片端点显式请求 HLS，不受默认播放方式影响。
-    if state.media_engine.plan_for(asset, mode="hls").protocol != "hls" or duration <= 0:
-        return None
-    plan = state.hls_service.plan(source, duration, stat=source_stat)
-    return None if not plan else (asset, source, plan, "copy")
+    return None
 
 
 def _session_plan(state, asset_id: int, session: str, force_transcode: bool = False):
@@ -359,9 +355,6 @@ def _external_asset(request: Request, asset_id: int, ticket: str, origin: str):
 @router.api_route("/external-stream/{id}", methods=["GET", "HEAD"])
 def external_stream(request: Request, id: int, ticket: str, origin: str = ''):
     path = _external_asset(request, id, ticket, origin)
-    from . import strm, strm_stream
-    if strm.is_pointer(path):
-        return strm_stream.proxy(request, id, path)
     from .smb_media import SmbResource
     if isinstance(path, SmbResource):
         from .smb_response import SmbResponse
@@ -394,10 +387,7 @@ def stream(request: Request, id: int, session: str = "", decode: str = "", origi
     # 取到的那一次 stat 一路传给头修复查询、画像缓存和文件响应，一个请求只问一次。
     path, source_stat = state.media_engine.filesystem.located(asset)
     located = time.monotonic()
-    from . import strm, strm_stream
-    if strm.is_pointer(path):
-        return strm_stream.proxy(request, id, path, session)
-    if path.suffix.lower() in strm.DISC_SUFFIXES:
+    if path.suffix.lower() in DISC_SUFFIXES:
         return JSONResponse(message_fields('api.media.discNeedsExternalPlayer', key='error'), status_code=415)
     header = _repaired_header(state, id, path, source_stat)
     if header is not None:
@@ -445,7 +435,7 @@ def stream(request: Request, id: int, session: str = "", decode: str = "", origi
 
 
 @router.get("/api/stream-plan")
-def stream_plan(request: Request, id: int, session: str = "", mode: str = "", decode: str = "",
+def stream_plan(request: Request, id: int, session: str = "", decode: str = "",
                 args: dict[str, str] = Depends(require_auth)):
     started = time.monotonic()
     state = request.app.state
@@ -456,22 +446,10 @@ def stream_plan(request: Request, id: int, session: str = "", mode: str = "", de
     if session:
         state.playback_loudness.note_activity()
     asset = state.media_engine.asset(id)
-    plan = state.media_engine.plan_for(asset, mode=mode or "auto")
-    # 只有真的能读出关键帧才宣告 HLS，否则客户端会拿到一个必然 404 的播放列表。
+    plan = state.media_engine.plan_for(asset)
     source_path, source_stat = state.media_engine.filesystem.located(asset)
     located = time.monotonic()
-    from . import strm, strm_stream
-    if strm.is_pointer(source_path):
-        try:
-            target = strm.read_target(source_path)
-        except ValueError as error:
-            return JSONResponse(error_fields(error), status_code=400)
-        mime = strm_stream.mime_type(target)
-        return _record_stream_plan(state, id, source_path, {'id': id, 'protocol': 'hls' if mime in strm_stream.PLAYLIST_TYPES else 'range',
-                'mime_type': mime, 'duration': asset.duration,
-                'src': f'/stream?id={id}&session={quote(session, safe="")}', 'reason': 'strm-pointer'},
-                started, located)
-    if source_path.suffix.lower() in strm.DISC_SUFFIXES:
+    if source_path.suffix.lower() in DISC_SUFFIXES:
         return JSONResponse(message_fields('api.media.discNeedsExternalPlayer', key='error'), status_code=415)
     capabilities = parse_decode(decode)
     conversion = _needs_conversion(state, id, source_path, session, capabilities, stat=source_stat)
@@ -484,7 +462,7 @@ def stream_plan(request: Request, id: int, session: str = "", mode: str = "", de
         source_path, session=session, registry=state.stream_sessions, decode=capabilities, stat=source_stat)
     original_mime = "video/x-matroska" if source_path.suffix.lower() == ".mkv" else "video/mp4"
     resolved = (_hls_plan(state, id, session, conversion, located=(asset, source_path, source_stat))
-                if conversion or plan.protocol == "hls" else None)
+                if conversion else None)
     if resolved and session:
         state.hls_session_plans.put(session, id, resolved)
         result = {
@@ -557,20 +535,6 @@ def _record_stream_plan(state, asset_id: int, source: Path, plan: dict, started:
     except Exception:
         LOGGER.debug('Playback diagnostics unavailable', exc_info=True)
     return plan
-
-
-@router.api_route('/strm-resource/{id}/{key}', methods=['GET', 'HEAD'])
-def strm_resource(request: Request, id: int, key: str, session: str = '',
-                  ticket: str = '', origin: str = ''):
-    from . import strm, strm_stream
-    if ticket:
-        path = _external_asset(request, id, ticket, origin)
-    else:
-        require_auth(request)
-        path = request.app.state.media_engine.file_for(id)
-    if not strm.is_pointer(path):
-        return Response(status_code=404)
-    return strm_stream.proxy(request, id, path, session, key)
 
 
 @router.get("/stream/hls/{id}/index.m3u8")

@@ -33,7 +33,7 @@ import {
   pageNavigationReady, rememberPageState, restoredPageState, restoringPage, settlePageNavigation,
 } from '../../../history/page-navigation';
 import { ShellActionsContext, useOpenEpoch } from '../router';
-import type { CatalogShell, ShellActions } from '../shell-actions';
+import type { ShellActions } from '../shell-actions';
 import { catalogConditionAddress, catalogLocationFromAddress } from '../../catalog-grid/catalog-state';
 import { JavPageHeader } from '../../jav/jav-header';
 import { CatalogFolders } from '../../catalog-folders/catalog-folders-page';
@@ -80,7 +80,7 @@ function seen(opened: boolean): Seen {
 }
 
 /** 按地址重建的目录筛选，同壳启动时那一份的写法；回收站状态固定，来源按地址读取。 */
-function filtersAt(pathname: string, search: string, entering: boolean, shell: CatalogShell): CatalogFilters {
+function filtersAt(pathname: string, search: string, entering: boolean): CatalogFilters {
   const previous: CatalogFilters = { ...state };
   const restored = restoredPageState<CatalogFilters>('catalog');
   if (restored) return { ...restored };
@@ -94,7 +94,7 @@ function filtersAt(pathname: string, search: string, entering: boolean, shell: C
   return {
     ...previous,
     ...catalogConditionAddress(params),
-    loc: catalogLocationFromAddress(params, nextState, shell.defaultLoc()),
+    loc: catalogLocationFromAddress(params, nextState),
     creator: params.get('creator') || '', studio: params.get('studio') || '',
     owner: params.get('owner') === 'none' ? 'none' : '',
     tag: cleanTagFilter(params.get('tag')), tag_match: params.get('tag_match') === 'any' ? 'any' : 'all',
@@ -155,7 +155,7 @@ function settle(mark: Seen, actions: ShellActions): void {
   junkRedirect = false;
   entering &&= pathname === '/' && !restoringPage();
   mark.opened = true;
-  writeShell({ state: filtersAt(pathname, search, entering, shell) });
+  writeShell({ state: filtersAt(pathname, search, entering) });
   openCatalog(() => shell.open(pathname, { entering, retitle }));
 }
 

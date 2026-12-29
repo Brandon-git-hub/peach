@@ -467,7 +467,7 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         # 采集浏览器等人点验证的站列在这里，供排查（ADR-0065）；平时是空表。
         self.assertEqual(response.json()["attention"], [])
         checks = response.json()["checks"]
-        self.assertEqual(set(checks), {"database", "schema", "configured", "ffmpeg", "media_mounts", "security"})
+        self.assertEqual(set(checks), {"database", "schema", "configured", "ffmpeg", "security"})
         # 原因原文是 zh-CN，旁边带 code（`reason_code`／`reason_params`，几条并列时是 `reason_parts`）。
         self.assertTrue(all({"status", "reason"} <= set(check) <= {"status", "reason", "reason_code", "reason_params",
                                                                   "reason_parts"} for check in checks.values()))
@@ -588,7 +588,7 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(accepted.json(), {
                 **report, 'runtime_diagnostics': self.app.state.runtime_diagnostics.snapshot(),
             })
-            shared.assert_called_once_with(self.settings, self.app.state.mount_reachability.summary(),
+            shared.assert_called_once_with(self.settings,
                                            known_corruption=False)
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app, client=("192.0.2.10", 1234)),
                                          base_url="http://test") as remote:
@@ -661,34 +661,13 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["state"], "online")
 
-    async def test_sources_and_public_health_read_unknown_mount_snapshot_without_io(self):
-        from peach.mount_reachability import MountReachability, MountRoot
-        monitor = MountReachability([MountRoot("local", "本地磁盘", "R:/private", self.media_root)],
-                                    probe=lambda path: self.fail("读取快照不得触发目录探测"))
-        self.addCleanup(monitor.stop)
-        self.app.state.mount_reachability = monitor
-        sources = await self.client.get("/api/sources?t=secret")
+    async def test_sources_list_configured_roots_without_touching_directories(self):
+        with patch("peach.platform.os.scandir", side_effect=AssertionError("来源清单不访问目录")):
+            sources = await self.client.get("/api/sources?t=secret")
         self.assertEqual(sources.status_code, 200)
-        self.assertEqual(sources.json()["offline"], [])
-        self.assertIsNone(sources.json()["sources"][0]["online"])
-        health = (await self.client.get("http://127.0.0.1/healthz")).json()["media_mounts"]
-        self.assertEqual(health["state"], "checking")
-        self.assertNotIn("R:/private", json.dumps(health))
-        self.assertNotIn(str(self.media_root), json.dumps(health))
-
-        monitor.probe = lambda path: "permission_denied"
-        monitor.retry_delay = 0
-        for _ in range(100):
-            monitor.tick()
-            if monitor.sources()[0]["online"] is False:
-                break
-            await asyncio.sleep(0.005)
-        sources = (await self.client.get("/api/sources?t=secret")).json()
-        self.assertEqual(sources["offline"], ["local"])
-        self.assertEqual(sources["sources"][0]["message"], "本地磁盘：没有权限读取")
-        payload = (await self.client.get("http://127.0.0.1/healthz")).json()
-        self.assertTrue(payload["ok"])
-        self.assertEqual(payload["media_mounts"]["warnings"], ["本地磁盘：没有权限读取"])
+        for row in sources.json()["sources"]:
+            self.assertEqual(set(row), {"location", "roots"})
+            self.assertTrue(all(set(root) == {"root_id", "library_id"} for root in row["roots"]))
 
     async def test_reader_role_keeps_gets_available_and_rejects_posts(self):
         class ReaderSync:
@@ -1207,11 +1186,11 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         async with httpx.AsyncClient(transport=transport, base_url=str(self.client.base_url)) as remote:
             health = (await remote.get('/healthz')).json()
             self.assertTrue(health['ok'])
-            for key in ('media_mounts', 'mdns_address', 'mdns_service_host', 'ledger_writer_origin', 'attention'):
+            for key in ('media_capacity_paused', 'mdns_address', 'mdns_service_host', 'ledger_writer_origin', 'attention'):
                 self.assertNotIn(key, health)
             self.assertTrue(all(set(check) == {'status'} for check in health['checks'].values()))
             self.assertIn('ready', (await remote.get('/healthz?ready=1')).json())
-            self.assertIn('media_mounts', (await remote.get('/healthz', headers={'X-Token': 'secret'})).json())
+            self.assertIn('media_capacity_paused', (await remote.get('/healthz', headers={'X-Token': 'secret'})).json())
 
     async def test_login_redirect_only_keeps_plain_same_site_paths(self):
         self.assertEqual(routes_auth.safe_next('/detail?id=1#poster'), '/detail?id=1#poster')
@@ -3047,37 +3026,6 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.headers["content-range"], "bytes 0-9/10")
         self.assertEqual(response.headers["content-length"], "10")
 
-    async def test_remote_stream_plan_and_hls_playlist_are_segmented(self):
-        con = sqlite3.connect(self.db)
-        con.execute("UPDATE asset SET location='115', duration=13.5, path=? WHERE id=1",
-                    (str(self.hls_file),))
-        con.commit()
-        con.close()
-
-        # 默认计划是标准 Range：HLS 的 TS 分片装不下浏览器能解的 HEVC，见 ADR-0016。
-        default_plan = await self.client.get(
-            "/api/stream-plan?id=1&session=hls-test&t=secret",
-        )
-        self.assertEqual(default_plan.status_code, 200)
-        self.assertEqual(default_plan.json()["protocol"], "range")
-        self.assertIn("/stream?id=1", default_plan.json()["src"])
-
-        plan = await self.client.get(
-            "/api/stream-plan?id=1&session=hls-test&mode=hls&t=secret",
-        )
-        self.assertEqual(plan.status_code, 200)
-        self.assertEqual(plan.json()["protocol"], "hls")
-        self.assertEqual(plan.json()["segment_seconds"], 6)
-        self.assertIn("/stream/hls/1/index.m3u8?session=hls-test", plan.json()["src"])
-
-        with patch.object(self.app.state.hls_service, 'plan', side_effect=AssertionError('recomputed plan')):
-            playlist = await self.client.get(
-                "/stream/hls/1/index.m3u8?session=hls-test&t=secret",
-            )
-        self.assertEqual(playlist.status_code, 200)
-        self.assertEqual(playlist.headers["content-type"], "application/vnd.apple.mpegurl")
-        self.assertEqual(playlist.text.count("#EXTINF:"), 3)
-
     async def test_playback_loudness_reads_and_prepares_only_local_video(self):
         with patch.object(self.app.state.playback_loudness, "result", return_value=(-4.25, "ready")) as lookup:
             path = "/api/playback-loudness?id=1&t=secret"
@@ -3293,10 +3241,14 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_hls_segment_is_generated_for_one_requested_time_slice(self):
         con = sqlite3.connect(self.db)
-        con.execute("UPDATE asset SET location='115', duration=13.5, path=? WHERE id=1",
+        con.execute("UPDATE asset SET duration=13.5, path=? WHERE id=1",
                     (str(self.hls_file),))
         con.commit()
         con.close()
+        for name, value in (('requires_conversion', True), ('hls_mode', 'copy')):
+            patcher = patch.object(self.app.state.transcode_service, name, return_value=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
         segment = self.root / "segment.ts"
         segment.write_bytes(b"one segment")
 
@@ -3326,10 +3278,14 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         """播放列表算好的计划记在会话上：之后每个分片不再读账本、问画像、排进计划执行器。"""
         from peach import routes_media
         con = sqlite3.connect(self.db)
-        con.execute("UPDATE asset SET location='115', duration=13.5, path=? WHERE id=1",
+        con.execute("UPDATE asset SET duration=13.5, path=? WHERE id=1",
                     (str(self.hls_file),))
         con.commit()
         con.close()
+        for name, value in (('requires_conversion', True), ('hls_mode', 'copy')):
+            patcher = patch.object(self.app.state.transcode_service, name, return_value=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
         segment = self.root / "segment.ts"
         segment.write_bytes(b"one segment")
 
@@ -4235,7 +4191,6 @@ PUBLIC_ROUTES = {
     ("GET", "/external-playlist/{id}.m3u"),
     # STRM 的 HLS 子资源供浏览器和外部播放器共用：处理函数验证浏览器会话，
     # 或绑定资产与 Origin 的限时 HMAC；两条分支都检查媒体根目录及资源归属。
-    ("GET,HEAD", "/strm-resource/{id}/{key}"),
     # 本机 CA 的公开证书（ADR-0142）。手机扫码时还没登录、也还没信任这张证书，二维码带进程
     # 密钥签发、十分钟有效的签名，只换得到这张公开证书；处理函数里不带签名的请求照常
     # `require_auth`。私钥不经过这条路由。

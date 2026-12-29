@@ -516,59 +516,6 @@ describe('作品详情岛', () => {
     }
   });
 
-  for (const viewport of [DESKTOP, MOBILE]) {
-    it(`${viewport.name}：目录刷新失败后，原因完整显示在媒体区内`, { timeout: 60_000 }, async () => {
-      const opened = await openItemPage(browser, `/assets/${ITEM.offline}`, viewport);
-      try {
-        const page = opened.page;
-        const gate = page.locator('#stage [data-item-gate="offline"]');
-        assert.match(await gate.innerText(), /媒体目录无法访问/);
-        assert.equal(await page.locator('#stage .vjs-tech').count(), 0, '脱盘的条目挂了播放器');
-        await page.locator('#offlineRetry').click();
-        await page.locator('#offlineRetry', { hasText: '仍无法读取 · 刷新' }).waitFor();
-        assert.deepEqual(opened.problems, []);
-        await page.route(url => url.pathname === '/api/sources', route => route.fulfill({ status: 503, json: { detail: '目录探测暂不可用' } }));
-        await page.locator('#offlineRetry').click();
-        const alert = gate.getByRole('alert').filter({ hasText: '目录探测暂不可用' });
-        await alert.waitFor();
-        const { width, panelWidth, fits } = await alert.evaluate(node => {
-          const note = node.getBoundingClientRect();
-          const panel = node.closest('[data-item-gate]')!.getBoundingClientRect();
-          return { width: note.width, panelWidth: panel.width,
-            fits: note.top >= panel.top && note.bottom <= panel.bottom };
-        });
-        assert.ok(width >= Math.min(240, panelWidth / 2), '错误提示应有足够宽度显示多字一行');
-        assert.ok(fits, '错误提示应完整显示在媒体区内');
-        assert.equal(await page.locator('#stage .vjs-tech').count(), 0, '未确认在线时不打开播放器');
-      } finally {
-        await opened.close();
-      }
-    });
-
-    it(`${viewport.mobile ? '手机' : '桌面'}来源状态：权限原因可见，未取得状态不判脱盘`, { timeout: 60_000 }, async () => {
-      const opened = await openItemPage(browser, `/assets/${ITEM.offline}`, viewport);
-      try {
-        const page = opened.page;
-        let online: boolean | null = false;
-        await page.route((url) => url.pathname === '/api/sources', (route) => route.fulfill({ json: {
-          sources: [{ location: 'local', online: true }, { location: '115', online,
-            state: online === false ? 'permission_denied' : 'timeout',
-            message: online === false ? 'CloudDrive · 115：没有权限读取' : 'CloudDrive · 115：探测未返回' }],
-        } }));
-        await page.reload({ waitUntil: 'load' });
-        await page.locator(DETAIL_READY).waitFor();
-        assert.match(await page.locator('#stage [data-item-gate="offline"]').innerText(), /没有权限读取/);
-        online = null;
-        await page.reload({ waitUntil: 'load' });
-        await page.locator(DETAIL_READY).waitFor();
-        assert.equal(await page.locator('#stage [data-item-gate="offline"]').count(), 0);
-        assert.equal(await page.locator('body.offline-source').count(), 0);
-        assert.deepEqual(withoutPlayer(opened.problems), []);
-      } finally {
-        await opened.close();
-      }
-    });
-  }
 
   for (const viewport of [DESKTOP, MOBILE]) {
   it(`${viewport.name}：出演超过 8 位时从「还有 N 位」打开完整名单`, { timeout: 60_000 }, async () => {

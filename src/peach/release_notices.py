@@ -140,10 +140,6 @@ NOTICES: dict[str, dict] = {
             {"id": "garbled-performers", "icon": "person", "when": "garbled_performers"},
             {"id": "javdb-entries", "icon": "switch", "when": "javdb_entries"},
         ],
-        "attention": [
-            {"id": "cloud-display-repair", "when": "display_cloud_pending",
-             "route": "/settings/maintenance/repairs"},
-        ],
     },
     "0.56.0": {
         "level": "notice",

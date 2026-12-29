@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/OPERATIONS.md sha256:8432f59acd40 -->
+<!-- translated-from: docs/deploy/OPERATIONS.md sha256:bffadc75ecf0 -->
 
 # Daily use and maintenance
 
@@ -58,7 +58,7 @@ A source being offline doesn't mean its files were deleted.
 
 ### Automatic discovery of new files
 
-If you have never saved push discovery settings, local file monitoring is on by default. CloudDrive new-file notifications need separate setup; see [CloudDrive configuration and tuning](../guide/CLOUDDRIVE.md#have-new-files-on-the-cloud-drive-added-automatically). A setting you have explicitly turned off stays off.
+If you have never saved push discovery settings, local file monitoring is on by default. A setting you have explicitly turned off stays off.
 
 - Local monitoring uses system file events. When idle, it waits for events and doesn't walk the media directories on a schedule. Network drives aren't monitored recursively.
 - Paths that Peach was notified about but that were still being written continue registration after a restart.
@@ -91,10 +91,6 @@ The fetch estimate shows the expected new disk usage for metadata and previews, 
 
 Before it starts, the scan and fetch card shows the expected data usage. While running, it shows the data used so far and the expected total, and you can expand it to see per-drive details. Metadata downloads are de-duplicated by code and exclude fields that are already complete, usable covers, and valid caches. Cloud drive reads are summed separately per data proxy of the corresponding CloudDrive account. Local disk reads don't count as network traffic. Mount reads are affected by caching and read-ahead, and traffic from the browser and external fetchers can't be fully counted, so treat the numbers only as estimates. Pausing and restarting keep the running total for the same task.
 
-### Media directory online status
-
-Peach checks in the background whether each media directory can be read: about every 10 minutes when healthy, and about every minute after a failure. A directory is marked as failed only after two consecutive failures. The failure notice says whether Peach has no permission to read, the directory doesn't exist, the target isn't a directory, or reading the directory failed. **Refresh status** in the failure panel reads the latest result. Actual playback and scans still check the directory immediately. Mount failures appear in the tray and in `/healthz` and don't trigger a service restart.
-
 ## Settings page
 
 Open it from **Settings** in the Manage menu or the preferences dialog, or from **Settings** in the tray menu. The address is `/settings/library` (`/configuration` also redirects here). The page has five groups: **Library**, **Feeds**, **Downloads**, **Network**, and **Maintenance**:
@@ -119,18 +115,6 @@ Each library can have a color and a processing mode:
 - **Processing**: **Fill in automatically** fetches whatever is missing online. **Local only** reads only local NFO files and images in the same directory; it still reads video information and generates contact sheets, but doesn't fetch metadata, covers, or people images online. **Custom** lets you choose each step. Scheduled scans, incremental imports, and retries all follow the processing mode of the library the video belongs to ([ADR-0116](../../adr/0116-library-processing-policy.md)).
 
 If a directory has moved, choose **Relocate this directory and keep file records**. To add a separate directory, choose **Add as another directory**. For the rules, see [Libraries and storage roots](CONFIGURATION.md#libraries-and-storage-roots).
-
-### CloudDrive proxy
-
-**CloudDrive proxy** in library settings shows only the CloudDrive accounts used by libraries you've added, matched by mount point or push path prefix. Libraries that share the same account are grouped together. The API proxy is used to list directories and query file information. The data proxy is used to read videos and their companion files.
-
-- First, save the CloudDrive2 address and API token in the download settings. The token needs the "view cloud drives" permission. Saving also needs the "modify cloud drives" permission, and detecting mount points automatically needs the "view mount points" permission.
-- Peach reads the current CloudDrive configuration when you open the page, switch back to it, or select **Reload**. If you have unsaved edits, switching back to the page doesn't overwrite the form.
-- Saving writes to CloudDrive immediately and reads the result back to confirm. It also affects everyone else who uses this account. Proxy passwords aren't shown. Leave the field empty to keep the current password, or select the checkbox to clear it.
-- Before saving, Peach checks whether someone else changed the account configuration. The CloudDrive API doesn't support atomic writes, so a conflict is still possible if another client changes it between the check and the save. If the request times out or the read-back fails, select **Reload** to check first. Peach doesn't resend automatically.
-- Choosing HTTP or SOCKS5 only means a proxy entry point is configured. Which node is used and how traffic is billed depend on the proxy tool's own rules. Proxy data usage protection limits automatic video reads; it doesn't decide how the cloud drive connects.
-
-For CloudDrive mount, cache, and read settings, see [CloudDrive configuration and tuning](../guide/CLOUDDRIVE.md).
 
 ### Common local settings
 
@@ -205,7 +189,6 @@ During playback:
 - When video must be re-encoded, automatic mode tries hardware decoding with hardware encoding, then software decoding with hardware encoding, then software only. On Windows, Peach tries NVIDIA (NVENC), AMD (AMF), and Intel (QSV); if none is available, it decodes with D3D11VA and encodes in software. On Linux, it uses an available VAAPI node. On macOS, it uses VideoToolbox. For VAAPI device mapping in Docker, see [Docker deployment](DOCKER.md#hardware-transcoding-amd--intel-vaapi).
 - At most 2 transcodes or probes run at the same time, each for up to 1 hour. Closing the player page cancels its transcode.
 - Hover previews on video cards don't start a transcode: if the source needs a full transcode and there's no cache yet, no preview plays. Playback on the detail page and in immersive mode ends the transcode when it closes.
-- Videos from cloud sources (115, PikPak, 光鸭云盘 (Guangya Cloud), OneDrive, and other mounted cloud drives) play through the mount directories declared in the library. Whether a video plays is determined by actually opening a known video in Peach.
 
 Playback and preview settings are under **Library** on the settings page. They're saved on the computer that runs Peach and can be changed only on that computer. Saving doesn't need a restart and applies to new tasks. Existing valid caches are still used, and transcodes in progress aren't interrupted.
 
@@ -283,19 +266,6 @@ The **File name template** sets the new file name; the extension stays the same.
 - Junk files moved to the trash during a run aren't restored by rollback. If needed, use **Restore** in the trash.
 - Folders created during organizing remain after rollback.
 
-### PikPak files
-
-**Organize now** and **Roll back last batch** for PikPak check the cloud directories through CloudDrive2. Previewing alone doesn't need a CloudDrive2 connection. To prepare:
-
-- In "Cloud path prefixes" under "Detect new files", configure exactly one prefix for each PikPak library directory. See [Have new files on the cloud drive added automatically](../guide/CLOUDDRIVE.md#have-new-files-on-the-cloud-drive-added-automatically).
-- Save the CloudDrive2 URL and API token in "Downloads → Cloud download". The token's root directory must be `/`, and it must be able to access the WebDAV account behind this PikPak mount.
-
-During a run:
-
-- When both the file name and the directory change, Peach first renames the file in its original directory and then moves it into the target directory. It updates the path in the database only after the cloud confirms the file is in place. When the two directories temporarily look out of sync, Peach checks for up to 90 seconds after submitting.
-- If the file's location is still unclear, the task stops and keeps its move records. It doesn't move the file again or update the database.
-- If the previous PikPak organize still has files waiting for confirmation, a new organize is refused and you're asked to roll back the last batch first. **Roll back last batch** first handles the PikPak batch waiting for confirmation, then reverts the actual steps after confirming the cloud location.
-
 ## Storage sync and deletion
 
 Before you act, make sure you know which operations delete files and which don't. For permanent deletion of media, a whole profile, or a large-scale cleanup, you must hold the action button for 2 seconds. Releasing it early cancels the action.
@@ -343,7 +313,7 @@ After you reorganize directories in CloudDrive2 or a file manager, reconcile onc
 
 Text recognition on images runs locally: Windows uses the installed Chinese system OCR, macOS uses the system Vision framework, and Linux uses RapidOCR in a separate Python environment (preinstalled in Docker; source deployments prepare it on first use, see [Media tools](INSTALL_SOURCE.md#media-tools)). Files where recognition fails are kept for retry.
 
-The junk check doesn't read media just for itself: frame extraction skips online sources, STRM, ISO, and directories with data usage protection on. Free cloud drive directories are handled like local ones. When you select **Fill in previews** for a single video on its card, Peach asks you to confirm for data-protected directories first, then reads only that one video. Full processing skips frame extraction when video previews are turned off.
+The junk check doesn't read media just for itself: frame extraction skips online sources, ISO, and directories with data usage protection on. When you select **Fill in previews** for a single video on its card, Peach asks you to confirm for data-protected directories first, then reads only that one video. Full processing skips frame extraction when video previews are turned off.
 
 ## Disk usage and moving the data directory
 
@@ -380,7 +350,7 @@ Follow fetch snapshots show their usage separately. Select **Review snapshots el
 - If measurement fails or the external cache directory is unreachable, background tasks pause and playback continues.
 - Steps in progress and the measurement interval can push usage briefly over the limit. Don't treat this setting as a file system quota.
 
-External caches (such as CloudDrive's cache directory) are monitored by actual usage. Peach doesn't delete other programs' caches. If the external cache directory is empty, the page reads the cache directory using the saved CloudDrive address and token (the token needs the "view system settings" permission) and fills it into the form; save to apply. If the service is remote, the directory isn't accessible, or CloudDrive isn't configured, you can manually enter a directory that Peach can access. If the external cache directory moves, update the path here. If the old directory isn't accessible, protected writes pause; Peach doesn't use the free space of a parent directory instead. On a NAS, Peach can only get the free space of the file system that its process sees. That doesn't reflect the actual state of the storage pool, snapshots, or NAS user quotas.
+External cache directories are monitored by actual usage. Peach doesn't delete other programs' caches. Enter the external cache directory manually; it must be one Peach can access. If the external cache directory moves, update the path here. If the old directory isn't accessible, protected writes pause; Peach doesn't use the free space of a parent directory instead. On a NAS, Peach can only get the free space of the file system that its process sees. That doesn't reflect the actual state of the storage pool, snapshots, or NAS user quotas.
 
 ### Move the data directory
 

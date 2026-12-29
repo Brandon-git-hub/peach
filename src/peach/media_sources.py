@@ -13,7 +13,6 @@ class MediaSource:
     name: str
     label: str
     default_cost: str
-    cloud: bool
     icon: str
 
 
@@ -23,7 +22,6 @@ SOURCES = {source.id: source for source in SOURCE_REGISTRY}
 SOURCE_OPTIONS = tuple((source.id, source.label) for source in SOURCE_REGISTRY)
 SOURCE_COSTS = {source.id: source.default_cost for source in SOURCE_REGISTRY}
 SCANNABLE_LOCATIONS = tuple(SOURCES)
-CLOUD_LOCATIONS = frozenset(source.id for source in SOURCE_REGISTRY if source.cloud)
 
 
 def _config(config):

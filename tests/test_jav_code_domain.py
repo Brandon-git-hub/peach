@@ -217,7 +217,7 @@ class ExtractionTests(unittest.TestCase):
                         self.assertEqual(jav_fallback_title(name, code), '')
 
     def test_media_suffixes_preserve_volumes_and_exclude_camera_names(self):
-        for suffix in ('.mpg', '.flv', '.rmvb', '.m2ts', '.iso', '.strm'):
+        for suffix in ('.mpg', '.flv', '.rmvb', '.m2ts', '.iso'):
             with self.subTest(suffix=suffix):
                 self.assertEqual(release_code_from_filename(f'LAF-41-CD2{suffix}'), 'LAF-041')
                 self.assertEqual(release_code_from_filename(f'LAF-41-HD{suffix}'), 'LAF-041')

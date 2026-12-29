@@ -16,9 +16,7 @@ from .platform import (
     translate_ledger_path,
     within_root,
 )
-from .media_sources import CLOUD_LOCATIONS
 from .repository import LedgerRepository, MediaAsset
-from .segments import HLS_SEGMENT_SECONDS
 
 
 def normalized_path(path: Path | str) -> Path:
@@ -287,32 +285,9 @@ class MediaEngine:
     def file_for(self, asset_id: int, thumbnail: bool = False) -> Path:
         return self.filesystem.file_for(self.asset(asset_id), thumbnail=thumbnail)
 
-    def stream_plan(self, asset_id: int, *, mode: str = "auto") -> StreamPlan:
-        return self.plan_for(self.asset(asset_id), mode=mode)
+    def stream_plan(self, asset_id: int) -> StreamPlan:
+        return self.plan_for(self.asset(asset_id))
 
-    def plan_for(self, asset: MediaAsset, *, mode: str = "auto") -> StreamPlan:
-        """远端挂载的 MP4 默认走标准 Range；HLS 只在显式要求时给出。见 ADR-0016。
-
-        默认 HLS 会把 HEVC 用 `-c copy` 原样装进 MPEG-TS，而 Chromium 的 MSE 不支持
-        TS 里的 HEVC（实测 `isTypeSupported('video/mp2t; codecs="hvc1…"')` 为 false）。
-        数据能进缓冲、时间轴照走，却一帧都解不出来，于是是静默黑屏而不是报错。
-        同一浏览器直接 Range 播放同一个文件可正常出帧。
-
-        哪些来源算远端挂载，按 `media_sources` 登记的来源能力（`cloud`）判断，不按网盘名点名：
-        新登记的网盘自动得到同一套处理。
-        """
-        suffix = Path(asset.path or asset.name or "").suffix.lower()
-        if (
-            mode == "hls"
-            and asset.location in CLOUD_LOCATIONS
-            and suffix in {".mp4", ".m4v"}
-            and asset.duration is not None
-            and asset.duration > 0
-        ):
-            return StreamPlan(
-                "hls",
-                "application/vnd.apple.mpegurl",
-                HLS_SEGMENT_SECONDS,
-                "remote-mounted-file",
-            )
+    def plan_for(self, asset: MediaAsset) -> StreamPlan:
+        """原文件一律走标准 Range；要转换的片源另由转码链路切 HLS。"""
         return StreamPlan("range", "video/mp4", reason="standard-http-range")

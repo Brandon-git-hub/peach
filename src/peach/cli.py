@@ -767,7 +767,6 @@ def _print_next_steps(config: settings_file.PeachConfig, *, from_existing: bool)
 def _doctor(args: argparse.Namespace) -> int:
     import json
     from . import diagnostics
-    from .mount_reachability import source_roots
 
     config = settings_file.active()
     if operation := getattr(args, "startup_diagnostics", None):
@@ -791,10 +790,7 @@ def _doctor(args: argparse.Namespace) -> int:
                              token=auth.read_token(config.directory("secrets")),
                              tunnel_enabled=config.tunnel.enabled,
                              access_path=config.directory("secrets") / "access.json")
-    snapshot = {"state": "checking", "sources": [], "warnings": []}
-    if diagnostics.configuration(config, settings.configured)["status"] != "failed":
-        snapshot = diagnostics.probe_mounts(source_roots())
-    result = diagnostics.report(settings, snapshot, config=config)
+    result = diagnostics.report(settings, config=config)
     if args.json:
         print(json.dumps(result, ensure_ascii=False))
     else:

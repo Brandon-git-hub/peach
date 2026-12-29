@@ -19,7 +19,7 @@ import { configurationDescriptionKey, sectionId, sectionTitle } from './history/
 
 /* ---------- 本机记下的结构 ---------- */
 
-export interface MediaShape { folders: number[]; cloud: boolean }
+export interface MediaShape { folders: number[] }
 export interface NetworkShape { port: boolean; addresses?: number; networkEditable?: boolean; lan?: boolean; proxyAddress: boolean; access: string; apiToken?: boolean; tunnelNamed: boolean; tunnelNamedMode: boolean; tunnelNote: boolean }
 /** 已登录的设备：行数，以及底栏有没有「撤销其他设备」。 */
 export interface DevicesShape { rows: number; manageable: boolean }
@@ -113,13 +113,10 @@ const libraryBlock = (folders: number, libraries: number) => `<div data-library-
 /* 说明区是固定文字：常显那一句照原文写，对比表收着，只画它的展开行。 */
 const legend = `<div data-policy-legend class="flex flex-col gap-1"><p class="text-body-2-regular text-text-secondary">${POLICY_SUMMARY}</p>`
   + `<span class="flex items-center gap-1 text-body-2-medium text-text-secondary">${t('settings:libraryPolicy.compare')}</span></div>`;
-const cloudHelp = `<p class="text-body-2-regular text-text-secondary">${t('settings:folderRow.readPolicyHelp')}</p>`
-  + `<div class="flex flex-col gap-3"><span class="flex items-center gap-1 text-body-2-medium text-text-secondary">${t('settings:cloudDriveGuide.title')}</span></div>`;
-
 /** 每个媒体库几个文件夹：上次的记录，没有时一组一个文件夹。 */
 export function mediaSkeletonShape(shape = rememberedShape('media')): MediaShape {
   const folders = list(shape?.folders, 12, entry => count(entry, 50)).filter(Boolean);
-  return folders.length ? { folders, cloud: on(shape?.cloud) } : { folders: [1], cloud: false };
+  return folders.length ? { folders } : { folders: [1] };
 }
 
 /** 媒体库与目录：图例、每个媒体库的标题行、文件夹行与它自己的添加键，最下面添加媒体库与底部动作。 */
@@ -134,7 +131,7 @@ const media = () => {
   const folders = section(t('settings:libraryFolders.title'), stack(`${legend}<div class="flex flex-col gap-4">${shape.folders.map(folders => libraryBlock(folders, shape.folders.length)).join('')}</div>
   <div class="self-start">${button(t('settings:mediaLibraries.addLibrary'), 'secondary')}</div>
   <p class="text-body-2-regular text-text-secondary">${LIBRARY_FOLDER_HELP}</p>
-  ${shape.cloud ? cloudHelp : ''}<span class="text-body-medium text-text-primary">${text('15em')}</span>`),
+  <span class="text-body-medium text-text-primary">${text('15em')}</span>`),
   button(t('settings:shared.saveSettings')), { status: t('settings:libraryFolders.restartNotice') });
   const patterns = section(t('settings:codePatterns.title'), stack(`${text('90%')}${text('60%')}<span class="skeleton ui-configuration-skeleton-input" style="width:100%;height:88px"></span>`), button(t('settings:shared.saveSettings')));
   const previews = section(t('settings:videoPreviews.title'), row(t('settings:videoPreviews.generate'), t('settings:videoPreviews.generateHelp'))

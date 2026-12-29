@@ -31,12 +31,12 @@ type PreviewItem = Pick<MediaItem, 'id' | 'name' | 'medium' | 'disposal' | 'loca
 const pictured = (item: PreviewItem, javImage: string, frames: boolean) =>
   Boolean((frames && item.is_jav ? frameArtwork(item, false) : cardArtwork(item, 'small', false, javImage)).html);
 
-/** 同步能补上图的缺图影片。番号作品补得到发行封面，所以 STRM 与流量保护目录里的也算；竖屏格
+/** 同步能补上图的缺图影片。番号作品补得到发行封面，所以流量保护目录里的也算；竖屏格
  *  要的是视频帧，封面画不进去，番号就不再替它们开脱。 */
 export function missingPreviewIds(items: PreviewItem[], javImage: string, frames = false): number[] {
   const cover = (item: PreviewItem) => !frames && !!item.code;
   return [...new Set(items.filter(item => (!item.medium || item.medium === 'video')
-    && (!/\.(strm|iso)$/i.test(item.name || '') || cover(item))
+    && (!/\.iso$/i.test(item.name || '') || cover(item))
     && !item.disposal && item.location !== 'online' && (item.cost !== 'metered' || cover(item))
     && !pictured(item, javImage, frames)).map(item => item.id))];
 }
@@ -44,7 +44,7 @@ export function missingPreviewIds(items: PreviewItem[], javImage: string, frames
 /** 这一屏里没有图、开了流量保护的影片：同步时不读，单独一批、确认后才补预览。 */
 export function meteredPreviewIds(items: PreviewItem[], javImage: string, frames = false): number[] {
   return [...new Set(items.filter(item => (!item.medium || item.medium === 'video')
-    && !/\.(strm|iso)$/i.test(item.name || '')
+    && !/\.iso$/i.test(item.name || '')
     && !item.disposal && item.location !== 'online' && item.cost === 'metered'
     && !pictured(item, javImage, frames)).map(item => item.id))];
 }

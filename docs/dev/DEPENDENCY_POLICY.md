@@ -51,7 +51,6 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 | 进程控制 | psutil；Windows 原生 Job Object 与进程 API（`ctypes`） | 任务归属、安全停点、恢复记录 |
 | 局域网发现 | zeroconf；macOS 用 `dns-sd` | 服务生命周期与地址选择 |
 | SMB | smbprotocol | 根目录授权、请求期限、取消、凭据隔离 |
-| 云盘 | CloudDrive2 官方 gRPC（grpcio、protobuf，官方 proto 子集）；不用非官方 SDK | 账号路径与挂载点绑定、修订冲突检查 |
 | 媒体探测与转码 | FFmpeg、ffprobe（随包版本由固定源码构建） | 兼容判定、硬件后端选择与回退、缓存 |
 | 缺索引 MP4 恢复 | untrunc | 参照文件选择、验收与替换 |
 | MKV 与 HLS 解析 | ebmlite；HLS 清单用 m3u8 | 读取上限、缓存身份与失败保留 |
@@ -81,7 +80,7 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 
 - 女优、厂牌、创作者、标签的规范身份、别名和来源；被合并实体的旧 ID 经墓碑找到新实体（ADR-0088）。
 - profile 行为、稍后看、播放列表、口味和推荐排序。
-- 本地、115、PikPak 与在线来源的绑定和回退策略。
+- 本地与在线来源的绑定和回退策略。
 - 计费来源授权、隐私分类和[候选](GLOSSARY.md)复核导入。
 - 垃圾文件的跨类型证据、人工复核和回收站语义。
 - 私有获取来源、出处引用和发现关键词；创作者级视觉采样语义。
@@ -98,12 +97,10 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 | `migrations.py` SQLite 迁移 | Alembic | 引入 SQLAlchemy、Mako、greenlet；只需顺序 SQL、校验和、备份与打包资源定位 |
 | Gofile API 直接 HTTP | 社区 wrapper | 没有官方 SDK；wrapper 绕不过 Premium 权限，减不了凭据隔离与规范化 |
 | `netwatch.py`、分片流、同步、版本与 Windows 更新 | 通用替代实现 | 无 PyObjC 的系统通知、单写者账本规则、Git 与 PyInstaller 更新约定；通用替代保留同量规则或扩大依赖 |
-| `downloads_pikpak.py` PikPak 云下载 | PikPakAPI、p115client 直连 | PikPakAPI 是 GPL-3.0-only、只有 async 接口且吞掉验证页地址，只借协议常量；p115client 与 CloudDrive2 挂载争授权名额（ADR-0089） |
 | `organize.py` 目录收纳 | amane 整理模板 | 只借占位符与分组语义；Peach 的媒体原地不动，收纳由用户发起（ADR-0039） |
 | `wants.py` 想要清单 | SakuraMedia 的想要与订阅 | 只作行为证据；入库按番号自动对账（ADR-0090） |
 | `jobs.PidFileLock` 批处理进程锁 | portalocker | 没有消费者，按「候选依赖不得空转」不引入 |
 | `record_rehome.py` 个人记录接回新文件 | 文件指纹接回、外键改 `ON DELETE SET NULL` | 消失的文件算不出指纹；番号是唯一跨版本稳定的键（ADR-0087） |
-| `mount_reachability.py` 挂载可达性 | APScheduler 线程执行器、TCP 445 探测 | 调度器不能取消阻塞的文件系统调用；端口连通不能证明共享目录可读 |
 | `keyboard-shortcut.ts` 快捷键 | tinykeys、hotkeys-js、react-hotkeys-hook | 前两者只能替掉匹配几行，录制与按平台显示仍要自写；后者的录制钩子只给 React，全局监听在遗留层 |
 
 保留自研不是永久豁免：约束改变或候选更新时重新做 POC，不因本表结论跳过外部检索。
@@ -177,7 +174,6 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 | `rm-suggest.py`、`scripts/suggest.py`、`moods.json` | `scripts/taste_history.py` 与馆藏页筛选 | 排序与心情筛选留在应用端 |
 | 各写库脚本私有的 `--database`、`--backup-dir` 与自写备份 | `src/peach/scripting.py` | 写入参数只有 `--db`、`--apply`、`--backup` 一套；`--apply` 必须同时给 `--backup` |
 | `rm-trafficwatch.py` | `scripts/traffic_watch.py` | 只停止任务拥有的进程树 |
-| `rm-sha1.py` | `scripts/sync_sha1_115.py` | 复用 Provider 哈希，不盲目重算网盘媒体 |
 | `import_performer_portraits.py` | `scripts/audit_performer_portraits.py`、`scripts/localize_performer_names.py` | 后继只产 CSV，不写头像文件 |
 | `normalize_code_suffix.py` | `catalog_rules.jav_display_metadata`、`scripts/audit_jav_display.py`、`scripts/audit_code_creators.py` | 紧凑番号只随发行证据恢复；全库审计只读 |
 | `dedupe_performer_creator.py` | `scripts/merge_duplicate_identities.py` | 后继判据覆盖跨 kind、同 kind 与真子集三轮 |

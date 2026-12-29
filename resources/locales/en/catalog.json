@@ -574,16 +574,11 @@
     "watchLaterTip": "Watch later · Add to or remove from the queue"
   },
   "detailGate": {
-    "directoryUnavailable": "Media directory unavailable",
     "externalPlayerRequested": "Opening in the player on the computer running Peach",
     "isoDisc": "ISO disc image",
     "isoHint": "Open it in an external player that supports disc images.",
     "onlineUnresolved": "This video has no local file, so it can't be played.",
-    "refreshStatus": "Refresh status",
-    "startStreaming": "Click to start streaming · {{size}}",
-    "stillUnavailable": "Still unavailable · Refresh",
-    "sourceStatusFailed": "Could not confirm storage status",
-    "sourceStatusUnknown": "The server did not report whether this directory is online. Refresh its status again."
+    "startStreaming": "Click to start streaming · {{size}}"
   },
   "detailMedia": {
     "fullVideo": "Full video",
@@ -1222,7 +1217,6 @@
   "playerControls": {
     "collapseControls": "Collapse controls",
     "defaultView": "Default view",
-    "directoryOffline": "Media directory unavailable · {{reason}}",
     "elapsedTooltip": "{{elapsed}} of {{duration}} played. Click to show remaining time.",
     "exitFullScreen": "Exit full screen",
     "expandControls": "Expand controls",

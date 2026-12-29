@@ -15,7 +15,7 @@ from time import monotonic
 
 from .ffmpeg import FFmpegResolver
 from .fsutil import atomic_write_text
-from .catalog_rules import VIDEO_EXTENSIONS
+from .catalog_rules import DISC_SUFFIXES, VIDEO_EXTENSIONS
 
 
 LOGGER = logging.getLogger(__name__)
@@ -51,15 +51,13 @@ def _measurement(stderr: bytes) -> tuple[float, float] | None:
 
 
 def local_video(engine, asset_id: int):
-    from . import strm
-
     asset = engine.asset(asset_id)
     if asset.location != "local":
         return None
     path, stat = engine.filesystem.located(asset)
     suffix = path.suffix.lower()
     if (stat is None or path.drive.startswith("\\\\") or suffix not in VIDEO_EXTENSIONS
-            or strm.is_pointer(path) or suffix in strm.DISC_SUFFIXES):
+            or suffix in DISC_SUFFIXES):
         return None
     return path, stat
 

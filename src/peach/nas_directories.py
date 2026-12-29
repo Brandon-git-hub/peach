@@ -6,9 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
-from stat import FILE_ATTRIBUTE_REPARSE_POINT
 
-from .platform import is_windows_path, system_volume
 from .discovery_rules import FILE_BROWSER_TRASH
 from .table_filters import filter_selected_rows
 from .user_messages import UserValueError
@@ -36,13 +34,11 @@ def file_position(path, ledger_path: str = '') -> dict:
     return result
 
 
-def is_browsable_root(value: str | Path, *, allow_cloud_drive_root: bool = False) -> bool:
+def is_browsable_root(value: str | Path) -> bool:
     root = Path(value)
     if not root.is_absolute():
         return False
-    if root != Path(root.anchor):
-        return True
-    return allow_cloud_drive_root and is_windows_path(root) and root != system_volume()
+    return root != Path(root.anchor)
 
 
 def roots(config) -> list[str]:
@@ -82,44 +78,30 @@ def browse_directory(path, options):
     return list_directory(path, **options)
 
 
-def resolve_directory(path, allowed, allow_cloud_drive_root=False):
-    """解析挂载边界，虚拟盘查询不到最终路径时逐层核对。"""
+def resolve_directory(path, allowed):
+    """解析挂载边界。"""
     candidate = Path(path)
     if not candidate.is_absolute():
         raise ValueError('the path must be absolute')
     boundaries = [Path(root) for root in allowed if candidate.is_relative_to(Path(root))
-                  and is_browsable_root(root, allow_cloud_drive_root=allow_cloud_drive_root)]
+                  and is_browsable_root(root)]
     if not boundaries:
         raise ValueError('outside the configured media roots')
     # 只访问本次路径所属的根；离线网盘不阻塞另一个本地媒体根。
     declared = max(boundaries, key=lambda root: len(root.parts))
-    drive_root = declared == Path(declared.anchor)
-    try:
-        boundary = declared.resolve(strict=True)
-    except OSError as error:
-        if not drive_root or getattr(error, 'winerror', None) != 1005:
-            raise
-        # 有些虚拟盘能读目录，但不支持查询最终路径。逐层拒绝可能改写路径的重解析点。
-        boundary = target = declared
-        for part in candidate.relative_to(declared).parts:
-            if part == '..':
-                raise ValueError('outside the configured media roots') from None
-            target /= part
-            if target.lstat().st_file_attributes & FILE_ATTRIBUTE_REPARSE_POINT:
-                raise ValueError('outside the configured media roots') from None
-    else:
-        target = boundary if candidate == declared else candidate.resolve(strict=True)
+    boundary = declared.resolve(strict=True)
+    target = boundary if candidate == declared else candidate.resolve(strict=True)
     # 盘符映射成共享根时保留共享边界，普通目录链接不能把授权扩大到整卷。
     other_anchor = boundary == Path(boundary.anchor) and boundary != declared
-    if not target.is_relative_to(boundary) or (other_anchor and (not drive_root or is_windows_path(boundary))):
+    if not target.is_relative_to(boundary) or other_anchor:
         raise ValueError('outside the configured media roots')
     return boundary, target
 
 
 def list_directory(path, allowed: list[str], offset: int = 0, include_files: bool = False, focus_name: str = '',
-                   *, allow_cloud_drive_root: bool = False, order: dict | None = None) -> dict:
+                   *, order: dict | None = None) -> dict:
     """由可终止的媒体读取子进程调用；不跟随列表中的符号链接。"""
-    boundary, target = resolve_directory(path, allowed, allow_cloud_drive_root)
+    boundary, target = resolve_directory(path, allowed)
     if order is not None:
         return _ordered_page(target, offset, focus_name, **order)
     directories = []

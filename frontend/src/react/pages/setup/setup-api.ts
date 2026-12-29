@@ -29,8 +29,6 @@ export interface SetupQuestion {
   visible_when?: Record<string, string>;
 }
 
-export interface MountDependency { name: string; message: string; download_url: string; download_label: string }
-
 export interface SetupQuestions {
   peach_proxy?: import('../../bundle').PeachProxyState;
   docker?: boolean;
@@ -49,7 +47,6 @@ export interface SetupQuestions {
   media_sources: SetupOption[];
   media_source_default: string;
   media_root: { label: string; placeholder: string } | null;
-  cloud: { help: string; link: { url: string; label: string }; dependencies: MountDependency[] };
   access_enabled: boolean;
   scan_now: boolean;
   history_guide: boolean;
@@ -135,13 +132,6 @@ function localizedQuestions(setup: SetupQuestions): SetupQuestions {
         ...(question.options ? { options: question.options.map((option) => ({ ...option, label: codedText(option, 'label') })) } : {}),
       };
     }),
-    cloud: {
-      ...setup.cloud, help: codedText(setup.cloud, 'help'),
-      link: { ...setup.cloud.link, label: codedText(setup.cloud.link, 'label') },
-      dependencies: setup.cloud.dependencies.map((dependency) => ({
-        ...dependency, message: codedText(dependency, 'message'), download_label: codedText(dependency, 'download_label'),
-      })),
-    },
   };
 }
 

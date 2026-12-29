@@ -223,10 +223,6 @@
     "v0-57-0": {
       "headline": "更稳、更快，新增容量保护",
       "items": {
-        "cloud-display-repair": {
-          "body": "为免撑大网盘缓存，网盘里的视频没有自动补测",
-          "title": "网盘视频可以手动补测尺寸"
-        },
         "display-dimensions": {
           "body": "后台修正横竖屏判断",
           "title": "补测视频尺寸"
@@ -439,10 +435,6 @@
       "dangling-candidates": {
         "summary": "资产删除后留下的候选改挂到同一文件的新编号，对不上的撤下",
         "title": "失效的复核候选"
-      },
-      "display-cloud": {
-        "summary": "要逐部读取网盘里的视频，网盘缓存和流量会增加，确认后才开始",
-        "title": "网盘视频显示尺寸"
       },
       "display-local": {
         "summary": "重新读取本机与局域网视频的文件头，修正横竖屏判断",
@@ -1001,7 +993,6 @@
       "rollbackFailed": "馆藏路径更新失败，文件未能移回原处。请核对源路径和目标路径。{{error}}",
       "targetExists": "目标位置已存在同名项。",
       "sourceMissing": "文件或目标目录已不存在，请刷新后再试。",
-      "unverified": "未能确认存储端的操作结果，请刷新目录核对。",
       "operationFailed": "文件操作失败。{{error}}",
       "trashMissing": "文件回收站中没有这条记录。",
       "restoreInBrowser": "此文件在文件回收站中，请从浏览文件打开文件回收站并还原。"
@@ -1474,18 +1465,6 @@
       "tagAliasConflict": "标签别名存在冲突，请先合并重复标签",
       "mergeIntoSelf": "不能合并到同一份档案",
       "mergeTargetMissing": "合并目标档案 {{id}} 不存在"
-    },
-    "strm": {
-      "urlInvalid": "STRM 需要不含账号密码的 HTTP 或 HTTPS 播放地址",
-      "fileTooLarge": "STRM 文件超过 64 KiB",
-      "fileUnreadable": "无法读取 STRM 文件",
-      "fileMissing": "找不到 STRM 文件",
-      "filePermissionDenied": "没有权限读取 STRM 文件",
-      "fileTimedOut": "读取 STRM 文件超时",
-      "fileEncodingInvalid": "STRM 文件不是 UTF-8 文本",
-      "singleUrlRequired": "STRM 文件需要且只能包含一个播放地址",
-      "contentUnparsable": "STRM 内容无法解析，请检查播放地址和列表格式",
-      "mediaUnavailable": "STRM 媒体不可用，请检查播放地址或更新 STRM"
     },
     "feeds": {
       "dmmActressIdDigits": "DMM 女优编号只认数字",
@@ -2104,7 +2083,6 @@
       "foreignKeyFailed": "更新已有资料时关联校验失败",
       "receiptNeedsPrepare": "更新后的处理记录需要重新准备，请重试",
       "primaryOnly": "更新后自动处理只在本机写入端可用",
-      "displayRepairNotReady": "显示尺寸补测还没准备好，请稍后再试",
       "mediaRepairIncomplete": "影片升级补全未完成，请在任务中心查看后重试",
       "resumeAfterRestart": "服务重启后继续",
       "displayBackupNoSpace": "显示尺寸补测备份空间不足，已暂停本批媒体",
@@ -2564,12 +2542,10 @@
       "writerOnly": "推送发现只在允许修改数据库的设备上可用"
     },
     "organize": {
-      "unverifiedBatch": "来源 {{locations}} 的挂载改名无法核验云端结果，整批未执行；须经官方核验通道（如 organize_library_dirs.py --pikpak-webdav）",
       "scopeNotDirectory": "整理路径必须是目录路径",
       "scopeTraversal": "整理路径不能包含上级目录跳转或空字符",
       "scopeNotAbsolute": "整理路径须为所选来源内的绝对目录路径，不能包含上级目录跳转",
       "scopeOutsideLocation": "整理路径不在所选来源内",
-      "unverifiedRename": "来源 {{location}} 的挂载改名无法核验云端结果，须经官方核验通道",
       "smbSameRootOnly": "SMB 整理仅支持同一媒体根目录",
       "rowChanged": "数据库里这一行已经变了"
     },
@@ -2646,7 +2622,7 @@
       "emptyGenre": "要收录的 genre 是空的"
     },
     "mediaProbe": {
-      "strmIsoNotProbed": "跳过读取 STRM 和 ISO 文件的视频信息"
+      "isoNotProbed": "跳过读取 ISO 文件的视频信息"
     },
     "platform": {
       "windowsDirectoryUnavailable": "无法确定 Windows 系统目录"
@@ -3598,10 +3574,6 @@
         "title": "存储容量不足，媒体修复已暂停",
         "link": "打开修复设置"
       },
-      "mediaMounts": {
-        "title": "媒体挂载需要处理",
-        "link": "打开系统诊断"
-      },
       "sourceAuth": {
         "title": "来源需要重新验证 · {{source}}",
         "link": "打开来源设置"
@@ -4188,7 +4160,6 @@
       "readingMissing": "执行端没有返回资源读数",
       "transferMissing": "执行端没有返回传输读数",
       "network": {
-        "cloudMount": "网盘挂载的缓存与预读无法按任务取得实际网速",
         "smb": "SMB 的缓存与预读无法按任务取得实际网速",
         "fingerprint": "浏览器指纹传输流量未观测"
       }
@@ -4332,7 +4303,6 @@
         "schema": "数据库迁移",
         "tools": "FFmpeg／OpenSSL",
         "security": "访问安全",
-        "mediaMounts": "媒体挂载",
         "dataRoot": "数据目录",
         "port": "服务端口",
         "tasks": "后台任务",
@@ -4360,9 +4330,6 @@
         "passwordOff": "局域网或公网入口未开启访问密码",
         "passwordOn": "已开启访问密码",
         "loopbackOnly": "仅监听本机",
-        "noLocalSources": "没有已配置的本地来源",
-        "sourcesReadable": "来源可读取",
-        "mountsChecking": "挂载检测尚未完成",
         "dataRootDenied": "没有权限写入数据目录",
         "dataRootUnwritable": "数据目录无法写入",
         "dataRootWritable": "临时写入与清理通过",
@@ -4384,7 +4351,6 @@
         "updateTools": "更新媒体工具",
         "checkAccess": "在本机检查访问密码配置",
         "enablePassword": "在配置中开启访问密码",
-        "checkMounts": "检查媒体目录与挂载状态",
         "fixDataRootPermission": "调整数据目录的写入权限",
         "checkDataRoot": "检查数据目录与可用空间",
         "viewFailedTasks": "在任务中心查看失败任务"
@@ -4432,17 +4398,6 @@
         "replication": "两台电脑之间的数据库复制设置（ADR-0017）；只有一台允许修改数据库，另一台只读。\n单机与独立 Docker 部署保持 enabled = false。\n关闭时不启动同步观察器、不探测 SMB；桌面托盘不显示 Ledger 菜单项。\nshared_root 是两台电脑交换数据库副本的目录；留空时使用 Peach 数据目录旁的 peach-sync。\nsmb_* 用于连接另一台电脑的共享目录；留空时不连接共享目录。",
         "tunnel": "Cloudflare Tunnel 默认关闭；打开前必须先设置访问密码。\n按环境变量 PEACH_CLOUDFLARED、binary、内置包、PATH 的顺序寻找 cloudflared；\n设了环境变量时不读 binary。\nmode = \"quick\" 是随机地址的临时链接；\"named\" 用自建命名隧道，只在源码开发\n环境可用，需要 hostname（Cloudflare 后台绑定的公开主机名）和 token（隧道令牌）。\ntoken 是凭据：这个文件是它唯一的存放处，不要复制到别处，也不要提交进 Git。"
       }
-    },
-    "mountReachability": {
-      "ok": "可读取",
-      "permission_denied": "没有权限读取",
-      "missing": "目录不存在",
-      "not_directory": "目标不是目录",
-      "unavailable": "目录读取失败",
-      "unmapped": "未配置挂载点",
-      "checking": "正在检测",
-      "timeout": "探测未返回",
-      "sourceState": "{{label}}：{{state}}"
     },
     "followDiscovery": {
       "idExact": "站内 id 精确匹配",
@@ -4884,7 +4839,6 @@
       "startup": "Peach 启动遇到问题，请查看启动诊断。",
       "service": "Peach 服务持续不可用，请查看系统诊断。",
       "database": "Peach 无法读取媒体库数据库，请查看系统诊断。",
-      "mounts": "媒体库目录持续无法访问，请检查挂载状态。",
       "capacity": "容量保护已暂停部分后台处理，请查看容量设置。"
     },
     "listSeparator": "、",
@@ -4931,7 +4885,6 @@
       "running": "运行中",
       "partial": "部分服务异常",
       "down": "服务未运行",
-      "withWarnings": "{{state}} · {{count}} 项提醒",
       "waitingSetup": "等待完成首次设置"
     },
     "readiness": {
@@ -5146,10 +5099,7 @@
           "standaloneWindowsHelp": "其他设备访问时需带上 Peach 的服务端口，例如 http://peach.local:8900。若 Windows 防火墙弹出提示，请允许 Peach 在专用网络上通信。"
         }
       },
-      "posixMediaNote": "填写这台设备实际读取媒体的文件夹；Docker 部署填写容器内目录，例如 /media。",
-      "cloudHelp": "请先将 CloudDrive2 或 OpenList 中的网盘挂载为本机文件夹；Windows 读取 NAS 共享时，请先映射为盘符，再选择对应文件夹。本机安装提示仅适用于在本机运行 CloudDrive。文件操作需要挂载工具和网盘账号授予写入权限；光鸭云盘的上传、建文件夹、改名和移动需要 CloudDrive2 v1.1.0 或更高版本，删除和复制暂不支持。",
-      "cloudHelpLink": "挂载帮助",
-      "mountMissing": "未检测到 {{name}}。"
+      "posixMediaNote": "填写这台设备实际读取媒体的文件夹；Docker 部署填写容器内目录，例如 /media。"
     },
     "login": {
       "title": "登录 Peach",

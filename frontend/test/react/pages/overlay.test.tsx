@@ -48,7 +48,7 @@ function shellActions(r: Loaded) {
       opened.push({ target, from: r.takeOverlayReturn() });
     }),
     closeStage: vi.fn(), openImmerse: vi.fn(), surfaceChanged: vi.fn(),
-    catalog: { defaultLoc: () => 'local', open: vi.fn(), load: vi.fn(), release: vi.fn(), fill: vi.fn() },
+    catalog: { open: vi.fn(), load: vi.fn(), release: vi.fn(), fill: vi.fn() },
   } as unknown as ShellActions;
   return { actions, opened };
 }

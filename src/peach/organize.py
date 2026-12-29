@@ -18,9 +18,7 @@ import os
 import sqlite3
 import stat
 import time
-from collections.abc import Callable, Iterable, Sequence
-from contextlib import contextmanager
-from contextvars import ContextVar
+from collections.abc import Callable, Sequence
 from pathlib import Path, PureWindowsPath
 
 from . import interface_text
@@ -31,7 +29,7 @@ from .jobs import ACTIVE_ASSET_SQL
 from .task_retry import transient_delay
 from .organize_templates import MAX_PATH, TemplateError, clean_filename, example_path, render, validate_template
 from . import media_io
-from .platform import (is_windows_path, location_mounts, location_roots, resolve_root,
+from .platform import (location_mounts, location_roots, resolve_root,
                        translate_ledger_path, within_root)
 from .review_csv import write_rows
 from .fsutil import atomic_write_text
@@ -77,56 +75,8 @@ def skip_reason_text(reason_id: str, language: str = interface_text.SOURCE_LANGU
     return interface_text.text(f"server:{code}", None, language) if code else reason_id
 
 
-#: 挂载上的 `os.rename` 证明不了云端真的改了名的来源：PikPak 挂载对大文件常报 WinError 50，
-#: 回报成功时官方目录也可能没变。这些来源的改名只交给显式注入的官方核验实现。
-VERIFIED_RENAME_LOCATIONS = frozenset({"pikpak"})
-_verified_renames: ContextVar[dict] = ContextVar('verified_renames', default={})
-
-
 class OrganizeError(UserFacingError, ValueError):
     """整理本身拒绝执行。消息直接给用户看；接口按参数错误回 400。"""
-
-
-class UnverifiedRename(UserFacingError, OSError):
-    """来源的改名须经官方核验，而当前进程没有注入核验通道。"""
-
-
-@contextmanager
-def verified_renames(location: str, rename: Callable[[str, str], None]):
-    """在这段上下文里，`location` 的改名交给 `rename`（它自己确认云端结果）。"""
-    current = _verified_renames.get()
-    if location in current:
-        raise RuntimeError(f"verified rename already injected for location {location}")
-    token = _verified_renames.set({**current, location: rename})
-    try:
-        yield
-    finally:
-        _verified_renames.reset(token)
-
-
-def _location_of(raw: str) -> str | None:
-    """账本路径或本机挂载路径属于哪个来源。"""
-    location, _index, _tail = resolve_root(raw, location_roots())
-    if location is None and not is_windows_path(raw):
-        local = Path(raw)
-        for name, mounts in location_mounts().items():
-            if any(within_root(local, mount) for mount in mounts):
-                return name
-    return location
-
-
-def unverified_location(location: str | None) -> bool:
-    """这个来源的改名须经官方核验，而当前进程没有注入。"""
-    return location in VERIFIED_RENAME_LOCATIONS and location not in _verified_renames.get()
-
-
-def refuse_unverified(paths: Iterable[str]) -> None:
-    """整批动盘之前的门槛：涉及须核验来源而没有核验通道时整批拒绝，一个文件都不动。"""
-    locations = [_location_of(str(path)) for path in paths]
-    blocked = sorted({location for location in locations
-                      if unverified_location(location)})
-    if blocked:
-        raise OrganizeError("errors.organize.unverifiedBatch", {"locations": '、'.join(blocked)})
 
 
 def _definition(width, height) -> str:
@@ -375,21 +325,9 @@ def latest_batch(root: Path | str) -> Path | None:
 BATCH_LOG_KEEP = 5
 
 
-def _pending_cloud(path: Path) -> bool:
-    payload = json.loads(path.read_text(encoding='utf-8'))
-    return any('cloud' in intent for intent in payload.get('pending', {}).values())
-
-
 def batch_for_rollback(root: Path | str) -> Path | None:
-    """优先返回仍需核对的云端回执，即使下载整理生成了更新的批次。"""
-    logs = sorted(batch_log_dir(root).glob('organize-*.json'), reverse=True)
-    for path in logs:
-        try:
-            if _pending_cloud(path):
-                return path
-        except (OSError, ValueError):
-            continue
-    return next(iter(logs), None)
+    """「回滚上一批」读的那一份日志。"""
+    return latest_batch(root)
 
 
 def prune_batches(root: Path | str, keep: int = BATCH_LOG_KEEP) -> int:
@@ -402,8 +340,6 @@ def prune_batches(root: Path | str, keep: int = BATCH_LOG_KEEP) -> int:
     removed = 0
     for path in logs[:-keep] if keep > 0 else logs:
         try:
-            if _pending_cloud(path):
-                continue
             path.unlink()
             removed += 1
         except (OSError, ValueError):
@@ -425,17 +361,7 @@ def root_online(path) -> bool:
 
 
 def _rename(source: str, target: str) -> None:
-    """按账本路径改名，真正动盘时翻译成本机路径。
-
-    须核验来源（`VERIFIED_RENAME_LOCATIONS`）交给注入的官方改名；没有注入时拒绝。
-    """
-    location = _location_of(str(source))
-    if location in VERIFIED_RENAME_LOCATIONS:
-        verified = _verified_renames.get().get(location)
-        if verified is None:
-            raise UnverifiedRename("errors.organize.unverifiedRename", {"location": location})
-        verified(str(source), str(target))
-        return
+    """按账本路径改名，真正动盘时翻译成本机路径。"""
     from .smb_media import resolve
     remote_source, remote_target = resolve(source), resolve(target)
     if remote_source is not None or remote_target is not None:
@@ -497,16 +423,12 @@ def _relocate(source: str, target: str, worker: media_io.MountWorker) -> str:
     """改名并当场判撞名：`ok` 改成了，`missing` 源不在，`taken` 目标被别的文件占着。
 
     本机挂载上的判断与改名在 `worker` 的子进程里一次做完，挂死的挂载只让这一条超时；
-    SMB 直连带自己的连接期限，留在本进程。须核验来源的改名交给注入的官方改名。
+    SMB 直连带自己的连接期限，留在本进程。
     """
     local_source, local_target = _media_path(source), _media_path(target)
     case_only = source.casefold() == target.casefold()
     if _on_mount(local_source, local_target):
-        if _location_of(str(source)) not in VERIFIED_RENAME_LOCATIONS:
-            return worker.call('move', str(local_source), str(local_target), case_only)
-        checked = worker.call('move', str(local_source), str(local_target), case_only, False)
-        if checked != 'ready':
-            return checked
+        return worker.call('move', str(local_source), str(local_target), case_only)
     else:
         if not local_source.exists():
             return 'missing'
@@ -650,7 +572,6 @@ def apply_plan(connection: sqlite3.Connection, rows: Sequence[dict], *,
     在两条之间生效。
     """
     movable = [row for row in rows if row.get("action") in {"rename", "move"}]
-    refuse_unverified(path for row in movable for path in (row["current_path"], row["target_path"]))
     log_path = batch_log_dir(generated_root) / (
         f"organize-{stamp or time.strftime('%Y%m%d-%H%M%S')}.json")
     log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -697,16 +618,12 @@ def rollback_batch(connection: sqlite3.Connection, log_path: Path | str, *,
     entries = list(payload.get("entries") or [])
     previous_restored = int(payload.get('restored_count') or 0)
     pending = payload.setdefault('pending', {})
-    # 旧版经 CloudDrive 云端改名的批次要同一个通道才能核对，现在没有，整批拒绝。
-    if any('cloud' in entry for entry in entries) or any('cloud' in intent for intent in pending.values()):
-        raise OrganizeError('errors.organize.unverifiedBatch', {'locations': 'pikpak'})
     to_restore = entries
     restored: list[dict] = []
     failures: list[dict] = []
     def save():
         atomic_write_text(path, json.dumps(payload, ensure_ascii=False, indent=1))
     with media_io.MountWorker() as worker:
-        refuse_unverified(path for entry in to_restore for path in (entry['old_path'], entry['new_path']))
         for index, entry in enumerate(reversed(to_restore), 1):
             asset_id = int(entry['asset_id'])
             source, target = entry['old_path'], entry['new_path']
@@ -738,8 +655,7 @@ def rollback_batch(connection: sqlite3.Connection, log_path: Path | str, *,
 
 
 __all__ = [
-    "MAX_PATH", "PLAN_FIELDS", "PRESETS", "VERIFIED_RENAME_LOCATIONS", "OrganizeError",
-    "TemplateError", "UnverifiedRename", "apply_plan", "batch_log_dir", "build_plan",
-    "latest_batch", "placeholder_values", "plan_path", "refuse_unverified", "rollback_batch",
-    "unverified_location", "verified_renames", "write_plan",
+    "MAX_PATH", "PLAN_FIELDS", "PRESETS", "OrganizeError",
+    "TemplateError", "apply_plan", "batch_log_dir", "build_plan",
+    "latest_batch", "placeholder_values", "plan_path", "rollback_batch", "write_plan",
 ]

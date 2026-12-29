@@ -14,7 +14,7 @@ interface Stage {
 interface State {
   available: boolean;
   pending: boolean;
-  capture: { status: string; reason?: string; started_at?: number; stages: Stage[]; mounts?: Record<string, number> } | null;
+  capture: { status: string; reason?: string; started_at?: number; stages: Stage[] } | null;
 }
 
 export const startupStatusText: Record<string, string> = {
@@ -37,7 +37,6 @@ export const startupStageText: Record<string, string> = {
   bind_listener: t('manage:startupCapture.bindListener'),
   assemble_web: t('manage:startupCapture.assembleWeb'),
   activate_ledger: t('manage:startupCapture.activateLedger'),
-  mount_monitor: t('manage:startupCapture.mountMonitor'),
   mdns: t('manage:startupCapture.mdns'),
   tls: t('manage:startupCapture.tls'),
   http_redirect: t('manage:startupCapture.httpRedirect'),
@@ -53,16 +52,6 @@ const reasonText: Record<string, string> = {
   restart_recovery: t('manage:startupCapture.restartRecovery'),
   update_verification: t('manage:startupCapture.updateVerification'),
   workflow_probe: t('manage:startupCapture.workflowProbe'),
-};
-const mountText: Record<string, string> = {
-  ok: t('manage:startupCapture.mountReady'),
-  missing: t('manage:startupCapture.mountMissing'),
-  permission_denied: t('manage:startupCapture.mountDenied'),
-  not_directory: t('manage:startupCapture.mountNotDirectory'),
-  unavailable: t('manage:startupCapture.unavailable'),
-  unmapped: t('manage:startupCapture.mountUnmapped'),
-  checking: t('manage:startupCapture.mountChecking'),
-  timeout: t('manage:startupCapture.mountTimeout'),
 };
 export const STARTUP_CAPTURE_KEY = ['startup-diagnostics'] as const;
 export const fetchStartupCapture = (signal: AbortSignal) => apiGet<State>('/api/diagnostics/startup', signal);
@@ -93,12 +82,6 @@ export function StartupCapture() {
             {stage.elapsed_ms !== undefined ? ` · ${t('manage:startupCapture.milliseconds', { count: stage.elapsed_ms })}` : ''}
           </li>)}
         </ul> : null}
-        {capture.mounts && Object.keys(capture.mounts).length > 0 ? <div className="flex flex-col gap-1">
-          <h4 className="text-body-medium text-text-primary">{t('manage:startupCapture.mountResults')}</h4>
-          <ul className="flex flex-wrap gap-x-3 text-body-regular text-text-secondary">
-            {Object.entries(capture.mounts).map(([key, count]) => <li key={key}>{mountText[key]} · {count}</li>)}
-          </ul>
-        </div> : null}
       </Disclosure> : null}
     </Stack>
   </Section>;

@@ -651,30 +651,6 @@ class ApplyTests(unittest.TestCase):
                           "current_path": "A:\\x\\旧\\abc123.mp4",
                           "target_path": "A:\\x\\旧\\ABC-123.mp4"}]}
 
-    def test_pikpak_batch_without_a_verified_rename_is_refused_whole(self):
-        plan = self._pikpak_plan()
-        with self.assertRaisesRegex(organize.OrganizeError, "pikpak"):
-            self._apply(plan)
-        self.assertTrue((self.media / "旧" / "abc123.mp4").is_file())
-        with self.assertRaises(organize.UnverifiedRename):
-            organize._rename("A:\\x\\旧\\abc123.mp4", "A:\\x\\旧\\ABC-123.mp4")
-        self.assertTrue((self.media / "旧" / "abc123.mp4").is_file())
-
-    def test_injected_verified_rename_carries_pikpak_rows(self):
-        plan = self._pikpak_plan()
-        calls = []
-
-        def verified(source, target):
-            calls.append((source, target))
-            self._translate(source).rename(self._translate(target))
-
-        with organize.verified_renames("pikpak", verified):
-            result = self._apply(plan)
-        self.assertEqual((result["moved"], result["failed"]), (1, 0))
-        self.assertEqual(calls, [("A:\\x\\旧\\abc123.mp4", "A:\\x\\旧\\ABC-123.mp4")])
-        self.assertTrue((self.media / "旧" / "ABC-123.mp4").is_file())
-        self.assertTrue(organize.unverified_location("pikpak"))
-
     def test_missing_source_is_reported_not_raised(self):
         _seed(self.db_path, [
             {"id": 1, "path": "R:\\media\\旧\\abc123.mp4", "name": "abc123.mp4",
@@ -777,16 +753,16 @@ class EndpointTests(unittest.TestCase):
         from peach.web_settings import organize_templates, w_settings
 
         w_settings(self.contract, {"organizeTemplates": {
-            "115": {"file": "{number}[ {title}]", "dir": "{studio}"}}})
+            "local": {"file": "{number}[ {title}]", "dir": "{studio}"}}})
         self.assertEqual(organize_templates(self.contract),
-                         {"115": {"file": "{number}[ {title}]", "dir": "{studio}"}})
+                         {"local": {"file": "{number}[ {title}]", "dir": "{studio}"}})
 
     def test_escaping_template_is_refused_on_save(self):
         from peach.web_settings import w_settings
 
         with self.assertRaises(TemplateError):
             w_settings(self.contract, {"organizeTemplates": {
-                "115": {"file": "{number}", "dir": "../{studio}"}}})
+                "local": {"file": "{number}", "dir": "../{studio}"}}})
 
     def test_status_lists_placeholders_and_presets(self):
         from peach.web_organize import q_organize
