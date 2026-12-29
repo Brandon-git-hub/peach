@@ -5,15 +5,14 @@ import logging
 
 from filelock import Timeout
 
-from . import library_sharing, product_usage
+from . import library_sharing
 from .user_messages import UserValueError
 
 _LOG = logging.getLogger(__name__)
 
 
 def snapshot(library, seed):
-    return {"library": library_sharing.snapshot(library.config), "metadata": seed.snapshot(),
-            "product_usage": product_usage.snapshot(library.config)}
+    return {"library": library_sharing.snapshot(library.config), "metadata": seed.snapshot()}
 
 
 def save(library, seed, body):
@@ -32,14 +31,6 @@ def save(library, seed, body):
             service.validate_choice(draft)
 
         current = snapshot(library, seed)
-        if enabled and not current["product_usage"]["available"]:
-            return {**current, "failed": ["product_usage"]}
-        if current["product_usage"]["enabled"] != enabled:
-            try:
-                product_usage.save(library.config, enabled)
-            except (OSError, Timeout):
-                _LOG.exception("Could not save the product usage choice")
-                failed.append("product_usage")
         for key, service in services:
             if enabled and current[key]["enabled"]:
                 continue

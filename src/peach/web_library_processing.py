@@ -5,7 +5,7 @@ import logging
 from datetime import datetime
 from pathlib import Path
 
-from . import interface_text, product_usage, settings_file
+from . import interface_text, settings_file
 from .library_processing_scope import directory_choices, directory_config, scoped_config, scoped_assets
 from .library_processing import (ALL_STAGES, COLLECT_STAGE, COVERS_STAGE, SCAN_STAGE, STAGES,
                                 METADATA_STAGE, PREVIEWS_STAGE, _asset_selection,
@@ -677,27 +677,6 @@ def _directory_request(config, previous, body, stage, asset_ids, retry_ids, resu
     return directory_config(config, directory), {'directory': directory}
 
 
-def _track_processing_usage(config, operation, stage, asset_ids, *, resume, automatic):
-    if resume or automatic:
-        return operation
-    features = (
-        *(('library_scan',) if asset_ids is None and stage in (SCAN_STAGE, ALL_STAGES) else ()),
-        *(('library_collection',) if stage in (COLLECT_STAGE, METADATA_STAGE, COVERS_STAGE, ALL_STAGES) else ()),
-    )
-
-    def run(job_id):
-        finish = product_usage.measure(config, features)
-        try:
-            result = operation(job_id)
-        except Exception:
-            finish(False)
-            raise
-        if result.get('status') in ('complete', 'failed'):
-            finish(result['status'] == 'complete')
-
-    return run
-
-
 def w_library_processing(contract, body, *, resume=False, automatic=False):
     config = settings_file.active()
     if (body or {}).get('action'):
@@ -753,9 +732,8 @@ def w_library_processing(contract, body, *, resume=False, automatic=False):
     if directory_scope:
         estimate_ids = scoped_assets(estimate_config, contract.db_path, next(iter(estimate_config.library_catalog)), estimate_ids)
     library_name = config.library_catalog.get(library_id, {}).get('name', '')
-    work = _track_processing_usage(config, process, stage, asset_ids, resume=resume, automatic=automatic)
     result = contract.library_processing_job.start(
-        work, restart=True, initial={**stage_fields(labels[stage]), 'requested_stage': stage,
+        process, restart=True, initial={**stage_fields(labels[stage]), 'requested_stage': stage,
                                     'library_id': library_id, 'library_name': library_name,
                                     **directory_scope,
                                     **({'allow_metered': True} if allow_metered else {}),

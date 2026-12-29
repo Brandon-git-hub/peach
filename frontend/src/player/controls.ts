@@ -454,7 +454,7 @@ export function mountPlayerQualityControl(
     ));
   const outside = (event: Event) => {
     const target = event.target;
-    if (target instanceof Element && !target.closest('[data-peach-feedback]') && !keepsMenuOpen(target)) close();
+    if (target instanceof Element && !keepsMenuOpen(target)) close();
   };
   document.addEventListener('pointerdown', outside);
   root.addEventListener('focusout', (event) => {

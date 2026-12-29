@@ -45,7 +45,6 @@ export interface PanelSettings {
   ingestToasts: boolean;
   browserNotices: boolean;
   notificationLimits: NotificationLimits;
-  showFeedbackButton: boolean;
   topToolbar: TopToolbarPreferences;
   hoverDelaySeconds: number;
   hoverPreview: boolean;

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/DIAGNOSTICS_INTERNALS.md sha256:e53f01b1faa8 -->
+<!-- translated-from: docs/dev/DIAGNOSTICS_INTERNALS.md sha256:a6c3a548c4df -->
 
 # Diagnostics implementation
 
@@ -215,14 +215,6 @@ Filtering is based on structured state and the actual exception inheritance, not
 | System folder dialog | When the platform doesn't support it, local state is kept; on supported platforms, a launch failure goes into technical diagnostics |
 
 Count logs for count-only environment conditions carry a fixed `condition` category and code location, without error codes, paths, or raw text. Plain-text failure receipts of background tasks stay local; unexpected failures with an exception chain can be sent.
-
-## Feature usage statistics
-
-Implemented by `src/peach/product_usage.py` and `src/peach/posthog_reporting.py`; for how things are counted, see the [user documentation](../guide/DIAGNOSTICS.md#feature-usage-statistics).
-
-- The local computer aggregates attempts, successes, and failures by the UTC day the result occurs, version, and feature. When full processing selects both stages, both record the same task end state.
-- PostHog receives one `peach_feature_usage` event per group, containing the statistics date, version, runtime environment, feature, and counts. The event uses a separate random install identifier, with person profiles and IP geolocation turned off.
-- A day that hasn't ended keeps accumulating locally, and pending data covers at most the past seven days. Receipts distinguish fully accepted, partially accepted, failed, and not obtained; when the result is unknown, nothing is resent.
 
 ## Collection and taste population research
 

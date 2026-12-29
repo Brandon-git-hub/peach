@@ -13,22 +13,16 @@ import { busyProps, useAction } from './use-action';
 
 const CHOICE_URL = '/api/configuration/community-sharing';
 const CHOICE_KEY = ['community-sharing'];
-interface ProductUsageState {
-  enabled: boolean;
-  available: boolean;
-  delivery?: { status: 'accepted' | 'partial' | 'failed' | 'unknown' | 'blocked'; at: string } | null;
-}
 interface State {
   library: LibrarySharingState;
   metadata: SeedSharingState;
-  product_usage: ProductUsageState;
-  failed?: ('library' | 'metadata' | 'product_usage')[];
+  failed?: ('library' | 'metadata')[];
 }
 interface Preview { library: LibraryPreview; metadata: SeedPreview }
 
 async function readState(signal: AbortSignal) {
   const value = await apiGet<State>(CHOICE_URL, signal);
-  if (!value?.library || !value.metadata || !value.product_usage) throw new Error(t('settings:communitySharing.readFailed'));
+  if (!value?.library || !value.metadata) throw new Error(t('settings:communitySharing.readFailed'));
   return value;
 }
 
@@ -61,13 +55,11 @@ export function CommunitySharingSettings({ active, receipt }: { active: boolean;
   const state = read.data;
   const libraryOn = state?.library.enabled === true;
   const metadataOn = state?.metadata.enabled === true;
-  const productOn = state?.product_usage.enabled === true;
-  const anyEnabled = libraryOn || metadataOn || productOn;
-  const fullyEnabled = libraryOn && metadataOn && productOn;
-  const available = state ? state.library.available && state.metadata.available && state.product_usage.available : undefined;
+  const anyEnabled = libraryOn || metadataOn;
+  const fullyEnabled = libraryOn && metadataOn;
+  const available = state ? state.library.available && state.metadata.available : undefined;
   const partial = anyEnabled && !fullyEnabled;
   const participation = state?.library.participation;
-  const productDelivery = state?.product_usage.delivery;
   const hasDeliveryDetails = Boolean(state && (
     state.library.consent_state === 'needs-consent'
     || state.library.last_sent_at
@@ -75,7 +67,6 @@ export function CommunitySharingSettings({ active, receipt }: { active: boolean;
     || participation?.pending_state
     || (participation?.status && participation.status !== 'not-attempted')
     || state.metadata.last_attempt.status
-    || productDelivery
     || Object.values(state.metadata.name_candidates ?? {}).some(Boolean)
   ));
   const setState = (next: State) => client.setQueryData(CHOICE_KEY, next);
@@ -119,7 +110,6 @@ export function CommunitySharingSettings({ active, receipt }: { active: boolean;
         <h4 id="community-sharing-preview" ref={previewHeading} tabIndex={-1} className="text-body-semibold text-text-primary">
           {t('settings:communitySharing.previewTitle')}
         </h4>
-        <Help>{t('settings:communitySharing.productUsageScope')}</Help>
         <Help>{t('settings:librarySharing.previewSummary', {
           count: preview.library.data.library.length, uncoded: preview.library.data.coverage.uncoded_items,
           size: (preview.library.bytes / 1024).toFixed(1),
@@ -149,7 +139,6 @@ export function CommunitySharingSettings({ active, receipt }: { active: boolean;
     {state && !preview && hasDeliveryDetails ? <div id="seedSharing">
       <Stack divided>
         <Disclosure summary={t('settings:communitySharing.deliveryStatus')}>
-          {productDelivery ? <Help>{t('settings:communitySharing.productDelivery.' + productDelivery.status)}</Help> : null}
           <SharingDataGroup title={t('settings:communitySharing.study')}>
             <LibrarySharingDelivery value={state.library} />
           </SharingDataGroup>

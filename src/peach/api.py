@@ -36,7 +36,7 @@ from starlette.datastructures import MutableHeaders
 from starlette.middleware.gzip import DEFAULT_EXCLUDED_CONTENT_TYPES, GZipMiddleware
 
 from . import (__version__, browser_transport, distribution, interface_text, ledger_backups, tunnel, web_contract)
-from . import routes_api, routes_auth, routes_configuration, routes_feedback, routes_media, routes_pages, routes_subtitles
+from . import routes_api, routes_auth, routes_configuration, routes_media, routes_pages, routes_subtitles
 from .buildinfo import frozen_build
 from .config import MEDIA_ROOT_DECLARATIONS, PeachSettings
 from .ffmpeg import FFmpegResolver
@@ -161,8 +161,7 @@ class FirstSetupSourceMiddleware:
 #: 启动迁移期间，需要账本的请求回 503 时带的那一句（ADR-0159）；前端认这个 code 立即查一次更新状态。
 LEDGER_MIGRATING_CODE = "api.ledger.migrating"
 #: 迁移期间照常回应的接口只处理服务状态与用户主动提交的反馈。
-MIGRATION_OPEN_PATHS = frozenset({"/healthz", "/api/client-updates", routes_feedback.PATH,
-                                  routes_feedback.ENVIRONMENT_PATH, routes_feedback.DIAGNOSTICS_PATH})
+MIGRATION_OPEN_PATHS = frozenset({"/healthz", "/api/client-updates"})
 
 
 class LedgerMigration:
@@ -770,7 +769,7 @@ def create_app(
     contract.task_runs.enabled = (
         (sync is None or not sync.read_only) and contract.task_runs.available())
     from .library_sharing import Service as LibrarySharing
-    from . import product_usage, settings_file
+    from . import settings_file
     sharing = LibrarySharing(settings_file.active(), contract)
     from .seed_sharing import Service as SeedSharing
     seed_sharing = SeedSharing(settings_file.active(), contract)
@@ -831,7 +830,6 @@ def create_app(
                 mdns.status = "unavailable"
                 logging.getLogger(__name__).exception("mDNS publication failed")
         resource_sampling = asyncio.create_task(_app.state.runtime_diagnostics.run())
-        usage_reporting = asyncio.create_task(product_usage.run(settings_file.active()))
         try:
             yield
         finally:
@@ -839,8 +837,6 @@ def create_app(
             await loudness_work
             await asyncio.to_thread(playback_loudness.close)
             resource_sampling.cancel()
-            usage_reporting.cancel()
-            await asyncio.gather(usage_reporting, return_exceptions=True)
             # 外部播放器的最后一段观看要赶在账本收尾前落下。
             await asyncio.to_thread(_app.state.playback_trackers.stop)
             await activation.stop()
@@ -1022,7 +1018,6 @@ def create_app(
     app.include_router(routes_auth.router)
     app.include_router(routes_pages.router)
     app.include_router(routes_configuration.router)
-    app.include_router(routes_feedback.router)
     app.state.local_only = routes_configuration.local_only
     app.include_router(routes_media.router)
     app.include_router(routes_subtitles.router)

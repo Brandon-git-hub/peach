@@ -1,4 +1,4 @@
-<!-- translated-from: docs/README.md sha256:9b3100912fb9 -->
+<!-- translated-from: docs/README.md sha256:17b5b39a88fd -->
 
 # Peach documentation
 
@@ -102,7 +102,7 @@ For maintainers: releases, builds, and handling issues. Regular contributors don
 | [README maintenance](../maintain/README_MAINTENANCE.md) | README scope, verification entry points, and boundaries for public assets |
 | [Maintainer harvest scripts](../maintain/HARVESTS.md) | Handbook for one-off fetching and cleanup scripts |
 | [Metadata pack releases](../maintain/SEED_RELEASE.md) | Export, review, and publish the metadata pack |
-| [Telemetry and feedback backend](../maintain/TELEMETRY_BACKEND.md) | Sentry, PostHog, and feedback receiver configuration |
+| [Telemetry and feedback backend](../maintain/TELEMETRY_BACKEND.md) | Sentry receiver configuration |
 | [Local runtime instance](../maintain/LOCAL_RUNTIME.md) | Restart and maintenance scripts for the maintainer's local instance |
 
 ## Decisions, licenses, and more

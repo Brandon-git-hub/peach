@@ -1,51 +1,20 @@
-<!-- translated-from: docs/guide/DIAGNOSTICS.md sha256:c93e514d7721 -->
+<!-- translated-from: docs/guide/DIAGNOSTICS.md sha256:83d05562ae6a -->
 
 # Diagnostics and data sharing
 
-This document is for people who use Peach. It covers how to report a problem, what a diagnostics report contains, what Peach sends by default, what optional telemetry shares and how to turn it off, and which records stay on your computer. For steps when the page won't open, the settings file has errors, or you need to export a diagnostics report, see [Troubleshooting](TROUBLESHOOTING.md). For the report format and how reporting is implemented, see [Diagnostics internals](../dev/DIAGNOSTICS_INTERNALS.md).
+This document is for people who use Peach. It covers how to collect evidence for a problem, what a diagnostics report contains, what Peach sends by default, what optional telemetry shares and how to turn it off, and which records stay on your computer. For steps when the page won't open, the settings file has errors, or you need to export a diagnostics report, see [Troubleshooting](TROUBLESHOOTING.md). For the report format and how reporting is implemented, see [Diagnostics internals](../dev/DIAGNOSTICS_INTERNALS.md).
 
 | Information | Default | Where it goes | Where to turn it off |
 | --- | --- | --- | --- |
 | Diagnostics report (ZIP) | Created only when you export it | Stays on your computer; you decide who gets it | Don't export it |
-| Feedback | Sent only when you click "Send" | Sentry; if the deployer set up extra storage, it may also be written there | Don't send it; you can also hide the button |
 | Version stats and error reports | On | Sentry | Maintenance → Data and privacy → Basic diagnostics |
-| Optional telemetry: feature usage statistics, collection and preference study, public metadata contributions | Off | Feature statistics go to PostHog; everything else goes to a separate Sentry project | Maintenance → Data and privacy → Optional telemetry |
+| Optional telemetry: collection and preference study, public metadata contributions | Off | A separate Sentry project | Maintenance → Data and privacy → Optional telemetry |
 
 All settings paths below start from **Preferences → Settings**.
 
 ## Feedback
 
-Click **Feedback** in the lower-right corner of the page. When the lightbox, browser full screen, or a tour tip is open, the button is in the upper-right corner.
-
-Screenshots:
-
-- If your browser supports tab capture, Peach immediately asks to share your screen. In the prompt, choose the current Peach tab to capture what is actually on screen. Peach captures one frame and then stops sharing.
-- The desktop app window uses its own screenshot feature.
-- If the browser doesn't support tab capture or the capture fails, Peach redraws the page at the current viewport. Input fields, video frames, and embedded pages don't appear in that screenshot.
-- Screenshots keep at most 4096 pixels on the long edge. If you cancel sharing or the capture fails, you can still submit text or add an image yourself.
-
-What to fill in:
-
-- A bug report needs a description of the problem, steps to reproduce, and the environment. Peach fills in the version, the server's OS version and architecture, and the installation method; source deployments also get the Python version. The form also attaches a summary of the service status and up to three errors from the last 30 minutes, with their time, stage, type, and code location. You can edit or add to all of this, or clear **Include diagnostics**, which is selected by default.
-- A feature request needs the use case and the behavior you expect.
-- Screenshots are optional for both kinds of feedback. You can attach up to 4 images per submission by choosing them from your device, pasting, or dragging them in. Click an attachment to view it larger or at original size, or to remove it.
-
-Publishing to GitHub:
-
-- If you select **Also publish as a GitHub issue**, Peach creates a public issue from the repository template.
-- Diagnostics go into the issue only if you also select **Publish diagnostics in the GitHub issue**.
-- Only images you individually mark as public are attached in an issue comment. Public images stay in the repository history permanently, so check what they show before you select them.
-
-To hide the button, turn off **Show feedback button** in **Preferences → Appearance**. This preference is saved only in the current browser.
-
-### After you click "Send"
-
-Peach sends the description, the images you kept, and the app version to Sentry user feedback. If Sentry explicitly rejects it and the deployer configured private storage, the complete feedback is written to that storage.
-
-- Images are re-encoded, which removes the original file names and metadata. Screenshots whose long edge is 4096 pixels or less keep their original size. A PNG over the 4 MiB per-image limit is converted to JPEG.
-- Sending feedback is independent of the "Version stats and error reports" setting: you can send feedback with diagnostics turned off.
-- When you access Peach from another device, you must sign in before you can send.
-- For how a deployer configures feedback delivery, see [Telemetry and feedback backend](../../maintain/TELEMETRY_BACKEND.md#反馈接收).
+There is no in-app feedback form. When something goes wrong, export a diagnostics report: see [Troubleshooting](TROUBLESHOOTING.md).
 
 ### When collection processing fails
 
@@ -107,23 +76,6 @@ Optional telemetry is off by default. In **Maintenance → Data and privacy → 
 - Upgrades keep your existing consent. If an installation consented to only some of the items, it shows the current status, and you can review the full scope and turn on the rest.
 - Turning it off stops uploads for all three items and deletes feature statistics on this computer that haven't been sent yet.
 - Data that was already sent can't be withdrawn with the local switch.
-
-### Feature usage statistics
-
-Peach totals attempts, successes, and failures on your computer by UTC day, version, and feature, and sends the totals to PostHog once a day.
-
-| Feature | How it is counted |
-| --- | --- |
-| Collection search and filters | Only the first page of results for each query counts; paging and totals don't. Search and filters can both be counted. A query with no results still counts as a success |
-| Import scans and metadata fetching | Only tasks you start manually that produce a result. A partial result counts as a failure; cancellations and automatic resumes don't count |
-| Web playback | The number of times playback starts. Heartbeats during playback don't count |
-| External playback | The number of times a local player is launched or a short-lived playback link is issued, and the result |
-| Adding subscriptions | The number of times you add a followed source or subscribe to new releases. Removing and disabling don't count |
-
-- Events carry the statistics date, version, runtime environment, feature, and counts, and use a separate random installation ID. The ID changes if you turn telemetry off and on again.
-- The receiving end has person profiles and IP geolocation turned off, but it still sees the network connection.
-- Search terms, video codes (release IDs), source URLs, file paths, and the time of each action stay on your computer.
-- Your computer keeps at most the past 7 days of data waiting to be sent. If the result of a send is unclear, it isn't resent, so a lost connection or rate limiting can leave gaps in the statistics.
 
 ### Collection and preference study
 

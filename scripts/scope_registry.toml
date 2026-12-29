@@ -70,7 +70,7 @@ metadata = [
 ]
 tooling = [
     "test_scripts.py", "test_trash_junk.py", "test_auth.py", "test_access.py", "test_cli.py",
-    "test_server.py", "test_diagnostics.py", "test_error_reporting.py", "test_remote_reporting.py", "test_feedback.py",
+    "test_server.py", "test_diagnostics.py", "test_error_reporting.py", "test_remote_reporting.py", 
     "test_reporting_*.py", "test_library_sharing.py", "test_research_archive.py",
     "test_library_diagnostics.py", "test_script_policy.py", "test_scan.py", "test_record_rehome.py",
     "test_media_probe.py", "test_subtitles.py",
@@ -189,9 +189,6 @@ packaging = [
 "scripts/dev/copy-editor.js" = ["web"]
 # 路由页面同时被目录、工具与前端三个域的测试读源码。
 "src/peach/routes_pages.py" = ["catalog", "tooling", "web"]
-"src/peach/routes_feedback.py" = ["catalog", "tooling"]
-"src/peach/feedback_r2.py" = ["tooling"]
-"src/peach/feedback_github.py" = ["tooling"]
 # 托盘既是 sync 域的服务编排，也被版本与桌面设置那些 tooling 测试读源码。
 "src/peach/tray.py" = ["sync", "tooling"]
 "src/peach/windows_webview.py" = ["sync", "tooling", "packaging"]

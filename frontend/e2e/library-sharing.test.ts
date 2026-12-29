@@ -78,7 +78,6 @@ describe('馆藏与口味分享', () => {
             return route.fulfill({ json: {
               library: { ...state, enabled: body.enabled },
               metadata: { enabled: body.enabled, available: true, schema: 1, last_attempt: {} },
-              product_usage: { enabled: body.enabled, available: true },
             } });
           });
         });
@@ -99,7 +98,6 @@ describe('馆藏与口味分享', () => {
         assert.equal(await fields.count(), 0);
         await toggle.locator('xpath=ancestor::label').click();
         const previewRegion = region.getByRole('region', { name: '分享内容预览', exact: true });
-        await previewRegion.getByText(/功能计数每天发送到 PostHog/).waitFor();
         await previewRegion.getByText('分享范围与数据明细', { exact: true }).click();
         const preview = previewRegion.getByLabel('馆藏与偏好研究预览', { exact: true });
         await preview.waitFor();

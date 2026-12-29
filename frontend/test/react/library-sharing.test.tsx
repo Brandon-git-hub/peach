@@ -9,7 +9,7 @@ import { buttonNamed, click, mount, settle, switches } from './render';
 const initial: LibrarySharingState = { enabled: false, available: true, schema: 4,
   fields: ['作品编号、标签、评分与全部偏好维度'], notice: '上传馆藏与各类偏好明细。' };
 const metadata = { enabled: false, available: true, schema: 1, last_attempt: {} };
-const state = { library: initial, metadata, product_usage: { enabled: false, available: true } };
+const state = { library: initial, metadata };
 
 async function mountPlan(receipt = vi.fn()) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

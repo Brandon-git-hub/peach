@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/INSTALL_MACOS.md sha256:917d1e16ff16 -->
+<!-- translated-from: docs/deploy/INSTALL_MACOS.md sha256:7d599936ac83 -->
 
 # macOS installer
 
@@ -40,8 +40,6 @@ The first-time setup page appears only when there is no `config.toml` in the dat
 After first-time setup, opening Peach from the menu bar, or opening the running Peach again from Finder, opens it in your default browser. The menu bar offers **Open Peach**, a status submenu, **Restart services**, **View logs**, **Export diagnostics report**, **Version and updates**, and **Quit Peach**. If first-time setup isn't complete yet, the first item is **Reopen setup**.
 
 The status line shows only a short status and the number of alerts. Expand it to see each service and media source on its own line; long addresses and paths are shortened, and **View all settings** in the submenu opens Settings. After an alert goes away, the menu updates with the next health check.
-
-When you click **Feedback**, browsers that support tab capture ask to share the current tab; when capture isn't available, Peach takes a screenshot of the current page.
 
 ## Update
 

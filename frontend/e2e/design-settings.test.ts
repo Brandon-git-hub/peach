@@ -198,14 +198,12 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
         const style = getComputedStyle(panel);
         const cardElement = panel.querySelector('[data-settings-card]')!;
         const card = getComputedStyle(cardElement);
-        const launcher = panel.querySelector('[data-feedback-launcher]')!;
         return {
           position: style.position, z: style.zIndex, inset: [style.top, style.right, style.bottom, style.left],
           layer: getComputedStyle(document.documentElement).getPropertyValue('--layer-dialog').trim(),
           face: style.backgroundColor, blur: [style.backdropFilter, card.backdropFilter],
           backdrop: [style.animationName, style.animationFillMode], card: [card.animationName, card.animationFillMode],
           padding: [style.paddingTop, style.paddingBottom],
-          feedbackGap: launcher.getBoundingClientRect().top - cardElement.getBoundingClientRect().bottom,
         };
       });
       assert.equal(shown.position, 'fixed');
@@ -218,7 +216,6 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
       assert.deepEqual(shown.card, ['board-dialog-in', 'backwards']);
       assert.equal(shown.padding[0], '18px');
       assert.ok(Number.parseFloat(shown.padding[1]!) >= 18);
-      assert.ok(shown.feedbackGap >= 0, `反馈按钮与设置卡片重叠 ${-shown.feedbackGap}px`);
 
       const leaving = await page.locator(PANEL).evaluate((panel) => {
         (panel.querySelector('#settingsClose') as HTMLButtonElement).click();

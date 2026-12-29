@@ -447,9 +447,6 @@ function SettingsPanel({ host: current, view: shown }: { host: SettingsPanelHost
                 onToggle={(on) => save(() => current.setHighContrast(on))} />
               <ToggleRow id="uiSoundsSetting" title={t('settings:preferencesPanel.interfaceSounds')} checked={settings.uiSounds}
                 onToggle={(on) => { settings.uiSounds = on; save(); current.changed('uiSounds') }} />
-              <ToggleRow id="showFeedbackButtonSetting" title={t('settings:preferencesPanel.showFeedbackButton')}
-                description={t('settings:preferencesPanel.showFeedbackButtonHelp')} copyKey="preferencesPanel.showFeedbackButton"
-                checked={settings.showFeedbackButton} onToggle={(on) => { settings.showFeedbackButton = on; save() }} />
             </SettingsCard>
             <NotificationSettings host={editor} epoch={epoch} />
             <section data-setting-block="" id="homeGlowControls" aria-labelledby="sidebarGlowTitle">

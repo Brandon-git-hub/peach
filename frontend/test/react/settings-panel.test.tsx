@@ -119,7 +119,7 @@ const settings = (): PanelSettings => ({
   pictureInPictureMode: 'auto',
   relatedLimit: 24, searchHistoryLimit: 10, avatarRefreshDays: 90, faviconRefreshDays: 365,
    homeShortsLimit: 18, homeTiers: true, homePreviewOnly: false, containHomeScroll: false,
-  completionPrompt: true, searchRecommendations: true, ingestNotices: true, ingestToasts: true, browserNotices: false, showFeedbackButton: true,
+  completionPrompt: true, searchRecommendations: true, ingestNotices: true, ingestToasts: true, browserNotices: false,
   notificationLimits: { ...NOTIFICATION_DEFAULTS },
   topToolbar: { order: ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter', 'tutorialBtn'], hidden: [] },
 });
