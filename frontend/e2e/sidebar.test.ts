@@ -10,7 +10,6 @@ import { after, before, describe, it } from 'node:test';
 import type { Browser, Page } from 'playwright-core';
 
 import { expectBody, launch, settle, visit, VIEWPORTS } from './harness.ts';
-import { openFollowFeed } from './follow-fixture.ts';
 import { ITEM, openItemPage } from './item-fixture.ts';
 import { openHome, ORDER } from './settings-fixture.ts';
 
@@ -142,38 +141,6 @@ describe('侧栏岛', () => {
     } finally { await opened.close() }
   });
 
-  it('关注页往返复用已加载内容，不重新取列表或铺首屏骨架', { timeout: 60_000 }, async () => {
-    const opened = await openFollowFeed(browser, '/follow', DESKTOP);
-    const { page } = opened;
-    let requests = 0;
-    page.on('request', request => { if (new URL(request.url()).pathname === '/api/follow') requests++ });
-    try {
-      const items = () => page.locator('[data-follow-list] > [data-follow-item]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-follow-item')));
-      const before = await items();
-      await page.evaluate(() => {
-        const tracking = { skeletons: 0 };
-        Object.assign(window, { followReturnTracking: tracking });
-        new MutationObserver(records => {
-          for (const record of records) for (const node of record.addedNodes) {
-            if (node instanceof Element && (node.matches('[data-skeleton-tier]') || node.querySelector('[data-skeleton-tier]'))) tracking.skeletons++;
-          }
-        }).observe(document.getElementById('stats')!, { childList: true, subtree: true });
-      });
-      for (let round = 0; round < 2; round++) {
-        await page.locator('#drawer [data-nav=""]').click();
-        await page.locator('#grid [data-media-body]').waitFor({ state: 'visible' });
-        await page.locator('html[data-page-navigation-pending]').waitFor({ state: 'detached' });
-        await page.locator('#drawer [data-nav="follow"]').click();
-        await page.locator('[data-follow-list] > [data-follow-item]').first().waitFor({ state: 'visible' });
-        await page.locator('html[data-page-navigation-pending]').waitFor({ state: 'detached' });
-        assert.deepEqual(await items(), before);
-      }
-      assert.equal(requests, 0);
-      assert.equal(await page.evaluate(() => (window as unknown as { followReturnTracking: { skeletons: number } }).followReturnTracking.skeletons), 0);
-      assert.deepEqual(withoutPlayer(opened.problems), []);
-    } finally { await opened.close() }
-  });
-
   it('首页与实体页各按自己的口径列内容标签与计数；点一枚 chip 就按下并进地址', { timeout: 60_000 }, async () => {
     const opened = await visit(browser, '/', DESKTOP);
     const { page } = opened;
@@ -202,43 +169,6 @@ describe('侧栏岛', () => {
       }), `实体页没有按实体口径取聚合：${seen.join(' | ')}`);
       assert.deepEqual(await chips(page, '内容标签'), ENTITY_TAGS.map(([k, n]) => [k, String(n)]), '实体页列的不是这个实体的计数');
       assert.deepEqual(opened.problems, []);
-    } finally {
-      await opened.close();
-    }
-  });
-
-  it('关注页按这一版条目数标签，关注详情只列这一条的标签、每枚计 1', { timeout: 60_000 }, async () => {
-    const opened = await openFollowFeed(browser, '/follow', DESKTOP);
-    const { page } = opened;
-    try {
-      await page.locator('#drawer [data-sidebar-group="内容标签"] [data-follow-drawer-tag]').first().waitFor({ state: 'attached', timeout: 10_000 });
-      const listed = await chips(page, '内容标签');
-      const shown = await page.locator('[data-follow-list] > [data-follow-item]').count();
-      assert.ok(listed.length > 1, '关注页的标签组是空的');
-      assert.ok(listed.every(([, count]) => Number(count) >= 1), `关注页有标签没带计数：${JSON.stringify(listed)}`);
-      assert.equal(listed.reduce((sum, [, count]) => sum + Number(count), 0), shown * 2,
-        '每条更新两枚标签，计数之和应是条目数的两倍');
-
-      await page.locator('[data-follow-item="1002"] [data-follow-open]').click();
-      await page.locator('#stage[open] [data-follow-detail-side]').waitFor({ timeout: 10_000 });
-      await page.waitForFunction(() => document.querySelectorAll('#drawer [data-follow-drawer-tag]').length === 2, undefined, { timeout: 5_000 });
-      assert.deepEqual((await chips(page, '内容标签')).sort(), [['3d', '1'], ['outdoor', '1']], '关注详情列的不是这一条的标签');
-      await page.locator('#closeStage').click();
-      await page.waitForFunction((count) => document.querySelectorAll('#drawer [data-follow-drawer-tag]').length === count,
-        listed.length, { timeout: 5_000 });
-      assert.deepEqual(await chips(page, '内容标签'), listed, '关掉详情之后关注页的标签计数变了');
-
-      /* 抽屉里的关注标签是单选：点一枚就只按这一枚筛，抽屉随之收起，让出来的是筛过的列表。 */
-      await openGroup(page, '内容标签');
-      const [tag] = listed[0]!;
-      await page.locator(`#drawer [data-follow-drawer-tag="${tag}"]`).click();
-      await page.waitForFunction((want) => new URL(location.href).searchParams.get('tag') === want
-        && !document.querySelector('#drawer')?.classList.contains('open'), tag, { timeout: 5_000 });
-      await page.locator('#filterBtn').click();
-      await page.locator(`#drawer.open [data-follow-drawer-tag="${tag}"][aria-pressed="true"]`).waitFor({ timeout: 5_000 });
-      const pressed = await page.locator('#drawer [data-follow-drawer-tag][aria-pressed="true"]').count();
-      assert.equal(pressed, 1, '关注标签按下了不止一枚');
-      assert.deepEqual(withoutPlayer(opened.problems), []);
     } finally {
       await opened.close();
     }
@@ -369,62 +299,6 @@ describe('侧栏岛', () => {
       await page.waitForFunction(() => document.querySelector('#drawer')!.getBoundingClientRect().width === 480);
       await page.keyboard.press('Enter');
       await page.waitForFunction(() => document.querySelector('#drawer')!.getBoundingClientRect().width === 260);
-      assert.deepEqual(withoutPlayer(opened.problems), []);
-    } finally {
-      await opened.close();
-    }
-  });
-
-  it('关注页侧栏有来源、时长、内容标签三组；来源与时长进地址、按它向服务端取数，抽屉不收；刷新照地址按下', { timeout: 60_000 }, async () => {
-    const opened = await openFollowFeed(browser, '/follow', DESKTOP);
-    const { page } = opened;
-    const lists: URLSearchParams[] = [];
-    page.on('request', (request) => {
-      const url = new URL(request.url());
-      if (url.pathname === '/api/follow' && !url.searchParams.has('item')) lists.push(url.searchParams);
-    });
-    const groups = () => page.locator('#drawer [data-sidebar-group]').evaluateAll((nodes) =>
-      nodes.map((node) => node.getAttribute('data-sidebar-group')));
-    try {
-      await page.locator('#drawer [data-sidebar-group="来源"] [data-sidebar-chip]').first().waitFor({ state: 'attached', timeout: 10_000 });
-      assert.deepEqual(await groups(), ['来源', '时长', '内容标签'], '关注页侧栏的分组不对');
-      assert.deepEqual((await chips(page, '来源')).map(([value]) => value), ['kemono', 'rule34xxx', 'fanbox'],
-        '来源组不是全库那几个站');
-
-      await openGroup(page, '来源');
-      await page.locator('#drawer [data-sidebar-chip][data-key="provider"][data-val="rule34xxx"]').click();
-      await page.waitForFunction(() => new URL(location.href).searchParams.get('provider') === 'rule34xxx', undefined, { timeout: 5_000 });
-      await page.locator('#drawer.open [data-sidebar-chip][data-val="rule34xxx"][aria-pressed="true"]').waitFor({ timeout: 5_000 });
-      await page.waitForFunction(() => document.querySelectorAll('#drawer [data-sidebar-group="来源"] [data-sidebar-chip]').length === 3,
-        undefined, { timeout: 5_000 });
-      assert.ok(lists.some((params) => params.get('provider') === 'rule34xxx'), '按下来源之后没有按它向服务端取数');
-
-      await openGroup(page, '时长');
-      await page.locator('#durMin').focus();
-      await page.keyboard.press('ArrowRight');
-      await page.waitForFunction(() => new URL(location.href).searchParams.get('dur_min') === '60', undefined, { timeout: 5_000 });
-      await page.waitForFunction(() => document.querySelector('#drawer')?.classList.contains('open'), undefined, { timeout: 5_000 });
-      assert.ok(lists.some((params) => params.get('dur_min') === '60' && params.get('provider') === 'rule34xxx'),
-        '拉时长之后没有带着两条筛选向服务端取数');
-      assert.ok(!new URL(page.url()).searchParams.has('dur_max'), '右端没动却写进了上限');
-
-      await page.reload({ waitUntil: 'load' });
-      await page.locator('#drawer [data-sidebar-chip][data-val="rule34xxx"][aria-pressed="true"]').waitFor({ state: 'attached', timeout: 10_000 });
-      assert.equal(await page.locator('#durMin').inputValue(), '1', '刷新之后时长左端没有照地址回到 1 分钟');
-      await openGroup(page, '时长');
-      await page.locator('#durMinNumber').fill('12.5');
-      await page.locator('#durMinNumber').press('Enter');
-      await page.locator('#durMaxNumber').fill('180');
-      await page.locator('#durMaxNumber').press('Enter');
-      await page.waitForFunction(() => {
-        const params = new URL(location.href).searchParams;
-        return params.get('dur_min') === '750' && params.get('dur_max') === '10800';
-      }, undefined, { timeout: 5_000 });
-      assert.ok(lists.some(params => params.get('dur_min') === '750' && params.get('dur_max') === '10800'),
-        '精确数字时长没有按秒传给关注接口');
-      await page.locator('#durMaxNumber').fill('');
-      await page.locator('#durMaxNumber').press('Enter');
-      await page.waitForFunction(() => !new URL(location.href).searchParams.has('dur_max'), undefined, { timeout: 5_000 });
       assert.deepEqual(withoutPlayer(opened.problems), []);
     } finally {
       await opened.close();

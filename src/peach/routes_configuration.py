@@ -21,7 +21,6 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-import httpx
 import qrcode
 from fastapi import APIRouter, Body, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
@@ -29,7 +28,7 @@ from filelock import FileLock, Timeout
 from itsdangerous import BadData, URLSafeTimedSerializer
 
 from . import (access, auth, certs, data_storage, distribution, entry_links, error_reporting, folder_picker,
-               ledger_backups, media_libraries, onboarding, push_discovery, settings_file, media_configuration, tunnel)
+               ledger_backups, media_libraries, onboarding, settings_file, media_configuration, tunnel)
 from .config import REPLICATION_ENABLED
 from .jobs import JobAlreadyRunning
 from .routes_auth import (FIRST_ACCESS_DENIED_CODE, login_mode, origin_allowed, require_auth, require_authenticated_client, safe_next, same_origin,
@@ -373,30 +372,7 @@ def tunnel_payload(config, state: tunnel.TunnelSnapshot, enabled: bool) -> dict[
     }
 
 
-def push_discovery_payload(request: Request, payload: dict[str, Any] | None = None) -> dict[str, Any]:
-    """推送发现的状态，外加一段能整个抄进 CloudDrive2 的配置。
 
-    读接口和两条写回接口用同一份形状：页面收到写回响应后整块替换本地状态，这里少一个
-    字段就等于把刚换完的密钥那段配置置空。
-
-    地址不取这次请求的 origin：配置页多半是从回环地址打开的，而 TLS 那条服务只绑在
-    局域网地址上，把 `127.0.0.1` 抄过去 CloudDrive2 连不上。取这台机器对外公布的那个
-    地址，也就是 mDNS 登记的同一个。协议与端口取实际应用服务的设置；独立版的局域网
-    服务使用 HTTP，启用 TLS 的服务使用 HTTPS。不知道自己的地址时给空串。
-    """
-    if payload is None:
-        payload = request.app.state.push_discovery.snapshot(reveal=True)
-    mdns = getattr(request.app.state, "mdns", None)
-    settings = request.app.state.settings
-    address = str(getattr(mdns, "address", "") or settings.mdns_address or "").strip()
-    port = int(settings.mdns_port or 0)
-    origin = ""
-    if address:
-        scheme, default_port = ("https", 443) if settings.tls_enabled else ("http", 80)
-        origin = str(httpx.URL(scheme=scheme, host=address, port=port or default_port))
-    payload["origin"] = origin
-    payload["config_toml"] = push_discovery.clouddrive_config(origin, payload.get("secret", ""))
-    return payload
 
 
 def network_payload(request: Request, config) -> dict[str, Any]:
@@ -442,8 +418,6 @@ def read_configuration(request: Request, include_startup: bool = True, _args=Dep
     _read_section(result, "tunnel", lambda: tunnel_payload(
         config, request.app.state.tunnel.snapshot(), config.tunnel.enabled))
     _read_section(result, "automatic_updates", lambda: request.app.state.automatic_updates.snapshot())
-    # 这一路已经过了 `local_only`，密钥可以给出来：用户要把它抄进 CloudDrive2。
-    _read_section(result, "push_discovery", lambda: push_discovery_payload(request))
     if result.get("automatic_updates", {}).get("result"):
         result["updates"] = result["automatic_updates"]["result"]
     return result
@@ -607,27 +581,6 @@ def save_entry_links(request: Request, body: dict = Body(...), _args=Depends(req
     try:
         return entry_links.save(settings_file.load_config().directory("state"), body)
     except (ValueError, OSError, Timeout) as exc:
-        raise HTTPException(400, error_detail(exc)) from exc
-
-
-@router.post("/api/configuration/push-discovery")
-def save_push_discovery(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    try:
-        return push_discovery_payload(request, request.app.state.push_discovery.save(body))
-    except (ValueError, OSError) as exc:
-        raise HTTPException(400, error_detail(exc)) from exc
-
-
-@router.post("/api/configuration/push-discovery/secret")
-def rotate_push_discovery_secret(request: Request, _args=Depends(require_auth)):
-    """换一份共享密钥。换完之后 CloudDrive2 那一侧要跟着填新的，否则它推来的一律被拒。"""
-    local_only(request)
-    same_origin(request)
-    try:
-        return push_discovery_payload(request, request.app.state.push_discovery.rotate_secret())
-    except (ValueError, OSError) as exc:
         raise HTTPException(400, error_detail(exc)) from exc
 
 
@@ -1053,21 +1006,16 @@ def _repair_center(request: Request) -> dict:
         directories.append(ledger_backups.organize_dir(settings_file.active().directory('generated')))
     except (OSError, ValueError):
         pass
-    reclaim = getattr(request.app.state, 'follow_evidence', None)
-    backfill = getattr(request.app.state, 'follow_backfill', None)
     from . import legacy_repairs
     covers = getattr(request.app.state, 'cover_repair', None)
     with request.app.state.web_contract.read_connection() as connection:
         result = repair_center.snapshot(connection, receipt, backup_directories=directories,
                                         cloud_pending=service.cloud_display_videos() if service.available else 0,
-                                        follow_evidence_status=reclaim.status() if reclaim and service.available else None,
                                         confirm_pending=legacy_repairs.confirm_pending(
                                             connection, service.contract,
                                             revision=(str(service.contract.db_path),
                                                       request.app.state.web_contract.ledger_revision()))
                                         if service.available else {},
-                                        follow_backfill_status=backfill.snapshot(connection)
-                                        if backfill and service.available else None,
                                         cover_repair_status=covers.status() if covers and service.available else None)
     return {**result, 'available': service.available}
 
@@ -1092,20 +1040,6 @@ async def include_cloud_display_dimensions(request: Request, _args=Depends(requi
         await asyncio.to_thread(request.app.state.upgrade_repairs.include_cloud_display_dimensions)
         return _repair_center(request)
     except (ValueError, OSError, Timeout) as exc:
-        raise HTTPException(409, error_detail(exc)) from exc
-
-
-@router.post('/api/configuration/repairs/follow-evidence')
-def reclaim_follow_evidence(request: Request, _args=Depends(require_auth)):
-    """关注抓取的旧快照不在升级时自动删，由用户在「修复与迁移」里看过数量与体积、确认后在后台删。"""
-    local_only(request)
-    same_origin(request)
-    try:
-        if not request.app.state.upgrade_repairs.available:
-            raise UserValueError('api.configuration.primaryOnly')
-        request.app.state.follow_evidence.start()
-        return _repair_center(request)
-    except ValueError as exc:
         raise HTTPException(409, error_detail(exc)) from exc
 
 

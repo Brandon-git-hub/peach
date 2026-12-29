@@ -12,7 +12,7 @@ import httpx
 from starlette.background import BackgroundTask
 from starlette.responses import JSONResponse, Response, StreamingResponse
 
-from .follow_stream import FollowProxyError, ResolvedFollowMedia, open_upstream
+from .media_proxy import MediaTarget, UpstreamProxyError, open_upstream
 from .http import public_https_url, resolves_publicly
 from .remote_media_cache import MEDIA_HEADERS
 from .preview_cache import rewrite_hls
@@ -91,7 +91,7 @@ def proxy(request, asset_id: int, path, session: str = '', resource: str = ''):
         root = read_target(path)
         target = resources(state).get(resource, asset_id, root) if resource else root
         upstream = open_upstream(
-            state.http_transport.client, request.method, ResolvedFollowMedia(target, ''),
+            state.http_transport.client, request.method, MediaTarget(target, ''),
             incoming=request.headers, allowed=lambda url: allowed_hop(root, url),
             accepted_statuses=(416,), strip_credentials=True)
         headers = {name: upstream.headers[name] for name in MEDIA_HEADERS if name in upstream.headers}
@@ -145,7 +145,7 @@ def proxy(request, asset_id: int, path, session: str = '', resource: str = ''):
         if upstream is not None:
             upstream.close()
         return JSONResponse(message_fields('errors.strm.contentUnparsable', key='error'), status_code=400)
-    except (FollowProxyError, OSError, httpx.HTTPError):
+    except (UpstreamProxyError, OSError, httpx.HTTPError):
         if upstream is not None:
             upstream.close()
         return JSONResponse(message_fields('errors.strm.mediaUnavailable', key='error'), status_code=502)

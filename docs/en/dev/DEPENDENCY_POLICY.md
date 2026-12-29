@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:c3856587fc75 -->
+<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:548e4be22853 -->
 
 # Dependency and reuse policy
 
@@ -51,12 +51,9 @@ Each row of the table below is one capability. New code must use the implementat
 | Scheduled tasks | APScheduler | Start timing, frequency, single instance, mutual exclusion of manual and automatic runs; doesn't handle safe stop points |
 | Locks and atomic writes | filelock, `fsutil.atomic_write_*` | Lock scope and state file format |
 | Process control | psutil; native Windows Job Object and process APIs (`ctypes`) | Task ownership, safe stop points, recovery records |
-| Local file events | watchdog | Debouncing, write-complete detection, path mapping; cloud-drive mounts aren't subscribed |
 | LAN discovery | zeroconf; `dns-sd` on macOS | Service lifecycle and address selection |
 | SMB | smbprotocol | Root folder authorization, request deadlines, cancellation, credential isolation |
 | Cloud drives | CloudDrive2's official gRPC (grpcio, protobuf, a subset of the official proto); no unofficial SDKs | Binding account paths to mount points, revision conflict checks |
-| Local downloads | qBittorrent WebAPI v2, called directly with HTTPX | Path mapping and registering landed files |
-| Resource indexes | torznab parser; bencode2 for torrents | Request budget, response limits, sorting, and number of candidates |
 | Media probing and transcoding | FFmpeg, ffprobe (the bundled version is built from pinned source) | Compatibility checks, hardware backend selection and fallback, caching |
 | Recovering MP4s with missing indexes | untrunc | Choosing the reference file, acceptance, and replacement |
 | MKV and HLS parsing | ebmlite; m3u8 for HLS playlists | Read limits, cache identity, and keeping failures |
@@ -70,7 +67,6 @@ Each row of the table below is one capability. New code must use the implementat
 | Translation, diffs, tours | i18next, jsdiff, Driver.js | Terms and message codes, choosing comparisons, steps and progress |
 | Faces, text, QR codes | OpenCV with pinned opencv_zoo models, NudeNet 320n | Main face selection, thresholds, framing sidecars |
 | OCR | Windows `OcrEngine`, Apple Vision, RapidOCR (a separate subprocess on Linux) | Promotional words, sampling distribution, and review tiers |
-| Names and browsing history | pyahocorasick, browserexport, and the SQLite backup API | Word boundaries, private storage, domain analysis, and candidates |
 | Traditional/Simplified Chinese and word segmentation | OpenCC (used only when generating vocabularies), wordninja-enhanced | Conflict rejection, domain vocabularies, review CSVs |
 | Public suffixes | tldextract (using the bundled suffix list) | — |
 | Sessions, certificates, and signatures | ItsDangerous, `hashlib.scrypt`, OpenSSL for issuing, cryptography for parsing and Ed25519 signature verification, qrcode | Deadlines and revocation, CA lifecycle and reissue policy |

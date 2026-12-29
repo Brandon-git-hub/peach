@@ -77,16 +77,16 @@ it('外面换来的值关掉再打开也填得回来', async () => {
 });
 
 it('还没取到值时整块禁用，取回来之后按档位开合', async () => {
-  const { input, toggle, rerender, host } = await setup('followScheduleSetting', null, '关注自动更新');
+  const { input, toggle, rerender, host } = await setup('searchHistoryLimitSetting', null);
   expect(input().disabled).toBe(true);
   expect(toggle().disabled).toBe(true);
   await rerender(0);
   expect(toggle().disabled).toBe(false);
   expect(toggle().checked).toBe(false);
   expect(host.querySelector<HTMLElement>('[data-number-fields]')!.hidden).toBe(true);
-  await rerender(180);
+  await rerender(20);
   expect(toggle().checked).toBe(true);
-  expect(input().value).toBe('180');
+  expect(input().value).toBe('20');
 });
 
 it('必填的那几项没有开关', async () => {

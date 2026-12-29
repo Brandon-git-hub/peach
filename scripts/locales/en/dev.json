@@ -1170,7 +1170,6 @@
   "revert_auto_landing": {
     "sourceHelp": "Credit string to revert, exactly as recorded when written",
     "batchHelp": "Revert only this batch; without it, revert everything from this source",
-    "wantRow": " - want {{label}} item {{asset}} {{batch}}",
     "verifiedUnionRow": " - verified union {{key}} {{tags}}",
     "verifiedReplaceRow": " - verified replace {{key}} restore {{restores}}, already changed {{changed}}",
     "profileRow": " - profile {{entity}} {{source}}",
@@ -1180,7 +1179,6 @@
     "linkRow": " - link {{entity}} {{url}} {{batch}}",
     "aliasRow": " - alias {{entity}} {{alias}} {{source}}",
     "chineseNameRow": " - Chinese name {{entity}} → {{previous}} {{source}}",
-    "creatorRow": " - new profile {{name}} {{sources}} sources {{batch}}",
     "claimRow": " - claim {{entity}} {{facet}}={{value}} {{source}}",
     "refRow": " - ID {{entity}} {{provider}} {{id}} {{batch}}",
     "membershipRow": " - membership {{entity}} {{agency}} {{source}}",

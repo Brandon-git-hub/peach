@@ -29,7 +29,7 @@ Peach 使用 [seiso](https://github.com/scarletkc/seiso) 检查 Markdown 的职�
 | 验收与实测（某次测了什么、数值、样本数） | PR 描述与测试记录；文档只写仍在使用的判据和复现方法 |
 | 维护者流程（分诊、发版、签名、采集） | `docs/maintain/` |
 | 历史（已删除的实现、事故经过、弃用的做法） | [变更日志](../../CHANGELOG.md)、ADR 的状态行与 Git 历史 |
-| 第三方许可 | 根目录 `THIRD_PARTY_NOTICES.md`，许可全文在 `resources/licenses/` 与 `docs/licenses/` |
+| 第三方许可 | 根目录 `THIRD_PARTY_NOTICES.md`，许可全文在 `resources/licenses/` |
 | 社区署名 | 以 Git 提交作者与发布说明为准；部分采纳的补丁记在 [`docs/maintain/ADOPTED_PATCHES.md`](../maintain/ADOPTED_PATCHES.md) |
 | 尚未完成的工作 | [公开路线图](https://github.com/orgs/peach-mitao/projects/7) |
 

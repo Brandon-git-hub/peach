@@ -7,7 +7,6 @@
 同一路径的文件回来了，upsert 清掉那一行的 `disposal`；新登记的行由 `record_rehome.reattach`
 按番号或「创作者 + 文件名主干 + 时长」找它的旧行，把记录搬过来、删掉旧行，记一个可撤回的批次。
 旧行还在库、文件已不在盘上时，登记前先由 `record_rehome.CodeRelocator` 按番号把它改指到新文件。
-接着由 `wants.reconcile` 按番号对一遍「想要」清单，命中的标「已入库」，同样记可撤回的批次。
 
 两条不变量都在这里守：
 
@@ -47,7 +46,7 @@ from itertools import chain
 from pathlib import Path, PureWindowsPath
 from filelock import FileLock
 
-from . import folder_rules, interface_text, junk, record_rehome, subtitles, wants
+from . import folder_rules, interface_text, junk, record_rehome, subtitles
 from .platform import is_windows_path, is_unmapped, resolve_location, resolve_root
 from .processing_control import checkpoint
 from .scan_timings import ScanTimings
@@ -342,8 +341,6 @@ class IngestResult:
     new: bool = False
     #: 新行接回了几条已消失作品的个人记录（`record_rehome`）。
     reattached: int = 0
-    #: 新行让几条「想要」标了已入库（`wants.reconcile`）。
-    acquired: int = 0
     #: 登记前按番号改指过来的旧行（`record_rehome.CodeRelocator`）；有它时 `new` 为假。
     relocated: int | None = None
 
@@ -479,7 +476,6 @@ def ingest_path(
                                      (location, stored_path)).fetchone()[0]
         new = asset_id in inserted_ids
         reattached = len(record_rehome.reattach(connection, [asset_id] if new else [], now=now))
-        acquired = len(wants.reconcile(connection, [asset_id] if new else []))
         folder_rules.apply_new(connection, [asset_id] if new else [])
         if identities is not None:
             identities.observe(connection, location, stored_path, directory / name, stat)
@@ -495,7 +491,7 @@ def ingest_path(
         connection.close()
     junk.isolate(db_path, asset_ids=[asset_id])
     return IngestResult(location, str(ledger_path), True, stat.st_size, tracks,
-                        asset_id=asset_id, new=new, reattached=reattached, acquired=acquired,
+                        asset_id=asset_id, new=new, reattached=reattached,
                         relocated=relocated)
 
 
@@ -517,8 +513,6 @@ class ScanResult:
     new_ids: tuple[int, ...] = ()
     #: 本次接回了几条已消失作品的个人记录。
     reattached: int = 0
-    #: 本次让几条「想要」标了已入库。
-    acquired: int = 0
     junk_isolated: int = 0
     junk_review: int = 0
     path_conflicts: int = 0
@@ -706,6 +700,9 @@ def _scan_resume_state(walk_root, resume_state):
     if previous.get('mapping') != mapping:
         previous = {}
     result = previous.get('result')
+    if result:
+        # 断点可能来自字段更多的旧版本：只认现在还有的字段。
+        result = {key: value for key, value in result.items() if key in ScanResult.__dataclass_fields__}
     completed = ScanResult(**{**result, 'new_ids': tuple(result['new_ids']),
                               'relocated_ids': tuple(result.get('relocated_ids', ()))}) if result else None
     return mapping, previous, completed
@@ -952,7 +949,6 @@ def _scan_location(
         new_ids = tuple(sorted(discovered))
         writing = time.monotonic()
         reattached = len(record_rehome.reattach(connection, new_ids, now=now))
-        acquired = len(wants.reconcile(connection, new_ids))
         folder_rules.apply_new(connection, new_ids)
         connection.commit()
         timings.record('ledger_finalize', writing)
@@ -964,7 +960,7 @@ def _scan_location(
     checked = timings.call('junk_check', junk.isolate, db_path, roots=[(location, root)],
                            asset_ids=list(new_ids) if new_only else None)
     result = ScanResult(location, root, files, total, time.time() - started, gone,
-                        tracks, orphans, skipped, new_ids, reattached, acquired,
+                        tracks, orphans, skipped, new_ids, reattached,
                         checked['isolated'], checked['review'], len(conflicts), tuple(sorted(relocator.moved)),
                         timings=timings.snapshot())
     save_checkpoint({'mapping': mapping, 'result': asdict(result)})

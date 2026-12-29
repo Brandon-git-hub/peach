@@ -1170,7 +1170,6 @@
   "revert_auto_landing": {
     "sourceHelp": "要撤回的归属串，与写入时记的逐字相同",
     "batchHelp": "只撤这一批；不给就撤这个来源的全部",
-    "wantRow": " - 想要 {{label}} 资产 {{asset}} {{batch}}",
     "verifiedUnionRow": " - 核查并集 {{key}} {{tags}}",
     "verifiedReplaceRow": " - 核查覆盖 {{key}} 还原 {{restores}} 条，已被改过 {{changed}} 条",
     "profileRow": " - 资料 {{entity}} {{source}}",
@@ -1180,7 +1179,6 @@
     "linkRow": " - 链接 {{entity}} {{url}} {{batch}}",
     "aliasRow": " - 别名 {{entity}} {{alias}} {{source}}",
     "chineseNameRow": " - 中文名 {{entity}} → {{previous}} {{source}}",
-    "creatorRow": " - 建档 {{name}} {{sources}} 个来源 {{batch}}",
     "claimRow": " - 断言 {{entity}} {{facet}}={{value}} {{source}}",
     "refRow": " - 编号 {{entity}} {{provider}} {{id}} {{batch}}",
     "membershipRow": " - 归属 {{entity}} {{agency}} {{source}}",

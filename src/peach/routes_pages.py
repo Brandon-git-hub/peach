@@ -162,9 +162,9 @@ def _access_on_by_default(asked) -> bool:
     return host_default == "2"
 
 
-def _setup_destination(config, *, history_guide: bool) -> str:
-    """完成页的入口：进馆藏，或者选了导入浏览器历史就先去口味页。都带 `onboarding=1`。"""
-    return _normal_url(config) + ('taste?onboarding=1' if history_guide else '?onboarding=1')
+def _setup_destination(config) -> str:
+    """完成页的入口：进馆藏，带 `onboarding=1`。"""
+    return _normal_url(config) + '?onboarding=1'
 
 
 def _setup_needs_tls(*, standalone: bool, windows: bool, host: str) -> bool:
@@ -526,7 +526,6 @@ def setup_questions(request: Request):
                   "dependencies": missing_mount_dependencies(windows=windows)},
         "access_enabled": _access_on_by_default(asked),
         "scan_now": True,
-        "history_guide": False,
         "peach_proxy": peach_proxy.describe(settings_file.active().directory("secrets")),
         "docker": docker,
         # Docker 的数据目录固定是卷挂载点，不出题；完成前的确认页照样列出它。
@@ -598,7 +597,6 @@ async def setup_submit_json(request: Request):
     submitted.update(_submitted_media_rows(body.get("media_dir")))
     submitted["skip_media"] = body.get("skip_media") is True
     scan_now = body.get("scan_now") is True and not submitted["skip_media"]
-    history_guide = body.get("history_guide") is True
     windows = os.name == "nt"
     answers, errors = _read_answers(settings_file.active(), submitted, windows=windows)
     from . import access
@@ -653,7 +651,7 @@ async def setup_submit_json(request: Request):
         web_settings.w_settings(LedgerDatabase(applied.tree.database), languages)
     if scan_now:
         onboarding.request_first_scan(applied.config, "configured" if answers.media_sources is not None else "local")
-    return _setup_done(applied.config, scan_now=scan_now, history_guide=history_guide,
+    return _setup_done(applied.config, scan_now=scan_now,
                        skip_media=submitted["skip_media"], sharing_save_failed=sharing_save_failed)
 
 
@@ -699,15 +697,14 @@ def _setup_languages(body: dict, errors: dict) -> dict[str, str]:
     return {"interfaceLanguage": interface}
 
 
-def _setup_done(config, *, scan_now: bool = False, history_guide: bool = False, restored: bool = False,
+def _setup_done(config, *, scan_now: bool = False, restored: bool = False,
                 skip_media: bool = False, sharing_save_failed: bool = False):
-    destination = _normal_url(config) if restored else _setup_destination(config, history_guide=history_guide)
+    destination = _normal_url(config) if restored else _setup_destination(config)
     return JSONResponse({
         "url": destination,
         "scan_requested": scan_now,
         "skip_media": skip_media,
         **({"sharing_save_failed": True} if sharing_save_failed else {}),
-        "history_guide": history_guide,
         "restored": restored,
         "standalone": distribution.standalone(),
         # 独立包与 Docker 的完成页过一会儿自己跳到入口：服务要先换成正常模式。时长由前端定，
@@ -1013,20 +1010,13 @@ def work_route(request: Request, code: str, args: dict[str, str] = Depends(requi
     return index(request, args)
 
 
-@router.api_route("/follow/item/{item_id}", methods=["GET", "HEAD"])
-def post_route_redirect(request: Request, item_id: int,
-                        args: dict[str, str] = Depends(require_page_auth)):
-    return _page_redirect(request, f"/posts/{item_id}")
-
-
 @router.api_route("/activity", methods=["GET", "HEAD"])
 @router.api_route("/scraping", methods=["GET", "HEAD"])
 @router.api_route("/configuration", methods=["GET", "HEAD"])
-@router.api_route("/follow-manage", methods=["GET", "HEAD"])
 @router.api_route("/diagnostics", methods=["GET", "HEAD"])
 def management_route_redirect(request: Request, args: dict[str, str] = Depends(require_page_auth)):
     paths = {"/activity": "/tasks", "/scraping": "/sources",
-             "/configuration": "/settings/library", "/follow-manage": "/subscriptions",
+             "/configuration": "/settings/library",
              "/diagnostics": "/settings/diagnostics"}
     return _page_redirect(request, paths[request.url.path])
 
@@ -1098,7 +1088,6 @@ def entity_route(request: Request, name: str,
 
 
 @router.api_route("/assets/{item_id}", methods=["GET", "HEAD"])
-@router.api_route("/posts/{item_id}", methods=["GET", "HEAD"])
 @router.api_route("/playlists", methods=["GET", "HEAD"])
 @router.api_route("/performers", methods=["GET", "HEAD"])
 @router.api_route("/creators", methods=["GET", "HEAD"])
@@ -1117,7 +1106,6 @@ def entity_route(request: Request, name: str,
 @router.api_route("/wall", methods=["GET", "HEAD"])
 @router.api_route("/trash", methods=["GET", "HEAD"])
 @router.api_route("/review", methods=["GET", "HEAD"])
-@router.api_route("/taste", methods=["GET", "HEAD"])
 @router.api_route("/data-cleanup", methods=["GET", "HEAD"])
 @router.api_route("/data-cleanup/organize", methods=["GET", "HEAD"])
 @router.api_route("/data-cleanup/resource-sync", methods=["GET", "HEAD"])
@@ -1132,8 +1120,6 @@ def entity_route(request: Request, name: str,
 @router.api_route("/tasks", methods=["GET", "HEAD"])
 @router.api_route("/sources", methods=["GET", "HEAD"])
 @router.api_route("/resource-sync", methods=["GET", "HEAD"])
-@router.api_route("/follow", methods=["GET", "HEAD"])
-@router.api_route("/subscriptions", methods=["GET", "HEAD"])
 # 配置页是主站里的一屏（island），数据走 `/api/configuration`。未配置时 `index()` 给的是
 # 首次运行表单，正好就是「请先完成首次设置」该长的样子。
 @router.api_route("/settings", methods=["GET", "HEAD"])

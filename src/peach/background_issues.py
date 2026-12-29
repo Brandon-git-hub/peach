@@ -52,35 +52,6 @@ def _stamp(moment: float) -> str:
     return datetime.fromtimestamp(moment, timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def _push_discovery(state, _contract, _config) -> list[Issue]:
-    service = getattr(state, "push_discovery", None)
-    if service is None:
-        return []
-    snapshot = service.snapshot()
-    if not snapshot.get("enabled"):
-        return []
-    href = "/settings/library#pushDiscovery"
-    issues = []
-    if snapshot["queue"].get("last_error"):
-        issues.append(Issue("push-discovery", "labels.backgroundIssues.pushDiscovery.title", href, "labels.backgroundIssues.pushDiscovery.link"))
-    if snapshot.get("watch_local") and not snapshot.get("local_running") and snapshot.get("local_message"):
-        issues.append(Issue("push-discovery-watch", "labels.backgroundIssues.pushDiscoveryWatch.title", href, "labels.backgroundIssues.pushDiscoveryWatch.link"))
-    return issues
-
-
-def _scheduler(attribute: str, key: str, title: str, href: str, link_label: str, retry: str):
-    def provider(_state, contract, _config) -> list[Issue]:
-        scheduler = getattr(contract, attribute, None)
-        if scheduler is None:
-            return []
-        status = scheduler.status()
-        if not status.get("enabled") or status.get("running") or not status.get("last_error"):
-            return []
-        return [Issue(key, title, href, link_label, since=status.get("failing_since"), retry=retry,
-                      retry_available=bool(status.get("available")))]
-    return provider
-
-
 def _tunnel(state, _contract, config) -> list[Issue]:
     manager = getattr(state, "tunnel", None)
     # 残留的状态文件在停用后仍带着上一次的错误，所以先看是不是开着。
@@ -195,11 +166,6 @@ PROVIDERS: tuple[Provider, ...] = (
     _media_capacity,
     _source_auth,
     _tunnel,
-    _scheduler("follow_scheduler", "follow-schedule", "labels.backgroundIssues.followSchedule.title",
-               "/settings/subscriptions#followScheduleSetting", "labels.backgroundIssues.followSchedule.link", "/api/follow/schedule/run"),
-    _scheduler("feed_scheduler", "feed-schedule", "labels.backgroundIssues.feedSchedule.title",
-               "/settings/subscriptions#feedScheduleSetting", "labels.backgroundIssues.feedSchedule.link", "/api/feeds/schedule/run"),
-    _push_discovery,
     _automatic_updates,
     _library_sharing,
     _amane_bridge,

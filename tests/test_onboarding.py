@@ -866,7 +866,7 @@ class SetupJsonContractTests(_SetupHttpCase):
                          ("挂载帮助", "pages.setup.cloudHelpLink"))
         self.assertEqual(data["cloud"]["help"], interface_text.text(f"server:{data['cloud']['help_code']}"))
         # 默认对局域网开放，所以访问密码开关第一次出现就开着；扫描默认勾上，导入历史默认不勾。
-        self.assertEqual((data["access_enabled"], data["scan_now"], data["history_guide"]), (True, True, False))
+        self.assertEqual((data["access_enabled"], data["scan_now"]), (True, True))
 
     def test_setup_preserves_explicit_proxy_protection_for_a_mounted_source(self):
         rows = self._rows(self.media, location="onedrive")
@@ -1036,7 +1036,6 @@ class SetupJsonContractTests(_SetupHttpCase):
         self.assertTrue(response.json()["restored"])
         self.assertFalse(response.json()["scan_requested"])
         self.assertEqual(response.json()["url"], "http://127.0.0.1:8900/")
-        self.assertFalse(response.json()["history_guide"])
         self.assertEqual(self._loaded().data_root, selected)
         self.assertEqual(before, {path: path.read_bytes() for path in selected.rglob("*") if path.is_file()})
 
@@ -1073,7 +1072,7 @@ class SetupJsonContractTests(_SetupHttpCase):
             "两次密码不一致": self._body(access_enabled=True, access_password="first-password",
                                    access_confirm="other-password"),
             "密码太短": self._body(access_enabled=True, access_password="short", access_confirm="short"),
-            "高级设置的端口越界": self._body(port="99999", history_guide=True),
+            "高级设置的端口越界": self._body(port="99999"),
             "局域网地址不合规": self._body(host="2", mdns_name="-bad-"),
             "谁可以访问不认识": self._body(host="9"),
             "数据目录是文件": self._body(data_root=str(a_file)),
@@ -1118,9 +1117,9 @@ class SetupJsonContractTests(_SetupHttpCase):
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.headers["cache-control"], "no-store")
         data = response.json()
-        self.assertEqual({key: data[key] for key in ("url", "scan_requested", "history_guide", "standalone", "redirect")},
+        self.assertEqual({key: data[key] for key in ("url", "scan_requested", "standalone", "redirect")},
                          {"url": "http://127.0.0.1:8900/?onboarding=1", "scan_requested": True,
-                          "history_guide": False, "standalone": False, "redirect": None})
+                          "standalone": False, "redirect": None})
         self.assertEqual([row["term"] for row in data["facts"]],
                          [row["term"] for row in runtime_fact_entries(self._loaded())])
         self.assertIn(str(self.data_root), [row["value"] for row in data["facts"]])
@@ -1129,22 +1128,12 @@ class SetupJsonContractTests(_SetupHttpCase):
         self.assertEqual(policy["mode"], "password")
         self.assertNotIn("correct-password", response.text, "回话里不带密码")
 
-    def test_the_history_guide_without_a_scan_leads_to_the_taste_page(self):
-        with mock.patch('peach.web_stats.w_taste_refresh') as refresh:
-            response = self._send("POST", self.SUBMIT, json=self._body(scan_now=False, history_guide=True))
-        self.assertEqual(response.status_code, 200, response.text)
-        data = response.json()
-        self.assertEqual((data["url"], data["scan_requested"], data["history_guide"], data["redirect"]),
-                         ("http://127.0.0.1:8900/taste?onboarding=1", False, True, None))
-        self.assertFalse((self.data_root / "state" / onboarding.SCAN_REQUEST_NAME).exists())
-        refresh.assert_not_called()
-
     def test_the_standalone_package_is_told_to_redirect_to_the_entry_address(self):
         with mock.patch.object(distribution, "standalone", return_value=True):
             response = self._send("POST", self.SUBMIT, json=self._body(), base_url="http://127.0.0.1:8900")
         self.assertEqual(response.status_code, 200, response.text)
         data = response.json()
-        self.assertEqual((data["standalone"], data["scan_requested"], data["history_guide"]), (True, True, False))
+        self.assertEqual((data["standalone"], data["scan_requested"]), (True, True))
         self.assertEqual(data["redirect"], data["url"])
         self.assertEqual(data["url"], "http://127.0.0.1:8900/?onboarding=1")
 

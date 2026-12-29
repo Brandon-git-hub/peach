@@ -49,7 +49,7 @@ import {
   BROWSE_ROUTES, CATALOG_PATHS, CATALOG_ROUTES, ENTITY_ROUTES, IMMERSE_ROUTES, INDEX_ROUTES, MANAGED_ROUTES, REDIRECT_ROUTES,
   isManagedPath, isRoutedPath, managedPage,
 } from './managed-routes';
-import { FollowDetailGround, OverlayMatch, QueueRequests } from './pages/overlay';
+import { OverlayMatch, QueueRequests } from './pages/overlay';
 import type { ShellActions } from './shell-actions';
 
 /* 页面打开序号（`@peach/history` 的 `openEpoch`）：没人认领的历史变化各领一个，认领的写地址不领。地址没变的
@@ -201,10 +201,9 @@ function RouteGroups({ children }: { children?: ReactNode }) {
 
 
 
-        {/* ── 没有背景的覆盖地址 ── 作品与队列挂目录元素，补画网格；关注详情只让出 `#stats`。 */}
+        {/* ── 没有背景的覆盖地址 ── 作品与队列挂目录元素，补画网格。 */}
         {OVERLAY_PATHS.map((path) => (
-          <Route key={path} path={path} element={path === '/works/:code' ? null
-            : path === '/posts/:id' ? <FollowDetailGround /> : CATALOG_ROUTES['/'].element} />
+          <Route key={path} path={path} element={path === '/works/:code' ? null : CATALOG_ROUTES['/'].element} />
         ))}
         {PREFERENCE_PATHS.map(path => <Route key={path} path={path} element={null} />)}
 

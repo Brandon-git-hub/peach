@@ -1,9 +1,7 @@
 import { notifyManager, QueryClientProvider } from '@tanstack/react-query';
-import { act } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { confirmModal } from '@peach/legacy/ui';
 import { TagManager, type ManagedTag } from '../../src/react/index/tag-manager';
-import { TagEditor } from '../../src/react/index/tag-operations';
 import { queryClient } from '../../src/react/query';
 import { buttonNamed, chooseFilter, click, mount, mountRoot, settle, submit, type } from './render';
 
@@ -25,7 +23,7 @@ function inventoryPage(rows: ManagedTag[], url: string) {
   const params = new URL(url, 'http://localhost').searchParams;
   const state = params.get('state') || 'active';
   const q = (params.get('q') || '').toLocaleLowerCase();
-  const matches = rows.filter(row => (state === 'blocked' ? row.blocked : !row.blocked && row.hidden === (state === 'hidden'))
+  const matches = rows.filter(row => row.hidden === (state === 'hidden')
     && [row.k, ...row.aliases].some(name => name.toLocaleLowerCase().includes(q)));
   const categories = Object.fromEntries(matches.map(row => [row.cat || 'general', 1]));
   const filtered = matches.filter(row => !params.get('category') || params.get('category') === 'all' || row.cat === params.get('category'));
@@ -58,53 +56,7 @@ async function open() {
 }
 
 describe('标签管理', () => {
-  it('按别名联想在线标签，选中候选填写名称并等待影响范围预览', async () => {
-    vi.useFakeTimers();
-    const fetcher = vi.fn(async (_url: string, _init?: RequestInit) => ({ ok: true, json: async () => ({ items: [
-      { id: 'outdoors', k: 'outdoors', aliases: ['户外'], n: 2, hidden: false },
-    ] }) }));
-    vi.stubGlobal('fetch', fetcher);
-    await mount(<QueryClientProvider client={queryClient}><TagEditor operation="rule" scope="online" selected={[]} close={vi.fn()} done={vi.fn()} /></QueryClientProvider>);
-    await click(document.querySelector('[aria-label="隐藏标签"][type="checkbox"]'));
-    const input = document.querySelector<HTMLInputElement>('input[aria-label="标签名称"]')!;
-    await act(async () => input.focus());
-    await type(input, '户外');
-    await act(async () => { await vi.advanceTimersByTimeAsync(250) });
-    await settle();
-    const request = new URL(fetcher.mock.calls[0]![0] as string, 'http://localhost');
-    expect(request.searchParams.get('scope')).toBe('online');
-    expect(request.searchParams.get('q')).toBe('户外');
-    await click(document.querySelector('[role="option"][data-key="outdoors"]'));
-    expect(input.value).toBe('outdoors');
-    expect(buttonNamed('预览影响范围')?.disabled).toBe(false);
-    expect(fetcher.mock.calls.every(([, init]) => !init?.body)).toBe(true);
-  });
-
-  it('输入法合成期间不请求候选，清空名称后停用影响范围预览', async () => {
-    vi.useFakeTimers();
-    const fetcher = vi.fn(async (_url: string, _init?: RequestInit) => ({ ok: true, json: async () => ({ items: [] }) }));
-    vi.stubGlobal('fetch', fetcher);
-    await mount(<QueryClientProvider client={queryClient}><TagEditor operation="rule" scope="online" selected={[]} close={vi.fn()} done={vi.fn()} /></QueryClientProvider>);
-    await click(document.querySelector('[aria-label="隐藏标签"][type="checkbox"]'));
-    const input = document.querySelector<HTMLInputElement>('input[aria-label="标签名称"]')!;
-    await act(async () => { input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true })) });
-    await type(input, 'zhong');
-    await act(async () => { await vi.advanceTimersByTimeAsync(250) });
-    expect(fetcher).not.toHaveBeenCalled();
-    await type(input, '中文');
-    await act(async () => { input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true })) });
-    await act(async () => { await vi.advanceTimersByTimeAsync(250) });
-    await settle();
-    expect(new URL(fetcher.mock.calls[0]![0], 'http://localhost').searchParams.get('q')).toBe('中文');
-    expect(input.value).toBe('中文');
-    expect(buttonNamed('预览影响范围')?.disabled).toBe(false);
-    await type(input, '');
-    await act(async () => { await vi.advanceTimersByTimeAsync(250) });
-    expect(fetcher).toHaveBeenCalledTimes(1);
-    expect(buttonNamed('预览影响范围')?.disabled).toBe(true);
-  });
-
-  it('按页请求并跨页保留选择，分类筛选回到首页', async () => {
+      it('按页请求并跨页保留选择，分类筛选回到首页', async () => {
     const rows = Array.from({ length:230 }, (_, index) => ({ entity_id:index + 1, k:`tag-${index}`, n:230-index,
       aliases:[], hidden:false, cat:index < 120 ? 'general' : 'role' }));
     const fetcher = vi.fn(async (url: string) => ({ ok:true, json:async () => inventoryPage(rows, url) }));
@@ -130,38 +82,7 @@ describe('标签管理', () => {
     expect(last.searchParams.get('category')).toBe('role');
   });
 
-  it('在线内容屏蔽与标签隐藏各有状态并使用预览计划恢复', async () => {
-    let blocked = false;
-    const commands: Record<string, unknown>[] = [];
-    const row = () => ({ id: 'outdoors', k: 'outdoors', n: 2, aliases: [], hidden: false, blocked, cat: 'general' });
-    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
-      const command = init?.body ? JSON.parse(String(init.body)) : null;
-      if (command) commands.push(command);
-      if (url.endsWith('/preview')) return { ok: true, json: async () => ({ token: 'content-plan', assets: 2, overlap: 0, tags: [row()] }) };
-      if (command) blocked = command.operation === 'block';
-      return { ok: true, json: async () => command ? { ok: true } : inventoryPage([row()], url) };
-    }));
-    const host = await mount(<QueryClientProvider client={queryClient}><TagManager scope="online" /></QueryClientProvider>);
-    await settle();
-    await click(host.querySelector('[data-tag-chip]'));
-    await click(buttonNamed('设置标签规则', host));
-    await click(document.querySelector('[aria-label="屏蔽带此标签的内容"][type="checkbox"]'));
-    await submit(document.querySelector('form')); await settle();
-    const block = { operation: 'block', ids: ['outdoors'], scope: 'online', block_scopes: ['follow'], replace_block_scopes: false };
-    expect(commands).toEqual([block, { ...block, token: 'content-plan' }]);
-    expect(host.querySelectorAll('[data-tag-chip]')).toHaveLength(0);
-    expect(statePill(host, '已屏蔽内容')?.textContent).toBe('已屏蔽内容 1');
-    await click(statePill(host, '已隐藏'));
-    expect(host.querySelectorAll('[data-tag-chip]')).toHaveLength(0);
-    await click(statePill(host, '已屏蔽内容'));
-    await click(host.querySelector('[data-tag-chip]'));
-    await click(buttonNamed('恢复内容', host)); await settle();
-    expect(commands.at(-1)).toEqual({ operation: 'unblock', ids: ['outdoors'], scope: 'online', token: 'content-plan' });
-    await click(statePill(host, '使用中'));
-    expect(host.querySelectorAll('[data-tag-chip]')).toHaveLength(1);
-  });
-
-  it('搜索登记别名并区分使用中与已隐藏标签', async () => {
+    it('搜索登记别名并区分使用中与已隐藏标签', async () => {
     backend();
     const view = await mountRoot(<QueryClientProvider client={queryClient}><TagManager search="眼镜娘" /></QueryClientProvider>);
     const host = view.host;
@@ -175,25 +96,7 @@ describe('标签管理', () => {
     expect(host.textContent).toContain('旧标签');
   });
 
-  it('在线标签沿用字符串身份与在线词表提交改名', async () => {
-    const calls: Record<string, unknown>[] = [];
-    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
-      const command = init?.body ? JSON.parse(String(init.body)) : null;
-      if (command) calls.push(command);
-      return { ok: true, json: async () => url.endsWith('/preview')
-        ? { token: 'online-plan', assets: 2, overlap: 0, tags: [{ id: 'outdoors', k: 'outdoors' }] }
-        : inventoryPage([{ id: 'outdoors', k: 'outdoors', n: 2, aliases: [], hidden: false, cat: 'general' }], url) };
-    }));
-    const host = await mount(<QueryClientProvider client={queryClient}><TagManager scope="online" /></QueryClientProvider>);
-    await settle();
-    await click(host.querySelector('[aria-label="编辑标签 outdoors"]'));
-    await type(document.querySelector('input[aria-label="标签名称"]'), '户外');
-    await submit(document.querySelector('form')); await settle();
-    expect(calls).toEqual([{ operation: 'rename', scope: 'online', ids: ['outdoors'], name: '户外' },
-      { operation: 'rename', scope: 'online', ids: ['outdoors'], name: '户外', token: 'online-plan' }]);
-  });
-
-  it('重命名先预览再使用同一计划提交并刷新标签', async () => {
+    it('重命名先预览再使用同一计划提交并刷新标签', async () => {
     const fetcher = backend(); const host = await open();
     await click(host.querySelector('[data-tag-chip][data-k="眼镜"]'));
     await click(buttonNamed('重命名'));

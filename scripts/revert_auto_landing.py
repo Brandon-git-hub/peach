@@ -48,14 +48,6 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def print_acquired(planned: list[dict]) -> None:
-    """想要清单里对账标了已入库的那几条，一条一行。"""
-    for item in planned:
-        label = item["code"] or item["title"] or f"#{item['id']}"
-        print(t("revert_auto_landing.wantRow", label=f"{label[:40]:<40}", asset=item['acquired_asset_id'],
-                batch=item['acquired_batch']))
-
-
 def print_verified(planned: list[dict]) -> None:
     """核查结算的撤回清单：覆盖写还原几条资产、几条已被改过不动，并集删几个标签。"""
     for entry in planned:
@@ -84,7 +76,6 @@ def print_files(files: list[Path], covers: list[Path]) -> None:
 
 
 def print_plan(planned: dict) -> None:
-    print_acquired(planned["acquired"])
     print_verified(planned["verified"])
     for link in planned["links"]:
         print(t("revert_auto_landing.linkRow", entity=f"{link['entity'][:20]:<20}", url=link['url'][:56],
@@ -96,9 +87,6 @@ def print_plan(planned: dict) -> None:
         print(t("revert_auto_landing.chineseNameRow", entity=name['entity'], previous=name['previous_name'],
                 source=name['source']))
     print_profiles(planned["profiles"], planned["companies"])
-    for creator in planned["creators"]:
-        print(t("revert_auto_landing.creatorRow", name=f"{creator['name'][:20]:<20}", sources=creator['sources'],
-                batch=creator['batch']))
     for claim in planned["claims"]:
         print(t("revert_auto_landing.claimRow", entity=f"{claim['entity'][:20]:<20}", facet=claim['facet'],
                 value=claim['value'], source=claim['source']))
@@ -159,12 +147,12 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         connection.close()
     removed = auto_landing_revert.remove_files(planned)
-    # 「删除文件」排在建档实体之后，和这一行一直以来的顺序一致。
+    # 「删除文件」排在恢复名字之前，和这一行一直以来的顺序一致。
     summary = {}
     for key, value in result.items():
-        summary[key] = value
-        if key == "deleted_creator_entities":
+        if key == "restored_names":
             summary[t("revert_auto_landing.deletedFiles")] = removed
+        summary[key] = value
     print({**summary, "integrity_check": integrity, "foreign_key_check": orphans})
     return 0
 

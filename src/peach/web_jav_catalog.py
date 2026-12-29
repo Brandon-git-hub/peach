@@ -9,10 +9,11 @@ from urllib.parse import urlencode
 from httpx import TransportError
 from itsdangerous import BadData, URLSafeTimedSerializer
 
-from . import entities, feeds, seed_catalog, web_catalog, web_feeds
+from . import entities, seed_catalog, web_catalog
 from .catalog_rules import canonical_tag_name
 from .genre_decisions import load_genre_decisions
 from .genre_taxonomy import resolve_genre
+from .kanji import japanese_search_spelling
 from .profiles import read_settings
 from .sources.base import Session
 from .sources.dmm import ACTRESS_ID, CATALOG_MAX_OFFSET, DmmSource, PRE_ORDER, release_date
@@ -166,11 +167,33 @@ def q_jav_catalog(contract, args):
     ]}
 
 
+#: 一次查询取 DMM 的总期限（秒）：搜女优与列作品各用一份。
+LOOKUP_TIMEOUT = 20.0
+#: DMM 女优列表页；作品行的出演者链到这一页。
+DMM_ACTRESS_PAGE = "https://video.dmm.co.jp/av/list/?actress={id}"
+
+
+def _transport(contract):
+    from .jav_cover_fetch import HostLimitedTransport
+    from .library_processing import SOURCE_LIMITER
+    from .scraping_access import SourceTransport
+
+    return HostLimitedTransport(
+        SourceTransport(contract.follow_secrets_root, javdb_account_fallback=True), 2.0, limiter=SOURCE_LIMITER)
+
+
 def _catalog_actor_options(contract, name: str) -> tuple[list[dict], dict | None]:
-    lookup = web_feeds.q_feed_lookup(contract, {"q": name})
-    return ([{"id": candidate["id"], "name": candidate["names"][0], "avatar_url": candidate.get("avatar_url")}
-             for candidate in lookup["dmm_candidates"]],
-            lookup.get("dmm_unavailable"))
+    """按艺名与它的日文写法在 DMM 搜女优；搜不到时把失败原因交给调用方。"""
+    name = entities.canonicalize_entity_name("performer", name)
+    source = DmmSource()
+    session = Session(_transport(contract), deadline=time.monotonic() + LOOKUP_TIMEOUT)
+    try:
+        with source.holding(session):
+            found = source.search_actresses([name, japanese_search_spelling(name)], session=session)
+    except (OSError, TransportError) as error:
+        failure = UserValueError("api.feeds.dmmSearchFailed", {"error": str(error)})
+        return [], {"error": failure.message}
+    return [{"id": number, "name": written, "avatar_url": None} for number, written in found.items()], None
 
 
 def _catalog(contract, name: str, number: str, day: str, page: int, maker: str, genres: tuple[str, ...]) -> dict:
@@ -183,7 +206,7 @@ def _catalog(contract, name: str, number: str, day: str, page: int, maker: str, 
         return {"items": [], "total": 0, "page": 1, "pages": 1, "size": PAGE_SIZE, "performer_options": []}
     selected = number or (options[0]["id"] if options else "")
     source = DmmSource()
-    session = Session(web_feeds._transport(contract), deadline=time.monotonic() + web_feeds.LOOKUP_TIMEOUT)
+    session = Session(_transport(contract), deadline=time.monotonic() + LOOKUP_TIMEOUT)
     def listed(page_number):
         return source.catalog_page(session=session, limit=PAGE_SIZE, offset=(page_number - 1) * PAGE_SIZE,
                                    actress_id=selected, delivery_date=day, maker_id=maker, genre_ids=genres)
@@ -227,7 +250,7 @@ def _catalog(contract, name: str, number: str, day: str, page: int, maker: str, 
             "duration": duration if type(duration) is int and duration > 0 else None,
             "people": [{
                 **performer(number, written), "dmm_id": number,
-                "source_url": feeds.dmm_actress_url(number),
+                "source_url": DMM_ACTRESS_PAGE.format(id=number),
                 **({"source_avatar_url": avatars[number]} if number in avatars else {}),
             } for number, written in cast.items()],
         })

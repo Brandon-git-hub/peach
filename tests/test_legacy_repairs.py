@@ -7,7 +7,6 @@ import unittest
 from unittest.mock import Mock, patch
 
 from peach import legacy_repairs, repair_center, upgrade_repairs
-from peach.catalog_rules import normalise_code_key
 from peach.catalog_vocabulary import current_link_label
 from peach.entities import normalize_entity_name, upsert_asset_entity
 from peach.repository import LedgerDatabase
@@ -216,40 +215,6 @@ class LegacyRepairTests(LedgerCase):
             self.assertEqual(set(self.rows("SELECT tag FROM asset_tag WHERE asset_id=?", (asset_id,))),
                              {(tag,) for tag in old_tags})
         self.assertEqual(self.receipt("tag-vocabulary-2")["changed"], 7)
-
-    def test_bluray_shell_listed_beside_its_streaming_edition_is_removed(self):
-        insert = ('INSERT INTO feed_discovery(code,title,performers,discovered_at) VALUES(?,?,?,?)')
-        digital = self.execute(insert, ('GRACE-039', 'Pretty Glamour ー 誰もが恋する私に ー 藤森里穂', '藤森里穂', STAMP))
-        bluray = self.execute(insert, ('GRABD-039', 'Pretty Glamour ― 誰もが恋する私に ― /藤森里穂（ブルーレイディスク）',
-                                       '藤森里穂', STAMP))
-        lone = self.execute(insert, ('GRABD-040', '別作品（ブルーレイディスク）', '藤森里穂', STAMP))
-        performer = self.entity('performer', '藤森里穂')
-        self.execute('INSERT INTO feed_discovery_entity(discovery_id,entity_id) VALUES(?,?)', (bluray, performer))
-
-        self.service.prepare()
-
-        self.assertEqual(self.rows('SELECT id FROM feed_discovery ORDER BY id'), [(digital,), (lone,)])
-        self.assertEqual(self.rows('SELECT * FROM feed_discovery_entity'), [])
-        shells = self.receipt('feed-bluray-duplicates-1')['shells']
-        self.assertEqual([(row['code'], row['entities'], row['digital_code']) for row in shells],
-                         [('GRABD-039', [performer], 'GRACE-039')])
-
-    def test_wants_acquired_by_a_cover_point_to_the_video_or_go_back_to_wanted(self):
-        self.asset(1, medium='image', code='ABC-001')
-        self.asset(2, medium='video', code='ABC-001')
-        self.asset(3, medium='image', code='ABC-002')
-        insert = ("INSERT INTO want_item(code,code_key,origin,state,acquired_asset_id,acquired_at,acquired_source,"
-                  "created_at,updated_at) VALUES(?,?,'code','acquired',?,?,'scan',?,?)")
-        arrived = self.execute(insert, ('ABC-001', normalise_code_key('ABC-001'), 1, STAMP, STAMP, STAMP))
-        waiting = self.execute(insert, ('ABC-002', normalise_code_key('ABC-002'), 3, STAMP, STAMP, STAMP))
-        fine = self.execute(insert, ('ABC-001 second', 'ABC-001-second', 2, STAMP, STAMP, STAMP))
-
-        self.service.prepare()
-
-        self.assertEqual(self.rows('SELECT id,state,acquired_asset_id FROM want_item ORDER BY id'),
-                         [(arrived, 'acquired', 2), (waiting, 'wanted', None), (fine, 'acquired', 2)])
-        wants = self.receipt('want-image-acquired-1')['wants']
-        self.assertEqual([(row['id'], row['acquired_asset_id']) for row in wants], [(arrived, 1), (waiting, 3)])
 
     def test_old_cloud_download_notes_get_codes_and_keep_their_text(self):
         insert = ("INSERT INTO download_task(provider,source_uri,target,state,postprocess_detail,failure_detail,"

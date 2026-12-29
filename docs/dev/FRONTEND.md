@@ -176,8 +176,7 @@ Application（bootstrap.tsx → application.tsx）
 | `17-overlay.css` | Toast 与审查遮挡 |
 | `18-chips.css` | 标签按钮 `chip` |
 | `19-immersive.css` | 加载更多、空状态、选择条与批量条、窄屏总表 |
-| `21-online.css` | 关注页骨架 |
-| `22-followmanage.css` | 关注与管理区共用的反馈控件 |
+| `22-followmanage.css` | 管理区共用的反馈控件 |
 | `23-configuration.css` | 配置页骨架的卡片框体 |
 | `25-motion.css` | 原地换态动效里选中旧页面元素的几条 |
 

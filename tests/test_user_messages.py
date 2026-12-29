@@ -14,10 +14,9 @@ from unittest.mock import patch
 
 from support.ledger import fresh_ledger
 
-from peach import (code_creators, data_storage, entity_classification, feed_followup,
-                   follow_discovery, ledger_backups, library_processing, previews, release_notices, release_updates,
-                   repair_center, task_outcomes, task_runs, task_stages, taste_history, taste_preferences, web_entry,
-                   web_stats)
+from peach import (code_creators, data_storage, entity_classification, ledger_backups, library_processing,
+                   previews, release_notices, release_updates, repair_center, task_outcomes, task_runs, task_stages,
+                   web_entry, web_stats)
 from peach.jobs import BackgroundJob
 from peach import catalog_vocabulary, interface_text
 from peach.coded_text import Said, coded, parallel
@@ -129,16 +128,8 @@ def registered_keys() -> set[str]:
         keys.add(f"{base}.headline")
         keys |= {f"{base}.items.{item['id']}.{field}" for group in ("features", "automatic", "attention")
                  for item in notice.get(group, []) for field in ("title", "body")}
-    # 口味分析按 id 拼出的显示名（与 test_taste_history 的 TasteTextTests 同一份枚举）。
-    keys |= {f"taste.category.{name}" for name in taste_history.CATEGORY_TERMS}
-    keys |= {f"taste.evidence.{name}" for name in taste_history.EVIDENCE_SOURCES}
-    keys |= {f"taste.dimension.{kind}" for kind in taste_preferences.WEIGHTS}
-    keys |= {f"taste.confidence.{level}" for level in ("high", "medium", "early")}
     keys |= {f"taste.volume.{kind}.{form}" for kind in web_stats.STORAGE_KINDS for form in ("name", "numbered")}
     keys |= set(web_stats.QUALITY_LABEL_CODES.values())
-    keys |= {f"taste.report.{key}" for key in (
-        "title", "generatedAt", "range", "none", "visits", "bookmarks", "sources", "privacy", "candidate", "signals",
-        "nothingExtracted", "section.categories", "section.tags", "section.creators", "section.domains")}
     # 其余按 id 拼出、`used_codes` 扫不到的。
     keys |= {f"labels.runtimeFacts.{term}" for term in web_entry._FACT_TERMS}
     keys |= {f"labels.runtimePrepare.writer.{reason}"
@@ -150,9 +141,7 @@ def registered_keys() -> set[str]:
     keys |= {library_processing.STEP_PREFIX + name for name in library_processing.STEP_NAMES}
     keys |= set(library_processing._BUDGET_HEADS.values()) | set(library_processing.SOURCE_NAME_CODES.values())
     keys |= set(library_processing.FIELD_CODES.values())
-    keys |= {f"labels.feedFollowup.cover.{name}" for name in feed_followup.COVER_REASONS}
     keys |= {f"labels.codeCreators.reason.{name}" for name in code_creators.REASONS}
-    keys |= {f"labels.followDiscovery.tagType.{kind}" for kind in follow_discovery.TAG_TYPES}
     keys |= {catalog_vocabulary.EDITION_LABEL_CODE_PREFIX + edition for edition in catalog_vocabulary.EDITION_ORDER}
     if HAS_DEPS:
         from peach import routes_pages

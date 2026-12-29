@@ -1,7 +1,7 @@
 /* 筛选框的候选来源：馆藏补全接口（`/api/suggest`，名字与别名都认），以及从页面已经取回的那批数据里现抽。 */
 import { apiGet } from '../../api';
 import type { FaceRef } from '../../card-art/markup';
-import type { SuggestKind, SuggestOption } from '../follow-manage/follow-search';
+import type { SuggestKind, SuggestOption } from '../search/suggest-menu';
 import type { SuggestResponse } from './search';
 
 const LIMIT = 8;

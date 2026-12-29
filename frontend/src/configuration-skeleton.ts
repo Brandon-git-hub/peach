@@ -13,17 +13,13 @@ import { NAVIGATION_GROUPS, normalizeNavigationOrder } from './navigation-order'
 import { configurationContentsSkeleton, diagnosticsSkeleton } from './diagnostics-skeleton';
 import { LIBRARY_FOLDER_HELP, POLICY_SUMMARY } from './react/settings/library-policy-copy';
 import { ENTRY_LINKS_HELP, ENTRY_LINKS_HINT } from './configuration-copy';
-import { serverLabel } from './core/server-text';
 import { t } from './i18n';
 import { configurationDescriptionKey, sectionId, sectionTitle } from './history/settings-route';
-import CREDENTIAL_REGISTRY from './react/follow-manage/credential-providers.json' with { type: 'json' };
 
 
 /* ---------- 本机记下的结构 ---------- */
 
 export interface MediaShape { folders: number[]; cloud: boolean }
-export interface DiscoveryShape { enabled: boolean; watchLocal: boolean; cloud: boolean; webhook: boolean; prefixes: number }
-export interface CredentialsShape { done: string[] }
 export interface NetworkShape { port: boolean; addresses?: number; networkEditable?: boolean; lan?: boolean; proxyAddress: boolean; access: string; apiToken?: boolean; tunnelNamed: boolean; tunnelNamedMode: boolean; tunnelNote: boolean }
 /** 已登录的设备：行数，以及底栏有没有「撤销其他设备」。 */
 export interface DevicesShape { rows: number; manageable: boolean }
@@ -33,7 +29,7 @@ export interface MaintenanceShape {
   sharingIdle: boolean; facts: string[]; uninstall: boolean; uninstallHelp: boolean;
 }
 export interface ConfigurationShape {
-  media: MediaShape; discovery: DiscoveryShape; credentials: CredentialsShape; network: NetworkShape;
+  media: MediaShape; network: NetworkShape;
   devices: DevicesShape; maintenance: MaintenanceShape;
 }
 type Shapes = { [K in keyof ConfigurationShape]?: Partial<ConfigurationShape[K]> };
@@ -90,8 +86,6 @@ const controlRow = (label: string, description: string, control: string, lead = 
   return `<div class="flex min-h-[52px] w-full items-center justify-between gap-4 py-2.5 pr-2.5 border-b border-separator-border last:border-b-0">${lead ? `<div class="flex min-w-0 items-center gap-3">${lead}${body}</div>` : body}${control}</div>`;
 };
 const row = (label: string, description = '', control = 'ui-configuration-skeleton-toggle') => controlRow(label, description, `<span class="skeleton ${control}"></span>`);
-/* 只读一句读数的行（「每 3 个月」）：右边是一段文字宽的占位，行高同开关行。 */
-const valueRow = (label: string, description = '', width = '4em') => controlRow(label, description, text(width));
 const help = (content: string) => `<p class="text-body-2-regular text-text-secondary">${content}</p>`;
 const fieldLabel = (label: string) => `<p class="text-body-medium text-text-primary">${label}</p>`;
 const inputField = (label: string, hint = '') => `<div class="flex w-full flex-col items-start gap-1"><span class="flex items-center gap-0.5 text-body-medium text-text-primary">${label}</span>${input()}${hint ? `<span class="pt-px text-caption-1-medium text-text-secondary">${hint}</span>` : ''}</div>`;
@@ -103,58 +97,6 @@ const summary = (label: string, open = false) => `<span class="flex w-fit items-
 /* 读数一行一条；缺工具的 FFmpeg、untrunc 两行是一段说明加一条下载链接，画成三行字。 */
 const DEPENDENCY_FACTS = new Set(['FFmpeg', 'untrunc']);
 const facts = (terms: string[]) => `<dl class="ui-settings-facts flex flex-col">${terms.map(term => `<div class="flex min-h-11 items-center justify-between gap-4 border-b border-separator-border py-2.5 pr-3 last:border-b-0"><dt class="flex max-w-1/2 min-w-0 shrink-0 items-center gap-2 text-body-regular text-text-secondary">${term}</dt><dd class="flex min-w-0 flex-wrap items-center justify-end gap-2 text-body-regular text-text-primary">${DEPENDENCY_FACTS.has(term) ? text('100%') + text('80%') + text('6em') : text('6em')}</dd></div>`).join('')}</dl>`;
-
-/* ---------- 来源凭据：站点清单是静态登记 ---------- */
-
-interface CredentialProvider { provider: string; label: string; requirement: string; fields?: string[]; why?: string; where?: string; howto?: string; browser_login?: boolean }
-/** 与 `/api/follow/credentials` 的静态部分一致，由 `tests/test_follow_web.py` 对照接口核对。 */
-export const CREDENTIAL_PROVIDERS: readonly CredentialProvider[] = CREDENTIAL_REGISTRY;
-
-export interface CredentialSkeletonRow extends CredentialProvider { done: boolean; open: boolean }
-
-/** 凭据说明的当前语言：按 provider 取 `labels.followSecrets.<why|howto>.<provider>`，没有译文用登记里的原文。 */
-const guide = (row: CredentialProvider, part: 'why' | 'howto'): string =>
-  serverLabel(`labels.followSecrets.${part}.${row.provider}`, row[part] ?? '');
-
-/** 骨架里每一行：站点、分组与要的字段取自登记；配好没有取自上次记录，没有记录时按都没配。
- *  展开规则与终态同一条：必填且没配好的展开。 */
-export function credentialSkeletonRows(shape = rememberedShape('credentials')): CredentialSkeletonRow[] {
-  const done = new Set(list(shape?.done, 64, String));
-  return CREDENTIAL_PROVIDERS.map(entry => {
-    const configured = done.has(entry.provider);
-    return { ...entry, done: configured, open: entry.requirement === 'required' && !configured };
-  });
-}
-
-function credentialRow(row: CredentialSkeletonRow): string {
-  const fields = row.fields ?? [];
-  const configurable = row.requirement !== 'none' && row.requirement !== 'blocked';
-  /* 徽章位：状态一枚，没配好时每个缺的字段再一枚。 */
-  const chips = chip() + (configurable && !row.done ? fields.map(() => chip('4.5em')).join('') : '');
-  const head = `<span class="flex min-w-0 flex-wrap items-center gap-2">${block('14px', '14px')}<b class="min-w-0 text-body-medium wrap-anywhere text-text-primary">${esc(row.label)}</b>${chips}</span>`;
-  if (!configurable) {
-    return `<div class="flex flex-wrap items-center gap-3 border-b border-separator-border px-6 py-5 last:border-b-0 max-sm:px-4">${head}${row.requirement === 'blocked' && row.why ? help(esc(guide(row, 'why'))) : ''}</div>`;
-  }
-  const form = row.open ? '<div class="flex flex-col gap-2 pt-3"><div class="flex flex-col gap-3">'
-    + help(`${esc(guide(row, 'why'))}${row.where ? ` ${t('follow:sourceCredentials.getCredentials')}` : ''}`)
-    + (row.browser_login ? `<div class="self-start">${button(t('manage:sourceSettings.browserSignIn'), 'secondary')}</div>` : '')
-    + (row.howto ? help(esc(guide(row, 'howto'))) : '')
-    + `<div class="flex w-full flex-col gap-3">${fields.map(name => inputField(esc(name))).join('')}</div>`
-    + `<div class="flex flex-wrap items-center gap-2">${button(t('settings:shared.saveSettings'))}</div>${summary(t('follow:sourceCredentials.credentialsFile'))}</div></div>` : '';
-  return `<div class="flex flex-col gap-2 border-b border-separator-border px-6 py-5 last:border-b-0 max-sm:px-4">${head}<div>${summary(row.done ? t('follow:sourceCredentials.editCredentials') : t('follow:sourceCredentials.enterCredentials'), row.open)}${form}</div></div>`;
-}
-
-export function credentialsSkeleton(): string {
-  const rows = credentialSkeletonRows();
-  const pending = rows.filter(row => row.requirement === 'required' && !row.done).length;
-  const groups = [
-    [t('settings:sourceCredentials.groupSupported'), rows.filter(row => row.requirement !== 'none' && row.requirement !== 'blocked')],
-    [t('settings:sourceCredentials.groupNotNeeded'), rows.filter(row => row.requirement === 'none')],
-    [t('settings:sourceCredentials.groupUnsupported'), rows.filter(row => row.requirement === 'blocked')],
-  ] as const;
-  const body = groups.filter(([, items]) => items.length).map(([name, items]) => `<div class="flex flex-col gap-2"><h4 class="text-body-medium text-text-secondary">${name}</h4><div class="min-w-0 border border-separator-border bg-background-primary-default rounded-surface flex flex-col overflow-hidden">${items.map(credentialRow).join('')}</div></div>`).join('');
-  return section(t('settings:sourceCredentials.title'), stack(`<div class="flex flex-col gap-4">${body}</div>`), '', { aside: pending ? text('5em') : '' });
-}
 
 /* ---------- 媒体库与入库 ---------- */
 
@@ -180,23 +122,6 @@ export function mediaSkeletonShape(shape = rememberedShape('media')): MediaShape
   return folders.length ? { folders, cloud: on(shape?.cloud) } : { folders: [1], cloud: false };
 }
 
-/** 自动发现新文件：三行开关与路径映射固定，状态和 Webhook 随配置。 */
-export function discoverySkeleton(): string {
-  const shape = rememberedShape('discovery');
-  const enabled = on(shape?.enabled);
-  const cloud = enabled && on(shape?.cloud);
-  const webhook = cloud && on(shape?.webhook);
-  const prefixRow = `<div class="flex items-start gap-2"><span class="min-w-0 flex-1">${input()}</span>${islandSelect(text('4em'), { prefix: t('settings:pushDiscovery.mapsTo') })}${islandButton({ glyph: 'trash', variant: 'secondary', attrs: wait })}</div>`;
-  return section(t('settings:fileDiscovery.title'), stack(`<div class="flex flex-wrap items-center gap-2"><span class="text-body-regular text-text-secondary">${t('settings:pushDiscovery.localMonitoring')}</span>${chip()}</div>`)
-    + row(t('settings:fileDiscovery.autoImport'), t('settings:fileDiscovery.autoImportHelp') + (enabled ? `<br>${text('10em')}` : ''))
-    + row(t('settings:fileDiscovery.monitorLocal'), t('settings:fileDiscovery.monitorLocalHelp') + (enabled && on(shape?.watchLocal) ? `<br>${text('12em')}` : ''))
-    + row(t('settings:fileDiscovery.cloudNotify'), t('settings:fileDiscovery.cloudNotifyHelp'))
-    + (cloud ? stack(`<div class="flex flex-col gap-1">${fieldLabel(t('settings:fileDiscovery.webhookConfig'))}${help(text('20em'))}</div>`
-      + (webhook ? summary(t('settings:fileDiscovery.viewConfig')) : ''), true) : '')
-    + stack(`<div class="flex flex-col gap-3">${fieldLabel(t('settings:pushDiscovery.cloudPrefixes'))}${help(t('settings:pushDiscovery.cloudPrefixesHelp'))}<div class="flex flex-col gap-3">${prefixRow.repeat(count(shape?.prefixes, 20))}</div><div>${button(t('settings:pushDiscovery.addPrefix'), 'secondary')}</div></div>`, true),
-  (webhook ? button(t('settings:fileDiscovery.rotateSecret'), 'secondary') : '') + button(t('settings:shared.saveSettings')));
-}
-
 /** 媒体库与目录：图例、每个媒体库的标题行、文件夹行与它自己的添加键，最下面添加媒体库与底部动作。 */
 function configurationGroupsSkeleton(groups: [string, string][]) {
   return `<div class="flex min-w-0 flex-col gap-5">${configurationContentsSkeleton(groups.map(([label]) => label))}
@@ -218,22 +143,15 @@ const media = () => {
   const transcode = section(t('settings:transcoding.title'), row(t('settings:transcoding.mode'), '', 'ui-configuration-skeleton-select')
     + row(t('settings:transcoding.quality'), t('settings:transcoding.qualityHelp'), 'ui-configuration-skeleton-select'));
   const groups: [string, string][] = [[t('settings:libraryFolders.title'), folders]];
-  groups.push([t('settings:fileDiscovery.title'), discoverySkeleton()], [t('settings:codePatterns.title'), patterns],
+  groups.push([t('settings:codePatterns.title'), patterns],
     [t('settings:videoPreviews.title'), previews], [t('settings:transcoding.title'), transcode], [t('settings:taskSpeed.title'), '']);
   return configurationGroupsSkeleton(groups);
 };
 
-/* ---------- 来源与订阅 ---------- */
-
-const scheduleRow = (label: string, description: string) => controlRow(label, description,
-  '<span class="flex shrink-0 items-center gap-2"><span class="skeleton ui-configuration-skeleton-toggle"></span><span class="skeleton ui-configuration-skeleton-input" style="width:96px"></span></span>');
+/* ---------- 来源 ---------- */
 
 const subscriptions = () => configurationGroupsSkeleton([
-  [t('follow:sourceCredentials.sectionTitle'), `<div class="flex min-w-0 flex-col gap-6"><div>${button(t('settings:sourceSettings.sourcesLink'), 'secondary')}</div>${credentialsSkeleton()}</div>`],
-  [t('settings:followFetch.title'), section(t('settings:followFetch.title'), scheduleRow(t('settings:followFetch.autoCheck'), t('settings:followSchedule.autoCheckHelp'))
-    + scheduleRow(t('settings:followFetch.feedSchedule'), t('settings:followSchedule.feedScheduleHelp'))
-    + row(t('settings:followFetch.initialRange'), t('settings:followFetch.initialRangeHelp'), 'ui-configuration-skeleton-select')
-    + valueRow(t('settings:followFetch.avatarRefresh'), t('settings:followFetch.avatarRefreshHelp')) + valueRow(t('settings:followFetch.faviconRefresh'), t('settings:followFetch.faviconRefreshHelp')))],
+  [t('settings:sourceSettings.sourcesLink'), `<div>${button(t('settings:sourceSettings.sourcesLink'), 'secondary')}</div>`],
   [t('settings:scrapingBrowser.title'), section(t('settings:scrapingBrowser.title'), row(t('settings:scrapingBrowser.mode'), t('settings:scrapingBrowser.modeHelp'), 'ui-configuration-skeleton-select'))],
   [t('settings:coverFallback.title'), section(t('settings:coverFallback.title'), row(t('settings:coverFallback.javdb'), t('settings:coverFallback.javdbHelp')))],
   [t('settings:entryLinks.title'), section(t('settings:entryLinks.title'), stack(`<p class="text-body-2-regular text-text-secondary">${ENTRY_LINKS_HELP}</p>${inputField(marked(t('settings:entryLinks.siteAddress', { site: 'JavDB' })), ENTRY_LINKS_HINT)}${inputField(marked(t('settings:entryLinks.siteAddress', { site: 'MISSAV' })), ENTRY_LINKS_HINT)}`), button(t('settings:shared.saveSettings')))],

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/WRITING.md sha256:c59dd1943355 -->
+<!-- translated-from: docs/dev/WRITING.md sha256:374d01e7a54a -->
 
 # Documentation and interface copy
 
@@ -31,7 +31,7 @@ Where content goes depends on its nature:
 | Acceptance and measurements (what a particular test measured, values, sample counts) | PR descriptions and test records; documents only state criteria still in use and how to reproduce |
 | Maintainer workflows (triage, releases, signing, scraping) | `docs/maintain/` |
 | History (deleted implementations, incident accounts, deprecated practices) | The [changelog](../../../CHANGELOG.md), ADR status lines, and Git history |
-| Third-party licenses | `THIRD_PARTY_NOTICES.md` in the root, with full license texts in `resources/licenses/` and `docs/licenses/` |
+| Third-party licenses | `THIRD_PARTY_NOTICES.md` in the root, with full license texts in `resources/licenses/` |
 | Community credit | Git commit authors and release notes are authoritative; partially adopted patches are recorded in [`docs/maintain/ADOPTED_PATCHES.md`](../../maintain/ADOPTED_PATCHES.md) |
 | Unfinished work | The [public roadmap](https://github.com/orgs/peach-mitao/projects/7) |
 

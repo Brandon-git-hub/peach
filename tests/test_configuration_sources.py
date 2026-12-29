@@ -82,14 +82,12 @@ class ConfigurationIsolationTests(unittest.TestCase):
         from unittest.mock import Mock
         from peach import routes_configuration as routes
 
-        for failed in ("tunnel", "automatic_updates", "push_discovery"):
+        for failed in ("tunnel", "automatic_updates"):
             with self.subTest(failed=failed), ExitStack() as stack:
-                state = SimpleNamespace(sync=None, tunnel=Mock(), automatic_updates=Mock(),
-                                        push_discovery=SimpleNamespace(declared_roots={}))
+                state = SimpleNamespace(sync=None, tunnel=Mock(), automatic_updates=Mock())
                 state.tunnel.snapshot.return_value = object()
                 state.automatic_updates.snapshot.return_value = {"state": "idle"}
-                if failed in ("tunnel", "automatic_updates"):
-                    getattr(state, failed).snapshot.side_effect = OSError("private-detail")
+                getattr(state, failed).snapshot.side_effect = OSError("private-detail")
                 request = SimpleNamespace(app=SimpleNamespace(state=state))
                 stack.enter_context(patch.object(routes, "local_only"))
                 stack.enter_context(patch.object(routes.settings_file, "load_config", return_value=self.config))
@@ -98,13 +96,11 @@ class ConfigurationIsolationTests(unittest.TestCase):
                 stack.enter_context(patch.object(routes, "tunnel_payload", return_value={"state": "idle"}))
                 stack.enter_context(patch.object(routes, "api_token_payload", return_value={"rotatable": False}))
                 stack.enter_context(patch.object(routes, "certificate_payload", return_value=None))
-                stack.enter_context(patch.object(routes, "push_discovery_payload", side_effect=OSError("private-detail"))
-                                    if failed == "push_discovery" else patch.object(routes, "push_discovery_payload", return_value={"ok": True}))
                 stack.enter_context(patch.object(routes.error_reporting, "event"))
                 result = routes.read_configuration(request)
                 self.assertEqual(list(result["section_errors"]), [failed])
                 self.assertEqual(result["port"], 8900)
-                for key in {"tunnel", "automatic_updates", "push_discovery"} - {failed}:
+                for key in {"tunnel", "automatic_updates"} - {failed}:
                     self.assertIn(key, result)
 
     def test_settings_can_read_startup_separately_without_probing_it_in_the_main_snapshot(self):
@@ -119,19 +115,6 @@ class ConfigurationIsolationTests(unittest.TestCase):
             probe.assert_not_called()
             self.assertEqual(routes.read_startup(object()), startup)
             probe.assert_called_once_with(self.config)
-
-    def test_generated_push_discovery_origins_support_ipv6_and_actual_ports(self):
-        from peach import routes_configuration as routes
-
-        for address, port, tls, expected in (("::1", 443, True, "https://[::1]"),
-                                             ("::1", 8443, True, "https://[::1]:8443"),
-                                             ("192.0.2.1", 8900, False, "http://192.0.2.1:8900")):
-            with self.subTest(address=address, port=port):
-                state = SimpleNamespace(mdns=SimpleNamespace(address=address), settings=SimpleNamespace(
-                    mdns_address=None, mdns_port=port, tls_enabled=tls))
-                result = routes.push_discovery_payload(SimpleNamespace(app=SimpleNamespace(state=state)), {})
-                self.assertEqual(result["origin"], expected)
-
 
 class MediaConfigurationTests(unittest.TestCase):
     def test_posix_paths_without_internal_prefixes_can_be_saved(self):
@@ -527,8 +510,5 @@ class MediaConfigurationTests(unittest.TestCase):
             for internal in ('/Volumes/115', 'peach scan configured', '本机 CA', '已应用 0 个迁移'):
                 self.assertNotIn(internal, shown)
             with patch('peach.distribution.standalone', return_value=False):
-                self.assertEqual(_setup_destination(config, history_guide=False),
+                self.assertEqual(_setup_destination(config),
                                  f'http://127.0.0.1:{config.server.port}/?onboarding=1')
-            with patch('peach.distribution.standalone', return_value=True):
-                self.assertEqual(_setup_destination(config, history_guide=True),
-                                 f'http://127.0.0.1:{config.server.port}/taste?onboarding=1')

@@ -368,13 +368,11 @@ class WebDataTests(unittest.TestCase):
         self.assertEqual(rm_web.dispatch_api_get(self.contract, "/api/entity/latest", {})["items"], {})
 
     def test_search_recommendations_bundle_every_group_in_one_read(self):
-        """搜索推荐一个请求取齐五份：作品照 `/api/items` 的口径，关注那份不带推荐栏用不上的筛选项，
+        """搜索推荐一个请求取齐两份：作品照 `/api/items` 的口径，
         占位推荐词取自馆藏作品的番号与署名。"""
         bundle = rm_web.dispatch_api_get(self.contract, "/api/search/recommendations", {})
-        self.assertEqual(set(bundle), {"items", "jav", "follow", "feeds", "authors", "latest", "words"})
+        self.assertEqual(set(bundle), {"items", "words"})
         self.assertEqual({row["id"] for row in bundle["items"]["items"]}, {1, 2})
-        if bundle["follow"] is not None:
-            self.assertNotIn("facets", bundle["follow"])
         self.assertIn("ABC-001", bundle["words"])
         self.assertTrue(all(len(word) > 1 for word in bundle["words"]))
 
@@ -392,8 +390,6 @@ class WebDataTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.db_path = str(fresh_ledger(self.tmp.name))
-        # 口味看板会列出本机浏览器；测试不读这台机器的真实浏览历史，也不受它的大小影响。
-        self.enterContext(mock.patch("peach.taste_history.discover_history_sources", return_value=[]))
         declared = mock.patch.object(web_batch, "LOCATION_ROOT_DECLARATIONS", {
             "local": (str(Path(self.tmp.name).resolve()),),
             "115": (str(Path(self.tmp.name).resolve()),),
@@ -660,7 +656,7 @@ class WebDataTests(unittest.TestCase):
                                             "AND feedback IS NULL AND disposal IS NULL LIMIT 1").fetchone()[0]
             web_activity.w_play(self.contract, {'id': target})
             after = load()
-            self.assertEqual(after['consumption']['library_played'], before['consumption']['library_played'] + 1)
+            self.assertEqual(after['consumption']['played'], before['consumption']['played'] + 1)
             self.assertEqual(q_items(self.contract, {'state': 'fresh'})['total'], unseen['total'] - 1)
             self.assertEqual([inventory.call_count, storage.call_count, folders.call_count, junk.call_count], [1, 1, 1, 1])
 
@@ -689,51 +685,6 @@ class WebDataTests(unittest.TestCase):
         with self.assertRaises(sqlite3.OperationalError):
             con.execute("UPDATE asset SET name='must-not-write' WHERE id=1")
         con.close()
-
-    def test_people_index_subscription_uses_enabled_sources_bound_to_entity(self):
-        from peach import feeds
-        with closing(sqlite3.connect(self.db_path)) as con:
-            active = feeds.add_source(con, url='https://javdb.com/actors/Alice', entity_id=11)
-            paused = feeds.add_source(con, url='https://javdb.com/actors/AliceOld', entity_id=11)
-            feeds.set_enabled(con, paused, False)
-            feeds.add_source(con, url='https://javdb.com/actors/Other', name='Canonical Creator')
-            con.commit()
-        people = rm_web.q_index(self.contract, 'performers')['items']
-        self.assertTrue(next(row for row in people if row['entity_id'] == 11)['following'])
-        self.assertFalse(next(row for row in people if row['entity_id'] == 12)['following'])
-        filtered = rm_web.q_index(self.contract, 'performers', q='Alice', limit=1)['items']
-        self.assertEqual(len(filtered), 1)
-        self.assertTrue(filtered[0]['following'])
-        self.assertTrue(rm_web.q_index(self.contract, 'performers', limit=1, offset=1)['items'][0]['following'])
-        with closing(sqlite3.connect(self.db_path)) as con:
-            feeds.set_enabled(con, active, False)
-            con.commit()
-        self.assertFalse(rm_web.q_index(self.contract, 'performers', q='Alice')['items'][0]['following'])
-
-    def test_people_index_marks_enabled_follow_sources_by_confirmed_identity(self):
-        from peach.entity_classification import write_claim
-        with closing(sqlite3.connect(self.db_path)) as con:
-            con.execute("INSERT INTO follow_source(entity_id,provider,ref,label,url,created_at,updated_at) "
-                        "VALUES(12,'patreon','test','Canonical Creator','https://www.patreon.com/test',"
-                        "'2026-01-01','2026-01-01')")
-            con.commit()
-        rows = rm_web.q_index(self.contract, 'performers', q='Creator', limit=1)['items']
-        self.assertTrue(rows[0]['following'])
-        with closing(sqlite3.connect(self.db_path)) as con:
-            write_claim(con, entity_id=12, facet='account_role', value='seller',
-                        source='source:fc2', source_url='https://adult.contents.fc2.com/article/42/',
-                        evidence='seller account', status='observed', confidence=1)
-            con.commit()
-        rows = rm_web.q_index(self.contract, 'creators', q='Creator', limit=1)['items']
-        self.assertTrue(rows[0]['following'])
-        with closing(sqlite3.connect(self.db_path)) as con:
-            con.execute("UPDATE follow_source SET enabled=0")
-            con.commit()
-        self.assertFalse(rm_web.q_index(self.contract, 'creators')['items'][0]['following'])
-        with closing(sqlite3.connect(self.db_path)) as con:
-            con.execute("UPDATE follow_source SET enabled=1,entity_id=NULL")
-            con.commit()
-        self.assertFalse(rm_web.q_index(self.contract, 'creators')['items'][0]['following'])
 
     def test_seller_references_share_profile_work_portrait_and_trusted_role(self):
         from peach.entity_classification import write_claim
@@ -878,23 +829,12 @@ class WebDataTests(unittest.TestCase):
             {"k": "720P", "n": 0}, {"k": "low", "n": 0, "label_code": "taste.qualityBand.low"}])
 
     def test_stats_play_activity_and_replays_count_each_work_once(self):
-        """在线追更那条关联的馆藏视频自己播过，就只按馆藏那一次算；没关联的照常算。"""
+        """播放次数、日历与时段按馆藏作品各算一次。"""
         late_monday = datetime(2026, 9, 21, 23, 30).timestamp()
         early_tuesday = datetime(2026, 9, 22, 0, 10).timestamp()
-        sunday = datetime(2026, 9, 20, 8, 5).timestamp()
         with closing(sqlite3.connect(self.db_path)) as connection:
             connection.execute("UPDATE asset SET play_count=3,last_played=? WHERE id=1", (str(late_monday),))
             connection.execute("UPDATE asset SET play_count=1,last_played=? WHERE id=2", (str(early_tuesday),))
-            connection.execute(
-                "INSERT INTO follow_source(id,provider,ref,label,url,created_at,updated_at) "
-                "VALUES(1,'x','ref','Source','https://example.test','2026-01-01','2026-01-01')")
-            connection.executemany(
-                "INSERT INTO follow_item(id,source_id,external_id,title,release_key,asset_id,"
-                "first_seen_at,last_seen_at) VALUES(?,1,?,?,?,?,'2026-01-01','2026-01-01')",
-                [(1, "saved", "Saved", "saved", 1), (2, "online", "Online", "online", None)])
-            connection.executemany(
-                "INSERT INTO follow_playback(follow_item_id,play_count,last_played) VALUES(?,?,?)",
-                [(1, 5, sunday), (2, 1, sunday)])
             connection.executemany(
                 "INSERT INTO asset_preference(profile_id,asset_id,liked,reason,updated_at) "
                 "VALUES('local-default',?,?,?,'2026-09-22')",
@@ -903,17 +843,16 @@ class WebDataTests(unittest.TestCase):
 
         stats = rm_web.q_stats(self.contract)
 
-        self.assertEqual(stats["consumption"]["played"], 3)
+        self.assertEqual(stats["consumption"]["played"], 2)
         self.assertEqual(stats["consumption"]["liked"], 1)
-        self.assertEqual(stats["replays"], [{"k": 1, "n": 2}, {"k": 3, "n": 1}])
+        self.assertEqual(stats["replays"], [{"k": 1, "n": 1}, {"k": 3, "n": 1}])
         activity = stats["play_activity"]
         self.assertRegex(activity["timezone"], r"^UTC[+-]\d{2}:\d{2}$")
         self.assertEqual(activity["days"], [
-            {"date": "2026-09-20", "count": 1}, {"date": "2026-09-21", "count": 1},
+            {"date": "2026-09-21", "count": 1},
             {"date": "2026-09-22", "count": 1}])
         self.assertEqual(activity["hours"], [
-            {"weekday": 0, "hour": 23, "count": 1}, {"weekday": 1, "hour": 0, "count": 1},
-            {"weekday": 6, "hour": 8, "count": 1}])
+            {"weekday": 0, "hour": 23, "count": 1}, {"weekday": 1, "hour": 0, "count": 1}])
 
     def test_library_counts_follow_named_roots_and_exclude_images(self):
         with closing(sqlite3.connect(self.db_path)) as connection:
@@ -1425,109 +1364,6 @@ class WebDataTests(unittest.TestCase):
         self.assertNotIn(
             "has_image", rm_web.q_index(self.contract, "tags", limit=10)["items"][0])
 
-    def test_taste_rankings_say_up_front_whether_each_face_can_be_fetched(self):
-        """口味榜的创作者和女优两排走同一条两级链，标志也得随榜下发。
-
-        榜行的形状和别处的身份引用不一样（`entity_id`、`representative_asset_id`
-        直接长在行上），但判据是同一对函数，不能因为形状不同就退回无条件出图。
-        """
-        con = sqlite3.connect(self.db_path)
-        con.execute("UPDATE asset SET play_count=2,play_seconds=600,last_played=? WHERE id=1",
-                    (1_700_000_200,))
-        con.commit()
-        con.close()
-        # 浏览历史那一侧显式指向不存在的临时路径：默认值是本机真实的采集库，
-        # 榜单会跟着本机装了什么摇。
-        never = Path(self.tmp.name).resolve() / "no-taste-history"
-        contract = rm_web.WebContract(
-            Path(self.db_path), avatar_root=self.avatars, logo_root=self.logos,
-            taste_history_store=never / "history.sqlite",
-            taste_history_import_root=never / "imports",
-            taste_history_manifest=never / "manifest.json")
-
-        def flags():
-            rankings = rm_web.q_taste(contract, {"window": "all"})["rankings"]
-            return {key: [(row["name"], row["has_image"], row["has_avatar"])
-                          for row in rankings[key]]
-                    for key in ("creators", "performers", "peach_creators",
-                                "peach_performers")}
-
-        self.assertEqual(flags(), {
-            "creators": [("Canonical Creator", False, False)],
-            "performers": [("Canonical Alice", False, False)],
-            "peach_creators": [("Canonical Creator", False, False)],
-            "peach_performers": [("Canonical Alice", False, False)],
-        })
-
-        (self.avatars / f"{entity_image_key('performer', 11)}.img").write_bytes(b"x")
-        self._install_snapshot()
-        contract.cache_bust()
-        # 同一批 dict 同时出现在总榜和分源榜里，两处必须给同一个答案。账号没有本人身份
-        # 依据，代表作头像照出，另标代表作画面。
-        self.assertEqual(flags(), {
-            "creators": [("Canonical Creator", False, True)],
-            "performers": [("Canonical Alice", True, True)],
-            "peach_creators": [("Canonical Creator", False, True)],
-            "peach_performers": [("Canonical Alice", True, True)],
-        })
-        rankings = rm_web.q_taste(contract, {"window": "all"})["rankings"]
-        self.assertTrue(rankings["creators"][0]["avatar_stand_in"])
-        self.assertNotIn("avatar_stand_in", rankings["performers"][0])
-        # 标签榜不出脸，不该被顺手挂上两个用不到的标志。
-        tags = rm_web.q_taste(contract, {"window": "all"})["rankings"]["tags"]
-        self.assertNotIn("has_image", tags[0])
-
-    def test_taste_dashboard_serves_its_snapshot_while_a_slow_rebuild_runs(self):
-        """口味看板按输入版本留一份快照：没变直接回，变了后台重算，算得慢先回上一份。
-
-        进程重启后从磁盘接上同一份快照，输入没变就不重算。
-        """
-        store_root = Path(self.tmp.name).resolve() / "taste-history"
-        store_root.mkdir()
-        contract = rm_web.WebContract(
-            Path(self.db_path), avatar_root=self.avatars, logo_root=self.logos,
-            taste_history_store=store_root / "history.sqlite",
-            taste_history_import_root=store_root / "imports",
-            taste_history_manifest=store_root / "manifest.json")
-        self.addCleanup(web_stats._TASTE_SNAPSHOTS.clear)
-        real = web_stats.q_taste
-
-        def marked(label):
-            return lambda contract, args: {**real(contract, args), "marker": label}
-
-        def get():
-            return rm_web.dispatch_api_get(contract, "/api/taste", {"window": "all"})
-
-        with mock.patch.object(web_stats, "q_taste", side_effect=marked("first")):
-            first = get()
-        self.assertEqual((first["marker"], first["stale"]), ("first", False))
-        self.assertTrue((store_root / "dashboard-cache-all.json").is_file())
-        with mock.patch.object(web_stats, "q_taste", side_effect=AssertionError("输入没变不该重算")):
-            self.assertEqual(get()["marker"], "first")
-
-        release = threading.Event()
-
-        def slow(contract, args):
-            release.wait(5)
-            return marked("second")(contract, args)
-
-        with contract.write_transaction() as connection:
-            connection.execute("UPDATE asset SET play_count=3 WHERE id=1")
-        with mock.patch.object(web_stats, "TASTE_FRESH_WAIT", 0.01), \
-                mock.patch.object(web_stats, "q_taste", side_effect=slow):
-            pending = get()
-            self.assertEqual((pending["marker"], pending["stale"]), ("first", True))
-            self.assertEqual(pending["computed_at"], first["computed_at"])
-            release.set()
-            web_stats._TASTE_SNAPSHOTS[str(contract.db_path), str(contract.taste_history_store), "all"].worker.join(5)
-            fresh = get()
-        self.assertEqual((fresh["marker"], fresh["stale"]), ("second", False))
-
-        web_stats._TASTE_SNAPSHOTS.clear()
-        with mock.patch.object(web_stats, "q_taste", side_effect=AssertionError("重启后输入没变不该重算")):
-            restarted = get()
-        self.assertEqual((restarted["marker"], restarted["stale"]), ("second", False))
-
     def _taste_contract(self):
         store_root = Path(self.tmp.name).resolve() / "taste-history"
         store_root.mkdir()
@@ -1537,70 +1373,6 @@ class WebDataTests(unittest.TestCase):
             taste_history_store=store_root / "history.sqlite",
             taste_history_import_root=store_root / "imports",
             taste_history_manifest=store_root / "manifest.json")
-
-    def test_a_failed_taste_rebuild_backs_off_and_says_so_until_retried(self):
-        """重算失败后同一份输入不再每次请求都重算：回上一份并带上失败原因，页面据此停止
-        轮询；点重试或输入再变才重算。一份结果都没有时照旧抛出那次的错误。"""
-        contract = self._taste_contract()
-        real = web_stats.q_taste
-
-        def get(**args):
-            return rm_web.dispatch_api_get(contract, "/api/taste", {"window": "all", **args})
-
-        first = get()
-        self.assertNotIn("error", first)
-        with contract.write_transaction() as connection:
-            connection.execute("UPDATE asset SET play_count=3 WHERE id=1")
-        failing = mock.Mock(side_effect=RuntimeError("database is locked"))
-        with mock.patch.object(web_stats, "q_taste", failing):
-            failed = get()
-            self.assertEqual((failed["stale"], failed["error"], failed["computed_at"]),
-                             (True, "database is locked", first["computed_at"]))
-            self.assertEqual(get()["error"], "database is locked")
-            self.assertEqual(failing.call_count, 1, "退避期内同一份输入不再重算")
-            later = web_stats.time.monotonic() + web_stats.TASTE_RETRY_AFTER + 1
-            with mock.patch.object(web_stats.time, "monotonic", return_value=later):
-                get()
-            self.assertEqual(failing.call_count, 2)
-        with mock.patch.object(web_stats, "q_taste", side_effect=real):
-            retried = get(retry="1")
-        self.assertEqual(retried["stale"], False)
-        self.assertNotIn("error", retried)
-
-        web_stats._TASTE_SNAPSHOTS.clear()
-        web_stats._taste_snapshot_path(contract, "all").unlink()
-        failing = mock.Mock(side_effect=RuntimeError("database is locked"))
-        with mock.patch.object(web_stats, "q_taste", failing):
-            for _ in range(2):
-                with self.assertRaisesRegex(RuntimeError, "database is locked"):
-                    get()
-        self.assertEqual(failing.call_count, 1)
-
-    def test_a_taste_snapshot_saved_by_older_code_is_rebuilt_after_an_upgrade(self):
-        """落盘快照的版本带代码指纹：升级之后、账本还没写过之前，旧代码算的那份不算新鲜。"""
-        from peach import taste_preferences
-        contract = self._taste_contract()
-        real = web_stats.q_taste
-        get = lambda: rm_web.dispatch_api_get(contract, "/api/taste", {"window": "all"})  # noqa: E731
-        with mock.patch.object(web_stats, "q_taste",
-                               side_effect=lambda c, a: {**real(c, a), "marker": "old"}):
-            self.assertEqual(get()["marker"], "old")
-        web_stats._TASTE_SNAPSHOTS.clear()
-        with mock.patch.object(taste_preferences, "_policy_fingerprint", return_value="upgraded"), \
-                mock.patch.object(web_stats, "q_taste",
-                                  side_effect=lambda c, a: {**real(c, a), "marker": "new"}):
-            upgraded = get()
-        self.assertEqual((upgraded["marker"], upgraded["stale"]), ("new", False))
-
-    def test_taste_snapshot_ignores_ledger_writes_outside_its_tables(self):
-        """看板只认它读的那几张表：关注检查、任务状态这类写入不让它重算。"""
-        contract = self._taste_contract()
-        get = lambda: rm_web.dispatch_api_get(contract, "/api/taste", {"window": "all"})  # noqa: E731
-        get()
-        with contract.write_transaction() as connection:
-            connection.execute("INSERT INTO search_history(query,last_used_at) VALUES('足交','2026-08-20')")
-        with mock.patch.object(web_stats, "q_taste", side_effect=AssertionError("无关写入不该重算")):
-            self.assertFalse(get()["stale"])
 
     def test_items_can_skip_repeated_total_count_on_later_pages(self):
         result = rm_web.q_items(
@@ -1635,14 +1407,10 @@ class WebDataTests(unittest.TestCase):
         self.assertEqual([item["id"] for item in trash["items"]], [2])
 
     def test_vanished_rows_stay_out_of_lists_search_stats_and_feed_landing(self):
-        """标「已消失」的行文件不在盘上：列表、搜索、补全、统计与 Feed 落地都不认它。"""
-        from peach import feeds
-
+        """标「已消失」的行文件不在盘上：列表、搜索、补全、与统计都不认它。"""
         def seen():
             stats = rm_web.q_stats(self.contract)
             groups = rm_web.q_suggest(self.contract, "two")["groups"]
-            with self.contract.read_connection() as connection:
-                landed = feeds.in_library(connection, "XYZ-002")
             return {
                 "items": sorted(row["id"] for row in rm_web.q_items(self.contract, {"limit": "10"})["items"]),
                 "search": [row["id"] for row in rm_web.q_items(self.contract, {"q": "two", "limit": "10"})["items"]],
@@ -1650,7 +1418,6 @@ class WebDataTests(unittest.TestCase):
                 "videos": stats["attribution"]["videos"],
                 "by_loc": sorted(row["k"] for row in stats["by_loc"]),
                 "facet_creators": [row["n"] for row in rm_web.q_facets(self.contract)["creators"]],
-                "landed": landed,
             }
 
         with closing(sqlite3.connect(self.db_path)) as connection:
@@ -1658,14 +1425,14 @@ class WebDataTests(unittest.TestCase):
             connection.commit()
         before = seen()
         self.assertEqual((before["items"], before["search"], before["suggest"]), ([1, 2], [2], [2]))
-        self.assertEqual((before["videos"], before["by_loc"], before["landed"]), (2, ["115", "local"], True))
+        self.assertEqual((before["videos"], before["by_loc"]), (2, ["115", "local"]))
         with closing(sqlite3.connect(self.db_path)) as connection:
             connection.execute("UPDATE asset SET disposal='vanished' WHERE id=2")
             connection.commit()
         self.contract.cache_bust()
         after = seen()
         self.assertEqual((after["items"], after["search"], after["suggest"]), ([1], [], []))
-        self.assertEqual((after["videos"], after["by_loc"], after["landed"]), (1, ["local"], False))
+        self.assertEqual((after["videos"], after["by_loc"]), (1, ["local"]))
         self.assertEqual(sum(after["facet_creators"]), sum(before["facet_creators"]) - 1)
 
     def test_legacy_length_tags_are_hidden_in_favor_of_numeric_minutes(self):
@@ -1980,26 +1747,18 @@ class WebDataTests(unittest.TestCase):
             "/api/library-shortcuts", "/api/library-shortcuts/queue", "/api/folders",
             "/api/media-directory", "/api/media-directory/trash",
             "/api/custom-metadata",
-            "/api/follow", "/api/follow/credentials", "/api/follow/schedule",
-            "/api/follow/check", "/api/follow/resolve", "/api/follow/suggest",
-            "/api/taste/refresh",
             "/api/links/prune", "/api/resource-sync/apply",
-            "/api/follow/tags", "/api/follow/authors",
-            "/api/taste", "/api/settings", "/api/links", "/api/organize", "/api/organize/example", "/api/orphan-records",
-            "/api/feeds", "/api/feeds/check", "/api/feeds/discoveries", "/api/feeds/lookup",
-            "/api/feeds/schedule", "/api/feeds/suggest",
-            "/api/wants",
-            "/api/jav/detail", "/api/jav/reviews", "/api/jav/discoveries", "/api/jav/releases",
-            "/api/jav/discoveries/metadata", "/api/jav/catalog",
+            "/api/settings", "/api/links", "/api/organize", "/api/organize/example", "/api/orphan-records",
+            "/api/jav/detail", "/api/jav/reviews",
+            "/api/jav/catalog",
             "/api/result-updates",
-            "/api/taste/signals",
         })
         self.assertEqual(set(rm_web.POST_HANDLERS), {
-            "/api/tag-management", "/api/tag-management/preview", "/api/follow/tag",
+            "/api/tag-management", "/api/tag-management/preview",
             "/api/library-processing", "/api/thumbnail-jobs", "/api/media-repair",
             "/api/media-processing",
             "/api/scraping/settings", "/api/scraping/check", "/api/scraping/check-all",
-            "/api/scraping/cover", "/api/jav/cover", "/api/jav/discoveries/metadata", "/api/jav/releases/metadata",
+            "/api/scraping/cover", "/api/jav/cover",
             "/api/scraping/amane-bridge/check", "/api/scraping/amane-bridge/rebuild",
             "/api/activity", "/api/play", "/api/feedback", "/api/watch-later",
             "/api/playlist",
@@ -2013,17 +1772,10 @@ class WebDataTests(unittest.TestCase):
             "/api/purge-missing", "/api/orphan-records/attach",
             "/api/links/check", "/api/links/prune",
             "/api/resource-sync/scan", "/api/resource-sync/apply",
-            "/api/follow/check", "/api/follow/status", "/api/follow/media/hide",
-            "/api/follow/image-dims", "/api/follow/save",
-            "/api/follow/play", "/api/follow/activity",
-            "/api/follow/source", "/api/follow/resolve", "/api/follow/credential",
-            "/api/follow/author-alias", "/api/follow/creator", "/api/follow/schedule",
-            "/api/follow/schedule/run", "/api/feeds/schedule", "/api/feeds/schedule/run",
-            "/api/taste/refresh", "/api/taste/source", "/api/settings",
+            "/api/settings",
             "/api/entity-name", "/api/entity-alias", "/api/entity-merge",
             "/api/organize/preview", "/api/organize/apply", "/api/organize/rollback",
-            "/api/feeds/check", "/api/feeds/source", "/api/feeds/discovery",
-            "/api/wants", "/api/face-models",
+            "/api/face-models",
         })
         with self.assertRaises(rm_web.ContractRouteNotFound):
             rm_web.dispatch_api_get(self.contract, "/api/typo", {})
@@ -3562,45 +3314,24 @@ class WebDataTests(unittest.TestCase):
         con.close()
 
     def test_post_setup_tutorial_only_carries_progress_counts(self):
-        """安装教程的聚合只带六个读数，不带馆藏明细、口味分析、关注列表与候选全文。
+        """安装教程的聚合只带三个读数，不带馆藏明细与候选全文。
 
         首页右下角那张卡每次切路由都取一次；六个页面的完整载荷拼在一起，真实馆藏上要二十多秒、
         三百多 KB。这里钉住每一段的键集合，多出一个键就是明细搬进来了。
         """
-        from peach import taste_history
         root = Path(self.tmp.name).resolve()
         (root / "candidates").mkdir()
         (root / "secrets").mkdir()
-        store = root / "history.db"
-        with closing(sqlite3.connect(store)) as history:
-            taste_history._prepare_store(history)
-            history.execute(
-                "INSERT INTO history_source VALUES('k1','chrome','Default','pc','h','2026-01-01','2026-01-02')")
-            history.commit()
-        con = sqlite3.connect(self.db_path)
-        con.execute(
-            "INSERT INTO follow_source(provider,ref,label,url,enabled,created_at,updated_at) "
-            "VALUES('kemono','a','A','https://kemono.su/a',1,'2026-01-01','2026-01-01'),"
-            "('rule34','b','B','https://rule34.xxx/b',0,'2026-01-01','2026-01-01')")
-        con.commit()
-        con.close()
         contract = rm_web.WebContract(
             Path(self.db_path), avatar_root=self.avatars, logo_root=self.logos,
-            candidate_root=root / "candidates", follow_secrets_root=root / "secrets",
-            taste_history_store=store)
+            candidate_root=root / "candidates", follow_secrets_root=root / "secrets")
         payload = rm_web.dispatch_api_get(contract, "/api/post-setup-tutorial", {})
-        self.assertEqual(set(payload), {"library", "scraping", "taste", "follow", "credentials", "review"})
+        self.assertEqual(set(payload), {"library", "scraping", "review"})
         # 馆藏读数与首页列表同一条 WHERE：图片与回收站不算。
         self.assertEqual(payload["library"], {"total": 2})
-        self.assertEqual(payload["taste"], {"history_sources": 1})
-        self.assertEqual(payload["follow"], {"sources": [
-            {"provider": "kemono", "enabled": True}, {"provider": "rule34", "enabled": False}]})
         self.assertTrue(payload["scraping"]["sources"])
         for source in payload["scraping"]["sources"]:
             self.assertEqual(set(source), {"source", "accepts_cookie", "cookie_saved"})
-        self.assertTrue(payload["credentials"]["providers"])
-        for provider in payload["credentials"]["providers"]:
-            self.assertEqual(set(provider), {"provider", "requirement", "present", "missing"})
         self.assertEqual(set(payload["review"]), {"counts"})
         self.assertTrue(all(isinstance(value, int) for value in payload["review"]["counts"].values()))
         self.assertLess(len(json.dumps(payload, ensure_ascii=False)), 8_000)

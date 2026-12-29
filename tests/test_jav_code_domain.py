@@ -423,13 +423,10 @@ class TokyoHotShapeTests(unittest.TestCase):
 
     def test_registered_digit_labels_reach_every_code_entrypoint(self):
         """TMA 的 `T28`、`T38` 厂牌段带数字；只认登记过的这两段。"""
-        from peach.feeds import scan_code
         for value in ('T38-076', 't38-076', 'T38_076', 't38076', 'T38-76', 'T38-076-C', '[98t.tv]T38-076'):
             self.assertEqual(release_code_from_text(value), 'T38-076', value)
             self.assertEqual(release_code_from_filename(f'{value}.mp4'), 'T38-076', value)
         self.assertEqual(release_code_from_filename('T28-612 週に3回ハメてます.mp4'), 'T28-612')
-        self.assertEqual(scan_code('T38-076 今日、家族に売られました。'), 'T38-076')
-        self.assertEqual(scan_code('T28-612 週に3回ハメてます', product=True), 'T28-612')
         self.assertTrue(is_jav_code('T28-612'))
         self.assertEqual(normalise_code_key('t28_612'), 'T28-612')
         self.assertEqual(code_query_variants('T28-612'), ('T28-612',))

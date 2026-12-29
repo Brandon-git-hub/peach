@@ -175,7 +175,7 @@ export function SearchPage(props: SearchProps) {
   const limit = props.historyLimit;
   const option = (entry: SearchOption): ReactNode => (
     <Row key={`${entry.type}:${entry.value}:${entry.index}`} entry={entry} active={entry.index === s.active}
-      helpers={props.helpers} onPick={op.pick} onPeek={op.peek} onRemove={op.remove} onOpenCredit={op.openCredit} onOpenPath={op.openPath} />
+      helpers={props.helpers} onPick={op.pick} onPeek={op.peek} onRemove={op.remove} onOpenCredit={op.openCredit} />
   );
   const link = (group: MenuSection) => group.href ? (
     <a href={group.href} onMouseDown={keep} onClick={event => {
@@ -235,7 +235,7 @@ export function SearchPage(props: SearchProps) {
 /** 备好的下一批先把封面和头像拉进浏览器缓存：换上去的那一刻图是现成的，不先空一下灰格。 */
 function preloadImages(groups: SuggestGroup[], helpers: SearchProps['helpers']): void {
   const html = groups.flatMap(group => group.items.flatMap(item => {
-    const images = [item.card ? helpers.coverHtml(item.card) : '', item.avatarHtml || '', item.whoAvatarHtml || ''];
+    const images = [item.card ? helpers.coverHtml(item.card) : '', item.avatarHtml || ''];
     if (item.identity) {
       const { kind, name, performers, refs } = cardIdentity(item.identity);
       if (kind === 'performer') images.push(...performers.slice(0, 5).map((person, index) => entityAvatar(person, refs[index], kind)));
@@ -484,11 +484,6 @@ function createOps(props: () => SearchProps, s: Store, menu: () => HTMLElement |
   };
   /** 选中一行，点它和回车落在同一处。作品开详情，有资料页的开资料页，其余按这个词搜。 */
   const choose = (entry: SearchOption) => {
-    if (entry.type === 'suggest' && entry.item.followMedia && entry.item.id && props().actions.openFollow) {
-      input().blur();
-      props().actions.openFollow!(entry.item.id, entry.item.followMedia, entry.item.mediaIndex ?? null);
-      return;
-    }
     if (entry.type === 'suggest' && entry.item.href) { openPath(entry.item.href); return }
     if (entry.type === 'more') { runSearch(false, true); input().blur(); return }
     if (entry.type === 'suggest' && entry.kind === 'asset' && entry.item.id != null) {
@@ -616,10 +611,10 @@ function Tabs({ tabs, kind, onPick, wire }: {
 
 const keep = (event: MouseEvent) => event.preventDefault();
 
-function Row({ entry, active, helpers, onPick, onPeek, onRemove, onOpenCredit, onOpenPath }: {
+function Row({ entry, active, helpers, onPick, onPeek, onRemove, onOpenCredit }: {
   entry: SearchOption; active: boolean; helpers: SearchProps['helpers'];
   onPick(entry: SearchOption): void; onPeek(card: SuggestCard): void; onRemove(value: string): Promise<void>;
-  onOpenCredit(kind: string, name: string): void; onOpenPath(path: string): void;
+  onOpenCredit(kind: string, name: string): void;
 }) {
   useEntityNames();
   const shared = {
@@ -655,7 +650,7 @@ function Row({ entry, active, helpers, onPick, onPeek, onRemove, onOpenCredit, o
   }
   const { item, kind } = entry;
   const opens = SUGGEST_PROFILE_KINDS.has(kind) ? kind : undefined;
-  if (['asset', 'jav', 'post', 'photo', 'release'].includes(kind)) {
+  if (['asset', 'jav'].includes(kind)) {
     /* 作品点开是详情，不是一个搜索词：整句标题填回搜索框，下一次搜索会因为其中任何一个字符对不上
        而落空。 */
     const title = item.code ? item.title : '';
@@ -670,20 +665,6 @@ function Row({ entry, active, helpers, onPick, onPeek, onRemove, onOpenCredit, o
         event.stopPropagation();
         onOpenCredit(person.dataset.entityKind!, person.dataset.entityName!);
       }}>{avatar}{who}</div>;
-    } else if (item.followMedia && item.who) {
-      const authorHref = item.authorHref;
-      const label = <>
-        {item.whoAvatarHtml && <span data-search-by="" aria-hidden="true" dangerouslySetInnerHTML={{ __html: item.whoAvatarHtml }} />}
-        <span>{item.who}</span>
-      </>;
-      byline = <div data-search-credit="">
-        {authorHref ? <a href={authorHref} data-search-author="" data-inline-action="" onClick={event => {
-          event.stopPropagation();
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          onOpenPath(authorHref);
-        }}>{label}</a> : <span data-search-author="">{label}</span>}
-      </div>;
     }
     if (byline) {
       return (

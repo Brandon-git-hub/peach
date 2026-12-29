@@ -18,7 +18,6 @@ import type {
 } from '../../src/react/settings-panel/settings-panel-api';
 import { createSettingsStore } from '../../src/settings-store';
 import { DEFAULT_SFW_SHORTCUT, parseShortcut, type Shortcut } from '../../src/keyboard-shortcut';
-import { FOLLOW_INITIAL_RANGE_OPTIONS } from '../../src/application/initial-follow-ranges';
 
 import { choose, click, pending, settle } from './render';
 
@@ -87,14 +86,14 @@ afterEach(async () => {
 
 function shellActions(): ShellActions {
   return {
-    openItem: vi.fn(), openEntity: vi.fn(), openTag: vi.fn(), openTasteSignal: vi.fn(), navigate: vi.fn(),
+    openItem: vi.fn(), openEntity: vi.fn(), openTag: vi.fn(), navigate: vi.fn(),
     playSavedFilter: vi.fn(),
-    openManage: vi.fn(), managePath: vi.fn(() => ''), openFollow: vi.fn(), receipt: vi.fn(), toast: vi.fn(),
+    openManage: vi.fn(), managePath: vi.fn(() => ''), receipt: vi.fn(), toast: vi.fn(),
     failure: vi.fn(), revealSource: vi.fn(async () => ''), reopenTutorial: vi.fn(async () => {}),
     routeReview: vi.fn(),
-    routeFollowManage: vi.fn(), saveFollowPreference: vi.fn(), srcBadge: () => '', routeIndex: vi.fn(),
+    srcBadge: () => '', routeIndex: vi.fn(),
     savePeopleLayout: vi.fn(), exitSelectMode: vi.fn(), personAvatar: vi.fn(() => ({ html: '', face: '' })),
-    authorAvatar: vi.fn(() => ''), showIndexTags: vi.fn(), openFollowAuthor: vi.fn(), openFollowTag: vi.fn(),
+    showIndexTags: vi.fn(), 
     openPlaylist: vi.fn(), canFlip: vi.fn(() => true),
     surfaceChanged: vi.fn(), clearSearch: vi.fn(), openImmerse: vi.fn(), openOverlay: vi.fn(), closeStage: vi.fn(), grid: {} as ShellActions['grid'],
   };
@@ -115,11 +114,11 @@ async function connect(r: Loaded) {
 const settings = (): PanelSettings => ({
   theme: 'system', localAppearance: false, uiSounds: true, playbackLoudness: false, homeGlow: { ...normalizeHomeGlow(null), on: true, preset: 'ash' }, accent: 'blue',
   sidebarOrder: [''], batchSize: 60, defaultSort: 'seed', defaultSortDirection: '', groupCollapse: true,
-  javImage: 'cover', performerNameLanguage: 'zh-CN', interfaceLanguage: 'zh-CN', systemLanguage: null, feedAutoScroll: true, feedLimit: 12, feedHideGroupCompilations: true, feedHideSoloCompilations: false,
-  feedHideExcerpts: true, hoverDelaySeconds: 5, hoverPreview: true, touchGestures: true, holdRate: 2, swipeSeconds: 15, doubleTapPercent: 35, autoFullscreen: false, detailAutoplay: false, autoChineseSubtitles: false, afterPlayback: 'next', resumeRestartPercent: 5, miniplayer: true, seekSeconds: 10,
+  javImage: 'cover', performerNameLanguage: 'zh-CN', interfaceLanguage: 'zh-CN', systemLanguage: null,
+  hoverDelaySeconds: 5, hoverPreview: true, touchGestures: true, holdRate: 2, swipeSeconds: 15, doubleTapPercent: 35, autoFullscreen: false, detailAutoplay: false, autoChineseSubtitles: false, afterPlayback: 'next', resumeRestartPercent: 5, miniplayer: true, seekSeconds: 10,
   pictureInPictureMode: 'auto',
-  relatedLimit: 24, searchHistoryLimit: 10, followInitialDays: 30, avatarRefreshDays: 90, faviconRefreshDays: 365,
-  feedNewRows: true, homeShortsLimit: 18, homeTiers: true, homePreviewOnly: false, containHomeScroll: false,
+  relatedLimit: 24, searchHistoryLimit: 10, avatarRefreshDays: 90, faviconRefreshDays: 365,
+   homeShortsLimit: 18, homeTiers: true, homePreviewOnly: false, containHomeScroll: false,
   completionPrompt: true, searchRecommendations: true, ingestNotices: true, ingestToasts: true, browserNotices: false, showFeedbackButton: true,
   notificationLimits: { ...NOTIFICATION_DEFAULTS },
   topToolbar: { order: ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter', 'tutorialBtn'], hidden: [] },
@@ -139,7 +138,6 @@ function panelHost() {
     navCatalog: [['', '首页', 'house']],
     themeOptions: [['system', '跟随系统', 'monitor'], ['light', '浅色', 'sun'], ['dark', '深色', 'moon']],
     videoLayouts: [['small', '小'], ['large', '大']],
-    followInitialRanges: FOLLOW_INITIAL_RANGE_OPTIONS,
     videoLayout: () => 'small', setVideoLayout: () => {},
     censored: () => false, setCensored: () => {}, highContrast: () => false, setHighContrast,
     sfwShortcut: () => parseShortcut(DEFAULT_SFW_SHORTCUT)!, setSfwShortcut,
@@ -285,13 +283,13 @@ describe('设置面板与壳的接缝', () => {
     expect(panel.querySelector('#detailAutoplaySetting')?.closest<HTMLElement>('[data-setting-group]')?.hidden).toBe(true);
     expect(panel.querySelector('#videoThumbnailSetting')).toBeNull();
     expect(panel.querySelector('#followScheduleSetting')).toBeNull();
-    /* 分卷与版次折叠在首页和资料页网格上都生效，归「浏览与播放」；新作数量归「JAV 与新作」。 */
+    /* 分卷与版次折叠在首页和资料页网格上都生效，归「浏览与播放」； */
     const group = (selector: string) => panel.querySelector(selector)?.closest('[data-setting-group]')?.id;
-    expect([group('#groupCollapseSetting'), group('#hoverDelaySetting'), group('#feedLimitSetting')])
-      .toEqual(['settings-group-1', 'settings-group-1', 'settings-group-2']);
+    expect([group('#groupCollapseSetting'), group('#hoverDelaySetting')])
+      .toEqual(['settings-group-1', 'settings-group-1']);
     const headings = (index: number) => [...panel.querySelectorAll(`#settings-group-${index} [data-settings-subheading]`)]
       .map((node) => node.textContent);
-    expect([headings(1), headings(2), headings(3)]).toEqual([['作品列表', '首页', '播放', '播放控制'], ['作品显示', '新作显示'], ['推荐', '搜索记录']]);
+    expect([headings(1), headings(2), headings(3)]).toEqual([['作品列表', '首页', '播放', '播放控制'], ['作品显示'], ['推荐', '搜索记录']]);
     const playbackCards = ['#batchSizeSetting', '#homeShortsSetting', '#detailAutoplaySetting', '#seekSecondsSetting']
       .map(selector => panel.querySelector(selector)?.closest('[data-setting-card]'));
     expect(playbackCards.filter(Boolean)).toHaveLength(4);
@@ -319,8 +317,7 @@ describe('设置面板与壳的接缝', () => {
     const panel = await open(current);
     for (const [id, field, effect] of [
       ['uiSoundsSetting', 'uiSounds', 'uiSounds'], ['groupCollapseSetting', 'groupCollapse', 'groupCollapse'],
-      ['miniplayerSetting', 'miniplayer', 'miniplayer'], ['feedAutoScrollSetting', 'feedAutoScroll', 'feedAutoScroll'],
-      ['feedNewRowsSetting', 'feedNewRows', 'feedNewRows'], ['homeTiersSetting', 'homeTiers', 'homeTiers'],
+      ['miniplayerSetting', 'miniplayer', 'miniplayer'], ['homeTiersSetting', 'homeTiers', 'homeTiers'],
       ['searchRecommendationsSetting', 'searchRecommendations', 'searchRecommendations'],
     ] as const) {
       current.changed.mockClear();
@@ -351,19 +348,7 @@ describe('设置面板与壳的接缝', () => {
     await close(current);
   });
 
-  it('关掉新作行时显示数量与自动滚动收起，合集开关照常；再打开回来', async () => {
-    const current = await setup();
-    const panel = await open(current, 'JAV 与新作');
-    const shown = () => ['#feedLimitSetting', '#feedAutoScrollSetting', '#feedHideGroupSetting'].map((id) => !!panel.querySelector(id));
-    expect(shown()).toEqual([true, true, true]);
-    await click(panel.querySelector('#feedNewRowsSetting'));
-    expect([current.value.feedNewRows, ...shown()]).toEqual([false, false, false, true]);
-    await click(panel.querySelector('#feedNewRowsSetting'));
-    expect([current.value.feedNewRows, ...shown()]).toEqual([true, true, true, true]);
-    await close(current);
-  });
-
-  it('关掉卡片悬停预览：报效果收掉正在放的预览，延迟随之禁用', async () => {
+    it('关掉卡片悬停预览：报效果收掉正在放的预览，延迟随之禁用', async () => {
     const current = await setup();
     const panel = await open(current, '浏览与播放');
     current.changed.mockClear();
@@ -450,25 +435,7 @@ describe('设置面板与壳的接缝', () => {
     await close(current);
   });
 
-  it('新作显示数量：失焦提交后落盘一次、报 feedLimit，越界不提交', async () => {
-    const current = await setup();
-    const panel = await open(current, 'JAV 与新作');
-    const input = panel.querySelector<HTMLInputElement>('#feedLimitSetting input[type=number]')!;
-    const commit = (value: string) => act(async () => {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-    current.changed.mockClear();
-    current.save.mockClear();
-    await commit('101');
-    expect([current.value.feedLimit, current.save.mock.calls.length, effects(current.changed)]).toEqual([12, 0, []]);
-    await commit('30');
-    expect([current.value.feedLimit, current.save.mock.calls.length, effects(current.changed)]).toEqual([30, 1, ['feedLimit']]);
-    await close(current);
-  });
-
-  it('首页竖屏带：关掉写 0、报 homeShorts，再开填回原来的张数；张数越界不提交', async () => {
+    it('首页竖屏带：关掉写 0、报 homeShorts，再开填回原来的张数；张数越界不提交', async () => {
     const current = await setup();
     const panel = await open(current, '浏览与播放');
     expect(panel.querySelector('#homeShortsSetting')?.closest('[data-setting-group]')?.id).toBe('settings-group-1');

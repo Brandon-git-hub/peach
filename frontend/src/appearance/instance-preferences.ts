@@ -6,13 +6,9 @@ import type { HomeGlow } from './home-glow';
 export interface BrowsePreferences {
   catalogView: 'cards' | 'list';
   photoLayout: string;
-  followLayout: string;
   defaultSort: string;
   defaultSortDirection: string;
   batchSize: number;
-  followPageSize: number;
-  feedNewRows: boolean;
-  feedLimit: number;
   homeShortsLimit: number;
   homeTiers: boolean;
   homePreviewOnly: boolean;
@@ -29,8 +25,8 @@ type Patch = Partial<BrowsePreferences>;
 type Settings = BrowsePreferences & { localAppearance: boolean };
 type Key = keyof BrowsePreferences;
 const APPEARANCE: readonly Key[] = ['theme', 'accent', 'homeGlow'];
-const KEYS: readonly Key[] = ['catalogView', 'photoLayout', 'followLayout', 'defaultSort', 'defaultSortDirection', 'batchSize',
-  'followPageSize', 'feedNewRows', 'feedLimit', 'homeShortsLimit', 'homeTiers', 'homePreviewOnly', 'autoChineseSubtitles',
+const KEYS: readonly Key[] = ['catalogView', 'photoLayout', 'defaultSort', 'defaultSortDirection', 'batchSize',
+  'homeShortsLimit', 'homeTiers', 'homePreviewOnly', 'autoChineseSubtitles',
   'recentTags', 'queueSort', 'pageSizes', ...APPEARANCE];
 const MAPS = ['queueSort', 'pageSizes'] as const;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);

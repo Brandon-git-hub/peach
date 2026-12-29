@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { InputBase, TextField } from '@/components/base/input/input';
 import { spriteGlyph } from '../components/sprite-glyph';
 import { composingKey } from '../components/ime';
-import { optionId, SuggestMenu, type SuggestKind, type SuggestOption } from '../follow-manage/follow-search';
+import { optionId, SuggestMenu, type SuggestKind, type SuggestOption } from '../search/suggest-menu';
 import { t } from '../../i18n';
 
 const SearchGlyph = spriteGlyph('search');

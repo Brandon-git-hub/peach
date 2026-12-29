@@ -30,7 +30,6 @@ from typing import NamedTuple
 from .catalog_rules import normalise_code_key
 from .config import (
     COVER_DIR,
-    DATA_ROOT,
     GENERATED_DIR,
     MEDIA_ROOT_DECLARATIONS,
     SECRETS_DIR,
@@ -136,10 +135,6 @@ class WebContract:
                  follow_shared_root: Path | None = None,
                  entry_links_root: Path | None = None,
                  tools_root: Path | None = None,
-                 taste_history_root: Path | None = None,
-                 taste_history_store: Path | None = None,
-                 taste_history_import_root: Path | None = None,
-                 taste_history_manifest: Path | None = None,
                  database: LedgerDatabase | None = None):
         # 候选 CSV 的目录做成实例属性而不是模块常量，复核层才能在临时目录里被测试。
         self.candidate_root = Path(candidate_root) if candidate_root is not None else GENERATED_DIR
@@ -182,19 +177,6 @@ class WebContract:
         self.follow_shared_root = (Path(follow_shared_root)
                                    if follow_shared_root is not None
                                    else SHARED_CREDENTIAL_ROOT)
-        # 浏览历史口味分析的产出目录，`scripts/taste_history.py --output` 的默认值。
-        self.taste_history_root = (Path(taste_history_root)
-                                   if taste_history_root is not None
-                                   else DATA_ROOT / "review" / "taste-history")
-        self.taste_history_store = (Path(taste_history_store)
-                                    if taste_history_store is not None
-                                    else SOURCES_DIR / "taste-history" / "history.sqlite")
-        self.taste_history_import_root = (Path(taste_history_import_root)
-                                          if taste_history_import_root is not None
-                                          else SOURCES_DIR / "taste-history" / "imports")
-        self.taste_history_manifest = (Path(taste_history_manifest)
-                                       if taste_history_manifest is not None
-                                       else STATE_DIR / "taste-history" / "manifest.json")
         self.database = database or LedgerDatabase(db_path, media_roots=MEDIA_ROOT_DECLARATIONS)
         self.db_path = self.database.db_path
         self.snapshot_root = Path(snapshot_root) if snapshot_root is not None else None
@@ -216,13 +198,12 @@ class WebContract:
         #: 最近一次后台提交之后的 `cache_generation`。进程外的写不经提交通知，两个数都不动。
         self.background_generation = 0
         #: 后台重算写回新值的次数，按那份结果读到的表各记一次，随结果版本下发，页面据此再取一次
-        #: （ADR-0146）。按表记而不是一个总数：写回一份封面统计不该让关注、发现几组页面也跟着重取。
+        #: （ADR-0146）。按表记而不是一个总数：写回一份封面统计不该让别的几组页面也跟着重取。
         self.cache_landed: dict[str, int] = {}
         #: `/api/result-updates` 上一次下发的结果版本，见 `web_tasks.q_result_updates` 的节流。
         self.published_versions: tuple[float, dict, int] | None = None
         self.stale_refreshing: set[str] = set()
         self._stale_refresher = None
-        self.follow_check_lock = threading.Lock()
         #: 任务中心。每个后台任务的开始、进度与结束都写这一张表，`/tasks` 只读它。
         #: 只读端由 `api` 关掉写入：那边的账本是复制来的，写一行就是一处合不回去的分叉。
         self.task_runs = TaskRunStore(self.database)
@@ -230,8 +211,6 @@ class WebContract:
         #: 不认识任何一种后继，登记表在 `followups.REGISTRY` 里。
         from . import avatar_followup  # noqa: F401  登记补头像后继
         from . import creator_identity_followup  # noqa: F401  登记创作者身份查找后继
-        from . import feed_followup  # noqa: F401  登记新作资料采集后继
-        from . import follow_creators  # noqa: F401  登记关注作者建档后继
         from . import performer_alias_followup  # noqa: F401  登记补女优别名后继
         from . import performer_profile_followup  # noqa: F401  登记补女优资料后继
         from . import sample_followup  # noqa: F401  登记番号样张采集后继
@@ -239,11 +218,6 @@ class WebContract:
         from . import studio_followup  # noqa: F401  登记厂牌官网与标识补全后继
         from .followups import FollowupRunner
         self.followups = FollowupRunner(self)
-        self.follow_job = self._job("PeachFollowCheckJob", "follow-check")
-        self.feed_job = self._job("PeachFeedCheckJob", "feed-check")
-        self.want_job = self._job("PeachWantScrapeJob", "want-scrape")
-        self.follow_resolve_job = self._job("PeachFollowResolveJob", "follow-resolve")
-        self.taste_refresh_job = self._job("PeachTasteRefreshJob", "taste-refresh")
         self.link_prune_job = self._job("PeachLinkPruneJob", "link-prune")
         self.scraping_cover_job = self._job("PeachScrapingCoverJob", "scraping-cover")
         self.amane_bridge_job = self._job("PeachAmaneBridgeJob", "amane-bridge")
@@ -257,16 +231,6 @@ class WebContract:
         self.media_repair_job = self._job("PeachMediaRepairJob", "media-repair")
         # 整理（ADR-0039）：同一时间只跑一批，互斥由这个任务自己的键提供。
         self.organize_job = self._job("PeachOrganizeJob", "organize")
-        self.follow_scheduler = None
-        #: 关注卡缩略图的画面签名缓存（`follow_faces.FollowFaceIndex`），由 `api` 接上；
-        #: 裸契约不联网，组里只按缩略图地址认同一张。
-        self.follow_faces = None
-        #: 订阅源的定时拉取（ADR-0042）。与追更共用 `follow_scheduler` 那一个实现，
-        #: 只是各占一个 job id 与一份状态文件；由 `api` 在装配时接上。
-        self.feed_scheduler = None
-        #: 定时拉取上一次派存量后继的时刻（`time.monotonic()`）；None 是本进程还没派过
-        #: （`web_feeds.STOCK_INTERVAL`）。
-        self.feed_stock_planned_at = None
         #: 批量修 MP4 头要的两件东西，由 `api` 在装配时接上：它们属于播放链路，
         #: 建在 app 那一侧，契约这边只留接口。没接上时修复端点会说清楚。
         self.header_repairs = None
@@ -503,17 +467,12 @@ class WebContract:
         谁在跑归契约自己知道，`api` 的 lifespan 不该再列一遍任务清单。
         """
         self.resource_scan.stop()
-        self.follow_job.stop()
         self.scraping_cover_job.stop()
         self.library_processing_job.stop()
         self.thumbnail_job.stop()
-        self.follow_resolve_job.stop()
-        self.taste_refresh_job.stop()
         self.link_prune_job.stop()
         self.resource_apply_job.stop()
         self.link_check.stop()
-        self.feed_job.stop()
-        self.want_job.stop()
         self.organize_job.stop()
         self.media_repair_job.stop()
         self.amane_bridge_job.stop()

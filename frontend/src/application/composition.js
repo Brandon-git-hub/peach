@@ -1,17 +1,16 @@
 /* composition 域控制器：本域状态与动作，启动由 Application 的生命周期统一安装。 */
 import { loadingState, renderInitialSurfaceLoading } from './loading.js';
-import { clearHomeFeed, feedState, installEntityShapeBootstrap, isFeedNewPath, loadEntityShapes, prepareHomeFeed } from './feed.js';
+import { feedState, installEntityShapeBootstrap, loadEntityShapes } from './feed.js';
 import { buildManageBar, closeStats, enterManagementSurface, loadSyncedSettings, mountManageHeader, mountSidebar, openManage, openSettings, paintCatalogPageTitle, paintListTitle, scheduleStickySurfaces, showHomeSurfaces, showManagementBody, syncHeaderActions } from './layout.js';
 import { disposeStage, mediaState, openItem, openJavMovie, openPlaylist, openQueue, openTok } from './media.js';
 import { currentBarsContext, entityState, openEntity, revealForIsland, routeEntityPage, showEntityMissing } from './entity.js';
 import { applyFilterStateInPlace, buildBars, catalogState, clearCatalogGrid, gridTaken, loadCatalog, onlineDefaultLoc, paintCatalogGrid, refreshFacetCounts, syncCatalogFilterScreen, toggleTag } from './catalog.js';
-import { openTasteSignal, routeReview } from './playlists.js';
+import { routeReview } from './playlists.js';
 import { navigationState, requestOverlay, syncNavigation, syncRouteChrome } from './navigation.js';
-import { enterFollow, followState, openFollowDetail } from './follow.js';
 import { receiptsState } from './receipts.js';
 import { reopenPostSetupTutorial } from './tutorial.js';
 import { runtimeConfigurable, selectMode, state, writeShell } from './../shell/index';
-import { indexPath, indexState, onlineAuthorRingHtml, openFollowAuthorFromIndex, openFollowTagFromIndex, routeFollowManage, showIndexContainer, showIndexTags } from './index.js';
+import { indexPath, indexState, showIndexContainer, showIndexTags } from './index.js';
 import { censorOn, loadSourceStatus, preferencesState, wireAllDrag } from './preferences.js';
 import { mountBatchDock, runCatalogBatchFor, selectCardRectangle, setSelectMode } from './selection.js';
 import { releaseHoverPreviews } from './../card-art/hover';
@@ -33,7 +32,6 @@ const effects=applicationEffects;
 const openOverlayTarget=target=>{
   if(target.kind==='item')void openItem(target.id,false);
   else if(target.kind==='jav')void openJavMovie(target.code,false);
-  else if(target.kind==='follow')void openFollowDetail(target.id,false);
   else void openQueue(target.queue,target.key,target.item,false);
 };
 installEntityShapeBootstrap();
@@ -45,26 +43,16 @@ if(location.pathname==='/'){
     $('#catalogPageHeading').hidden=false;paintCatalogPageTitle($('#catalogPageHeading'),query.get('q'));
   }
 }
-/* 没有上次的布局记录时，提前确认新作那一行是否需要留位。 */
-if(isFeedNewPath(decodeURIComponent(location.pathname))){
-  if(catalogState.homeHasFeed===null)loadingState.entityShapesReady=loadEntityShapes();
-  prepareHomeFeed($('#feedNew'));
-}
 mountSidebar();
 compositionState.shellActions = {
   openSettings:(section,anchor)=>openSettings(section,true,anchor),
   closeSettings:()=>settingsPanelApi()?.close(false),
   openItem:id=>void openItem(id),
-  resumePlayback:(kind,id,time)=>{
-    const resume={time,autoplay:true};
-    if(kind==='follow')void openFollowDetail(id,true,null,false,resume);
-    else void openItem(id,true,null,null,false,null,null,resume);
-  },
+  resumePlayback:(_kind,id,time)=>void openItem(id,true,null,null,false,null,null,{time,autoplay:true}),
   catalogFileAction:(operation,ids,button)=>runCatalogBatchFor(operation,ids,button),
   openEntity:(kind,name)=>void openEntity(kind,name),
   /* 点一个内容标签是「回目录并按它筛选」：整页换成目录仍归壳，页面只说点了哪个键。 */
   openTag:key=>{closeStats();toggleTag(key)},
-  openTasteSignal,
   navigate:path=>{
     const url=new URL(path,location.href),target=overlayTarget(url.pathname,url.search);
     if(target){
@@ -80,19 +68,12 @@ compositionState.shellActions = {
   },
   openManage,
   managePath:section=>navigationState.routePathOf('section',section)||'',
-  openFollow:()=>enterFollow(),
   receipt:(message,options)=>receiptsState.actionReceipt(message,options),
   toast:(message,options)=>receiptsState.toast(message,options),
   failure:receiptsState.actionFailure,
   revealSource:revealForIsland,
   reopenTutorial:reopenPostSetupTutorial,
   routeReview,
-  routeFollowManage,
-  saveFollowPreference:patch=>{
-    if(patch.pageSize!==undefined)preferencesState.appSettings.followPageSize=patch.pageSize;
-    if(patch.layout!==undefined)preferencesState.appSettings.followLayout=patch.layout;
-    preferencesState.saveSettings();
-  },
   srcBadge:(location,cost)=>preferencesState.srcBadge(location,cost),
   /* 索引页：同一页换 search 由壳认领、不重挂；后退前进到另一份 search 时路由树的索引元素按地址重开。 */
   routeIndex:(next,{replace=false}={})=>navigationState.route(indexPath(next),replace),
@@ -101,10 +82,7 @@ compositionState.shellActions = {
   enterSelectMode:()=>setSelectMode(true,false),
   clearMediaSelection:()=>selectCardRectangle([],false),
   personAvatar:(item,entityKind,big)=>indexState.personAvatar(item,entityKind,big),
-  authorAvatar:author=>onlineAuthorRingHtml(author),
   showIndexTags,
-  openFollowAuthor:openFollowAuthorFromIndex,
-  openFollowTag:openFollowTagFromIndex,
   openPlaylist:(id,resume)=>void openPlaylist(id,resume,true),
   playSavedFilter:id=>void openQueue('filter',id,null,true,null,{autoplay:true}),
   canFlip:()=>!selectMode&&!censorOn()&&!window.__scrolling&&!catalogState.reduceMotion(),
@@ -133,7 +111,7 @@ compositionState.shellActions = {
     const open=navigationState.requestedQueue;navigationState.requestedQueue=null;
     if(open)void open();
   },
-  /* 覆盖地址要打开的那一条（作品详情、关注详情、四种队列），地址栏已经是它。 */
+  /* 覆盖地址要打开的那一条（作品详情、四种队列），地址栏已经是它。 */
   openOverlay:target=>{
     const requested=navigationState.requestedOverlay;
     navigationState.requestedOverlay=null;
@@ -169,9 +147,6 @@ compositionState.shellActions = {
       applyFilterStateInPlace(filters);refreshFacetCounts(currentBarsContext());return true;
     },
   },
-
-  // 关注与播放列表用。
-  follow:followState.followFeedShell,
 
   // 目录用。
   catalog:{
@@ -214,8 +189,8 @@ compositionState.shellActions = {
       const count=$('#count');count.removeAttribute('aria-busy');count.removeAttribute('aria-label');
       void paintCatalogGrid(navigationState.surfaceToken(navigationState.surfacePath()));
     },
-    /* 离开目录：收起网格与首页新作行。 */
-    release:()=>{clearCatalogGrid();clearHomeFeed()},
+    /* 离开目录：收起网格。 */
+    release:()=>clearCatalogGrid(),
   },
 };
 compositionState.routing = false;

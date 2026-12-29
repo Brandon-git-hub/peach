@@ -7,18 +7,16 @@ import { relayoutCovers } from '../../card-art/framing';
 import { CastPopover, castPersonName, discoveryCast } from '../components/cast-popover';
 import { textLang } from '../../core/text-lang';
 import { ArtSlot } from '../components/art-slot';
-import { busyProps, useAction } from '../settings/use-action';
+import { useAction } from '../settings/use-action';
 import { DiscoveryFaces, DiscoveryPerformerName, type DiscoveryPerson } from './discovery-faces';
 import { SiteLabel } from '../components/source-label';
 import { useJavSelection } from './jav-selection';
 import { suppressShiftTextSelection } from '../components/row-click';
 import { COVER_STATE_TITLE, coverFetchingHtml, coverReason, coverStateAction } from '@peach/card-art';
 import { ActivityMotion } from '../components/activity-motion';
-import { coverArrived, coverFetching, discoveryArtwork, fetchCoverNow, type Discovery } from './jav';
+import { coverFetching, discoveryArtwork, fetchCoverNow, type Discovery } from './jav';
 import { joinList, t } from '../../i18n';
-import { useWorkContextMenu } from '../components/work-context-menu';
 import { useEntityNames } from '../use-entity-names';
-import { discoveryContext } from './discovery-context';
 import { StudioFilterLabel, StudioLibraryLink } from './jav-facets';
 
 const COVER_BOX = 'relative inline-grid place-items-center overflow-hidden rounded-2lg bg-background-tertiary-default';
@@ -34,7 +32,7 @@ function CoverWait({ item, readOnly }: { item: Discovery; readOnly: boolean }) {
   // 后台那一批正在取，或者这一部正当场取着（卡上点的、整批插队里轮到的）：传输动画加一句「抓取中」。
   if (state === 'fetching' || coverFetching.has(item.code)) return <span dangerouslySetInnerHTML={{ __html: coverFetchingHtml() }} />;
   const retry = () => { void action.run('cover', signal => fetchCoverNow(item.code, signal), result => {
-    if (result.has_cover) coverArrived(item.code, result); else setReason(result.message || t('catalog:javDiscovery.noOfficialCover'));
+    if (!result.has_cover) setReason(result.message || t('catalog:javDiscovery.noOfficialCover'));
   }) };
   // 当场取过一次没取到，这一格就按这一次的结论说话：标题换成「无封面」，键换成「立即重试」。
   const shown = reason || action.error ? 'missing' : state;
@@ -49,12 +47,12 @@ function CoverWait({ item, readOnly }: { item: Discovery; readOnly: boolean }) {
   </div>;
 }
 
-/** 「发现」与「新作」共用的库外作品卡：封面、出演、发行日、标签与想要。
- *  `badge` 是标签行最前面那一枚（发现分区放推荐分），没有就不占位。 */
-export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag = '', onTag, wanting, onWant, badge,
+/** 在线目录的库外作品卡：封面、出演、发行日与标签。
+ *  `badge` 是标签行最前面那一枚，没有就不占位。 */
+export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag = '', onTag, badge,
   onFilterPerson, studioFilter }: {
   item: Discovery; layout: 'big' | 'small'; javImage: unknown; readOnly: boolean; navigate(path: string): void;
-  tag?: string | readonly string[]; onTag?(tag: string): void; wanting?: boolean; onWant?(): void;
+  tag?: string | readonly string[]; onTag?(tag: string): void;
   badge?: ReactNode; onFilterPerson?(person: DiscoveryPerson): void;
   studioFilter?: { selected: boolean; onPress(): void; entityId?: number | null };
 }) {
@@ -62,9 +60,6 @@ export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag 
   const online = !!onFilterPerson;
   const worksSelection = useJavSelection();
   const selection = item.code ? worksSelection : null;
-  const context = useWorkContextMenu();
-  const menuContext = !online && onWant
-    ? discoveryContext(item, { selection, readOnly, wanting: !!wanting, navigate, onWant }) : null;
   const selected = selection?.selected.has(item.code);
   const compact = !online && Boolean(worksSelection?.dense);
   const people = discoveryCast(item.performer_refs, item.performers);
@@ -92,8 +87,6 @@ export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag 
     },
   };
   return <article data-media-card="" data-jav-card="" data-rectangle-key={item.code || undefined} data-selected={selected ? '' : undefined} onMouseDown={suppressShiftTextSelection}
-    onContextMenu={menuContext ? event => context.onContextMenu(event, menuContext) : undefined}
-    onKeyDown={menuContext ? event => context.onKeyDown(event, menuContext) : undefined}
     onClickCapture={event => {
       if ((event.target as Element).closest('[data-work-context-menu], [data-cast-popover]')) return;
       if (selection && (selection.mode || hasSelectionModifier(event))) {
@@ -102,7 +95,6 @@ export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag 
     }} onClick={event => {
     if (!(event.target as HTMLElement).closest('a,button,input,[role="dialog"]')) open();
   }}>
-    {context.menu}
     {artwork ? <a {...linkProps} data-work-card-link="" tabIndex={-1} aria-label={t('catalog:javDiscovery.viewDetails', { code: item.code || item.title })}
       data-media-pic="" data-jav-cover-box="" className={COVER_BOX}>
       <ArtSlot artwork={{ kind: 'cover', html: artwork }} identity={discoveryArtwork(item, 'small', javImage)}
@@ -124,7 +116,7 @@ export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag 
         <div data-media-byline="">
           <DiscoveryPerformerName person={person} name={name} title={performers} onFilter={onFilterPerson} icon />
           <CastPopover people={people} total={item.performer_total} assetId={item.asset_id ?? undefined}
-            code={item.code} subscribe onFilter={onFilterPerson} />
+            code={item.code} onFilter={onFilterPerson} />
           {item.release_date || studioFilter && item.studio_ref ? <span data-media-facts="">
             {item.release_date ? <time data-media-release="" dateTime={item.release_date}><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar" /></svg>{item.release_date}</time> : null}
             {studioFilter && item.studio_ref ? <>
@@ -148,8 +140,6 @@ export function DiscoveryCard({ item, layout, javImage, readOnly, navigate, tag 
         trailingIcon={compact ? undefined : RiExternalLinkLine} href={item.link} target="_blank" rel="noopener noreferrer">
         {compact ? null : online ? <SiteLabel site="dmm" label="DMM" /> : <span data-external-link-label="">{t('catalog:shared.viewOnSite')}</span>}
       </ButtonLink> : null}
-      {onWant ? <Button variant="ghost" size={compact ? 'small' : 'medium'} disabled={readOnly || item.wanted || !!item.asset_id} {...busyProps(!!wanting)} onClick={onWant}>
-        {item.asset_id ? t('catalog:javWant.imported') : item.wanted ? t('catalog:javWant.wanted') : t('catalog:javWant.want')}</Button> : null}
     </div> : null}
   </article>;
 }

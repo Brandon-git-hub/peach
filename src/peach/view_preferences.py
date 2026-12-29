@@ -7,15 +7,14 @@ from .user_messages import UserValueError
 
 _CHOICES = {
     "catalogView": {"cards", "list"},
-    "followLayout": {"default", "table"},
     "photoLayout": {"fixed", "masonry"},
     "defaultSort": {"seed", "rating", "o", "plays", "dur", "size", "new", "played", "release"},
     "defaultSortDirection": {"", "asc", "desc"},
     "theme": {"system", "light", "dark"},
     "accent": set("red orange amber lime emerald teal sky blue indigo violet fuchsia rose".split()),
 }
-_SWITCHES = {"feedNewRows", "homeTiers", "homePreviewOnly", "autoChineseSubtitles"}
-_BOUNDS = {"batchSize": (1, 200), "feedLimit": (1, 100), "followPageSize": (1, 200), "homeShortsLimit": (6, 60)}
+_SWITCHES = {"homeTiers", "homePreviewOnly", "autoChineseSubtitles"}
+_BOUNDS = {"batchSize": (1, 200), "homeShortsLimit": (6, 60)}
 _QUEUE_KEYS = {"junk-files": {"size", "new"}, "quality-goals": {"size", "dur", "new"}, "duplicates": {"size"}}
 _MAPS = {"queueSort", "pageSizes"}
 _GLOW_RANGES = {"strength": 100, "noise": 100, "speed": 300, "soften": 100, "size": 100}

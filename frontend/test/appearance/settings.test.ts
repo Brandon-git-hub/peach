@@ -17,9 +17,8 @@ describe('启动归一化', () => {
     expect(migrated).toBe(false);
     expect(settings).toMatchObject({
       ...DEFAULT_SETTINGS, sidebarOrder: [...DEFAULT_SIDEBAR_ORDER], homeGlow: DEFAULT_HOME_GLOW, accent: DEFAULT_ACCENT,
-      followInitialDays: 30, detailAutoplay: true, autoChineseSubtitles: false, hoverPreview: true,
-      touchGestures: true, holdRate: 2, swipeSeconds: 15, doubleTapPercent: 35, autoFullscreen: false, uiSounds: true, feedAutoScroll: true,
-      feedHideGroupCompilations: true, feedHideSoloCompilations: false, feedHideExcerpts: true,
+      detailAutoplay: true, autoChineseSubtitles: false, hoverPreview: true,
+      touchGestures: true, holdRate: 2, swipeSeconds: 15, doubleTapPercent: 35, autoFullscreen: false, uiSounds: true,
       /* JAV 版式与艺人索引默认大图；照片墙一套几十张，先看全貌所以是小图。 */
       homeLayout: 'small', javLayout: 'big', peopleLayout: 'big', photoSize: 'small',
       ambientMode: true, miniplayer: true, theaterMode: false, theme: 'system', groupCollapse: true,
@@ -29,20 +28,20 @@ describe('启动归一化', () => {
   it('认不出的一项退回出厂那一档，其余照留', () => {
     const { settings } = normalizeAppSettings({
       batchSize: 0, defaultSort: 'nope', hoverDelaySeconds: 61, seekSeconds: 2.5, searchHistoryLimit: 51, relatedLimit: -1,
-      feedLimit: 101, theme: 'sepia', followInitialDays: 14, metadataRefreshDays: '7', accent: 'teal', homeLayout: 'big', ambientMode: 0,
-      theaterMode: 'yes', miniplayer: false, feedHideSoloCompilations: 'true',
+      theme: 'sepia', metadataRefreshDays: '7', accent: 'teal', homeLayout: 'big', ambientMode: 0,
+      theaterMode: 'yes', miniplayer: false,
     });
     expect(settings).toMatchObject({
       batchSize: 60, defaultSort: 'seed', hoverDelaySeconds: 5, seekSeconds: 10, searchHistoryLimit: 10, relatedLimit: 20,
-      feedLimit: 12, theme: 'system', followInitialDays: 30, accent: 'teal', homeLayout: 'big', ambientMode: true,
-      theaterMode: false, miniplayer: false, feedHideSoloCompilations: false,
+      theme: 'system', accent: 'teal', homeLayout: 'big', ambientMode: true,
+      theaterMode: false, miniplayer: false,
     });
   });
 
   it('界面上已经不存在的键不留在对象上', () => {
-    const { settings } = normalizeAppSettings({ rotateMinutes: 5, loginDays: 30, metadataRefreshDays: 7, followImagesOnly: true });
+    const { settings } = normalizeAppSettings({ rotateMinutes: 5, loginDays: 30, metadataRefreshDays: 7, recentTags: [] });
     expect('metadataRefreshDays' in settings).toBe(false);
-    expect(['rotateMinutes' in settings, 'loginDays' in settings, settings.followImagesOnly]).toEqual([false, false, true]);
+    expect(['rotateMinutes' in settings, 'loginDays' in settings]).toEqual([false, false]);
   });
   it('旧横滑分钟设置改为十五秒默认值并从存储中清退', () => {
     const { settings, migrated } = normalizeAppSettings({ swipeMinutes: 20 });
@@ -128,17 +127,15 @@ describe('数据库那一份落进本地缓存', () => {
   it('合法的值落盘，认不出的不碰；搜索记录条数变了才叫壳推给搜索岛', () => {
     const { store, changed } = stage();
     applySyncedSettings({
-      followInitialDays: 7, feedHideSoloCompilations: true, feedHideExcerpts: 'no',
       searchHistoryLimit: 25, sidebarOrder: ['jav', ''],
     }, changed, store);
     expect(store.value).toMatchObject({
-      followInitialDays: 7, feedHideSoloCompilations: true, feedHideExcerpts: true,
       searchHistoryLimit: 25, sidebarOrder: ['jav', ''],
     });
     expect(changed.mock.calls).toEqual([['searchHistoryLimit']]);
     changed.mockClear();
-    applySyncedSettings({ searchHistoryLimit: 25, followInitialDays: 3 }, changed, store);
-    expect([changed.mock.calls.length, store.value.followInitialDays]).toEqual([0, 7]);
+    applySyncedSettings({ searchHistoryLimit: 25 }, changed, store);
+    expect(changed.mock.calls.length).toBe(0);
   });
 
   it('数据库里还没定条数时，这台设备改过的那个数送上去一次；没改过不送', async () => {
@@ -198,23 +195,23 @@ describe('数据库那一份落进本地缓存', () => {
 
   it('新客户端与已有缓存都采用实例保存的导航和媒体库顺序', () => {
     const fresh = stage();
-    const cached = stage({ navigationOrders: { tags: ['local', 'online'] }, libraryOrder: ['a', 'b'] });
-    const instance = { navigationOrders: { tags: ['online', 'local'] }, libraryOrder: ['b', 'a'] };
+    const cached = stage({ navigationOrders: { jav: ['library', 'online'] }, libraryOrder: ['a', 'b'] });
+    const instance = { navigationOrders: { jav: ['online', 'library'] }, libraryOrder: ['b', 'a'] };
     for (const client of [fresh, cached]) {
       applySyncedSettings(instance, client.changed, client.store);
-      expect(client.store.value.navigationOrders.tags).toEqual(['online', 'local']);
+      expect(client.store.value.navigationOrders.jav).toEqual(['online', 'library']);
       expect(client.store.value.libraryOrder).toEqual(['b', 'a']);
-      applySyncedSettings({ navigationOrders: { tags: ['local', 'online'] }, libraryOrder: [] }, client.changed, client.store);
-      expect(client.store.value.navigationOrders.tags).toEqual(['local', 'online']);
+      applySyncedSettings({ navigationOrders: { jav: ['library', 'online'] }, libraryOrder: [] }, client.changed, client.store);
+      expect(client.store.value.navigationOrders.jav).toEqual(['library', 'online']);
       expect(client.store.value.libraryOrder).toEqual([]);
     }
   });
 
   it('排序项按实例设置同步，保留全部隐藏并清除旧的本地选择', () => {
-    const client = stage({ sortControls: { follow: { order: ['dur', 'new', 'hot'], hidden: ['hot'] } } });
-    applySyncedSettings({ sortControls: { follow: { order: ['hot', 'new', 'dur'], hidden: ['hot', 'new', 'dur'] } } },
+    const client = stage({ sortControls: { catalog: { order: ['dur', 'new'], hidden: ['new'] } } });
+    applySyncedSettings({ sortControls: { catalog: { order: ['plays', 'new', 'dur'], hidden: ['plays', 'new', 'dur'] } } },
       client.changed, client.store);
-    expect(client.store.value.sortControls.follow).toEqual({ order: ['source', 'tags', 'hot', 'new', 'dur'], hidden: ['hot', 'new', 'dur'] });
+    expect(client.store.value.sortControls.catalog).toEqual({ order: ['performer', 'studio', 'tags', 'plays', 'new', 'dur', 'rating', 'o', 'size', 'played', 'release'], hidden: ['plays', 'new', 'dur'] });
     applySyncedSettings({ sortControls: {} }, client.changed, client.store);
     expect(client.store.value.sortControls).toEqual({});
   });

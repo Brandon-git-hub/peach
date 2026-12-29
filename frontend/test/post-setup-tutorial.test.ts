@@ -23,9 +23,9 @@ afterEach(() => {
 });
 
 describe('章节进度', () => {
-  it('按问题进入扫描、字幕或关注来源的步骤', () => {
+  it('按问题进入扫描或字幕的步骤', () => {
     expect(GUIDE_PROBLEMS.map(({ chapter, position }) => [chapter.id, chapter.steps[position]?.id])).toEqual([
-      ['maintenance', 'scan'], ['find-play', 'subtitles'], ['follow', 'sources'],
+      ['maintenance', 'scan'], ['find-play', 'subtitles'],
     ]);
   });
   it('到达末尾不代表完成，缺失步骤从未读位置继续，全部已读才可重看', () => {
@@ -61,10 +61,10 @@ describe('章节进度', () => {
     }
   });
   it('从目录与 JAV 页面找到相应的导览，章内各步骤直达实际入口', () => {
-    const jav = contextualChapter('/jav?tab=releases&page=2');
+    const jav = contextualChapter('/jav?tab=online&page=2');
     expect(jav.id).toBe('jav');
     expect(jav.steps.filter(step => step.route?.startsWith('/jav?')).map(step => step.route)).toEqual([
-      '/jav?tab=releases', '/jav?tab=wants', '/jav?tab=discover', '/jav?tab=online',
+      '/jav?tab=online',
     ]);
     expect(contextualChapter('/?jav=1').id).toBe(jav.id);
     const browsing = contextualChapter('/?browse=folders&q=sample');

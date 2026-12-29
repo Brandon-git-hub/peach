@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/FRONTEND.md sha256:a80302d74b1d -->
+<!-- translated-from: docs/dev/FRONTEND.md sha256:d3b6d313498a -->
 
 # Frontend structure and development
 
@@ -178,8 +178,7 @@ Classes the shell also assembles and global skeleton styles are in `web/css/` an
 | `17-overlay.css` | Toast and review masking |
 | `18-chips.css` | Tag buttons `chip` |
 | `19-immersive.css` | Load more, empty states, selection bar and batch bar, narrow-screen summary table |
-| `21-online.css` | Follow page skeleton |
-| `22-followmanage.css` | Feedback controls shared by follow and management pages |
+| `22-followmanage.css` | Feedback controls shared by management pages |
 | `23-configuration.css` | Card frames for the configuration page skeleton |
 | `25-motion.css` | The few rules that select old page elements in in-place state transitions |
 

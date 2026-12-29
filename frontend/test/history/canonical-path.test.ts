@@ -5,7 +5,6 @@ import { entityLinkId, entityLinkName, registerResponseEntities } from '../../sr
 
 it('三类对象与队列兼容地址保留筛选和播放位置', () => {
   expect(canonicalPath('/item/12?t=93')).toBe('/assets/12?t=93');
-  expect(canonicalPath('/follow/item/7?media=images')).toBe('/posts/7?media=images');
   expect(canonicalPath('/jav/movie/abp-968?q=x')).toBe('/works/ABP-968?q=x');
   for (const [source, key] of [['mix', 'mix'], ['parts', 'parts'], ['editions', 'editions'], ['playlists', 'playlist']]) {
     expect(canonicalPath(`/${source}/21/22?t=42`)).toBe(`/assets/22?t=42&${key}=21`);
@@ -15,15 +14,9 @@ it('三类对象与队列兼容地址保留筛选和播放位置', () => {
   expect(canonicalPath('/data-cleanup?edit#resource-sync')).toBe('/data-cleanup/resource-sync?edit');
   expect(canonicalPath('/data-cleanup#libraryProcessing')).toBe('/data-cleanup#libraryProcessing');
   for (const [source, target] of [['activity', 'tasks'], ['scraping', 'sources'],
-    ['follow-manage', 'subscriptions'], ['configuration', 'settings/library'], ['diagnostics', 'settings/diagnostics']]) {
+    ['configuration', 'settings/library'], ['diagnostics', 'settings/diagnostics']]) {
     expect(canonicalPath(`/${source}?tab=x`)).toBe(`/${target}?tab=x`);
   }
-});
-
-it('关注管理的标签旧入口转向在线标签，并保留搜索与编辑状态', () => {
-  expect(canonicalPath('/subscriptions?tab=tags')).toBe('/tags?scope=online');
-  expect(canonicalPath('/follow-manage?tab=tags&page=2&sort=name&dir=asc&q=word&edit'))
-    .toBe('/tags?q=word&edit=&scope=online');
 });
 
 it('规范名优先于同名别名，歧义别名交给服务器解析', () => {

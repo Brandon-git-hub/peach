@@ -10,8 +10,6 @@ import { useEntityNames } from './use-entity-names';
 import { javDisplayName } from '../core/jav-title';
 import { tagLabel } from '../core/tags';
 import { t } from '../i18n';
-import { authorAvatarHtml, followIdentity, sourceIcon } from './follow-feed/follow-marks';
-import type { FollowContext, FollowItem } from './follow-feed/follow-feed';
 import { ImageWithFallback } from './components/image-with-fallback';
 import { ArtSlot } from './components/art-slot';
 import type { NotificationLink } from './components/board-notification-center';
@@ -26,8 +24,6 @@ export type NotificationAsset = CoverItem & IdentityItem & {
   name?: string;
   title?: string;
   tags?: string[];
-  follow_thumb_url?: string | null;
-  follow_tags?: string[];
   entity_refs?: IdentityItem['entity_refs'] & { studio?: StudioReference[] };
   studio_ref?: StudioReference;
   has_studio_logo?: boolean;
@@ -37,10 +33,10 @@ export type NotificationAsset = CoverItem & IdentityItem & {
 export const notificationAssetTitle = (item: NotificationAsset) =>
   javDisplayName(item, item.name || item.title) || item.title || t('catalog:catalogList.untitled');
 
-export function NotificationArtwork({ item, thumbnail, featured, title, link }: {
-  item?: NotificationAsset; thumbnail?: string; featured?: boolean; title: string; link: NotificationLink;
+export function NotificationArtwork({ item, featured, title, link }: {
+  item?: NotificationAsset; featured?: boolean; title: string; link: NotificationLink;
 }) {
-  const picture = item?.follow_thumb_url || (item ? detailPosterUrl(item, appSettingsStore().value.javImage) : thumbnail);
+  const picture = item ? detailPosterUrl(item, appSettingsStore().value.javImage) : undefined;
   const cover = item?.has_cover && (item.cover_key || item.code) ? coverUrl(item, 2) : '';
   const usesCover = !!(cover && picture?.startsWith('/cover?'));
   const [failedCover, setFailedCover] = useState('');
@@ -119,44 +115,7 @@ export function NotificationAssetMetadata({ item, linkFor }: { item: Notificatio
         <span className="truncate">{studioLabel}</span>
       </a> : null}
     </div> : null}
-    <NotificationTags tags={item.follow_tags || item.tags} linkFor={linkFor} />
-  </>;
-}
-
-export function notificationFollowIdentity(item: FollowItem, context: FollowContext) {
-  const source = context.sources.find(source => source.id === item.source_id);
-  const sources = source?.author_key ? context.sources.filter(row => row.author_key === source.author_key) : source ? [source] : [];
-  return sources.length || item.credit ? followIdentity(item, sources, context) : {
-    author: typeof item.author === 'string' ? item.author : '',
-    avatar: typeof item.author === 'string' && item.author ? authorAvatarHtml([], item.author) : '',
-    credited: '',
-    entityName: '',
-  };
-}
-
-export function NotificationAuthorAvatar({ avatar, author, link }: { avatar: string; author: string; link?: NotificationLink }) {
-  const content = {
-    'data-notification-author-avatar': '',
-    className: 'relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background-tertiary-default focus-visible:ring-2 focus-visible:ring-border-focus-ring [&_img]:object-cover',
-    dangerouslySetInnerHTML: { __html: avatar },
-  };
-  return link ? <a {...content} {...link} aria-label={author} /> : <span {...content} />;
-}
-
-export function NotificationFollowMetadata({ item, author, credited, entityName, linkFor }: {
-  item: FollowItem; author: string; credited: string; entityName: string; linkFor: LinkFor;
-}) {
-  const mark = sourceIcon(item.provider);
-  return <>
-    <div data-notification-byline="" className="flex min-w-0 items-center gap-1.5 text-caption-1-regular text-text-secondary">
-      {entityName ? <a {...linkFor(entityPath('creator', entityName))} data-inline-action="" className="inline-flex min-w-0" title={author}><span className="truncate">{author}</span></a>
-        : author ? <span className="truncate" title={author}>{author}</span> : null}
-      <span className="inline-flex shrink-0 items-center gap-1">
-        {mark ? <span className="inline-flex size-3.5 [&_img]:size-full" dangerouslySetInnerHTML={{ __html: mark }} /> : null}
-        {item.provider_label || item.provider}
-      </span>
-    </div>
-    {credited ? <p className="truncate text-caption-1-regular text-text-secondary">{t('follow:followCard.credited', { names: credited })}</p> : null}
     <NotificationTags tags={item.tags} linkFor={linkFor} />
   </>;
 }
+

@@ -8,7 +8,6 @@ from unittest.mock import patch
 
 from peach.javdb_public import PublicAPI, PublicSourceUnavailable
 from peach.jav_discovery_metadata import DiscoveryMetadata
-from peach.web_jav_discovery import _metadata_response
 
 
 class DiscoveryMetadataTests(unittest.TestCase):
@@ -225,13 +224,3 @@ class DiscoveryMetadataTests(unittest.TestCase):
         self.cache.remember('EXM-001', error='来源未取得')
         self.assertEqual(self.cache.peek('EXM-001')[1]['metadata_checked_at'], 100)
 
-    def test_public_job_status_excludes_internal_errors_and_private_codes(self):
-        failure = {"job_id": "sample", "status": "failed", "error": "RuntimeError: https://example.invalid/?private=sample",
-                   "codes": ["EXM-001"], "completed": 0, "total": 1, "stop_reason": ""}
-        with patch("peach.web_jav_discovery.discovery_metadata") as metadata:
-            metadata.return_value.current.return_value = failure
-            response = _metadata_response(None, {}, [], [], 60, "external")
-        self.assertEqual(response["metadata_job"]["message"], "作品资料采集失败")
-        self.assertEqual(response["metadata_job"]["error"], "作品资料采集失败")
-        self.assertNotIn("codes", response["metadata_job"])
-        self.assertNotIn("poll_after_ms", response)

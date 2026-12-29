@@ -64,7 +64,7 @@ export function deleteProfilesAction(onDeleted: (result: ProfileDeleteResult) =>
   };
 }
 
-/** 一对能互相撤销的实体动作（订阅↔取消订阅、隐藏↔恢复）。 */
+/** 一对能互相撤销的实体动作（隐藏↔恢复）。 */
 function entityAction(key: string, inverse: string, label: string, body: (count: number) => string,
   done: (count: number, skipped: number) => string): BulkAction<IndexPerson> {
   let result: BatchResult = { skipped: [] };
@@ -109,22 +109,14 @@ export function contentTrashAction<T>(label: string, idOf: (item: T) => number,
   };
 }
 
-/** 这一种名册在这一档（名册或「已隐藏」）能用的写入键。艺人才有新作订阅；事务所名下是成员拍的片，
- *  不给一键移走。 */
+/** 这一种名册在这一档（名册或「已隐藏」）能用的写入键。事务所名下是成员拍的片，不给一键移走。 */
 export function rosterActions(kind: RosterKind, hiddenView: boolean): BulkAction<IndexPerson>[] {
   const visibility = hiddenView
     ? entityAction('unhide', 'hide', t('catalog:rosterActions.unhide'),
       (count) => t('catalog:rosterActions.unhideConfirm', { count }), (count) => t('catalog:rosterActions.unhideDone', { count }))
     : entityAction('hide', 'unhide', t('catalog:rosterActions.hide'),
       (count) => t('catalog:rosterActions.hideConfirm', { count }), (count) => t('catalog:rosterActions.hideDone', { count }));
-  const feed = kind === 'performers' && !hiddenView ? [
-    entityAction('follow', 'unfollow', t('catalog:entityHero.subscribeNewReleases'),
-      (count) => t('catalog:rosterActions.followConfirm', { count }),
-      (count, skipped) => skipped ? t('catalog:rosterActions.followDonePartly', { count, skipped }) : t('catalog:rosterActions.followDone', { count })),
-    entityAction('unfollow', 'follow', t('catalog:entityPage.unsubscribeNewReleases'),
-      (count) => t('catalog:rosterActions.unfollowConfirm', { count }), (count) => t('catalog:rosterActions.unfollowDone', { count })),
-  ] : [];
   const trash = contentTrashAction<IndexPerson>(t('catalog:rosterActions.trash'), personId,
     (count, assets) => t('catalog:rosterActions.trashConfirm', { count, assets }));
-  return [...feed, visibility, ...(kind === 'agencies' ? [] : [trash]), deleteProfilesAction()];
+  return [visibility, ...(kind === 'agencies' ? [] : [trash]), deleteProfilesAction()];
 }

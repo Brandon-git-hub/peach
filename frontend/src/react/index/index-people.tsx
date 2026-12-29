@@ -1,4 +1,4 @@
-/* 名册网格：艺人、创作者、厂牌、事务所、系列名册和在线来源创作者。
+/* 名册网格：艺人、创作者、厂牌、事务所与系列名册。
  *
  * 一格人：圆框或竖幅头像、名字、一个读数。四种实体同一副版式、同一条取图链，区别只在
  * 格宽与读数口径。圆框里那段 HTML 由 `card-art` 的 `avatarInner` 拼（有图走图、没图退首字母、
@@ -6,13 +6,11 @@
  * `web/css/01-base.css` 的 `[data-person-ring]`，量图的是 `installCardArt` 挂在文档上的 `load` 监听。
  * 格底、头像框、首字与读数的配色在同目录的 `index-people.css`。 */
 import { useLayoutEffect, useRef, type KeyboardEventHandler, type MouseEventHandler, type ReactNode } from 'react';
-import { RiArchiveLine, RiCheckboxLine, RiDeleteBinLine, RiEyeLine, RiEyeOffLine, RiFolderOpenLine, RiRssLine } from '@remixicon/react';
+import { RiArchiveLine, RiCheckboxLine, RiDeleteBinLine, RiEyeLine, RiEyeOffLine, RiFolderOpenLine } from '@remixicon/react';
 import { entityDisplayName } from '../../core/entity-names';
 import { useEntityNames } from '../use-entity-names';
 
 import { cardClass } from '../components/card';
-import { spriteGlyph } from '../components/sprite-glyph';
-import type { OnlineAuthor } from '../follow/online-vocab';
 import { ENTITY_KINDS, INDEX_TITLES, isCompany, personReadout, type IndexKind, type IndexPerson, type IndexProps, type PeopleLayout } from './index-data';
 import { IndexList, type IndexListRow, type IndexListSorting } from './index-list';
 import { IndexProfileEdit } from './index-profile-edit';
@@ -48,21 +46,16 @@ function Ring({ html, face, company, layout }: { html: string; face?: string; co
 import { useRectangleSelection, type RectangleCommit } from '../components/rectangle-selection';
 
 const CELL = 'relative flex cursor-pointer flex-col gap-2 p-3 text-inherit';
-const Rss = spriteGlyph('rss');
-const FollowMark = () => <span data-index-feed="" role="img" aria-label={t('catalog:entityHero.newReleasesOn')}
-  className="inline-flex shrink-0 items-center justify-center rounded" title={t('catalog:entityHero.newReleasesOn')}>
-  <Rss />
-</span>;
 
 type PersonCellProps = {
-  name: string; readout: string; children: ReactNode; following?: boolean; selected?: boolean; onPress(): void;
+  name: string; readout: string; children: ReactNode; selected?: boolean; onPress(): void;
   editor?: ReactNode;
   onContextMenu?: MouseEventHandler<HTMLElement>; onKeyDown?: KeyboardEventHandler<HTMLElement>;
 } & Record<`data-${string}`, string | undefined>;
 
 /* 多选模式下 `selected` 有值：点一格切换选中，勾的形状与作品卡同一副（`media-card.css` 的 `[data-media-check]`）。 */
 function Cell(
-  { name, readout, big, children, following, selected, onPress, editor, ...data }: PersonCellProps & { big: boolean },
+  { name, readout, big, children, selected, onPress, editor, ...data }: PersonCellProps & { big: boolean },
 ) {
   const card = (
     <button type="button" {...data} data-index-cell="" onClick={onPress}
@@ -74,7 +67,7 @@ function Cell(
       {children}
       {selected === undefined ? null : <span data-media-check="" aria-hidden><svg viewBox="0 0 24 24"><use href="#i-check" /></svg></span>}
       <span data-index-name="" className="flex items-center gap-1.5 text-body-medium wrap-anywhere text-text-primary">
-        <span className="min-w-0">{name}</span>{following ? <FollowMark /> : null}
+        <span className="min-w-0">{name}</span>
       </span>
       <span data-index-readout="" className="text-caption-1-regular">{readout}</span>
     </button>
@@ -85,9 +78,9 @@ function Cell(
 }
 
 function personRow(id: string, count: number, cell: PersonCellProps): IndexListRow {
-  const { name, readout, children, following, selected, onPress, onKeyDown, onContextMenu, editor, ...data } = cell;
+  const { name, readout, children, selected, onPress, onKeyDown, onContextMenu, editor, ...data } = cell;
   return { id, name, count, selected, onPress, onKeyDown, onContextMenu, attrs: { ...data, 'data-index-cell': '' },
-    identity: children, nameBadge: following ? <FollowMark /> : null,
+    identity: children,
     summary: <span data-index-readout="" className="text-body-2-regular wrap-anywhere">{readout}</span>, actions: editor };
 }
 
@@ -121,10 +114,9 @@ export function PeopleGrid(
         icon: RiCheckboxLine, run: () => picks.toggle(id) });
       if (id) {
         const icons: Record<string, WorkContextOperation['icon']> = {
-          follow: RiRssLine, unfollow: RiRssLine, hide: RiEyeOffLine, unhide: RiEyeLine, trash: RiArchiveLine, delete: RiDeleteBinLine,
+          hide: RiEyeOffLine, unhide: RiEyeLine, trash: RiArchiveLine, delete: RiDeleteBinLine,
         };
         for (const action of rosterActions(kind, hiddenView)) {
-          if ((action.key === 'follow' && item.following) || (action.key === 'unfollow' && !item.following)) continue;
           const label = action.key === 'trash' ? t('catalog:rosterActions.deleteChoice.trash')
             : action.key === 'delete' ? t('catalog:rosterActions.deleteMenu') : action.label;
           operations.push({ id: action.key, label, icon: icons[action.key]!, danger: action.danger,
@@ -144,7 +136,7 @@ export function PeopleGrid(
     const cell: PersonCellProps = {
       'data-k': item.k, 'data-kind': entityKind, 'data-rectangle-key': id ? String(id) : undefined,
       'data-user-created': item.user_created ? '' : undefined,
-      name: entityDisplayName(entityKind, item.k, item.entity_id), readout, following: item.following,
+      name: entityDisplayName(entityKind, item.k, item.entity_id), readout,
       selected: picks && id ? picks.picked.has(id) : undefined,
       onPress: () => picks ? picks.toggle(id ?? 0) : open(),
       onContextMenu: event => menu.onContextMenu(event, context()),
@@ -162,40 +154,6 @@ export function PeopleGrid(
       {list ? <IndexList preferenceId={`index-${kind}`} label={INDEX_TITLES[kind]} summary="columnDetails" actions={Boolean(picks)}
         rows={cells.map(({ key, count, cell }) => personRow(key, count, cell))}
         sorting={sorting} selecting={Boolean(picks)} onRectangle={onRectangle} />
-        : cells.map(({ key, cell }) => <Cell key={key} big={big} {...cell} />)}
-    </div>
-  );
-}
-
-/** 在线那一档：关注来源里的创作者。建过档的点开去他的创作者资料页；还没建档的名下那批东西
- *  全在关注页上，点开等于「关注 · 这个人」；数据库里有同名创作者、等用户认的，读数带「待确认」，
- *  点开去那位的资料页，认人的按钮在那里。`data-follow-author` 挂的是关注页那套创作者键。 */
-export function OnlineAuthors(
-  { items, layout, props: host, sorting }:
-  { items: OnlineAuthor[]; layout: PeopleLayout; props: IndexProps; sorting?: IndexListSorting | undefined },
-) {
-  useEntityNames();
-  const big = layout === 'big';
-  const list = layout === 'list';
-  const cells = items.map((author) => {
-    const cell: PersonCellProps = {
-      'data-follow-author': author.key, 'data-kind': 'performer',
-      name: entityDisplayName('creator', author.k, author.entity_id),
-      readout: author.held_by ? t('catalog:peopleIndex.updateCountUnconfirmed', { count: author.n })
-        : t('catalog:entityHero.updateCount', { count: author.n }),
-      onPress: () => {
-        if (author.entity_id) host.openEntity('creator', author.k);
-        else if (author.held_by) host.openEntity('creator', author.held_by);
-        else host.openFollowAuthor(author.key);
-      },
-      children: <Ring html={host.authorAvatar(author)} company={false} layout={layout} />,
-    };
-    return { key: author.key, cell, count: author.n };
-  });
-  return (
-    <div data-index-grid="" data-layout={layout} data-cells="people" className={list ? undefined : 'index-grid-person gap-3'}>
-      {list ? <IndexList preferenceId="index-online-authors" label={t('catalog:peopleIndex.nounOnlineCreators')} summary="columnDetails"
-        rows={cells.map(({ key, count, cell }) => personRow(key, count, cell))} sorting={sorting} />
         : cells.map(({ key, cell }) => <Cell key={key} big={big} {...cell} />)}
     </div>
   );

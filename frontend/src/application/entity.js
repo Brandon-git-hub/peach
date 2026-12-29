@@ -15,13 +15,11 @@ import { navigationState, openRoutedPage } from './navigation.js';
 import { releaseHoverPreviews } from './../card-art/hover';
 import { preferencesState, wireDrag } from './preferences.js';
 import { fitSkeleton, indexSkeletonHtml, wireHorizontalScroller } from '../ui-kit';
-import { feedRowHtml, feedState, loadEntityShapes, wireFeedNewRow } from './feed.js';
+import { feedState, loadEntityShapes } from './feed.js';
 import { receiptsState } from './receipts.js';
 import { JAV_LAYOUTS, PHOTO_LAYOUTS, javLayout, photoLayout, photoSize, storePhotoLayout, storePhotoSize } from './../appearance/layout';
 import { dropBars } from './../catalog-bars';
-import { indexState, openFollowAuthorFromIndex } from './index.js';
-import { followState, pushFollowFeed } from './follow.js';
-import { selectCardRectangle, toggleFollowSelection } from './selection.js';
+import { indexState } from './index.js';
 import { applyDensity, paintPhotoSizeButton } from './../appearance/density';
 import { applicationEffects } from './effects';
 import { entitySkeletonHtml } from './../entity-skeleton';
@@ -65,9 +63,7 @@ export function entityPageActions(kind,name){return entityState.application.acti
 export function entityPageProps(kind,name,filters,media){return entityState.application.props(kind,name,filters,media)}
 
 export function photoViewActive(){return hasPhotoView({entityWall:entityState.entityPageWall,
-    entityCurrent:entityState.entityPageCurrent(),indexVisible:!$('#index').hidden,pathname:location.pathname,
-    followMedia:followState.followMediaView,statsVisible:!$('#stats').hidden},
-    ()=>[...document.querySelectorAll('.followphotowall')].some(wall=>wall.getClientRects().length>0))}
+    entityCurrent:entityState.entityPageCurrent(),indexVisible:!$('#index').hidden})}
 
 export function syncPhotoWalls(){entityState.photos.sync()}
 
@@ -148,9 +144,6 @@ export function syncEntitySkeletonParts(kind,name){
   const sync=(present,wanted,insert)=>{if(wanted&&!present)insert();else if(!wanted&&present)present.remove()};
   sync(skeleton.querySelector('.entityfoot'),kind!=='agency'&&feedState.hasEntityPart(kind,name,'costars'),
     ()=>skeleton.querySelector('.entityhero')?.insertAdjacentHTML('beforeend',feedState.costarSkeletonFoot()));
-  /* 设置关掉了新作行，骨架也不给它留位。 */
-  sync(skeleton.querySelector('.feednew'),preferencesState.appSettings.feedNewRows!==false&&feedState.hasEntityPart(kind,name,'feed'),
-    ()=>skeleton.querySelector('.entitysection')?.insertAdjacentHTML('beforebegin',feedState.feedNewSkeletonSection()));
   sync(skeleton.querySelector('.entityfacts'),kind==='performer'&&feedState.hasEntityPart(kind,name,'facts'),
     ()=>skeleton.querySelector('.entityprofile')?.insertAdjacentHTML('beforeend',feedState.factsSkeleton()));
 }
@@ -194,8 +187,6 @@ entityState.entityBodySkeleton = ()=>catalogSkeletonHtml();
 entityState.entityPageHelpers = {
   wireDrag:row=>{if(row)wireDrag(row)},
   wireScroller:row=>{if(row)wireHorizontalScroller(row)},
-  wireFeedRow:row=>wireFeedNewRow(row),
-  feedRowHtml,
   receipt:(message,options)=>receiptsState.actionReceipt(message,options),
   failure:(label,error)=>receiptsState.actionFailure(label,error),
   sourceToolsHtml:id=>sourceTools(id),
@@ -203,9 +194,6 @@ entityState.entityPageHelpers = {
   comboItems:filters=>comboItems(filters),
   sortKeys:(sort,dir,jav)=>sortKeys(sort,dir,jav),
 };
-/* 在线视图的多选认关注条目：和关注页同一份选择集（`followSelected`），和作品区的选择分开。 */
-entityState.entityFollowActions = {...followState.followFeedActions,
-  route:()=>{},shuffle:()=>{},loaded:()=>{},toggleSelection:(id,range)=>toggleFollowSelection(id,range),selectRectangle:selectCardRectangle};
 entityState.SOURCE_HINTS = {
   'source offline':t('shell:sourceTools.libraryOffline'),
   'source not mapped':t('shell:sourceTools.notMapped'),
@@ -233,18 +221,16 @@ export function connectPhotoController(){
       restoreHomeContext:()=>writeShell({barsContext:{type:'home',filters:state}}),
       releaseBodyPreviews:()=>releaseHoverPreviews($('#index [data-entity-body]')),push:pushEntityPage,
       state:()=>({seed:String(state.seed||''),jav:state.jav==='1'}),
-      preferences:()=>({revision:entityState.entityPageRevision,feedRevision:feedState.feedRevision,
+      preferences:()=>({revision:entityState.entityPageRevision,
         photoSize:photoSize(),photoLayout:photoLayout(),photoLayouts:PHOTO_LAYOUTS,
-        followImagesOnly:!!preferencesState.appSettings.followImagesOnly,
         javLayout:javLayout(),javLayouts:JAV_LAYOUTS,states:catalogState.VIEW_PILLS,peopleLayout:indexState.peopleIndexLayout(),
         layout:catalogGridLayout(),selectMode,selected:new Set(selected),seekSeconds:preferencesState.appSettings.seekSeconds,
         groupCollapse:preferencesState.appSettings.groupCollapse,wireDrag,skeletonHtml:entityState.entityBodySkeleton,
-        canLoadMore:entityState.entityBodyCanLoadMore,
-        follow:{helpers:followState.followFeedHelpers,actions:entityState.entityFollowActions}}),
+        canLoadMore:entityState.entityBodyCanLoadMore}),
       changeFilter:commitContextFilter,rollSeed:()=>receiptsState.rollSeed(),
       writeSeed:seed=>{state.seed=seed;notifyShell()},
       setJavLayout,javLayout,setPhotoLayout:storePhotoLayout,syncPhotoWalls,openEntity,photoViewActive,
-      /* 换到名册、照片或在线视图时顶栏的多选、播放键跟着变，画完重排一次。 */
+      /* 换到名册或照片视图时顶栏的多选、播放键跟着变，画完重排一次。 */
       recordPainted:(view,wall)=>{const changed=view!==entityState.entityPageView;entityState.entityPageView=view;entityState.entityPageWall=wall;if(changed)syncHeaderActions()},
       syncDensity:syncDensityControl,scheduleSticky:scheduleStickySurfaces,
       releasePage:()=>releaseManagedRoute($('#index')),showMissing:showEntityMissing,dropBars,
@@ -255,12 +241,12 @@ export function connectPhotoController(){
       loadShapes:loadEntityShapes,syncParts:syncEntitySkeletonParts,
     },
     photos:{
-      preferences:()=>({size:photoSize(),layout:photoLayout(),imagesOnly:!!preferencesState.appSettings.followImagesOnly}),
-      walls:()=>document.querySelectorAll('.followphotowall'),pushEntity:pushEntityPage,pushFollow:pushFollowFeed,
+      preferences:()=>({size:photoSize(),layout:photoLayout()}),
+      pushEntity:pushEntityPage,
       syncDensity:syncDensityControl,storeSize:storePhotoSize,
     },
     helpers:entityState.entityPageHelpers,
-    actions:{toggleTag,openFollowAuthor:openFollowAuthorFromIndex,javContext:on=>writeShell({entityJavLayout:!!on})},
+    actions:{toggleTag,javContext:on=>writeShell({entityJavLayout:!!on})},
     sortPreference:()=>({sort:preferencesState.appSettings.defaultSort,dir:preferencesState.appSettings.defaultSortDirection}),
   });
   entityState.photos=entityState.application.photos;

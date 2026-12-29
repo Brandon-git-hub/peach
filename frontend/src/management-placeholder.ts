@@ -73,19 +73,9 @@ function sourcesSkeletonHtml(): string {
         <div data-toc-content class="flex min-w-0 flex-col gap-8">${group(3)}${group(7)}${group(3)}</div></div></div></div></div>`;
 }
 
-/** 关注管理的骨架照这台浏览器上次选的视图画，排序框与方向键照地址栏上的那一档画：等数据的这段时间画成
- *  卡片、数据到了换成表格的话，同一次进入里版式会整个翻一遍。 */
-export interface FollowSkeletonState {
-  followLayout: string;
-  followSort: string;
-  followDir: string;
-  /** 地址里的页签：添加关注那一页不是列表的版式，骨架照它画。 */
-  followTab?: string;
-}
-
 /** 这一页的加载态 HTML。 */
-export function managementSkeletonHtml(path: string, { followLayout, followSort, followDir, followTab }: FollowSkeletonState): string {
-  return boardPageSkeleton(path, { followLayout, ...(path === '/subscriptions' ? { followSort, followDir, followTab } : {}) })
+export function managementSkeletonHtml(path: string): string {
+  return boardPageSkeleton(path)
     || (PLACEHOLDERS[path] ?? (() => pageSkeletonHtml(t('manage:manageSkeleton.loadingPage'))))();
 }
 

@@ -40,7 +40,6 @@ import { libraryAutoChoice, LibraryIconPicker } from './library-icon-picker';
 import {
   AUTO_STAGES, LibraryColorPicker, PolicyLegend, PresetSelect, StageChooser, type Preset, type Stage,
 } from './library-policy-settings';
-import { PushDiscoveryForm } from './push-discovery-settings';
 import { rememberShape } from '../../configuration-skeleton';
 import { useLibraryTints } from '../components/library-tint';
 import { useOrderedLibraries } from '../components/library-order';
@@ -118,17 +117,12 @@ const fieldErrorsOf = (cause: unknown): FieldErrors | null => {
 export function MediaSettings({ data, receipt }: ConfigurationGroupProps) {
   const available = !data.section_errors?.media_sources && !data.section_errors?.library_count;
   const cloud = !!data.media_sources?.some(row => isCloudSource(row.location));
-  // 首屏骨架照这一屏的结构排：每个媒体库几个文件夹、有没有网盘，自动发现开了哪几项、几条前缀。
+  // 首屏骨架照这一屏的结构排：每个媒体库几个文件夹、有没有网盘。
   useEffect(() => {
     if (available && data.editable) {
       const counts = new Map<string, number>();
       for (const row of initialRows(data)) counts.set(row.library_id, (counts.get(row.library_id) ?? 0) + 1);
       rememberShape('media', { folders: [...counts.values()], cloud });
-    }
-    const discovery = data.push_discovery;
-    if (available && discovery) {
-      rememberShape('discovery', { enabled: discovery.enabled, watchLocal: discovery.watch_local, cloud: discovery.cloud,
-        webhook: discovery.enabled && discovery.cloud && Boolean(discovery.config_toml), prefixes: discovery.prefixes.length });
     }
   }, [data, cloud, available]);
   return <ConfigurationContents entries={[
@@ -136,8 +130,6 @@ export function MediaSettings({ data, receipt }: ConfigurationGroupProps) {
       content: data.editable ? <MediaForm data={data} receipt={receipt} /> : <Note tone="neutral" title={t('settings:mediaLibraries.readOnly')}>{data.notice}</Note> },
     available && !data.editable && Boolean(data.media_sources) && { id: 'library-mounts', label: t('settings:mountStatus.title'),
       content: <MountStatus data={data} /> },
-    available && data.push_discovery && { id: 'library-discovery', label: t('settings:fileDiscovery.title'),
-      content: <PushDiscoveryForm initial={data.push_discovery} receipt={receipt} /> },
     { id: 'library-code-patterns', label: t('settings:codePatterns.title'), content: <CodePatternSettings receipt={receipt} /> },
     { id: 'library-video-previews', label: t('settings:videoPreviews.title'), content: <MediaProcessingSettings receipt={receipt} /> },
     { id: 'library-transcoding', label: t('settings:transcoding.title'), content: <PlaybackTranscodeSettings receipt={receipt} /> },

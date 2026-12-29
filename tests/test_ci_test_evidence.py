@@ -247,7 +247,7 @@ class WorktreePlanEvidenceTests(unittest.TestCase):
             '.gitignore': 'build/\n',
             'frontend/e2e/old.test.ts': '// fixture\n',
             'scripts/ci-browser-timings.json': json.dumps({'seconds': {'frontend/e2e/old.test.ts': 7}}),
-            'tests/test_follow.py': 'import peach.ci_scope_fixture\n',
+            'tests/test_sync.py': 'import peach.ci_scope_fixture\n',
             'src/peach/ci_scope_fixture.py': 'VALUE = 1\n',
         }, 'fixture worker')
         self.base = evidence.test_evidence.git(self.root, 'rev-parse', 'HEAD')
@@ -280,4 +280,4 @@ class WorktreePlanEvidenceTests(unittest.TestCase):
         with patch.object(agent_worktree, 'require_metadata', return_value=head), \
                 patch.object(evidence, 'verify', side_effect=verified):
             agent_worktree.require_verified(self.root, 'master', ['src/peach/ci_scope_fixture.py'], ci_run=123)
-        self.assertEqual(observed, [('follow',)])
+        self.assertEqual(observed, [('sync',)])

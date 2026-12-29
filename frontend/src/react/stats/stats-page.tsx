@@ -135,7 +135,6 @@ function InventoryDetail({ data }: { data: StatsData } & StatsProps) {
     return (
       <EmptyState icon={RiVideoLine} title={t('manage:stats.noVideosTitle')} actions={
         <>
-          <ButtonLink variant="secondary" href="/subscriptions?tab=add" size="small">{t('manage:stats.newFollow')}</ButtonLink>
           <ButtonLink variant="primary" href={MEDIA_SETTINGS} size="small">{t('manage:shared.addMedia')}</ButtonLink>
         </>
       }>{NO_VIDEO_HINT}</EmptyState>

@@ -154,7 +154,7 @@ export function identityParts(item: IdentityItem & Pick<MediaItem, 'id'>, openEn
     ? <button type="button" data-media-who="" data-inline-action="" data-entity-kind={kind} data-entity-name={name} title={entityDisplayName(kind, name)}><WhoLabel name={entityDisplayName(kind, name)} /></button>
     : <button type="button" data-media-who="" data-inline-action="" data-open-unowned=""><WhoLabel name={name} /></button>;
   const cast = coStarred ? <CastPopover people={performers.map((name, index) => ({ ...refs[index], name }))} total={total} assetId={item.id}
-    subscribe={item.is_jav} onOpenPerson={openEntity ? person => openEntity('performer', person.name) : undefined} /> : null;
+    onOpenPerson={openEntity ? person => openEntity('performer', person.name) : undefined} /> : null;
   return { avatar, who, cast };
 }
 
@@ -259,7 +259,7 @@ function VideoCard({ item, variant, layout, selected, selectMode, seekSeconds, h
   const watched = !parts && Number(item.play_seconds) > 0 && Number(item.duration) > 0
     ? Math.min(Number(item.play_seconds) / Number(item.duration), 1) : 0;
   const { avatar, who, cast } = identityParts(item, actions.openEntity);
-  const tags = (item.follow_tags || item.tags || []).slice(0, 3);
+  const tags = (item.tags || []).slice(0, 3);
   const trash = item.disposal === 'trash';
 
   const click = (event: MouseEvent<HTMLElement>) => {
@@ -367,7 +367,7 @@ function VideoCard({ item, variant, layout, selected, selectMode, seekSeconds, h
           </div>
           {variant === 'next' ? <RecommendationReason reasons={reasons}
             tags={(item.why_tags || []).map(helpers.tagLabel)} /> : trash ? <TrashTags item={item} tags={tags} label={helpers.tagLabel} />
-            : tags.length ? <CardTags tags={tags} label={helpers.tagLabel} readOnly={!!item.follow_item_id} /> : null}
+            : tags.length ? <CardTags tags={tags} label={helpers.tagLabel} /> : null}
         </div>
       </div>
       {trash && !selectMode ? <TrashActions item={item} actions={actions} /> : null}

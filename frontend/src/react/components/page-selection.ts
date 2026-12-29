@@ -11,7 +11,7 @@ import { CLEANUP_TOOL_PATHS } from '../../cleanup-routes';
 
 /** 哪些页是处理队列、选择集归页面自己。垃圾文件的选择集在壳里，不在这张表上。 */
 const PAGE_SELECT_PATHS: ReadonlySet<string> = new Set([
-  '/duplicates', '/quality-goals', '/review', '/subscriptions',
+  '/duplicates', '/quality-goals', '/review',
   CLEANUP_TOOL_PATHS.links, CLEANUP_TOOL_PATHS['orphan-records'], CLEANUP_TOOL_PATHS['batch-delete'],
 ]);
 

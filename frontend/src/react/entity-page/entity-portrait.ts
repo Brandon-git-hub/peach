@@ -1,4 +1,4 @@
-import { entityFaceImg, facePos, imageFallbackAttrs } from '@peach/card-art';
+import { entityFaceImg, facePos } from '@peach/card-art';
 import { esc } from '@peach/legacy/core';
 import type { EntityPageData } from './entity-page';
 
@@ -22,7 +22,5 @@ export function entityPortraitImg(kind: string, entity: EntityPageData & { logo_
     preferImage: entity.user_image === true, cover: entity.representative_cover,
     alt: esc(entity.canonical_name), lazy: false, style: company ? '' : facePos(entity.avatar_focus),
     focus: company ? null : entity.avatar_focus, dropStyle: true, thumb: false }) : '';
-  const follow = kind === 'creator' ? entity.follow : null;
-  return own || (follow?.avatar ? `<img src="${esc(follow.avatar)}" alt="${esc(entity.canonical_name)}" referrerpolicy="no-referrer" ${
-    imageFallbackAttrs({ fallbacks: [follow.avatar_fallback || ''] })}>` : '');
+  return own;
 }

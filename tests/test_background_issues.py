@@ -14,7 +14,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from peach import background_issues  # noqa: E402
 from peach.background_issues import IssueLog  # noqa: E402
-from peach.follow_scheduler import FollowUpdateScheduler  # noqa: E402
 from peach.metadata_amane import bridge_python  # noqa: E402
 from peach.tunnel import TunnelSnapshot  # noqa: E402
 from support.amane import write_amane_metadata  # noqa: E402
@@ -49,8 +48,7 @@ class BackgroundIssueTests(unittest.TestCase):
         self.tools = self.root / "tools"
         write_bridge_python(self.tools)
         write_amane_metadata(self.tools, ready=True)
-        self.contract = SimpleNamespace(tools_root=self.tools, follow_scheduler=None,
-                                        feed_scheduler=None)
+        self.contract = SimpleNamespace(tools_root=self.tools)
         self.state = SimpleNamespace()
 
     def collect(self, config=None):
@@ -58,24 +56,6 @@ class BackgroundIssueTests(unittest.TestCase):
 
     def test_nothing_assembled_means_nothing_to_handle(self):
         self.assertEqual(self.log.collect(SimpleNamespace(), SimpleNamespace(), None), [])
-        self.assertEqual(self.collect(), [])
-
-    def test_a_failing_scheduler_carries_its_own_start_and_a_retry(self):
-        scheduler = FollowUpdateScheduler(
-            self.root / "state", lambda: {"ok": True, "checked": 1, "results": [{"ok": False}]},
-            available=True)
-        self.contract.follow_scheduler = scheduler
-        scheduler._run()
-        scheduler._run()
-        [row] = self.collect()
-        self.assertEqual({key: row[key] for key in ("key", "href", "link_label", "retry", "retry_available")}, {
-            "key": "follow-schedule", "href": "/settings/subscriptions#followScheduleSetting",
-            "link_label": "打开关注调度", "retry": "/api/follow/schedule/run", "retry_available": True})
-        self.assertEqual(row["since"], scheduler.status()["failing_since"])
-        self.assertNotIn("1 个来源检查失败", json.dumps(row, ensure_ascii=False))
-
-        scheduler.run_check = lambda: {"ok": True, "checked": 1, "results": [{"ok": True}]}
-        scheduler._run()
         self.assertEqual(self.collect(), [])
 
     def test_services_without_their_own_clock_report_when_this_process_noticed(self):
@@ -104,15 +84,6 @@ class BackgroundIssueTests(unittest.TestCase):
         self.assertEqual(self.log.collect(self.state, self.contract, config, only), [])
         config.tunnel.enabled = True
         self.assertEqual(keys(self.log.collect(self.state, self.contract, config, only)), ["tunnel"])
-
-    def test_push_discovery_reports_ingest_failures_and_a_stopped_watcher_only_when_enabled(self):
-        snapshot = {"enabled": True, "watch_local": True, "local_running": False,
-                    "local_message": "文件监视启动失败：权限不足",
-                    "queue": {"failed": 1, "last_error": "database is locked"}}
-        self.state.push_discovery = SimpleNamespace(snapshot=lambda: snapshot)
-        self.assertEqual(keys(self.collect()), ["push-discovery", "push-discovery-watch"])
-        snapshot["enabled"] = False
-        self.assertEqual(self.collect(), [])
 
     def test_library_sharing_reads_this_weeks_failed_attempt(self):
         config = SimpleNamespace(tunnel=SimpleNamespace(enabled=False))

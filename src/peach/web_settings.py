@@ -18,11 +18,8 @@ import re
 import time
 from typing import Protocol
 
-from . import wants
 from . import view_preferences
 from .catalog_rules import CodePatternError, compile_code_patterns
-from . import feeds
-from .feeds import FEED_COMPILATION_SWITCHES
 from .media_sources import SCANNABLE_LOCATIONS
 from .remote_media_cache import AVATAR_REFRESH_SECONDS, FAVICON_REFRESH_SECONDS
 from .system_language import system_language
@@ -32,23 +29,21 @@ from .profiles import DEFAULT_PROFILE_ID
 
 #: 默认侧栏顺序。首页和 AI 助手是跨馆藏入口。
 DEFAULT_SIDEBAR_ORDER = (
-    "", "ai", "follow", "jav", "performers", "tags", "studios", "flagged", "manage",
+    "", "ai", "jav", "performers", "tags", "studios", "flagged", "manage",
 )
 _SIDEBAR_ORDER_BEFORE_AI = (
-    "", "follow", "jav", "performers", "tags", "studios", "flagged", "manage",
+    "", "jav", "performers", "tags", "studios", "flagged", "manage",
 )
 #: 可以加进侧栏、但默认不在的入口。播放列表和沉浸模式都是从一条作品或一个索引里
 #: 发起的动作，常驻一格换来的是每次都要跳过它，所以归到这里等人自己加。
 OPTIONAL_SIDEBAR_KEYS = (
     "series", "agencies",
     "playlists", "immerse",
-    "stats", "review", "data-cleanup", "trash", "follow-manage", "quality",
+    "stats", "review", "data-cleanup", "trash", "quality",
 )
 ALL_SIDEBAR_KEYS = frozenset(DEFAULT_SIDEBAR_ORDER) | frozenset(OPTIONAL_SIDEBAR_KEYS)
 SIDEBAR_KEY_ALIASES = {"ads": "data-cleanup", "dupes": "data-cleanup"}
 
-FOLLOW_INITIAL_DAYS = (0, 7, 30, 90)
-DEFAULT_FOLLOW_INITIAL_DAYS = 30
 #: 搜索框下拉里列几条最近搜索；0 是不记录。记录本身就在账本里（`/api/search-history`），
 #: 上限跟着它走，否则同一份记录在两台设备上显示的条数不一样。
 SEARCH_HISTORY_LIMIT_MAX = 50
@@ -66,28 +61,18 @@ NAME_LANGUAGE_CHOICES = ("zh-CN", "ja", "en", "ja-local", "local-ja")
 #: `postSetupTutorialDone` 说的是「这套馆藏已经装完了」，不是「这台设备看过教程」——
 #: 装完就是装完，换台设备打开不该再被教一遍，所以它也跟着账本走。
 #: 整理模板（ADR-0039）同理：它是「我要我的库长什么样」，不是这台设备上的顺手。
-#: 新作那一行收不收合集（`feeds.compilation_kind`）同样是服务端行为：列表、未读数和
-#: 替哪些壳补封面都按它算，所以跟着账本走。
 #: 番号识别规则描述的是这套馆藏的命名，处理任务按它往账本里写番号，同样跟着账本走。
 #: 界面语言（ADR-0156）是用这套馆藏的那个人读的语言，每个部署只有一人，换台设备不该再选一遍。
-#: 浏览器入库没搜到资源时加不加入想要（ADR-0161）是服务端在入库队列里做的事，同样跟着账本走。
-#: 「想要」老片多久查一次、查几次放弃（`wants.cadence`）是定时查找读的，同样跟着账本走。
 #: 扫描与采集每趟向外部来源要多少（`library_processing.source_budget`）是后台任务读的，同样跟着账本走。
 SYNCED_SETTING_KEYS = frozenset({
     "sidebarOrder", "sidebarFilters", "manageOrder", "navigationOrders", "sortControls", "libraryOrder", "tableLayouts",
     "browsePreferences",
-    "followInitialDays", "postSetupTutorialDone",
-    "organizeTemplates", "feedHideGroupCompilations", "feedHideSoloCompilations",
-    "feedHideExcerpts", "searchHistoryLimit", "codePatterns", "performerNameLanguage", "taskSpeedMode",
-    "interfaceLanguage", "javBrowserWantOnNoMatch", "wantStaleSearchDays", "wantStaleAttemptLimit",
+    "postSetupTutorialDone",
+    "organizeTemplates", "searchHistoryLimit", "codePatterns", "performerNameLanguage", "taskSpeedMode",
+    "interfaceLanguage",
     "sourceBudgetRequests", "sourceBudgetHours", "sourceBudgetGigabytes",
     "javdbCoverFallback", "sourceTagsOriginal",
 })
-#: 「想要」两项节奏设置的键、档位校验与报错 code。
-WANT_CADENCE_KEYS = (
-    ("wantStaleSearchDays", wants.normalise_stale_search_days, wants.STALE_SEARCH_DAY_CHOICES),
-    ("wantStaleAttemptLimit", wants.normalise_stale_attempt_limit, wants.STALE_ATTEMPT_LIMITS),
-)
 
 
 class SettingsContract(Protocol):
@@ -95,36 +80,27 @@ class SettingsContract(Protocol):
     def write_transaction(self): ...
 
 
-DEFAULT_MANAGE_ORDER = ('stats', 'taste', 'cleanup', 'follow', 'activity', 'configuration')
+DEFAULT_MANAGE_ORDER = ('stats', 'cleanup', 'activity', 'configuration')
 SIDEBAR_FILTER_CHOICES = {
     'catalog': ('storage', 'duration', 'region', 'releaseYear', 'orientation', 'creators', 'contentTags', 'videoProperties',
-                'followingTags', 'rating', 'resolution', 'size', 'release'),
-    'follow': ('storage', 'duration', 'contentTags'),
+                'rating', 'resolution', 'size', 'release'),
 }
 NAVIGATION_ORDERS = {
     'review': ('metadata_fields', 'creator_tags', 'code_creators', 'western_identity', 'performer_avatars',
                'studio_logos', 'fc2_markings', 'fc2_similarity', 'video_endcards'),
     'configuration': ('library', 'sources', 'ai', 'network', 'maintenance', 'diagnostics'),
     'favorites': ('all', 'filters', 'performer', 'creator', 'tag', 'series', 'studio', 'agency'),
-    'jav': ('library', 'wants', 'releases', 'discover', 'online'),
-    'follow': ('list', 'add', 'tags'),
-    'tags': ('local', 'online'),
+    'jav': ('library', 'online'),
     'preferences': ('appearance', 'browsing', 'jav', 'search', 'content'),
 }
 FILTER_CONTROL_KEYS = {
     'catalog': ('performer', 'studio', 'tags'),
     'jav': ('performer', 'studio', 'tags'),
-    'follow': ('source', 'tags'),
-    'releases': ('performer', 'studio', 'tags'),
-    'discover': ('performer', 'studio', 'tags'),
     'javOnline': ('performer', 'studio', 'tags'),
 }
 SORT_CONTROL_KEYS = {
     'catalog': (*FILTER_CONTROL_KEYS['catalog'], 'rating', 'o', 'plays', 'dur', 'size', 'new', 'played', 'release'),
     'jav': (*FILTER_CONTROL_KEYS['jav'], 'release', 'rating', 'o', 'plays', 'dur', 'size', 'new', 'played'),
-    'follow': (*FILTER_CONTROL_KEYS['follow'], 'new', 'hot', 'dur'),
-    'releases': (*FILTER_CONTROL_KEYS['releases'], 'release_date', 'source_score', 'duration', 'code', 'taste'),
-    'discover': (*FILTER_CONTROL_KEYS['discover'], 'taste', 'release_date', 'source_score', 'duration', 'code'),
     'javOnline': (*FILTER_CONTROL_KEYS['javOnline'], 'release', 'dur', 'code'),
 }
 
@@ -279,21 +255,6 @@ def normalise_sidebar_order(raw) -> list[str]:
     return seen or list(DEFAULT_SIDEBAR_ORDER)
 
 
-def normalise_follow_initial_days(raw) -> int:
-    """首次采集的历史天数；0 表示不限时间。"""
-    if isinstance(raw, bool):
-        return DEFAULT_FOLLOW_INITIAL_DAYS
-    try:
-        days = int(raw)
-    except (TypeError, ValueError):
-        return DEFAULT_FOLLOW_INITIAL_DAYS
-    return days if days in FOLLOW_INITIAL_DAYS else DEFAULT_FOLLOW_INITIAL_DAYS
-
-
-def follow_initial_days(contract: SettingsContract) -> int:
-    return normalise_follow_initial_days(_stored(contract).get("followInitialDays"))
-
-
 def normalise_search_history_limit(raw) -> int | None:
     """0 到上限之间的整数原样收下，其余一律当没设置过。
 
@@ -358,11 +319,6 @@ def _stored_code_patterns(payload: dict) -> list[str]:
         return []
 
 
-def hidden_compilations(contract: SettingsContract) -> frozenset[str]:
-    """新作那一行收起哪几类合集（规则在 `feeds.hidden_compilations`）。"""
-    return feeds.hidden_compilations(_stored(contract))
-
-
 def _stored(contract: SettingsContract) -> dict:
     with contract.read_connection() as connection:
         row = connection.execute(
@@ -385,7 +341,6 @@ def q_settings(contract: SettingsContract, _args=None) -> dict:
     sidebar_order = payload.get("sidebarOrder")
     if sidebar_order == list(_SIDEBAR_ORDER_BEFORE_AI) and payload.get("sidebarAiHidden") is not True:
         sidebar_order = None
-    cadence = wants.cadence_from(payload)
     return {
         "sidebarOrder": normalise_sidebar_order(sidebar_order),
         **({"sidebarFilters": normalise_sidebar_filters(payload["sidebarFilters"])} if "sidebarFilters" in payload else {}),
@@ -397,37 +352,19 @@ def q_settings(contract: SettingsContract, _args=None) -> dict:
         **({"libraryOrder": payload["libraryOrder"]} if isinstance(payload.get("libraryOrder"), list) else {}),
         "avatarRefreshDays": AVATAR_REFRESH_SECONDS // 86400,
         "faviconRefreshDays": FAVICON_REFRESH_SECONDS // 86400,
-        "followInitialDays": normalise_follow_initial_days(payload.get("followInitialDays")),
         "postSetupTutorialDone": payload.get("postSetupTutorialDone") is True,
         "organizeTemplates": normalise_organize_templates(payload.get("organizeTemplates")),
         "codePatterns": _stored_code_patterns(payload),
-        **feeds.compilation_switches(payload),
         "searchHistoryLimit": normalise_search_history_limit(payload.get("searchHistoryLimit")),
         "performerNameLanguage": (payload["performerNameLanguage"]
                                   if payload.get("performerNameLanguage") in NAME_LANGUAGE_CHOICES else "zh-CN"),
         "interfaceLanguage": payload["interfaceLanguage"] if payload.get("interfaceLanguage") in INTERFACE_LANGUAGE_CHOICES else "auto",
         "systemLanguage": system_language(),
         "taskSpeedMode": payload.get("taskSpeedMode", "standard"),
-        "javBrowserWantOnNoMatch": payload.get("javBrowserWantOnNoMatch") is not False,
         "javdbCoverFallback": payload.get("javdbCoverFallback") is True,
         "sourceTagsOriginal": payload.get("sourceTagsOriginal") is True,
-        "wantStaleSearchDays": cadence.stale_every.days,
-        "wantStaleAttemptLimit": cadence.attempt_limit,
         **source_budget_settings(payload),
     }
-
-
-def _want_cadence_patch(body):
-    """「想要」两项节奏设置：只收列出的档位，不在档位里的值整次拒收。"""
-    patch = {}
-    for key, normalise, choices in WANT_CADENCE_KEYS:
-        if key in body:
-            value = normalise(body[key])
-            if value is None:
-                raise UserValueError("api.settings.choiceInvalid",
-                                     {"key": key, "choices": "/".join(map(str, choices))})
-            patch[key] = value
-    return patch
 
 
 def _source_budget_patch(body):
@@ -481,7 +418,6 @@ def w_settings(contract: SettingsContract, body) -> dict:
     if "browsePreferences" in body:
         merged["browsePreferences"] = view_preferences.patch(body["browsePreferences"])
     merged.update(_navigation_patch(body))
-    merged.update(_want_cadence_patch(body))
     merged.update(_source_budget_patch(body))
     if "taskSpeedMode" in body:
         from .processing_control import valid_mode
@@ -500,8 +436,6 @@ def w_settings(contract: SettingsContract, body) -> dict:
         merged["manageOrder"] = normalise_manage_order(body["manageOrder"])
     if "sidebarOrder" in body:
         merged["sidebarOrder"] = normalise_sidebar_order(body["sidebarOrder"])
-    if "followInitialDays" in body:
-        merged["followInitialDays"] = normalise_follow_initial_days(body["followInitialDays"])
     if "postSetupTutorialDone" in body:
         merged["postSetupTutorialDone"] = body["postSetupTutorialDone"] is True
     if "organizeTemplates" in body:
@@ -513,9 +447,7 @@ def w_settings(contract: SettingsContract, body) -> dict:
         if limit is None:
             raise UserValueError("api.settings.searchHistoryLimitInvalid", {"max": SEARCH_HISTORY_LIMIT_MAX})
         merged["searchHistoryLimit"] = limit
-    for key in [key for key, _kind in FEED_COMPILATION_SWITCHES] + [
-        "javBrowserWantOnNoMatch", "javdbCoverFallback", "sourceTagsOriginal",
-    ]:
+    for key in ("javdbCoverFallback", "sourceTagsOriginal"):
         if key in body:
             if not isinstance(body[key], bool):
                 raise UserValueError("api.settings.switchNotBoolean", {"key": key})

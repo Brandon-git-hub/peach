@@ -1,7 +1,5 @@
 /* loading 域控制器：本域状态与动作，启动由 Application 的生命周期统一安装。 */
-import { followState } from './follow.js';
-import { managementSkeletonHtml, pageSkeletonHtml, skeletonKeyOf } from './../management-placeholder';
-import { photoSize } from './../appearance/layout';
+import { managementSkeletonHtml, skeletonKeyOf } from './../management-placeholder';
 import { $, ROUTE_ENTITIES } from '../core';
 import { activityStatusHtml, fitSkeleton, LOAD_MORE_STATUS, revealSkeleton } from '../ui-kit';
 import { junkCountSkeletonHtml, junkRoute } from './../junk-queue';
@@ -9,7 +7,7 @@ import { state, presentedItem } from './../shell/index';
 import { homeRouteLabel, mediaRouteLabel, postRouteLabel } from '../history/page-title';
 import { subscribeNames } from '../core/entity-names';
 import { catalogCardRatio, catalogHeadProps, catalogSkeletonHtml, clearCatalogGrid, gridTaken, keptCatalogCount, paintCatalogFilter, syncCatalogFilterScreen } from './catalog.js';
-import { followListLayout, followManageParams, indexState, showIndexContainer } from './index.js';
+import { indexState, showIndexContainer } from './index.js';
 import { applicationEffects } from './effects';
 import { feedState, loadEntityShapes } from './feed.js';
 import { navigationState, paintNav } from './navigation.js';
@@ -19,9 +17,6 @@ import { routeMetaOf } from './../history/route-meta';
 import { javTab } from '../react/jav/jav-navigation';
 import { paintWallBootSkeleton } from '../react/video-wall/wall-boot';
 import { t } from '../i18n';
-import { FOLLOW_FILTERS, FOLLOW_FEED_SORTS } from '../react/follow-feed/follow-feed';
-import { FILTER_WAITING, filterSearchSkeletonHtml, filterTagsSkeletonHtml, sortKeysSkeletonHtml } from '../filter-controls-skeleton';
-import { islandGlyph, islandShortcutsEntry } from '../island-skeleton';
 export const loadingState = { setGridCards: undefined, gridCards: undefined, managementPlaceholder: undefined, entityShapesReady: undefined, ENTITY_SHAPES_WAIT: undefined, syncPageTitle: undefined };
 
 export function renderCatalogLoading(label=t('shell:skeleton.loadingVideos')){
@@ -103,13 +98,11 @@ export function renderInitialSurfaceLoading(){
   if(path==='/jav'&&javTab(params.get('tab'))==='library'){
     renderCatalogLoading(t('shell:skeleton.loadingCollection'));return;
   }
-  /* 管理区、播放列表页与关注页的占位由各页面接手。 */
+  /* 管理区与播放列表页的占位由各页面接手。 */
   if(navigationState.managedPagePath(path)){
     hideDiscoveryBars();
     const stats=$('#stats');stats.hidden=false;clearCatalogGrid();
-    stats.innerHTML=path.startsWith('/follow')&&path!=='/subscriptions'
-      ?followState.followSkeletonHtml(t('shell:skeleton.loadingFollowing'))
-      :loadingState.managementPlaceholder(path);
+    stats.innerHTML=loadingState.managementPlaceholder(path);
     fitSkeleton(stats);
     return;
   }
@@ -140,34 +133,11 @@ export function renderInitialSurfaceLoading(){
 }
 
 export function installLoading3() {
-followState.followContentSkeletonHtml = (media=new URLSearchParams(location.search).get('media')==='images'?'images':'videos',
-  label=t('shell:skeleton.loadingFollowing'))=>pageSkeletonHtml(label,{cards:true,className:'follow-content-skeleton postercard-skeleton',
-  gridClass:media==='images'?'followlist followphotowall':'',gridSize:photoSize()});
-followState.followSkeletonHtml = (label=t('shell:skeleton.loadingFollowing'))=>`<div class="peach-react"><div class="follow" data-follow-feed>
-  <div data-follow-head><h2 data-follow-title>${t('shell:routeTitle.following')}</h2></div>
-  <div class="tier followauthors" data-skeleton-tier="av"></div>
-  <div class="tier followworks" data-skeleton-tier="brandpill"></div>
-  <div data-filter-glass data-glass-pane data-filter-frame data-follow-filter-glass class="sticky top-topbar z-10 mb-5.5 flex flex-col">
-    <div data-filter-row="top" class="flex h-12 min-w-0 items-center gap-1.5 overflow-visible overscroll-x-contain px-3 py-2">
-      <div data-entity-scroll><div data-entity-states>
-        ${FOLLOW_FILTERS.map(([key,text])=>`<button type="button" data-entity-state="${key}" aria-pressed="${(followState.followFilter||'')===key}" ${FILTER_WAITING}>${text}</button>`).join('')}
-        <span data-entity-sep aria-hidden="true"></span></div><div data-entity-tags>${filterTagsSkeletonHtml()}</div></div>
-    </div>
-    <div data-filter-row="bottom" aria-busy="true" class="flex min-h-11.5 min-w-0 items-center gap-3 px-3 py-2">
-      <h3 data-entity-readout><span class="skeleton-sheen inline-block h-3.5 w-24 rounded-md"></span></h3>
-      ${islandShortcutsEntry()}${filterSearchSkeletonHtml(false,followState.followQuery||'')}
-      <span data-entity-sorts><button type="button" data-filter-action data-entity-batch ${FILTER_WAITING} aria-label="${t('catalog:entityFilter.shuffle')}">${islandGlyph('shuffle','size-4')}</button>
-        <span data-entity-sep aria-hidden="true"></span>${sortKeysSkeletonHtml(FOLLOW_FEED_SORTS.map(([key,label])=>({key,label,pressed:(followState.followSort||'new')===key,dir:followState.followDir||'desc'})),
-          'follow',[{key:'tags',id:'follow-tags',label:t('catalog:shared.tags')}])}</span>
-    </div>
-  </div>
-  ${followState.followContentSkeletonHtml(undefined,label)}</div></div>`;
 $('#loadSentinel').innerHTML=activityStatusHtml('linear-dots', LOAD_MORE_STATUS);
 loadingState.setGridCards = html=>revealSkeleton($('#grid'),()=>{$('#grid').innerHTML=`<div class="grid">${html}</div>`});
 loadingState.gridCards = ()=>document.querySelectorAll(
     ':is(#grid,#index [data-entity-grid]) :is([data-media-grid] > [data-media-card][data-id],[data-catalog-row][data-id])');
-loadingState.managementPlaceholder = path=>managementSkeletonHtml(path,{followLayout:followListLayout(),
-  ...(({sort,dir,tab})=>({followSort:sort,followDir:dir,followTab:tab}))(followManageParams())});
+loadingState.managementPlaceholder = path=>managementSkeletonHtml(path);
 loadingState.entityShapesReady = null;
 loadingState.ENTITY_SHAPES_WAIT = 400;
 loadingState.syncPageTitle = path=>{
