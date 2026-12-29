@@ -25,30 +25,24 @@ const card = (id: number) => `#grid [data-media-card][data-id="${id}"] [data-med
 async function checkStageCorners(page: Page): Promise<void> {
   await page.waitForFunction(() => {
     const stage = document.querySelector('#stage[open]');
-    return stage?.querySelector('[data-feedback-launcher]:popover-open') && getComputedStyle(stage).transform === 'none';
+    return stage && getComputedStyle(stage).transform === 'none';
   });
   const corners = await page.evaluate(() => {
     const stage = document.querySelector('#stage[open]')!;
     const drawer = document.querySelector('#drawer')!;
     const media = stage.querySelector('[data-stage-media]')!;
-    const feedback = stage.querySelector('[data-feedback-launcher] button')!;
-    const frame = stage.getBoundingClientRect(), sidebar = drawer.getBoundingClientRect(), button = feedback.getBoundingClientRect();
+    const frame = stage.getBoundingClientRect(), sidebar = drawer.getBoundingClientRect();
     const css = getComputedStyle(stage);
     return {
       frameRadius: parseFloat(css.borderTopLeftRadius), border: parseFloat(css.borderTopWidth),
       sidebarRadius: parseFloat(getComputedStyle(drawer).borderTopLeftRadius),
       mediaRadius: parseFloat(getComputedStyle(media).borderTopLeftRadius),
-      feedbackRadius: parseFloat(getComputedStyle(feedback).borderBottomRightRadius),
       topDifference: frame.top - sidebar.top, bottomDifference: frame.bottom - sidebar.bottom,
-      feedbackRightGap: frame.right - button.right, feedbackBottomGap: frame.bottom - button.bottom,
     };
   });
   assert.equal(corners.frameRadius, corners.sidebarRadius, '详情和侧栏外框圆角不一致');
   assert.equal(corners.mediaRadius + corners.border, corners.frameRadius, '媒体和详情外框的圆角不同心');
   assert.ok(Math.abs(corners.topDifference) < 1 && Math.abs(corners.bottomDifference) < 1, '详情与侧栏上下边缘未对齐');
-  const inset = corners.frameRadius - corners.feedbackRadius;
-  assert.ok(inset > 0 && Math.abs(corners.feedbackRightGap - inset) < 1 && Math.abs(corners.feedbackBottomGap - inset) < 1,
-    `反馈按钮未与详情右下角同心：${JSON.stringify(corners)}`);
 }
 
 /** 给舞台上此刻那个播放器做记号：之后找得到同一个记号，就是同一个实例。 */

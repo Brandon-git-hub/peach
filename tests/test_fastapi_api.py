@@ -68,7 +68,7 @@ if HAS_DEPS:
     from fastapi.routing import APIRoute
     from starlette.routing import Mount
     from peach import api as api_module
-    from peach import routes_auth, routes_feedback
+    from peach import routes_auth
     from peach.api import create_app
     from peach.config import PeachSettings
 
@@ -4233,11 +4233,6 @@ class RouteAuthContractTests(unittest.TestCase):
             configured=True, db_path=root / "ledger.db",
             follow_state_root=root / "state"))
         cls.guards = {getattr(routes_auth, name) for name in cls.GUARD_NAMES}
-        cls.special_guards = {
-            ("GET", routes_feedback.ENVIRONMENT_PATH): routes_feedback.require_feedback_environment,
-            ("GET", routes_feedback.DIAGNOSTICS_PATH): routes_feedback.require_feedback_diagnostics,
-            ("POST", routes_feedback.PATH): routes_feedback.require_feedback_submission,
-        }
         cls.routes = {(",".join(sorted(route.methods)), route.path):
                       {dependency.call for dependency in route.dependant.dependencies}
                       for route in _api_routes(cls.app.routes)}
@@ -4254,16 +4249,10 @@ class RouteAuthContractTests(unittest.TestCase):
 
     def test_every_route_is_gated_unless_it_is_on_the_public_list(self):
         unguarded = sorted(key for key, dependencies in self.routes.items()
-                           if not dependencies & self.guards and key not in PUBLIC_ROUTES
-                           and self.special_guards.get(key) not in dependencies)
+                           if not dependencies & self.guards and key not in PUBLIC_ROUTES)
         self.assertEqual(unguarded, [],
                          "新路由没挂 routes_auth 的 require_* 依赖；确实该公开就写进 "
                          "PUBLIC_ROUTES 并注明理由")
-
-    def test_special_routes_require_their_scoped_auth_dependency(self):
-        for key, guard in self.special_guards.items():
-            with self.subTest(route=key):
-                self.assertIn(guard, self.routes[key])
 
     def test_the_public_list_has_no_entry_that_stopped_existing(self):
         """路径改名或删掉时白名单要跟着收，否则它会一直替一条不存在的路由背书。"""

@@ -1,9 +1,21 @@
 import { useEffect, useRef, useState, type ClipboardEventHandler, type DragEvent } from 'react';
 import { RiCloseLine, RiFileTextLine, RiVideoLine } from '@remixicon/react';
 import { Button } from '@/components/base/buttons/button';
-import { encodeFile, IMAGE_BYTES } from '../feedback/capture';
 import { ErrorText } from '../settings/section';
 import { assistantCopy } from './assistant-workspace';
+
+const IMAGE_BYTES = 4 * 1024 * 1024;
+function encodeFile(blob: Blob, onProgress?: (progress: number) => void): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',', 2)[1]);
+    reader.onerror = () => reject(reader.error);
+    if (onProgress) reader.onprogress = event => {
+      if (event.lengthComputable && event.total) onProgress(event.loaded / event.total);
+    };
+    reader.readAsDataURL(blob);
+  });
+}
 
 const copy = (key: string) => assistantCopy('attachment.' + key);
 const imageTypes = ['image/png', 'image/jpeg', 'image/webp'];

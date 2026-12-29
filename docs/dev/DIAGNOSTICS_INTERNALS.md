@@ -214,14 +214,6 @@ Windows Proactor 的连接重置收尾（`winerror` 10054、10022）和 accept �
 
 只计数的环境条件计数日志带固定 `condition` 类别与代码位置，不带错误码、路径或原文。后台任务的纯文本失败回执留在本机；有异常链的意外失败可以发送。
 
-## 功能使用统计
-
-`src/peach/product_usage.py` 与 `src/peach/posthog_reporting.py` 实现，计数口径见[用户文档](../guide/DIAGNOSTICS.md#功能使用统计)。
-
-- 本机按结果产生的 UTC 日、版本和功能聚合尝试、成功和失败次数；完整处理选择两个阶段时，两项都记同一个任务终态。
-- PostHog 每组接收一条 `peach_feature_usage` 事件，含统计日期、版本、运行环境、功能与次数；事件使用独立随机安装标识，关闭人物档案与 IP 地理推断。
-- 未结束的一天继续在本机累积，待发送数据最多覆盖过去七天。回执区分全部接收、部分接收、失败和未取得；结果未知时不重发。
-
 ## 馆藏与口味群体研究
 
 `src/peach/library_sharing.py`（同意、传输与回执）与 `library_research`（本机投影）实现。上传格式由 `SCHEMA` 标记，同意范围由 `CONSENT_SCHEMA` 标记，当前值以代码为准。扩大数据类别或用途时提升 `CONSENT_SCHEMA` 并重新取得同意；格式调整及现有范围内的字段收紧沿用已保存的选择。投影边界见 [ADR-0112](../adr/0112-complete-library-sharing.md) 与 [ADR-0113](../adr/0113-population-library-projection.md)。

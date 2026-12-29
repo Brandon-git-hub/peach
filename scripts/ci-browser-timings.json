@@ -87,7 +87,6 @@
     "frontend/e2e/toast-layout.test.ts": 12.5,
     "frontend/e2e/tooltip-fidelity.test.ts": 35.2,
     "frontend/e2e/trash-cards.test.ts": 8.0,
-    "frontend/e2e/ui-feedback.test.ts": 65.8,
     "frontend/e2e/video-wall.test.ts": 66.9
   }
 }

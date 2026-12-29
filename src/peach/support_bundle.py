@@ -8,7 +8,7 @@ import os
 import re
 import zipfile
 import tempfile
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from itertools import islice
 from pathlib import Path
 
@@ -196,60 +196,6 @@ def _feedback_error_site(frames) -> str:
             and type(number) is int and 0 < number < 100_000):
         return f" · {file}:{number}"
     return ""
-
-
-def feedback_error_summary(directory: Path) -> str | None:
-    """最近 30 分钟的错误与慢加载技术摘要。"""
-    from .diagnostic_context import performance_timing
-    now = datetime.now(timezone.utc)
-    since = now - timedelta(minutes=30)
-    reports = []
-    timings = []
-    unavailable = []
-    for path in _recent(directory, 'errors-*.log', 4, unavailable):
-        try:
-            if path.is_symlink() or not path.resolve().is_relative_to(directory.resolve()) or not path.is_file():
-                continue
-            with path.open('rb') as stream:
-                lines = _log_tail(stream, stream.seek(0, os.SEEK_END)).splitlines()
-        except OSError:
-            unavailable.append(path)
-            continue
-        for line in lines:
-            try:
-                entry = json.loads(line)
-            except ValueError:
-                continue
-            if not isinstance(entry, dict):
-                continue
-            stamp = entry.get("at")
-            stage = entry.get("stage")
-            if not isinstance(stamp, str) or not isinstance(stage, str) or not re.fullmatch(r"[a-zA-Z][\w.-]{0,35}", stage, re.ASCII):
-                continue
-            try:
-                at = datetime.fromisoformat(stamp)
-            except ValueError:
-                continue
-            if at.tzinfo is None or not since <= at <= now:
-                continue
-            if stage == 'browser-performance':
-                phase = entry.get('phase')
-                sample = performance_timing(phase, entry) if isinstance(phase, str) else None
-                if sample:
-                    pending = '+' if sample.get('pending') else ''
-                    timings.append((at, f"{at.astimezone(timezone.utc):%H:%M:%S} UTC · {phase} · "
-                                         f"{sample['elapsed_ms']:.0f}{pending} ms"))
-                continue
-            errors = entry.get("exception")
-            error = errors[0].get("type") if isinstance(errors, list) and errors and isinstance(errors[0], dict) else entry.get("level")
-            if not isinstance(error, str) or not re.fullmatch(r"(?:ERROR|CRITICAL|[a-zA-Z_]\w{0,47}(?:Error|Exception))", error, re.ASCII):
-                continue
-            location = _feedback_error_site(entry.get("frames"))
-            reports.append((at, f"{at.astimezone(timezone.utc):%H:%M:%S} UTC · {stage} · {error}{location}"))
-    if unavailable and not (reports or timings):
-        return None
-    return "\n".join(line for _, line in sorted(set(reports), reverse=True)[:3]
-                     + sorted(set(timings), reverse=True)[:3])
 
 
 def _archive_files(archive, directory, candidates, prefix, entries, *, structured=False):

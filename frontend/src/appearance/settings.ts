@@ -99,7 +99,6 @@ export interface AppSettings extends BrowsePreferences {
   ingestToasts: boolean;
   browserNotices: boolean;
   notificationLimits: NotificationLimits;
-  showFeedbackButton: boolean;
   topToolbar: TopToolbarPreferences;
   sidebarOrder: string[];
   sidebarFilters: SidebarFilterPreferences;
@@ -187,7 +186,6 @@ export function normalizeAppSettings(raw: unknown): { settings: AppSettings; mig
     notificationLimits[key] = boundedPreference(limits?.[key] ?? NaN, 0, NOTIFICATION_LIMIT_MAX, NOTIFICATION_DEFAULTS[key]);
   }
   settings.notificationLimits = notificationLimits;
-  settings.showFeedbackButton = settings.showFeedbackButton !== false;
   settings.topToolbar = normalizeTopToolbar(settings.topToolbar);
   settings.searchHistoryLimit = boundedPreference(+(settings.searchHistoryLimit as number), 0, 50, 10);
   settings.relatedLimit = boundedPreference(+(settings.relatedLimit as number), 0, 60, 20);

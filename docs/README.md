@@ -28,7 +28,7 @@
 | [管理标签](guide/TAG_MANAGEMENT.md) | 合并、改名与隐藏标签 |
 | [口味](guide/TASTE.md) | 口味画像读哪些记录，怎么导入浏览器历史 |
 | [AI 功能](guide/AI.md) | 连接 AI 服务，用 AI 助手查问题、搜索和处理馆藏，会发给 AI 服务的内容 |
-| [诊断与数据分享](guide/DIAGNOSTICS.md) | 反馈入口、诊断报告内容、可选遥测与怎么关闭 |
+| [诊断与数据分享](guide/DIAGNOSTICS.md) | 诊断报告内容、可选遥测与怎么关闭 |
 | [故障排查](guide/TROUBLESHOOTING.md) | 页面打不开、设置文件出错、数据库恢复 |
 
 ## 安装与运行（`deploy/`）
@@ -100,7 +100,7 @@
 | [README 维护](maintain/README_MAINTENANCE.md) | README 的范围、核验入口与公开素材边界 |
 | [维护者采集脚本](maintain/HARVESTS.md) | 一次性采集与整理脚本手册 |
 | [资料包发布](maintain/SEED_RELEASE.md) | 导出、复核与发布资料包 |
-| [遥测与反馈后台](maintain/TELEMETRY_BACKEND.md) | Sentry、PostHog 与反馈接收配置 |
+| [遥测与反馈后台](maintain/TELEMETRY_BACKEND.md) | Sentry 接收配置 |
 | [本机运行实例](maintain/LOCAL_RUNTIME.md) | 维护者本机实例的重启与维护脚本 |
 
 ## 决策、许可与其他

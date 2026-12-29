@@ -22,7 +22,6 @@ function mountMaintenance(data: ConfigurationData, receipt = vi.fn(), otherReque
   const communityState = fetchMock(200, {
     library: { enabled: false, available: false, schema: 6, fields: [], notice: '' },
     metadata: { enabled: false, available: false, schema: 1, last_attempt: {} },
-    product_usage: { enabled: false, available: false },
   });
   const unavailable = fetchMock(503, {});
   vi.stubGlobal('fetch', (url: string, init?: RequestInit) =>
