@@ -75,7 +75,7 @@ export function PeachProxy({ initial, receipt }: { initial: PeachProxyState; rec
   };
 
   return (
-    <Section guide="proxy" title={t('settings:peachProxy.title')} onSubmit={submit}>
+    <Section title={t('settings:peachProxy.title')} onSubmit={submit}>
       <Rows>
         <SettingsRow label={t('settings:peachProxy.mode')} description={t('settings:peachProxy.modeHelp')}>
           <ProxyModeSelect mode={mode} onChange={value => { setMode(value); validation.clear(); }} />

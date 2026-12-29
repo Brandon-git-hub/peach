@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/WRITING.md sha256:374d01e7a54a -->
+<!-- translated-from: docs/dev/WRITING.md sha256:e3f1cea3a42f -->
 
 # Documentation and interface copy
 
@@ -22,7 +22,7 @@ Where content goes depends on its nature:
 
 | Nature of content | Where it goes |
 | --- | --- |
-| Usage steps | `docs/guide/`; in-app help picks sections from it according to `resources/help-routing.json` |
+| Usage steps | `docs/guide/` |
 | Installation, configuration, and operations steps | `docs/deploy/` |
 | Reference facts (settings, routes, APIs, commands, ports) | `docs/deploy/` for deployers, `docs/dev/` for developers; when code or a manifest can provide them, point to that directly |
 | Design rationale | A few documents in `docs/dev/` (such as [Architecture](ARCHITECTURE.md)), explained in a paragraph or two, with details linked to ADRs |
@@ -83,7 +83,7 @@ How to write a translation:
 - Each translation carries a one-line source declaration recording the source file path and the first 12 characters of the SHA-256 of the source file's content. Put it at the start of the file (after the frontmatter, if there is one):
 
   ```text
-  <!-- translated-from: docs/deploy/DOCKER.md sha256:0123456789ab -->
+  <!-- translated-from: docs/deploy/DOCKER.md sha256:eb0c34fc054d -->
   ```
 
 `tests/test_repo_hygiene.py` checks that translations correspond one to one with source files, and that the digest in each source declaration matches the source file's current content. When a source file changes, the test gives the new declaration to write; first update the translation according to the source change, then change this line. When you add a source file, add its translation at the same time; when you move or delete a source file, handle its translation too.

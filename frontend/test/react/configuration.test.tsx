@@ -39,7 +39,7 @@ async function open(config = full(), selected?: string) {
   serve(config);
   await prefetchConfiguration(new AbortController().signal);
   return mount(<QueryClientProvider client={queryClient}>
-    <ConfigurationPage receipt={vi.fn()} reopenTutorial={vi.fn()} section={selected} />
+    <ConfigurationPage receipt={vi.fn()} section={selected} />
   </QueryClientProvider>);
 }
 const tabs = (host: ParentNode) => [...host.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
@@ -52,7 +52,7 @@ it('打开维护分区才读取开机自启状态', async () => {
   const fetcher = serve({ ...full(), startup: undefined });
   await prefetchConfiguration(new AbortController().signal);
   const host = await mount(<QueryClientProvider client={queryClient}>
-    <ConfigurationPage receipt={vi.fn()} reopenTutorial={vi.fn()} />
+    <ConfigurationPage receipt={vi.fn()} />
   </QueryClientProvider>);
   const startupReads = () => fetcher.mock.calls.filter(([url]) => url === '/api/configuration/startup').length;
   expect(fetcher.mock.calls[0]?.[0]).toBe(`${CONFIGURATION_URL}?include_startup=0`);
@@ -112,7 +112,7 @@ it('未知分区回到媒体库，只读机器没有网络与访问分类', asyn
 it('配置读取失败显示服务端原因', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 503, json: async () => ({ message: '数据库正在迁移' }) })));
   const host = await mount(<QueryClientProvider client={queryClient}>
-    <ConfigurationPage receipt={vi.fn()} reopenTutorial={vi.fn()} />
+    <ConfigurationPage receipt={vi.fn()} />
   </QueryClientProvider>);
   await settle();
   expect(host.querySelector('[role="alert"]')?.textContent).toContain('数据库正在迁移');

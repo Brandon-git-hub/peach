@@ -1717,6 +1717,7 @@ class WebDataTests(unittest.TestCase):
             "第二次必须命中缓存",
         )
 
+
     def test_contract_handler_registries_are_complete_and_unknown_routes_fail(self):
         self.assertEqual(set(rm_web.GET_HANDLERS), {
             "/api/tag-management",
@@ -1734,8 +1735,7 @@ class WebDataTests(unittest.TestCase):
             "/api/suggest",
             "/api/search-history", "/api/search/recommendations", "/api/review", "/api/review/auto-landings",
             "/api/playlists", "/api/playlist",
-            "/api/post-setup-tutorial",
-            "/api/tutorial-progress", "/api/performer/delete-candidates", "/api/performer/delete-plan",
+            "/api/performer/delete-candidates", "/api/performer/delete-plan",
             "/api/entity-batch/plan",
             "/api/library-shortcuts", "/api/library-shortcuts/queue", "/api/folders",
             "/api/media-directory", "/api/media-directory/trash",
@@ -1755,7 +1755,7 @@ class WebDataTests(unittest.TestCase):
             "/api/scraping/amane-bridge/check", "/api/scraping/amane-bridge/rebuild",
             "/api/activity", "/api/play", "/api/feedback", "/api/watch-later",
             "/api/playlist",
-            "/api/tutorial-progress", "/api/performer/delete", "/api/entity-batch",
+            "/api/performer/delete", "/api/entity-batch",
             "/api/library-shortcuts", "/api/folders/preview", "/api/folders/rule", "/api/media-directory",
             "/api/custom-metadata",
             "/api/preference", "/api/quality-goal", "/api/item-tag", "/api/item-edit", "/api/batch",
@@ -3306,32 +3306,6 @@ class WebDataTests(unittest.TestCase):
         ).fetchone()[0], 0)
         con.close()
 
-    def test_post_setup_tutorial_only_carries_progress_counts(self):
-        """安装教程的聚合只带三个读数，不带馆藏明细与候选全文。
-
-        首页右下角那张卡每次切路由都取一次；六个页面的完整载荷拼在一起，真实馆藏上要二十多秒、
-        三百多 KB。这里钉住每一段的键集合，多出一个键就是明细搬进来了。
-        """
-        root = Path(self.tmp.name).resolve()
-        (root / "candidates").mkdir()
-        (root / "secrets").mkdir()
-        contract = rm_web.WebContract(
-            Path(self.db_path), avatar_root=self.avatars, logo_root=self.logos,
-            candidate_root=root / "candidates", follow_secrets_root=root / "secrets")
-        payload = rm_web.dispatch_api_get(contract, "/api/post-setup-tutorial", {})
-        self.assertEqual(set(payload), {"library", "scraping", "review"})
-        # 馆藏读数与首页列表同一条 WHERE：图片与回收站不算。
-        self.assertEqual(payload["library"], {"total": 2})
-        self.assertTrue(payload["scraping"]["sources"])
-        for source in payload["scraping"]["sources"]:
-            self.assertEqual(set(source), {"source", "accepts_cookie", "cookie_saved"})
-        self.assertEqual(set(payload["review"]), {"counts"})
-        self.assertTrue(all(isinstance(value, int) for value in payload["review"]["counts"].values()))
-        self.assertLess(len(json.dumps(payload, ensure_ascii=False)), 8_000)
-
-
-
-
 
 class ChineseSearchTermTests(unittest.TestCase):
     """短查询必须能通过别名和检索词命中日文汉字身份。"""
@@ -3820,8 +3794,6 @@ class JavModeAndCoverTests(unittest.TestCase):
                          {"cx": 0.82, "cy": 0.19})
         self.assertEqual(self.contract.poster_box("ABW-232")["x0"], 419)
         self.assertTrue(self.contract.has_cover("ABW-232"))
-
-
 
 
 class FaceFocusMathTests(unittest.TestCase):
@@ -4874,8 +4846,6 @@ class PhotoSetTests(unittest.TestCase):
                          sorted(ids, key=lambda i: ((i * 40000) % 99991, i)))
         self.assertEqual(result["seed"], "40000")
         self.assertEqual(rm_web.q_photo_set(self.contract, {"id": ids[0]})["seed"], "")
-
-
 
 
 class CatalogVersionTests(unittest.TestCase):

@@ -15,7 +15,7 @@ from unittest.mock import patch
 from support.ledger import fresh_ledger
 
 from peach import (code_creators, data_storage, entity_classification, ledger_backups, library_processing,
-                   previews, release_notices, release_updates, repair_center, task_outcomes, task_runs, task_stages,
+                   previews, release_updates, repair_center, task_outcomes, task_runs, task_stages,
                    web_entry, web_stats)
 from peach.jobs import BackgroundJob
 from peach import catalog_vocabulary, interface_text
@@ -123,11 +123,6 @@ def registered_keys() -> set[str]:
     keys |= {f"ledgerBackup.purpose.{key}" for key in ledger_backups.PURPOSES}
     keys |= {f"identity.category.{key}" for key in entity_classification.CATEGORIES}
     keys |= {f"outcome.{code}" for code in task_outcomes.CODES}
-    for version, notice in release_notices.NOTICES.items():
-        base = "releaseNotes.v" + version.replace(".", "-")
-        keys.add(f"{base}.headline")
-        keys |= {f"{base}.items.{item['id']}.{field}" for group in ("features", "automatic", "attention")
-                 for item in notice.get(group, []) for field in ("title", "body")}
     keys |= {f"taste.volume.{kind}.{form}" for kind in web_stats.STORAGE_KINDS for form in ("name", "numbered")}
     keys |= set(web_stats.QUALITY_LABEL_CODES.values())
     # 其余按 id 拼出、`used_codes` 扫不到的。

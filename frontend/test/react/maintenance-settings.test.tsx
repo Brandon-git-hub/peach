@@ -5,7 +5,7 @@ import * as legacyUi from '@peach/legacy/ui';
 
 import type { ConfigurationData, ReleaseState, UpdateJob } from '../../src/react/bundle';
 import {
-  AutomaticUpdates, MaintenanceSettings, TutorialSettings, UninstallSettings,
+  AutomaticUpdates, MaintenanceSettings, UninstallSettings,
 } from '../../src/react/settings/maintenance-settings';
 import { ReleaseUpdates } from '../../src/react/settings/release-updates';
 import { ClientUpdateBanner, CLIENT_UPDATES_INTERVAL, PROGRESS_INTERVAL } from '../../src/react/client-updates';
@@ -23,7 +23,7 @@ function mountMaintenance(data: ConfigurationData, receipt = vi.fn(), otherReque
   vi.stubGlobal('fetch', (url: string, init?: RequestInit) =>
     (url === '/api/configuration/media-tools' ? otherRequest : unavailable)(url, init));
   return mount(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-    <MaintenanceSettings data={data} receipt={receipt} reopenTutorial={vi.fn()} active />
+    <MaintenanceSettings data={data} receipt={receipt} active />
   </QueryClientProvider>);
 }
 
@@ -275,7 +275,7 @@ describe('检查更新', () => {
     expect(updates.textContent).toContain('最新版本0.10.0');
     expect(updates.querySelector('[role="status"]')?.textContent).toContain('有可用更新');
     expect(buttonNamed('下载并安装', updates)).not.toBeNull();
-    expect(actionOrder(check.parentElement)).toEqual(['官网', 'GitHub', '查看发布页', '本版更新说明', '检查更新', '下载并安装']);
+    expect(actionOrder(check.parentElement)).toEqual(['官网', 'GitHub', '查看发布页', '检查更新', '下载并安装']);
     expect([...updates.querySelectorAll('a')].map((link) => [link.textContent, link.getAttribute('href')]))
       .toEqual([
         ['官网', 'https://peach.video/#download'],
@@ -350,27 +350,4 @@ it('卸载默认保留数据，勾选完全卸载后确认文案点名要删的�
   expect(sentBody(fetcher)).toEqual({ delete_data: true, confirmation: 'uninstall-peach' });
   expect(area.querySelector('[role="status"]')?.textContent).toBe('Peach 将在几秒后退出并卸载。');
   expect(buttonNamed('卸载 Peach', area)?.disabled).toBe(true);
-});
-
-describe('新手教程', () => {
-  it('打开教程仅调用入口，不发送写入请求或操作回执', async () => {
-    const reopenTutorial = vi.fn(async () => {});
-    const receipt = vi.fn();
-    const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
-    const host = await mount(<TutorialSettings receipt={receipt} reopenTutorial={reopenTutorial} />);
-    await click(buttonNamed('重新打开', host));
-    expect(reopenTutorial).toHaveBeenCalledTimes(1);
-    expect(fetcher).not.toHaveBeenCalled();
-    expect(receipt).not.toHaveBeenCalled();
-  });
-
-  it('反复打开可重新进入同一教程入口', async () => {
-    const receipt = vi.fn();
-    const reopenTutorial = vi.fn(async () => {});
-    const host = await mount(<TutorialSettings receipt={receipt} reopenTutorial={reopenTutorial} />);
-    await click(buttonNamed('重新打开', host));
-    await click(buttonNamed('重新打开', host));
-    expect(reopenTutorial).toHaveBeenCalledTimes(2);
-    expect(receipt).not.toHaveBeenCalled();
-  });
 });

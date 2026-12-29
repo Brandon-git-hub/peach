@@ -55,7 +55,7 @@ export function TaskSpeedSettings({ receipt }: { receipt(message: string): void 
 }
 
 export function VideoThumbnailRow({ epoch = 0 }: { epoch?: number }) {
-  return <Section guide="timeline" title={t('settings:timelineThumbnails.title')}><VideoThumbnailControls epoch={epoch} /></Section>;
+  return <Section title={t('settings:timelineThumbnails.title')}><VideoThumbnailControls epoch={epoch} /></Section>;
 }
 
 export function VideoThumbnailControls({ epoch = 0, disabled = false }: { epoch?: number; disabled?: boolean }) {

@@ -10,7 +10,6 @@ import {
   cancelDetailStream, detailStreamSource, detailStreamSession, directStreamSource, playableStreamSource, streamFallbackChain,
 } from '../src/player/stream';
 import { mountPlayer } from '../src/player/detail-player';
-import { beginPlayerGuidePreview } from '../src/player/guide-preview';
 import { wireTelemetry } from '../src/player/telemetry';
 import type { QualityLevel, QualityLevelList, VjsPlayer } from '../src/player/types';
 import * as videojsLoader from '../src/player/videojs';
@@ -69,14 +68,7 @@ it('播放器导览抑制片源与自动播放，结束后沿用已保存的播�
       src: sources, play, duration: () => 0, currentSource: () => ({}),
     } as unknown as VjsPlayer;
   }));
-  const calls = stubFetch(() => ({ protocol: 'range', src: '/stream?id=42', mime_type: 'video/mp4' }));
-  const finishGuide = beginPlayerGuidePreview();
-  const releaseGuide = mountPlayer(document.createElement('video'), { kind: 'item', item: { id: 42 }, chrome: false });
-  try {
-    await flush(); await flush();
-    expect(sources).not.toHaveBeenCalled(); expect(play).not.toHaveBeenCalled();
-    expect(calls).toEqual([]);
-  } finally { releaseGuide(); finishGuide() }
+  stubFetch(() => ({ protocol: 'range', src: '/stream?id=42', mime_type: 'video/mp4' }));
   const releaseNormal = mountPlayer(document.createElement('video'), { kind: 'item', item: { id: 42 }, chrome: false });
   try {
     await flush(); await flush();

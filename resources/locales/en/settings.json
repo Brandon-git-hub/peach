@@ -1026,8 +1026,7 @@
     "updateReady": "Update ready",
     "updated": "Updated",
     "updating": "Updating",
-    "watchtowerHint": "Start Watchtower with the Compose watchtower profile to enable updates. See the Docker deployment guide for setup.",
-    "whatsNew": "What's new"
+    "watchtowerHint": "Start Watchtower with the Compose watchtower profile to enable updates. See the Docker deployment guide for setup."
   },
   "remoteAccess": {
     "hostname": "Public hostname",
@@ -1174,7 +1173,6 @@
     "disabled": "Disabled",
     "download": "Download",
     "duration": "Duration",
-    "enable": "Enable",
     "enabled": "Enabled",
     "failed": "Failed",
     "fileSize": "Size",
@@ -1230,7 +1228,6 @@
     "selectMode": "Select mode",
     "density": "Card density",
     "notifications": "Notifications",
-    "tutorial": "Guided tour",
     "pickButton": "Choose a button to add",
     "allShown": "All buttons are shown"
   },
@@ -1404,11 +1401,6 @@
     "off": "Off",
     "precise": "Every 10 seconds",
     "title": "Timeline thumbnails"
-  },
-  "tour": {
-    "guidedTour": "Guided tour",
-    "reopen": "Reopen",
-    "reopenDescription": "Brings back the tour button in the top-right corner on all devices. Your progress is kept."
   },
   "transcoding": {
     "mode": "Transcoding",

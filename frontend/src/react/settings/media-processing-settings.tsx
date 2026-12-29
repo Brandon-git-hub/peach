@@ -26,7 +26,7 @@ export function MediaProcessingSettings({ receipt }: { receipt(message: string):
   const error = action.error || (policy.error ? errorMessage(policy.error) : '');
   const blocked = !policy.data || policy.isFetching || !!action.busy;
   return (
-    <Section guide="preview" title={t('settings:videoPreviews.title')}>
+    <Section title={t('settings:videoPreviews.title')}>
       <Rows>
         <SettingsRow label={t('settings:videoPreviews.generate')} description={t('settings:videoPreviews.generateHelp')}>
           <Switch aria-label={t('settings:videoPreviews.generate')} isSelected={!!policy.data && !policy.data.metadata_only} isDisabled={blocked}
@@ -75,7 +75,7 @@ export function PlaybackTranscodeSettings({ receipt }: { receipt(message: string
   const error = action.error || (policy.error ? errorMessage(policy.error) : '');
   const blocked = !policy.data || policy.isFetching || !!action.busy;
   return (
-    <Section guide="transcode" title={t('settings:transcoding.title')}>
+    <Section title={t('settings:transcoding.title')}>
       <Rows>
         <SettingsRow label={t('settings:transcoding.mode')}>
           <div id="playbackAccelerationSetting">

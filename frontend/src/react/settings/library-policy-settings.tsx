@@ -55,7 +55,7 @@ export function PolicyLegend() {
 /** 标题行里的处理方式下拉：弹层顶部写明在选什么，每档带一句话；收起时只显示档名。 */
 export function PresetSelect({ name, value, onChange }: { name: string; value: Preset; onChange(value: Preset): void }) {
   return (
-    <Select data-guide-target="library-policy" className="w-full" aria-label={t('settings:libraryPolicy.modeLabel', { name })} selectedKey={value} prefix={t('settings:libraryPolicy.mode')}
+    <Select className="w-full" aria-label={t('settings:libraryPolicy.modeLabel', { name })} selectedKey={value} prefix={t('settings:libraryPolicy.mode')}
       renderValue={<span className="truncate">{PRESETS.find(([key]) => key === value)?.[1]}</span>}
       onSelectionChange={key => onChange(String(key) as Preset)}>
       {PRESETS.map(([key, label, hint]) => (

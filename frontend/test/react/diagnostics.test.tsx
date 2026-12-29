@@ -214,7 +214,7 @@ it('页头的诊断报告进度自己带框，和重新检查同排', async () =
     : data()))));
   const { host } = await open();
   await settle();
-  const report = host.querySelector('[data-guide-target="report"]')!;
+  const report = host.querySelector('#diagnostics-report')!;
   expect(report.querySelector('[data-task-progress]')?.getAttribute('data-task-progress')).toBe('framed');
   expect(buttonNamed('取消导出', report)?.parentElement).toBe(buttonNamed('重新检查', report)?.parentElement);
 });

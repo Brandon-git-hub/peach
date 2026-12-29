@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/BOARD_UI.md sha256:bee7d3bc7d4d -->
+<!-- translated-from: docs/dev/BOARD_UI.md sha256:8517783ccf20 -->
 
 # BoardUI mapping
 
@@ -67,7 +67,6 @@ Adoption modes: **As is** = the verbatim-copied BoardUI entry is used directly; 
 | Outer frame of the first-time setup, sign-in, and error pages (`frontend/src/react/pages/auth-card.tsx`) | Auth Card | Peach-written (from the public appearance) | Maximum width 560px; keeps forms such as adding and removing directories, source selection, optional password, and advanced settings | [Page comparison](../../reference-snapshots/boardui-pages-measured.md#首次设置页2026-09-10) |
 | Scan and fetch buttons (`ProcessingActions`) | Split Button appearance, `menu-styles.ts` | Peach-written | The trigger is an `iconOnly` `Button`, and the panel uses the React Aria `Popover`; `DropdownTrigger` doesn't fit into `Button`'s size tiers | `frontend/src/react/boardui/ORIGIN.md` |
 | Resident processing tasks, three processing intensity levels | Agent Progress, Composer Panel Effort (public demos) | Peach-written | Progress advances with real server stages and doesn't treat timing as completion | [Scan task controls](../../reference-snapshots/processing-task-controls.md) |
-| Post-install tutorial card | NotificationViewport, Announcement; RareUI Task List | Peach-written | Tasks are checked off automatically by actual state and can't be checked manually | [Post-install tutorial](../../reference-snapshots/rareui-boardui-post-setup-tutorial.md) |
 | Narrow-screen search box morph | None (based on liquid-gooey) | Peach-written | The outline morphs elastically, without substituting clipping or opacity | [Search morph](../../reference-snapshots/liquid-gooey-search-measured.md) |
 | Video player, photo lightbox, immersive queue | No direct replacement | Peach-written | Keep dedicated interactions; only the surrounding cards and controls are unified | — |
 

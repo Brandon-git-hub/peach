@@ -38,7 +38,7 @@ if not __package__:
     __package__ = "scripts"
 if str(Path(__file__).resolve().parents[1] / "src") not in sys.path:
     sys.path.insert(1, str(Path(__file__).resolve().parents[1] / "src"))
-from peach import interface_text, release_notices, release_words
+from peach import release_words
 from peach.interface_text import dev as t
 
 from . import version_bump
@@ -455,8 +455,8 @@ def fold(summary: str, body: str) -> str:
     return f"<details>\n<summary>{summary}</summary>\n\n{body.strip()}\n\n</details>"
 
 
-def highlights(version: str, section: str) -> tuple[str, str] | None:
-    """重点包含破坏性变化、安全条目、标记的变更和升级公告的 `features`。
+def highlights(section: str) -> tuple[str, str] | None:
+    """重点包含破坏性变化、安全条目和标记的变更。
 
     每条是 `- **标题**: 说明 (#1).`，带 `refs` 的在句末附编号，GitHub 会把编号显示成链接。
     """
@@ -472,24 +472,11 @@ def highlights(version: str, section: str) -> tuple[str, str] | None:
             elif line.endswith(HIGHLIGHT_MARKER):
                 selected.append(line)
     important = bilingual("\n".join(urgent + selected))
-    features = release_notices.NOTICES.get(version, {}).get("features") or []
-    if not (urgent or selected or features):
+    if not (urgent or selected):
         return None
-    base = f"server:releaseNotes.v{version.replace('.', '-')}.items"
     parts = []
-    for (language, heading, colon, refs, end), entries in zip(
-        (("en", HIGHLIGHTS[0], ": ", " ({})", "."), ("zh-CN", HIGHLIGHTS[1], "：", "（{}）", "。")),
-        important, strict=True,
-    ):
-        joiner = ", " if language == "en" else "、"
-        lines = [f"### {heading}", ""]
-        lines.extend(entries.splitlines())
-        for item in features:
-            title = interface_text.text(f"{base}.{item['id']}.title", language=language)
-            body = interface_text.text(f"{base}.{item['id']}.body", language=language)
-            suffix = refs.format(joiner.join(item["refs"])) if item.get("refs") else ""
-            lines.append(f"- **{title}**{colon}{body}{suffix}{end}")
-        parts.append("\n".join(lines))
+    for heading, entries in zip(HIGHLIGHTS, important, strict=True):
+        parts.append("\n".join([f"### {heading}", "", *entries.splitlines()]))
     return parts[0], parts[1]
 
 
@@ -518,7 +505,7 @@ def notes(document: str, version: str, downloads: tuple[str, str] | None = None)
     if link is None:
         raise version_bump.VersionError(t("changelog.noLinkForNotes", file=CHANGELOG, version=version))
     english, chinese = bilingual(section)
-    picked = highlights(version, section)
+    picked = highlights(section)
     if picked:
         english, chinese = _before_groups(english, picked[0]), _before_groups(chinese, picked[1])
     if downloads:

@@ -120,7 +120,7 @@ export function LedgerBackupSettings({ receipt }: { receipt(message: string): vo
   if (!state && !loadError) return <SectionSkeleton label={t('settings:databaseBackups.loading')} html={ledgerBackupsSkeleton} />;
   if (!state) {
     return (
-      <Section id="ledgerBackups" guide="ledger-backups" title={t('settings:databaseBackups.title')}>
+      <Section id="ledgerBackups" title={t('settings:databaseBackups.title')}>
         <Stack><ErrorText>{loadError}</ErrorText></Stack>
       </Section>
     );
@@ -145,7 +145,7 @@ export function LedgerBackupSettings({ receipt }: { receipt(message: string): vo
   const status = backingUp ? t('settings:databaseBackups.backingUp') : restoring ? t('settings:databaseBackups.restoring')
     : state.backups.length ? t('settings:databaseBackups.count', { count: state.backups.length }) : t('settings:databaseBackups.empty');
   return (
-    <Section id="ledgerBackups" guide="ledger-backups" title={t('settings:databaseBackups.title')}>
+    <Section id="ledgerBackups" title={t('settings:databaseBackups.title')}>
       <Stack>
         <Help>{t('settings:databaseBackups.help')}</Help>
         {!state.writer ? <Help>{t('settings:databaseBackups.notPrimary')}{codedText(state, 'writer_reason')}</Help> : null}

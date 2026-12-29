@@ -1,6 +1,6 @@
 import type { SettingsStore } from '../settings-store';
 
-export const TOP_TOOLBAR_BUTTONS = ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter', 'tutorialBtn'] as const;
+export const TOP_TOOLBAR_BUTTONS = ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter'] as const;
 export type TopToolbarButton = (typeof TOP_TOOLBAR_BUTTONS)[number];
 
 export interface TopToolbarPreferences {

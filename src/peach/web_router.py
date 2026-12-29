@@ -29,7 +29,6 @@ from .web_tags import q_tag_management, w_tag_management, w_tag_preview
 from .web_catalog import (
     CATALOG_ANY_FIELDS,
     FACETS_TABLES,
-    catalog_filter,
     catalog_root_predicate,
     column_page,
     q_editions,
@@ -77,7 +76,6 @@ from .web_review import REVIEW_TABLES, q_review, q_review_counts, w_review_decis
 from .web_auto_landings import q_auto_landings, w_auto_landing_revert
 from .web_settings import q_settings, w_settings
 from .web_library_shortcuts import q_filter_queue, q_library_shortcuts, w_library_shortcuts
-from .web_tutorial import q_tutorial_progress, w_tutorial_progress
 from .web_folders import q_folders, w_folder_preview, w_folder_rule
 from .web_media_directory import q_media_directory
 from .web_file_browser import q_file_browser_trash, w_file_browser
@@ -256,38 +254,6 @@ def _get_entity_shapes(contract, args):
     return contract.cached_until_changed("entity-shapes", lambda: entity_shapes(entity_shape_rest(contract)))
 
 
-#: 安装教程每一项只读这几个字段。载荷形状由 `test_post_setup_tutorial_only_carries_progress_counts`
-#: 钉住：多带一个字段就是又把明细搬回来了。
-POST_SETUP_SCRAPING_FIELDS = ("source", "accepts_cookie", "cookie_saved")
-
-
-def _post_setup_tutorial_progress(contract):
-    """三项进度各自只算一个读数，不带明细。
-
-    首页右下角那张卡要的是「导入了几项、哪几个来源存了凭证、还剩几条复核」，几条 COUNT 与几列投影不到半秒。
-    复核条数仍取自复核页的同一份缓存：那一栏的数字必须和 `/review` 页上的一致，口径只能有一份。
-    """
-    where, params = catalog_filter(contract, {})
-    with contract.read_connection() as connection:
-        total = connection.execute(
-            "SELECT count(*) FROM asset a WHERE " + " AND ".join(where), params).fetchone()[0]
-    return {
-        "library": {"total": int(total)},
-        "scraping": {"sources": [{key: source[key] for key in POST_SETUP_SCRAPING_FIELDS}
-                                 for source in q_scraping(contract, {})["sources"]]},
-        "review": {"counts": _get_review(contract, {"counts": "1"})["counts"]},
-    }
-
-
-def _get_post_setup_tutorial(contract, _args):
-    """一次给安装教程三项进度读数。
-
-    教程卡跟着每次路由切换重新取数；走聚合缓存之后，连着点几页只算一次，账本一提交
-    就失效，所以读到的仍然是当下的进度。
-    """
-    return contract.cached("post-setup-tutorial", lambda: _post_setup_tutorial_progress(contract))
-
-
 def _post_empty_trash(contract, _body):
     return w_empty_trash(contract)
 
@@ -320,7 +286,6 @@ GET_HANDLERS = {
     "/api/settings": q_settings,
     "/api/library-shortcuts": q_library_shortcuts,
     "/api/library-shortcuts/queue": q_filter_queue,
-    "/api/tutorial-progress": q_tutorial_progress,
     "/api/links/prune": lambda contract, args: contract.link_prune_job.snapshot() or {"status": "idle"},
     "/api/resource-sync/apply": lambda contract, args: contract.resource_apply_job.snapshot() or {"status": "idle"},
     "/api/media-repair": q_media_repair,
@@ -358,7 +323,6 @@ GET_HANDLERS = {
     "/api/search/recommendations": q_search_recommendations,
     "/api/review": _get_review,
     "/api/review/auto-landings": q_auto_landings,
-    "/api/post-setup-tutorial": _get_post_setup_tutorial,
 }
 
 POST_HANDLERS = {
@@ -409,7 +373,6 @@ POST_HANDLERS = {
     "/api/review/auto-landings/revert": w_auto_landing_revert,
     "/api/settings": w_settings,
     "/api/library-shortcuts": w_library_shortcuts,
-    "/api/tutorial-progress": w_tutorial_progress,
     "/api/entity-name": w_entity_name,
     "/api/performer/delete": w_performer_delete,
     "/api/entity-batch": w_entity_batch,

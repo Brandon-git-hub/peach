@@ -21,7 +21,6 @@ const WIDTH = {
   'cover-crop': 'max-w-cover-crop',
   form: 'max-w-form-modal',
   collections: 'max-w-4xl',
-  tutorial: 'max-w-2xl',
 } as const;
 
 /** 调用方在退场完成后卸载正文，输入与滚动位置保留到最后一帧。 */

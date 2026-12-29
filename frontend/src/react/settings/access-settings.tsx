@@ -65,7 +65,7 @@ export function AccessSettings({ initial, receipt, onSaved }: AccessSettingsProp
   const help = HELP[state.mode];
   const editable = state.mode !== 'locked';
   return (
-    <Section guide="access" title={t('settings:accessPassword.title')} onSubmit={submit}>
+    <Section title={t('settings:accessPassword.title')} onSubmit={submit}>
       <div ref={body}>
         <Stack>
           {help ? <Help>{help}</Help> : null}

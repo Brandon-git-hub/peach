@@ -231,7 +231,7 @@ function MediaForm({ data, receipt }: ConfigurationGroupProps) {
 
   if (saved) {
     return (
-      <Section guide="media" title={t('settings:libraryFolders.title')}>
+      <Section title={t('settings:libraryFolders.title')}>
         <Stack>
           <Note tone="success" title={t('settings:shared.configSaved')}>
             {t('settings:mediaLibraries.restartingRedirect')}<LinkButton href={saved.url} size="small">{t('settings:mediaLibraries.goToCollection')}</LinkButton>{t('shell:format.period')}
@@ -242,7 +242,7 @@ function MediaForm({ data, receipt }: ConfigurationGroupProps) {
   }
 
   return (
-    <Section guide="media" title={t('settings:libraryFolders.title')} onSubmit={submit}>
+    <Section title={t('settings:libraryFolders.title')} onSubmit={submit}>
       <Stack>
         {/* 按媒体库分组：名称、图标、来源色、处理方式属于媒体库，每组只写一次；
             下面列这个媒体库的文件夹，文件夹只管路径、来源与读取策略。 */}
@@ -412,7 +412,7 @@ function MountStatus({ data }: { data: ConfigurationData }) {
     checkFailed(t('settings:mountStatus.refresh'), message);
   });
   return (
-    <Section guide="mounts" title={t('settings:mountStatus.title')}>
+    <Section title={t('settings:mountStatus.title')}>
       <FactList>
         {sources.map((row, index) => (
           <Fact key={index} term={<><SourceMark mark={sourceMark(row.location)} />{sourceName(row.location)}</>}>

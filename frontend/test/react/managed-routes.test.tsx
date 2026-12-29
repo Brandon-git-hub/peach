@@ -55,7 +55,7 @@ function shellActions(): ShellActions {
     playSavedFilter: vi.fn(),
     openManage: vi.fn(), managePath: vi.fn((section: string) => sections[section] ?? ''),
     receipt: vi.fn(), toast: vi.fn(), failure: vi.fn(), revealSource: vi.fn(async () => ''),
-    reopenTutorial: vi.fn(async () => {}),
+   
     routeReview: vi.fn(), srcBadge: () => '',
     routeIndex: vi.fn(), savePeopleLayout: vi.fn(), exitSelectMode: vi.fn(),
     personAvatar: vi.fn(() => ({ html: '', face: '' })), showIndexTags: vi.fn(),
@@ -428,7 +428,7 @@ it('回执、打开作品与资料页都交回壳：都走过去时回执', asyn
   duplicates.failure('删除', 'boom');
   const configuration = element<ConfigurationProps>('/settings/library', r, { section: '媒体库与入库' }, actions, vi.fn());
   configuration.receipt('已保存配置');
-  expect([configuration.reopenTutorial, configuration.section]).toEqual([actions.reopenTutorial, '媒体库与入库']);
+  expect(configuration.section).toEqual('媒体库与入库');
   const review = element<ReviewProps>('/review', r,
     { category: '', readOnly: false, readOnlyMessage: '', writerUrl: '' }, actions, vi.fn());
   review.openEntity('performer', '某人');

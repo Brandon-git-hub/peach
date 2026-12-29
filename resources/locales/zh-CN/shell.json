@@ -158,7 +158,6 @@
     "immersiveTitle": "沉浸模式 · 随机连播",
     "navigationTitle": "导航与筛选",
     "openPreferences": "打开设置",
-    "openTutorial": "打开新手教程",
     "openWall": "进入播放墙",
     "searchLabel": "搜索作品、女优、厂牌或标签",
     "selectMode": "多选模式",
@@ -518,19 +517,6 @@
     "korea": "韩国",
     "other": "其他",
     "western": "欧美"
-  },
-  "releaseNotice": {
-    "automatic": "更新后自动进行",
-    "changelog": "完整更新日志",
-    "close": "关闭更新说明",
-    "dialogLabel": "版本更新说明",
-    "dismiss": "知道了",
-    "goToSettings": "去设置",
-    "itemCount": "{{count, number}} 个",
-    "missed": "还错过了 {{versions}}",
-    "recentVersions": "最近几版",
-    "saveFailed": "未能记录，请稍后再试",
-    "viewItem": "查看{{title}}"
   },
   "requestError": {
     "badGateway": "Peach 服务没有取回结果，请稍后重试；持续失败时查看 Peach 运行日志。",

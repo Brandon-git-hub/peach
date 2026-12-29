@@ -46,8 +46,6 @@ from peach.ffmpeg import FFmpegResolver
 from peach.images import measure_image_file
 from peach.library_processing import process_library
 from peach.network_reachability import TARGETS as CONNECTIVITY_TARGETS
-from peach.web_contract import WebContract
-from peach.web_tutorial import CAMPAIGN, w_tutorial_progress
 from support.conditions import missing_prerequisite, windows_ledger_roots, pin_capacity_reserve
 from support.browser import chrome_executable
 from support.ledger import fresh_ledger
@@ -436,8 +434,6 @@ class WebE2ESmokeTests(unittest.TestCase):
         repair.checked_path.parent.mkdir(parents=True, exist_ok=True)
         repair.checked_path.write_text(json.dumps({path.stem: list(measure_image_file(path) or ())
                                                    for path, _ in repair.plan()["judge"]}), encoding="utf-8")
-        # 普通页面用已看过邀请的账本；首次邀请由教程专用用例独立验证。
-        w_tutorial_progress(WebContract(cls.db), {'campaign': CAMPAIGN, 'action': 'dismiss'})
         with closing(sqlite3.connect(cls.db)) as connection:
             row = connection.execute(
                 "SELECT id FROM asset WHERE medium='video' ORDER BY id LIMIT 1").fetchone()

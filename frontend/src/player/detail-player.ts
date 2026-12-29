@@ -33,7 +33,6 @@ import {
 import { stopTelemetry, wireTelemetry } from './telemetry';
 import type { MediaFacts, PlayerItem, PlayerSource, SourceQuality, VjsPlayer } from './types';
 import { ensureVideojs } from './videojs';
-import { isPlayerGuidePreview } from './guide-preview';
 import { interfaceLanguage, t } from '../i18n';
 
 /** 从小窗展开回来或带 `?t=` 深链进来时接着放的那一刻。 */
@@ -41,7 +40,6 @@ export interface PlayerResume { time: number; autoplay: boolean }
 
 export interface DetailPlayerOptions {
   released?: () => boolean;
-  guidePreview?: boolean;
   playbackEndControl?: boolean;
   playbackKey?: string;
   nativeVolumeSignal?: AbortSignal;
@@ -93,14 +91,12 @@ export async function mountDetailPlayer(
   const host = playerHost();
   const resume = options.resume ?? null;
   if (resume?.autoplay) autoplay = true;
-  if (options.guidePreview) autoplay = false;
   const source = () => (options.source ? Promise.resolve(options.source) : detailStreamSource(item));
   /* 拉不到就退回原生 video，和「页面里没有 videojs」是同一个兜底出口。 */
   let videojs;
   try { videojs = await ensureVideojs() } catch {
     if (options.released?.()) return null;
     video.controls = true;
-    if (options.guidePreview) return null;
     if (options.nativeVolumeSignal) mountVolumeMemory(video, options.nativeVolumeSignal);
     source().then((next) => {
       if (options.released?.()) return;
@@ -274,13 +270,13 @@ export async function mountDetailPlayer(
       if (size > 0 && !mediaSize) { mediaSize = size; meter.bitrate = averageBitrate(size, item.duration) }
     }).catch(() => {});
     mountPlayerSeekPreview(player, item, { thumbnail: !options.source });
-    if (!options.guidePreview) mountPlayerMediaSession(player, item);
+    mountPlayerMediaSession(player, item);
     mountPlayerSpinner(player);
     if (!options.source) mountPlayerSubtitles(player, item.id);
     session.ready = true;
     if (session.chrome?.statsButton) session.chrome.statsButton.hidden = false;
   });
-  if (!options.guidePreview) source().then((next) => {
+  source().then((next) => {
     if (!live()) return;
     const segmented = String(next.type || '').includes('mpegurl');
     const first = { ...next, fallback: next.fallback ?? (segmented ? directDetailSource(item) : undefined) };
@@ -395,13 +391,12 @@ export interface MountPlayerOptions {
 export function mountPlayer(video: HTMLVideoElement, options: MountPlayerOptions | ImmersePlayerOptions): () => void {
   if (options.kind === 'immerse') return mountImmersePlayer(video, options);
   const { item, handedOff, onPlayer } = options;
-  const guidePreview = isPlayerGuidePreview();
   const host = playerHost();
   const frame = options.chrome === false ? null : video.parentElement;
   if (frame) preparePlayerFrame(frame, video);
   const key = playbackKey(item);
   const nativeVolume = new AbortController();
-  let detail: DetailPlayerOptions = { guidePreview, playbackEndControl: true, playbackKey: key, nativeVolumeSignal: nativeVolume.signal };
+  let detail: DetailPlayerOptions = { playbackEndControl: true, playbackKey: key, nativeVolumeSignal: nativeVolume.signal };
   const poster = detailPosterUrl(item, host.settings().javImage);
   if (poster) video.poster = poster;
   let player: VjsPlayer | null = null, released = false, detachChrome = () => {}, trackedVideo = video;
@@ -424,10 +419,10 @@ export function mountPlayer(video: HTMLVideoElement, options: MountPlayerOptions
     disposePlayer(player);
   };
   const mount = async () => {
-    const resume = guidePreview ? null : options.resume ?? {
+    const resume = options.resume ?? {
       time: await resolvePlaybackPosition(key, item, host.settings().resumeRestartPercent, resumeRequest.signal), autoplay: false,
     };
-    return released ? null : mountDetailPlayer(item, video, guidePreview ? false : options.autoplay ?? host.settings().detailAutoplay,
+    return released ? null : mountDetailPlayer(item, video, options.autoplay ?? host.settings().detailAutoplay,
       { ...detail, resume, released: () => released });
   };
   void mount().then((mounted) => {
@@ -435,10 +430,6 @@ export function mountPlayer(video: HTMLVideoElement, options: MountPlayerOptions
     // 挂载还没回来媒体区就换了：这一个一出来就拆掉。
     if (released) { release(); return }
     trackedVideo = mounted?.el().querySelector('video') ?? video;
-    if (guidePreview) {
-      mounted?.el().setAttribute('data-player-guide', '');
-      onPlayer?.(mounted); return;
-    }
     trackPlaybackPosition(key, trackedVideo);
     trackedVideo.addEventListener('play', () => {
       void (api('/api/play', { method: 'POST', body: JSON.stringify({ id: item.id }) }) as Promise<unknown>).catch(() => {});

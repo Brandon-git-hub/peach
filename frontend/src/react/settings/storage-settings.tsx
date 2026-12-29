@@ -222,7 +222,7 @@ export function StorageSettings({ initial, receipt, active = true }: { initial: 
     return copy;
   });
   return (<>
-    <Section id="storageSettings" guide="storage" title={t('settings:diskUsage.title')}>
+    <Section id="storageSettings" title={t('settings:diskUsage.title')}>
       <FactList>
         <Fact term={t('settings:shared.dataDirectory')}>
           <PathLine path={storage.data_root} className="text-body-regular text-text-primary" onRevealed={receipt} />

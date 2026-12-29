@@ -123,7 +123,7 @@ export function TunnelSettings({ revision: initialRevision, initial, receipt, bl
   ));
 
   return (
-    <Section id="tunnel" guide="tunnel" title={t('settings:remoteAccess.title')} onSubmit={submit} aside={<StatusLabel tone={state.error ? 'error' : active ? 'progress' : 'neutral'}>
+    <Section id="tunnel" title={t('settings:remoteAccess.title')} onSubmit={submit} aside={<StatusLabel tone={state.error ? 'error' : active ? 'progress' : 'neutral'}>
       {state.error ? t('settings:cloudflareTunnel.connectionFailed') : state.state === 'running' ? t('settings:shared.running') : state.state === 'starting' ? t('settings:cloudflareTunnel.connectingStatus') : t('settings:shared.stopped')}</StatusLabel>}>
       <Stack>
         {state.named_available

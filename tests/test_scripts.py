@@ -5028,10 +5028,6 @@ class ReleaseTagTests(unittest.TestCase):
         audit = mock.patch.object(self.release, "require_clean_dependencies")
         audit.start()
         self.addCleanup(audit.stop)
-        # 这组用例模拟的版本号不在真实仓库的公告里；公告门槛另有用例（test_version_bump）。
-        notice = mock.patch.object(self.release, "require_release_notice")
-        notice.start()
-        self.addCleanup(notice.stop)
         review = mock.patch.object(self.release.changelog, "require_review")
         review.start()
         self.addCleanup(review.stop)

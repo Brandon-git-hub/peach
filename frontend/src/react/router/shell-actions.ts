@@ -42,7 +42,6 @@ export interface ShellActions {
   /** 在资源管理器里显示这个文件，失败回一句原因。 */
   revealSource(id: number): Promise<string>;
   /** 让安装教程重新出现。 */
-  reopenTutorial(): Promise<void>;
   /** 复核页把分类写回地址栏，不重开。 */
   routeReview(params: { category: string; queue?: string }): void;
   /** 来源徽标（含计费标记）的 HTML。 */

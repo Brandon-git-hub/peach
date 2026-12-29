@@ -115,7 +115,6 @@ python scripts/release_tag.py --bump auto --apply
 
 - 区间没有改到运行内容（只改了文档、技能、测试等），这样打出的包与上一个标签相同。
 - 中英文 README 的下载直链没有指向当前已发布版本。
-- minor 及以上的版本没有在 `src/peach/release_notices.py` 写好这一版的更新公告（[ADR-0152](../adr/0152-release-notice-after-upgrade.md)），或缺少对公告逐条审阅的记录 `build/release-notice-review.json`：每条要写明使用者为什么能明显感知、图标的登记含义为什么贴切，以及其余条目为什么不进公告；记录与当前公告的摘要对不上也拒绝。公告的 `features` 连同 `refs` 里的 issue 或 PR 编号是 Release 正文开头的重点，旧版本检查更新时只显示这一组。
 - 写文件前复查两份 npm 审计，有高危漏洞就停，版本文件不动。`--apply` 还会先跑一遍 `release_review.py`，检查不全时版本文件保持原样。
 
 ## 发布说明审阅

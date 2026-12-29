@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/FRONTEND.md sha256:d1b5c33dce07 -->
+<!-- translated-from: docs/dev/FRONTEND.md sha256:47b36e5ab5a5 -->
 
 # Frontend structure and development
 
@@ -133,7 +133,6 @@ The shell's own in-memory state (catalog scope, selection set, where details wer
 | `frontend/src/core/`, `frontend/src/ui-kit/` | Shared utility functions and shared controls; `@peach/legacy/*` is a source alias pointing to them |
 | `frontend/src/player/` | Player, based on Video.js self-hosted with the repository |
 | `frontend/src/i18n/` | Entry for interface text translation; see [I18N.md](I18N.md) |
-| `frontend/src/onboarding/` | Catalog, state, and driver for the post-install tutorial (`guide-*.ts`) |
 | `frontend/src/dev/` | Local development tools ([Interface annotation](#interface-annotation)); not included in the output |
 | `frontend/src/api.ts` | Fetch wrapper with `AbortSignal` |
 | `frontend/test/` | vitest cases; `test/react/` mounts components directly, and the mount helper is in `test/react/render.tsx` |
@@ -268,7 +267,6 @@ Runtime dependencies in `frontend/package.json`:
 | `d3-sankey` | Layout calculation for the Sankey diagram on the taste page |
 | `motion` | Interface motion and the site-wide reduce-motion setting |
 | `sonner` | Stacking and interaction for the site-wide Toast |
-| `driver.js` | Step-by-step guidance in the post-install tutorial |
 | `diff` | Character-level comparison of two pieces of text on the review page |
 | `@zumer/snapdom` | Capturing the page when sending feedback |
 | `skullet` | Waiting-state placeholders for readings on the follow management page |
