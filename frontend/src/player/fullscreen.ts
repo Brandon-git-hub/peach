@@ -3,6 +3,9 @@ import { t } from '../i18n';
 type OrientationLock = ScreenOrientation & { lock?(orientation: 'landscape'): Promise<void> };
 type NativeVideo = HTMLVideoElement & { webkitDisplayingFullscreen?: boolean; webkitPresentationMode?: string };
 
+/** 转向失败后等多久再提示：退出全屏的 fullscreenchange 晚于锁定被取消，等它到了再判断还在不在全屏。 */
+const NOTICE_DELAY_MS = 500;
+
 // 方向锁属于整个文档。旧播放器的异步回执不能释放新播放器刚取得的锁。
 let orientationOwner: symbol | null = null;
 
@@ -52,7 +55,9 @@ export function mountPlayerFullscreen(
       || !!video.webkitDisplayingFullscreen || video.webkitPresentationMode === 'fullscreen';
   };
   /* 横版视频才转横屏，竖版保持原方向。全屏时还没读到画面尺寸就等 `loadedmetadata` 再判。
-     浏览器拒绝时把原因交给 `peach-player-notice`，画面上的提示读得到。 */
+     浏览器拒绝时把原因交给 `peach-player-notice`，画面上的提示读得到。退出全屏时 Chrome 先以
+     AbortError 取消还没完成的锁定，过一会儿才发 fullscreenchange：取消不算失败，其余失败也等半秒，
+     那时仍在全屏才提示。 */
   const orient = () => {
     if (!video.videoWidth || !video.videoHeight) {
       video.addEventListener('loadedmetadata', () => { if (active && !releaseOrientation) orient() }, { once: true, signal });
@@ -60,9 +65,12 @@ export function mountPlayerFullscreen(
     }
     if (video.videoWidth <= video.videoHeight) return;
     releaseOrientation = lockLandscape((error) => {
-      if (!active || signal.aborted) return;
+      if ((error as { name?: string })?.name === 'AbortError') return;
       const reason = (error as { message?: string })?.message || String(error);
-      root.dispatchEvent(new CustomEvent('peach-player-notice', { detail: t('catalog:playerGestures.rotateFailed', { reason }) }));
+      setTimeout(() => {
+        if (!active || signal.aborted || !isFullscreen()) return;
+        root.dispatchEvent(new CustomEvent('peach-player-notice', { detail: t('catalog:playerGestures.rotateFailed', { reason }) }));
+      }, NOTICE_DELAY_MS);
     });
   };
   const sync = () => {
