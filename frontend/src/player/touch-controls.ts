@@ -206,10 +206,19 @@ export function wirePlayerInteractions(root: HTMLElement, video: HTMLVideoElemen
   }, { signal });
   root.addEventListener('dblclick', event => {
     if (!surface(event)) return;
-    if (Date.now() < ignoreClickUntil) { event.preventDefault(); event.stopImmediatePropagation(); return }
+    // 触屏的双击归两侧快进快退与中间暂停；关掉手势时也不拿它切全屏，免得点两下快进变成进出全屏。
+    if (Date.now() < ignoreClickUntil || root.dataset.playerInput === 'touch') {
+      event.preventDefault(); event.stopImmediatePropagation(); return;
+    }
     if (event.target === video) root.querySelector<HTMLElement>('media-fullscreen-button')?.click();
   }, { signal, capture: true });
   root.addEventListener('focusin', active, { signal });
+  // 播放器其他模块要在画面上说一句话（如全屏转向被拒）时派这个事件，提示停留四秒。
+  root.addEventListener('peach-player-notice', event => {
+    const text = (event as CustomEvent<string>).detail;
+    if (!text) return;
+    tell(text, true); clearTimeout(message); message = setTimeout(() => { feedback.hidden = true }, 4000);
+  }, { signal });
   root.addEventListener('peach-touch-cancel', () => cancel(), { signal });
   root.addEventListener('contextmenu', event => {
     if (root.dataset.playerInput === 'touch' && surface(event)) event.preventDefault();

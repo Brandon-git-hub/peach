@@ -837,6 +837,8 @@
     "mute": "静音",
     "pictureInPicture": "画中画",
     "remainingTooltip": "剩余 {{remaining}}，总时长 {{duration}}；点击显示已播放时间",
+    "seekBack": "后退 {{count, number}} 秒",
+    "seekForward": "前进 {{count, number}} 秒",
     "showElapsed": "显示已播放时间",
     "showRemaining": "显示剩余时间",
     "subtitles": "字幕",
@@ -895,6 +897,7 @@
     "forward": "快进 {{delta}}　{{to}} / {{total}} · 松手跳转",
     "holdKey": "{{rate}}× 快进",
     "holdTouch": "{{rate}}× 倍速 · 松手恢复",
+    "rotateFailed": "无法自动转成横屏：{{reason}}",
     "seekFailed": "暂时无法跳转，请稍后重试",
     "seekTo": "跳转到 {{time}}",
     "volume": "音量 {{percent}}%"

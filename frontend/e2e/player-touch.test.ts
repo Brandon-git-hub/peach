@@ -19,14 +19,15 @@ it(`${viewport.width}×${viewport.height} 触摸：控制条、横滑预览、�
       ${source('gesture-settings.ts')}
       ${source('touch-controls.ts')}`;
     await page.setContent(`<style>${css}</style><div data-stage-media><div class="video-js vjs-playing vjs-user-active vjs-fullscreen">
-      <video-player><media-container><video class="vjs-tech"></video><div class="vjs-control-bar"><button class="vjs-button">播放</button></div></media-container></video-player></div></div>`);
+      <video-player><media-container><video class="vjs-tech"></video><div class="vjs-control-bar"><button class="vjs-button">播放</button><media-fullscreen-button data-fullscreen>全屏</media-fullscreen-button></div></media-container></video-player></div></div>`);
     await page.addScriptTag({ content: `${script}
       const root = document.querySelector('.video-js'), video = document.querySelector('video');
-      let pauses = 0; video.pause = () => { pauses++ };
+      let pauses = 0, fullscreens = 0; video.pause = () => { pauses++ };
+      document.querySelector('[data-fullscreen]').addEventListener('click', () => { fullscreens++ });
       Object.defineProperties(video, { duration: { value: 7200 }, paused: { value: false } });
       video.currentTime = 1200; video.volume = .5;
       wirePlayerInteractions(root, video, new AbortController().signal);
-      window.fixture = { root, video, pauses: () => pauses };
+      window.fixture = { root, video, pauses: () => pauses, fullscreens: () => fullscreens };
     ` });
     const session = await context.newCDPSession(page);
     const middle = viewport.width / 2, right = viewport.width * .85;
@@ -49,6 +50,10 @@ it(`${viewport.width}×${viewport.height} 触摸：控制条、横滑预览、�
     assert.match(await page.locator('.vjs-peach-gesture').innerText(), /22:30/);
     await touch('touchEnd'); assert.ok(Math.abs(Number(await page.evaluate('fixture.video.currentTime')) - 1350) < .01);
     await Promise.all([tap(right), tap(right)]); assert.ok(Math.abs(Number(await page.evaluate('fixture.video.currentTime')) - 1360) < .01);
+    // 触屏的双击只管快进快退，浏览器补发的 dblclick 不拿来切全屏。
+    await page.waitForTimeout(1_100);
+    await page.evaluate(() => document.querySelector('video')!.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true })));
+    assert.equal(await page.evaluate('fixture.fullscreens()'), 0);
     // 长按 500ms 才起倍速；慢的 CI 机器上固定等 550ms 余量不够，等到倍速真的变了为止。
     for (const x of [viewport.width * .1, middle, right]) {
       await touch('touchStart', x);
