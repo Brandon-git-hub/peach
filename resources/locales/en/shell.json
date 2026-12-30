@@ -574,6 +574,7 @@
     "unreachable": "Can't connect to the Peach service. Check your network connection and make sure Peach is running."
   },
   "routeTitle": {
+    "album": "Album",
     "agencies": "Agencies",
     "duplicates": "Duplicates",
     "following": "Following",

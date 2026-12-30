@@ -516,6 +516,7 @@
     "unreachable": "无法连接到 Peach 服务，请确认网络连接正常、Peach 正在运行。"
   },
   "routeTitle": {
+    "album": "相簿",
     "agencies": "事务所",
     "duplicates": "重复文件",
     "following": "关注",
