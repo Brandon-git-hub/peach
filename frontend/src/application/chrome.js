@@ -2,7 +2,7 @@
 import { applicationEffects } from './effects';
 import { MEDIA_SOURCE_ICONS, moveGlidePane, wireAnchoredMenu } from '../ui-kit';
 import { api, esc, icon } from '../core';
-import { publishLibraries, orderLibraries } from '../library-catalog';
+import { photoLibrarySelected, publishLibraries, orderLibraries } from '../library-catalog';
 import { appSettingsStore } from '../appearance/settings';
 import { narrowShell, openDrawer, openSettings } from './layout.js';
 import { openConfigurationSection } from './playlists.js';
@@ -86,6 +86,9 @@ api('/api/libraries',{signal:effects.signal}).then(data=>{
     sessionStorage.removeItem('peach.library-label');location.reload();return;
   }
   const current=sessionStorage.getItem('peach.library')||'';
+  // 只有图片的媒体库没有影片可列，首页换成相簿。
+  const photoLibrary=id=>!!id&&data.libraries.some(row=>row.id===id&&row.photos);
+  if(photoLibrarySelected()&&location.pathname==='/'){location.replace('/photos');return}
   const currentName=choices.find(row=>row[0]===current)?.[1]||t('shell:libraryPicker.allLibraries');
   sessionStorage.setItem('peach.library-label',currentName);
   boardBrand.querySelector('h1').textContent=currentName;
@@ -93,7 +96,7 @@ api('/api/libraries',{signal:effects.signal}).then(data=>{
   const mark=document.createElement('span');mark.className='mark';mark.setAttribute('aria-hidden','true');
   mark.innerHTML=libraryMark(choices.find(row=>row[0]===current)?.[2]||'database');boardBrand.querySelector('.mark').replaceWith(mark);
   libraryPicker.innerHTML=`<p>${t('shell:shared.library')}</p><div class="board-library-rows">${choices.map(([id,name,glyph])=>`<button type="button" data-library="${esc(id)}" aria-pressed="${id===current}"><span class="board-library-avatar">${libraryMark(glyph)}</span><span>${esc(name)}</span></button>`).join('')}</div><footer><button type="button" class="geist-button primary" data-library-manage>${t('manage:syncMenu.manageLibraries')}</button></footer>`;
-  libraryPicker.querySelectorAll('[data-library]').forEach(button=>effects.handler(button, 'onclick', ()=>{sessionStorage.setItem('peach.library',button.dataset.library);sessionStorage.setItem('peach.library-label',choices.find(row=>row[0]===button.dataset.library)?.[1]||t('shell:libraryPicker.allLibraries'));location.assign('/')}));
+  libraryPicker.querySelectorAll('[data-library]').forEach(button=>effects.handler(button, 'onclick', ()=>{sessionStorage.setItem('peach.library',button.dataset.library);sessionStorage.setItem('peach.library-label',choices.find(row=>row[0]===button.dataset.library)?.[1]||t('shell:libraryPicker.allLibraries'));location.assign(photoLibrary(button.dataset.library)?'/photos':'/')}));
   effects.handler(libraryPicker.querySelector('[data-library-manage]'), 'onclick', ()=>{libraryFloating.setOpen(false);openDrawer(false);openConfigurationSection('library')});
   /* 委托在这一列上，不挂在每个按钮身上：菜单每次取回媒体库都整块重画。
      `pointerover`／`pointerout` 而不是 enter／leave，后两个不冒泡，委托接不到。 */

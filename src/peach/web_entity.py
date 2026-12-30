@@ -664,10 +664,25 @@ def entity_code_sets(contract: WebContract, c, kind: str, entity_id: int) -> lis
 PHOTO_SET_UNTITLED_CODE = "labels.photoSet.untitled"
 
 
-def photo_set_heading(directory: str, key: str = "title") -> dict:
-    """图集标题写成 `<key>`；取不到目录名时给固定说法，旁边带 `<key>_code` 让界面按语言显示。
-    目录名本身是内容，照原样。"""
-    return coded(key, photo_set_title(directory) or Said(PHOTO_SET_UNTITLED_CODE))
+def library_root_names() -> dict[str, str]:
+    """媒体库根目录（`path_key` 形态）到媒体库名。照片直接放在库根时，根目录名多半是一串
+    杂湊，图集标题改用库名。"""
+    from . import media_libraries, settings_file
+    from .media_identity import path_key
+
+    return {path_key(root["root"]): library["name"]
+            for library in media_libraries.libraries(settings_file.active()) for root in library["roots"]}
+
+
+def photo_set_heading(directory: str, key: str = "title", roots: dict[str, str] | None = None) -> dict:
+    """图集标题写成 `<key>`；目录就是媒体库根时用库名，取不到目录名时给固定说法，旁边带
+    `<key>_code` 让界面按语言显示。目录名本身是内容，照原样。`roots` 是 `library_root_names()`，
+    一次请求算一遍；不给就现算。"""
+    from .media_identity import path_key
+
+    names = library_root_names() if roots is None else roots
+    library = names.get(path_key(directory)) if directory else None
+    return coded(key, library or photo_set_title(directory) or Said(PHOTO_SET_UNTITLED_CODE))
 
 
 def q_entity_photos(contract: WebContract, args):
@@ -685,6 +700,7 @@ def q_entity_photos(contract: WebContract, args):
         order = seeded_order(seed) if seed else "dir,a.name,a.id"
     except (TypeError, ValueError):
         return {"error": "invalid pagination"}
+    roots = library_root_names()
     with contract.read_connection() as c:
         row = _query_entity(c, kind, name, entity_id)
         if not row:
@@ -698,7 +714,7 @@ def q_entity_photos(contract: WebContract, args):
         sets = [{
             "id": item["id"],
             "kind": "dir",
-            **photo_set_heading(item["dir"]),
+            **photo_set_heading(item["dir"], roots=roots),
             "n": item["n"],
             "bytes": item["bytes"] or 0,
             "location": item["location"],
@@ -769,6 +785,70 @@ def q_photo_set(contract: WebContract, args):
             "location": anchor["location"], "cost": cost_for(anchor['location'], anchor['path']),
             "total": total, "items": items, "seed": seed, "has_more": offset + len(items) < total,
         }
+
+
+def q_library_photos(contract: WebContract, args):
+    """媒体库的相簿：库里的本地图片按目录分成图集（`sets`，`id` 是目录里最小的图片 id），图片
+    分页放在 `items`，按目录、文件名排，`set` 标它属于哪个图集；请求带 `set`（图集里任一张的
+    id）只取那一个目录。不带 `library` 时是全部媒体库。"""
+    from . import media_libraries, settings_file
+
+    try:
+        limit = max(1, min(int(args.get("limit") or 120), 600))
+        offset = max(0, int(args.get("offset") or 0))
+        set_id = int(args.get("set") or 0)
+    except (TypeError, ValueError):
+        return {"error": "invalid pagination"}
+    config = settings_file.active()
+    library = str(args.get("library") or "")
+    scope, params = (media_libraries.predicate(config, library) if library
+                     else media_libraries.catalog_predicate(config))
+    roots = library_root_names()
+    base = ("FROM asset a WHERE a.medium='image' AND a.name IS NOT NULL AND a.disposal IS NULL AND "
+            + scope + " ")
+    with contract.read_connection() as c:
+        rows = c.execute(
+            f"SELECT {PHOTO_DIR} dir,min(a.id) id,count(*) n,sum(a.size) bytes,a.location " + base +
+            f"GROUP BY {PHOTO_DIR},a.location ORDER BY dir,a.location", params).fetchall()
+        set_of = {(item["dir"], item["location"]): item["id"] for item in rows}
+        sets = [{
+            "id": item["id"], "kind": "dir", **photo_set_heading(item["dir"], roots=roots),
+            "n": item["n"], "bytes": item["bytes"] or 0, "location": item["location"],
+        } for item in rows]
+        where, values = base, list(params)
+        if set_id:
+            anchor = c.execute(f"SELECT {PHOTO_DIR} dir,a.location " + base + "AND a.id=?",
+                               (*params, set_id)).fetchone()
+            if not anchor:
+                return {"error": "not found"}
+            where += f"AND {PHOTO_DIR}=? AND a.location=? "
+            values += [anchor["dir"], anchor["location"]]
+        total = c.execute("SELECT count(*) " + where, values).fetchone()[0]
+        items = [{"id": item["id"], "name": item["name"], "size": item["size"] or 0,
+                  "location": item["location"], "set": set_of[(item["dir"], item["location"])]}
+                 for item in c.execute(
+                     f"SELECT a.id,a.name,a.size,a.location,{PHOTO_DIR} dir " + where +
+                     f"ORDER BY {PHOTO_DIR},a.location,a.name,a.id LIMIT ? OFFSET ?",
+                     (*values, limit, offset))]
+    return {"library": library, "sets": sets, "set": set_id, "total": total, "items": items,
+            "has_more": offset + len(items) < total}
+
+
+def photo_libraries(contract: WebContract) -> set[str]:
+    """只有图片、没有影片的媒体库：选这种库时首页换成相簿。"""
+    from . import media_libraries, settings_file
+
+    config = settings_file.active()
+    found = set()
+    with contract.read_connection() as c:
+        for library in media_libraries.libraries(config):
+            scope, params = media_libraries.predicate(config, library["id"])
+            kinds = {row[0] for row in c.execute(
+                "SELECT DISTINCT a.medium FROM asset a WHERE a.disposal IS NULL AND a.medium IN ('image','video') AND "
+                + scope, params)}
+            if kinds == {"image"}:
+                found.add(library["id"])
+    return found
 
 
 #: 从名册隐藏的标记写在实体自己的 metadata 上，和标签的 `user_tag_hidden` 同一种做法；

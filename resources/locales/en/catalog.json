@@ -1531,5 +1531,9 @@
     "unhideConfirm_other": "Returns {{count, number}} entries to the roster.",
     "unhideDone_one": "Returned {{count, number}} entry to the roster",
     "unhideDone_other": "Returned {{count, number}} entries to the roster"
+  },
+  "libraryPhotos": {
+    "empty": "This library has no images yet",
+    "loadFailed": "Could not load the album"
   }
 }

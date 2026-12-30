@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "64703b9f-d34e-446c-9411-4f5c10d14a30", e._sentryDebugIdIdentifier = "sentry-dbid-64703b9f-d34e-446c-9411-4f5c10d14a30");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "fa000949-3ecb-4096-80c2-c9a92c8729a2", e._sentryDebugIdIdentifier = "sentry-dbid-fa000949-3ecb-4096-80c2-c9a92c8729a2");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, i, o, s) => {
@@ -3033,6 +3033,10 @@ var Ge = "peach.settings.v1", Ke = {
 		unhideConfirm_other: "Returns {{count, number}} entries to the roster.",
 		unhideDone_one: "Returned {{count, number}} entry to the roster",
 		unhideDone_other: "Returned {{count, number}} entries to the roster"
+	},
+	libraryPhotos: {
+		empty: "This library has no images yet",
+		loadFailed: "Could not load the album"
 	}
 }, qe = {
 	duplicates: {
@@ -8030,6 +8034,7 @@ var Ge = "peach.settings.v1", Ke = {
 		unreachable: "Can't connect to the Peach service. Check your network connection and make sure Peach is running."
 	},
 	routeTitle: {
+		album: "Album",
 		agencies: "Agencies",
 		duplicates: "Duplicates",
 		following: "Following",
@@ -9889,6 +9894,10 @@ var Ge = "peach.settings.v1", Ke = {
 		unhide: "恢复显示",
 		unhideConfirm: "{{count, number}} 项回到名册。",
 		unhideDone: "已恢复显示 {{count, number}} 项"
+	},
+	libraryPhotos: {
+		empty: "这个媒体库还没有图片",
+		loadFailed: "读取相簿失败"
 	}
 }, nt = {
 	duplicates: {
@@ -14595,6 +14604,7 @@ var Ge = "peach.settings.v1", Ke = {
 		unreachable: "无法连接到 Peach 服务，请确认网络连接正常、Peach 正在运行。"
 	},
 	routeTitle: {
+		album: "相簿",
 		agencies: "事务所",
 		duplicates: "重复文件",
 		following: "关注",
@@ -38526,4 +38536,4 @@ zt();
 var Ty = document.getElementById("peach-page"), Ey = Ty ? wy[Ty.dataset.page ?? ""] : void 0;
 Ty && Ey && (0, Jt.createRoot)(Ty).render(/* @__PURE__ */ (0, U.jsx)(Cy, { children: /* @__PURE__ */ (0, U.jsx)(Ey, { data: { ...Ty.dataset } }) }));
 
-//# debugId=64703b9f-d34e-446c-9411-4f5c10d14a30
+//# debugId=fa000949-3ecb-4096-80c2-c9a92c8729a2

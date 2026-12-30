@@ -90,6 +90,7 @@ async function withPage(chunk: RouteChunk<unknown>, data: Promise<void>): Promis
 
 const javPage = routeChunk(() => import('../jav/jav-page'));
 const statsPage = routeChunk(() => import('../stats/stats-page'));
+const libraryPhotosPage = routeChunk(() => import('../library-photos/library-photos-page'));
 const reviewPage = routeChunk(() => import('../review/review-page'));
 const dataCleanupPage = routeChunk(() => import('../data-cleanup/data-cleanup-page'));
 const duplicatesPage = routeChunk(() => import('../duplicates/duplicates-page'));
@@ -159,6 +160,15 @@ export const MANAGED_ROUTES: ManagedRouteTable = {
     page: (_open, actions) => {
       const { StatsPage } = statsPage.get();
       return <StatsPage tagLabel={tagLabel} onTag={actions.openTag} />;
+    },
+  },
+  /* 相簿：当前媒体库的本地图片按目录分段的照片墙。 */
+  '/photos': {
+    element: <ManagedMatch path="/photos" />,
+    prefetch: () => withPage(libraryPhotosPage, libraryPhotosPage.preload().then(({ prefetchLibraryPhotos }) => prefetchLibraryPhotos())),
+    page: (_open, actions) => {
+      const { LibraryPhotosPage } = libraryPhotosPage.get();
+      return <LibraryPhotosPage revealSource={actions.revealSource} />;
     },
   },
   /* ADR-0018 的确定项已由扫描与资料处理任务落库；复核页只读取剩下的判断题。 */

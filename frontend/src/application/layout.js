@@ -6,6 +6,7 @@ import { noteHtml, revealTexts } from '../ui-kit';
 import { $, ROUTE_ENTITIES, STATE_LABELS, STATE_ROUTES, api, isCatalogPath } from '../core';
 import { buildBars, catalogHeadProps, catalogLayoutProp, catalogState, clearCatalogGrid, commitContextFilter, goHome, homePath, loadCatalog, paintCatalogFilter, repaintCatalogGrid, syncCatalogFilterScreen } from './catalog.js';
 import { rememberedSidebarPath, requestPageTop } from '../history/page-navigation';
+import { photoLibrarySelected } from '../library-catalog';
 import { navigationState, syncNavigation } from './navigation.js';
 import { paintManagementPlaceholder } from './../management-placeholder';
 import { hideDiscoveryBars } from './loading.js';
@@ -374,7 +375,7 @@ function navHref(k){
   if(layoutState.DIRECT_MANAGE_NAV[k])return manageHref(layoutState.DIRECT_MANAGE_NAV[k]);
   if(k==='manage')return manageHref();
   if(k==='jav')return '/jav';
-  if(k==='')return '/';
+  if(k==='')return photoLibrarySelected()?'/photos':'/';
   return STATE_ROUTES[k]||navigationState.routePathOf('nav',k)||'';
 }
 
@@ -390,7 +391,7 @@ export function navTo(k){
   if(layoutState.DIRECT_MANAGE_NAV[k]){openManage(layoutState.DIRECT_MANAGE_NAV[k]);return}
   if(k==='manage'){openManage();return}
   if(k==='jav'){navigationState.navigatePath('/jav');return}
-  if(k===''){goHome();return}
+  if(k===''){if(photoLibrarySelected())navigationState.navigatePath('/photos');else goHome();return}
   // 有自己路径的入口（追更、播放列表、沉浸模式、索引页）按路由元数据的 `nav` 找路径进。
   const path=STATE_ROUTES[k]?null:navigationState.routePathOf('nav',k);
   if(path){navigationState.openRoutePath(path);return}

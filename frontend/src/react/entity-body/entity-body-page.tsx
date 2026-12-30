@@ -156,7 +156,7 @@ function PhotoSection({ photos, props }: { photos: EntityPhotos; props: EntityBo
 }
 
 /** 段头一行：番号、标题和右端「来源 样张 · 发行日 · 张数」。标题过长尾部省略，全名在 title 里。 */
-function GroupHead({ label, title, meta }: { label: string; title?: string; meta: string }) {
+export function GroupHead({ label, title, meta }: { label: string; title?: string; meta: string }) {
   return (
     <div data-photo-group="">
       <b>{label}</b>
@@ -167,7 +167,7 @@ function GroupHead({ label, title, meta }: { label: string; title?: string; meta
 }
 
 /** 一格。图还没到时是一块占位空底（`--media-placeholder`），不是一行文件名：`alt` 留给读屏，字色在样式里调成透明。 */
-function PhotoCell({ item, index, lost, onLose, onOpen, selectMode, selected, onPick }: {
+export function PhotoCell({ item, index, lost, onLose, onOpen, selectMode, selected, onPick }: {
   item: EntityWallPhoto; index: number; lost: boolean; onLose(index: number): void; onOpen(index: number): void;
   selectMode: boolean; selected: boolean; onPick(id: number, range: boolean): void;
 }) {

@@ -5,6 +5,8 @@
 export interface LibraryRow {
   id: string; name: string; icon?: string; color?: string; policy?: string;
   roots?: { root_id?: string; location: string }[];
+  /** 只有图片、没有影片：首页换成相簿（`/photos`）。 */
+  photos?: boolean;
 }
 
 /** 新建媒体库接在自定义顺序末尾，已删除的 ID 不参与显示。 */
@@ -37,6 +39,12 @@ export function publishLibraries(next: readonly LibraryRow[]): void {
 
 export function publishedLibraries(): readonly LibraryRow[] | null {
   return rows;
+}
+
+/** 当前选中的是只有图片的媒体库：首页那一格去相簿。 */
+export function photoLibrarySelected(): boolean {
+  const current = sessionStorage.getItem('peach.library') || '';
+  return !!current && !!rows?.some(row => row.id === current && row.photos);
 }
 
 export function onLibraries(listener: (rows: readonly LibraryRow[]) => void): () => void {

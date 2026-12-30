@@ -62,9 +62,12 @@ def source_health(request: Request, args: dict[str, str] = Depends(require_auth)
 def media_library_list(request: Request, args: dict[str, str] = Depends(require_auth)):
     from . import media_libraries, settings_file
     from .media_sources import cost_for
+    from .web_entity import photo_libraries
     config = settings_file.active()
+    photos = photo_libraries(request.app.state.web_contract)
     return {"libraries": [{"id": row["id"], "name": row["name"], "icon": row["icon"], "folders": len(row["roots"]),
                            "color": row["color"], "policy": row["policy"], "stages": row["stages"],
+                           "photos": row["id"] in photos,
                            "roots": [{"root_id": root["root_id"], "location": root["location"]} for root in row["roots"]],
                            "metered": any(cost_for(root['location'], root['root'], config) == 'metered'
                                           for root in row['roots'])}

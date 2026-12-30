@@ -1752,7 +1752,7 @@ class WebDataTests(unittest.TestCase):
             "/api/thumbnail-jobs", "/api/timeline", "/api/media-repair",
             "/api/scraping", "/api/scraping/cover", "/api/scraping/amane-bridge",
             "/api/scraping/check-all",
-            "/api/items", "/api/item", "/api/entity", "/api/entity-merge", "/api/entity/shapes", "/api/entity/latest", "/api/photos", "/api/photo-set",
+            "/api/items", "/api/item", "/api/entity", "/api/entity-merge", "/api/entity/shapes", "/api/entity/latest", "/api/photos", "/api/photo-set", "/api/library-photos",
             "/api/index", "/api/parts", "/api/editions", "/api/duplicates", "/api/quality-goals",
             "/api/catalog-membership/videos",
             "/api/stats", "/api/tops", "/api/ads", "/api/related", "/api/facets",
@@ -4841,6 +4841,56 @@ class PhotoSetTests(unittest.TestCase):
         self.con.commit()
         self.assertEqual(rm_web.q_photo_set(self.contract, {"id": pikpak})["total"], 1)
         self.assertEqual({item["location"] for item in self.sets()["sets"]}, {"pikpak", "115"})
+
+    def libraries(self):
+        """两个媒体库：PHOTOS 只有图，片库有影片；照片直接放在 PHOTOS 根目录下。"""
+        from types import SimpleNamespace
+        from unittest import mock
+        from peach import media_libraries, settings_file
+        config = SimpleNamespace(present=True, locations={"pikpak": (r"A:\h5f3", r"A:\movies")},
+                                 library_names={r"A:\h5f3": "PHOTOS", r"A:\movies": "片库"})
+        patch = mock.patch.object(settings_file, "active", return_value=config)
+        patch.start()
+        self.addCleanup(patch.stop)
+        return {row["name"]: row["id"] for row in media_libraries.libraries(config)}
+
+    def test_photos_at_a_library_root_are_titled_with_the_library_name(self):
+        ids = self.libraries()
+        first = self.add(r"A:\h5f3\b.jpg")
+        self.add(r"A:\h5f3\a.jpg")
+        nested = self.add(r"A:\h5f3\旅行\001.jpg")
+        self.add(r"A:\movies\cover.jpg")
+        self.add(r"A:\movies\正片.mp4", medium="video")
+        result = rm_web.q_library_photos(self.contract, {"library": ids["PHOTOS"]})
+        self.assertEqual([(item["title"], item["n"]) for item in result["sets"]], [("PHOTOS", 2), ("旅行", 1)])
+        self.assertEqual(result["total"], 3)
+        self.assertEqual([item["name"] for item in result["items"]], ["a.jpg", "b.jpg", "001.jpg"],
+                         "按目录、文件名排，一个图集的图连在一起")
+        self.assertEqual([item["set"] for item in result["items"]], [first, first, nested])
+        only = rm_web.q_library_photos(self.contract, {"library": ids["PHOTOS"], "set": str(nested)})
+        self.assertEqual([item["id"] for item in only["items"]], [nested])
+        self.assertEqual(rm_web.q_photo_set(self.contract, {"id": first})["title"], "PHOTOS")
+
+    def test_library_photos_page_and_a_set_outside_the_library_is_not_found(self):
+        ids = self.libraries()
+        for n in range(3):
+            self.add(rf"A:\h5f3\{n}.jpg")
+        outside = self.add(r"A:\movies\cover.jpg")
+        page = rm_web.q_library_photos(self.contract, {"library": ids["PHOTOS"], "limit": "2"})
+        self.assertTrue(page["has_more"])
+        rest = rm_web.q_library_photos(self.contract, {"library": ids["PHOTOS"], "limit": "2", "offset": "2"})
+        self.assertEqual([item["name"] for item in rest["items"]], ["2.jpg"])
+        self.assertFalse(rest["has_more"])
+        self.assertEqual(rm_web.q_library_photos(self.contract, {"library": ids["PHOTOS"], "set": str(outside)}),
+                         {"error": "not found"})
+
+    def test_only_a_library_without_videos_counts_as_a_photo_library(self):
+        from peach.web_entity import photo_libraries
+        ids = self.libraries()
+        self.add(r"A:\h5f3\a.jpg")
+        self.add(r"A:\movies\cover.jpg")
+        self.add(r"A:\movies\正片.mp4", medium="video")
+        self.assertEqual(photo_libraries(self.contract), {ids["PHOTOS"]})
 
     def test_a_video_id_is_not_a_photo_set(self):
         video = self.add(r"A:\创作者\桃子\正片.mp4", medium="video")

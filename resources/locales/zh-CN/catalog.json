@@ -1438,5 +1438,9 @@
     "unhide": "恢复显示",
     "unhideConfirm": "{{count, number}} 项回到名册。",
     "unhideDone": "已恢复显示 {{count, number}} 项"
+  },
+  "libraryPhotos": {
+    "empty": "这个媒体库还没有图片",
+    "loadFailed": "读取相簿失败"
   }
 }
