@@ -10,7 +10,7 @@ import { $, STATE_ROUTES, api, isCatalogPath, leadingGraphemes } from '../core';
 import { barsContext, detailReturnBarsContext, notifyShell, pageOpens, runtimeConfigurable, selectMode, selected, state, writeShell } from './../shell/index';
 import { receiptsState } from './receipts.js';
 import { fetchBars, fetchTopsPage } from './../catalog-bars';
-import { confirmModal, dissolveValue, fitSkeleton, wireHorizontalScroller } from '../ui-kit';
+import { confirmModal, dissolveValue, fitSkeleton, revealSkeleton, wireHorizontalScroller } from '../ui-kit';
 import { navigationState, paintSidebar, syncNavigation } from './navigation.js';
 import { disposeStage, mediaState, openEditions, openItem, openMix, openParts, openTok } from './media.js';
 import { cardLayout, homeLayoutActive, javActive, layoutState, setHomeLayout, setJavLayout, showHomeSurfaces } from './layout.js';
@@ -472,6 +472,12 @@ export function clearCatalogGrid() {
     const grid=$('#grid');releaseHoverPreviews(grid);releaseManagedRoute(grid);
     catalogState.controller.clear();grid.innerHTML='';
   }
+
+function revealRoutedPage(container){
+  const host=document.createElement('div');host.className='peach-react';
+  revealSkeleton(container,()=>{container.textContent='';container.append(host)});
+  return host;
+}
 
 export function paintCatalogGrid(surface){return paintGridPage('/',catalogGridProps,surface,{place:revealRoutedPage})}
 
