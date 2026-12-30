@@ -10,14 +10,13 @@ from __future__ import annotations
 
 import os
 
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 from .catalog_rules import tag_cat
 from .catalog_vocabulary import LENGTH_BANDS, QUALITY_BANDS
 from . import interface_text, media_libraries, settings_file
 from .config import LOCATION_ROOT_DECLARATIONS
-from .media_io import volume_usage
+from .media_io import volume_usages
 from .platform import is_unmapped, system_volume, translate_ledger_path
 from .web_activity import DEFAULT_PROFILE_ID
 from .web_catalog import tag_is_not_a_performer_name, tag_not_hidden
@@ -87,14 +86,6 @@ def _volume_key(root, device) -> tuple[object, ...]:
     return ("device", device) if device else ("root", os.path.normcase(str(root)))
 
 
-def _probe_volume(root, is_system: bool) -> dict:
-    """在可终止的子进程里判在线、读容量；卡住或读不到都按离线，统计页和启动预热不跟着卡。"""
-    try:
-        return volume_usage(root, system=is_system, timeout=VOLUME_PROBE_SECONDS)
-    except OSError:
-        return {"online": False}
-
-
 def _storage_volumes() -> list[dict[str, object]]:
     """返回当前主机可验证的系统卷、资源盘和网盘容量。
 
@@ -108,9 +99,8 @@ def _storage_volumes() -> list[dict[str, object]]:
         for index, root in enumerate(roots)
     ]
     probing = [(root, is_system) for _kind, _label, root, is_system in declarations if not is_unmapped(root)]
-    # 各根并行探测，整页最多等一个期限。
-    with ThreadPoolExecutor(max_workers=max(len(probing), 1), thread_name_prefix="peach-volume") as pool:
-        probes = dict(zip(probing, pool.map(lambda item: _probe_volume(*item), probing)))
+    # 在可终止的子进程里并行探测，整页最多等一个期限；卡住或读不到的按离线。
+    probes = dict(zip(probing, volume_usages(probing, timeout=VOLUME_PROBE_SECONDS)))
     volumes: list[dict[str, object]] = []
     for kind, label, root, is_system in declarations:
         probe = probes.get((root, is_system), {"online": False})

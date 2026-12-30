@@ -25,7 +25,7 @@ TIMEOUT_SECONDS = 20.0
 #: `MountWorker` 子进程从启动到报「就绪」的上限。解释器启动和导入不碰挂载，不占单项读取的期限；
 #: 这一项只防子进程根本起不来。
 STARTUP_SECONDS = 60.0
-OPERATIONS = ('directory', 'files', 'nfo', 'art', 'online', 'resolve', 'stat', 'browse', 'volume', 'serve', 'present', 'directories', 'rmdirs')
+OPERATIONS = ('directory', 'files', 'nfo', 'art', 'online', 'resolve', 'stat', 'browse', 'volumes', 'serve', 'present', 'directories', 'rmdirs')
 
 
 #: 请求路径上一次挂载读取的期限。播放、缩略图、字幕这类请求不能为一个答不上的网盘一直挂着。
@@ -524,17 +524,83 @@ def root_online(path):
     return _request('online', path)
 
 
-def volume_usage(path, *, system=False, timeout=None):
-    """根目录在不在线、所在卷的容量与卷号：`{'online', 'free', 'total', 'device'}`，后三项可能缺。
+def volume_usages(roots, *, timeout):
+    """一组 `(根目录, 是不是系统卷)` 在不在线、所在卷的容量与卷号，按原顺序返回。
 
-    `system` 的根不判在线，直接读容量。卷号读不到时是 0。"""
-    return _request('volume', path, value='system' if system else '', timeout=timeout)
+    每项是 `{'online', 'free', 'total', 'device'}`，后三项可能缺；期限内没答上的只有 `online=False`。
+    系统卷不判在线，直接读容量。卷号读不到时是 0。本机的根共用一个子进程、各占一个线程，
+    卡住的那个不耽误其余的；SMB 直连的根在本进程里按连接期限问。
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    from .smb_media import resolve
+    answers = [dict(online=False) for _ in roots]
+    local = [index for index, (path, _system) in enumerate(roots) if resolve(path) is None]
+    remote = [index for index in range(len(roots)) if index not in local]
+
+    def ask(index):
+        try:
+            answers[index] = dict(online=bool(_request('online', roots[index][0], timeout=timeout)))
+        except (OSError, ValueError):
+            pass
+
+    with ThreadPoolExecutor(max_workers=len(remote) + 1, thread_name_prefix='peach-volume') as pool:
+        for index in remote:
+            pool.submit(ask, index)
+        if local:
+            for position, value in _local_volumes([roots[index] for index in local], timeout):
+                answers[local[position]] = value
+    return answers
+
+
+def _local_volumes(roots, timeout):
+    """一个子进程答完这些根；到期就结束它，已经答上的照样算数。"""
+    command = ([sys.executable, 'media-read'] if getattr(sys, 'frozen', False)
+               else [sys.executable, '-m', 'peach.media_io'])
+    listing = json.dumps([[os.fspath(path), bool(system)] for path, system in roots])
+    try:
+        output = subprocess.run([*command, 'volumes', '.', listing],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=timeout,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0).stdout
+    except subprocess.TimeoutExpired as error:
+        output = error.stdout
+    except OSError:
+        return []
+    answers = []
+    for line in (output or b'').splitlines():
+        try:
+            answer = json.loads(line)
+            answers.append((answer['root'], answer['value']))
+        except (ValueError, KeyError):
+            # 结束子进程时可能正写到半行。
+            continue
+    return answers
+
+
+def _stream_volumes(listing):
+    """每个根一个线程，答上一个报一行；读不出来的不报，父进程按离线算。"""
+    lock = threading.Lock()
+
+    def probe(index, path, system):
+        try:
+            value = _volume(Path(path), system=system)
+            with lock:
+                _emit(dict(root=index, value=value))
+        except OSError:
+            pass
+
+    threads = [threading.Thread(target=probe, args=(index, path, system), daemon=True)
+               for index, (path, system) in enumerate(json.loads(listing))]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    return 0
 
 
 def _volume(path, *, system):
     from .platform import root_online
     online = system or root_online(path)
-    if not online or not isinstance(path, Path):
+    if not online:
         return dict(online=online)
     try:
         usage = shutil.disk_usage(path)
@@ -727,8 +793,6 @@ def _read(operation, path, value):
     if operation == 'online':
         from .platform import root_online
         return root_online(path)
-    if operation == 'volume':
-        return _volume(path, system=value == 'system')
     if operation == 'resolve':
         from .media import resolve_case_insensitive
         return str(resolve_case_insensitive(str(path)))
@@ -969,6 +1033,8 @@ def main(argv=None):
         return _stream_directories(args.path, args.value == 'walk')
     if args.operation == 'rmdirs':
         return _stream_rmdirs(args.path)
+    if args.operation == 'volumes':
+        return _stream_volumes(args.value)
     try:
         response = {'value': _read(args.operation, args.path, args.value)}
     except (OSError, ValueError) as error:

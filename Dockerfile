@@ -69,6 +69,9 @@ RUN /app/amane-runtime/.venv/bin/python -X utf8 /app/tools/amane-bridge/bridge.p
 ENV PATH="/app/.venv/bin:$PATH" PEACH_DATA_ROOT=/data HOME=/data PYTHONUNBUFFERED=1 \
     PYTHONIOENCODING=utf-8 PYTHONUTF8=1 PEACH_FACE_MODELS=/app/tools/face-models \
     PEACH_AMANE_RUNTIME=/app/amane-runtime
+# glibc 默认会自行调高归还阈值，缩图编码释放的大块内存留在进程里，常驻内存会一直涨。
+# 不限制配置区数量：线程争用会让请求多用约两成 CPU。
+ENV MALLOC_MMAP_THRESHOLD_=262144 MALLOC_TRIM_THRESHOLD_=1048576
 WORKDIR /data
 # 直接以 1000:1000 运行，不修正 /data 的属主；宿主机数据目录须可由这个身份写入。
 USER 1000:1000
