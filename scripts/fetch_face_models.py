@@ -4,7 +4,7 @@
 （CRNN）、整幅封面的身体部位检测（NudeNet 320n，从 PyPI 的 nudenet wheel 里解出，见 `peach.body_parts`）。
 
 Windows 构建放进程序目录的 `tools/face-models`，macOS 放 `Peach.app/Contents/Resources/tools/face-models`，
-运行时由 `peach.face_detect.bundled_model` 认这一份；Docker 镜像在 Dockerfile 里按同一组地址与哈希取。
+运行时由 `peach.face_detect.bundled_model` 认这一份。
 下载先落到缓存目录，缓存里哈希对得上的文件不再联网。
 """
 from __future__ import annotations

@@ -129,7 +129,7 @@ def ensure_model(path: Path | None = None, *, allow_download: bool = True,
     `url` 指向的压缩包（例如 PyPI 的 wheel）里模型的路径：取下整包、解出这一个文件，校验的是解出来的模型。
     """
     target = Path(path) if path is not None else MODEL_PATH
-    # 安装包与 Docker 镜像随包带着（`scripts/fetch_face_models.py`，和人脸模型同一个目录）：先用那一份。
+    # 安装包随包带着（`scripts/fetch_face_models.py`，和人脸模型同一个目录）：先用那一份。
     from .face_detect import bundled_model
     bundled = bundled_model(target.name, sha256)
     if bundled is not None:

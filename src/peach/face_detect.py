@@ -49,7 +49,7 @@ MODEL_SHA256 = "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
 MODEL_LABEL = "face-detection"
 MODEL_PATH = TOOLS_DIR / "yunet" / "face_detection_yunet_2023mar.onnx"
 
-#: 随包模型目录的环境变量。Docker 镜像经它指到镜像里那份；桌面包不设，读程序目录。
+#: 随包模型目录的环境变量。桌面包不设，读程序目录。
 BUNDLE_ENV = "PEACH_FACE_MODELS"
 #: 桌面包里随包模型所在的工具目录名，与 `update_packages.TOOL_PATHS` 的 `face-models` 同名。
 BUNDLE_TOOL = "face-models"

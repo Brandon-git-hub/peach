@@ -10,7 +10,7 @@ Linux 即使没有相同盘符，也需要用这两项配置将数据库路径�
 Windows 直接使用数据库中的路径，无需这一步转换。
 
 其他系统缺少对应实际目录时，将路径指向 `UNMAPPED_ROOT` 下不存在的目录，禁止读取。
-这不表示媒体已删除，也不表示 Docker / Linux / macOS 可以省略 `[media.locations]`。
+这不表示媒体已删除，也不表示 Linux / macOS 可以省略 `[media.locations]`。
 """
 from __future__ import annotations
 

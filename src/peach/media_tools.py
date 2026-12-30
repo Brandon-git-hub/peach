@@ -5,7 +5,7 @@ Peach 代理、体积与 SHA-256 校验都走应用更新器那一套（`standal
 `signed_release`），解压沿用它的路径检查。源码运行没有更新包里的 `update-manifest.json`，
 逐文件摘要取工具包自带的 `manifest.json`：整包摘要来自发布记录，包内清单随之可信。
 
-发布只有 Windows x64 工具包：macOS 发 DMG，工具在应用包里；Linux 走 Docker 镜像，镜像自带。
+发布只有 Windows x64 工具包：macOS 发 DMG，工具在应用包里；Linux 用系统安装的工具。
 这两个平台的源码运行没有可装的制品，配置页保留官方下载外链。
 """
 from __future__ import annotations
