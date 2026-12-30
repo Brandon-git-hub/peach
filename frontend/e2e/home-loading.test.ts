@@ -7,13 +7,12 @@ describe('首页加载结构',()=>{
  let browser:Browser;
  before(async()=>{browser=await launch()});
  after(async()=>{await browser?.close()});
- for(const viewport of VIEWPORTS)for(const hasFeed of [true,false]){
-  it(`${viewport.name} 新作区 ${hasFeed?'有内容':'为空'}`,{timeout:60000},async()=>{
+ for(const viewport of VIEWPORTS)for(const layout of ['big','small'] as const){
+  it(`${viewport.name} ${layout==='big'?'大图':'小图'}版式`,{timeout:60000},async()=>{
    const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height}});
-   let release:()=>void=()=>{};
    try{
-    await context.addInitScript(({hasFeed})=>{
-     localStorage.setItem('peach.settings.v1',JSON.stringify({detailAutoplay:false,homeLayout:hasFeed?'big':'small'}));
+    await context.addInitScript(({layout})=>{
+     localStorage.setItem('peach.settings.v1',JSON.stringify({detailAutoplay:false,homeLayout:layout}));
      const seen=new WeakSet<Element>();
      (window as any).__catalogSkeletons=0;
      (window as any).__catalogRatios=[];
@@ -27,7 +26,7 @@ describe('首页加载结构',()=>{
        if(card){(window as any).__firstCard=card;(window as any).__firstTier=document.querySelector('[data-catalog-tier]')}
       }
      }).observe(document,{childList:true,subtree:true});
-    },{hasFeed});
+    },{layout});
     const page=await context.newPage();
     const problems:string[]=[];
     page.on('pageerror',error=>problems.push(error.message));
@@ -43,19 +42,10 @@ describe('首页加载结构',()=>{
      const first=!(Number(new URL(route.request().url()).searchParams.get('page'))>0);
      await route.fulfill({json:{performers:first?[{id:90001,k:'示例演员',n:1,has_image:false,has_avatar:false}]:[],studios:[]}});
     });
-    await page.route('**/api/entity/shapes',async route=>{
-     const response=await route.fetch(),data=await response.json();
-     await route.fulfill({json:{...data,home:{feed:hasFeed}}});
-    });
     await page.route('**/api/settings',async route=>{
      if(route.request().method()!=='GET'){await route.continue();return}
      await new Promise(resolve=>setTimeout(resolve,650));
-     await route.fulfill({json:{sidebarOrder:['','jav','follow','performers','tags','studios','flagged','manage']}});
-    });
-    const held=new Promise<void>(resolve=>{release=resolve});
-    await page.route(/\/api\/feeds\/discoveries\?/,async route=>{
-     await held;
-     await route.fulfill({json:{ok:true,items:hasFeed?[{id:1,code:'EXM-001',title:'示例新作',has_cover:false}]:[]}});
+     await route.fulfill({json:{sidebarOrder:['','jav','performers','tags','studios','flagged','manage']}});
     });
     await page.goto(requiredEnv('PEACH_E2E_ORIGIN')+'/',{waitUntil:'load'});
     const card=page.locator('#grid [data-media-card]').first();
@@ -64,32 +54,17 @@ describe('首页加载结构',()=>{
     const before=(await card.boundingBox())!;
     const first=await card.elementHandle();
     const tiers=await page.locator('[data-catalog-tier]').first().elementHandle();
-    assert.equal(await page.locator('#feedNew .feednewskeleton').count()>0,hasFeed);
-    if(hasFeed){
-     assert.equal(await page.locator('#feedNew .feednewrow').evaluate(node=>getComputedStyle(node).scrollbarWidth),'none','新作骨架不显示原生横向滚动条');
-     assert.equal(await page.locator('#feedNew > .ovtrack.ov-x:visible').count(),0,'新作骨架不显示外层横向轨道');
-     const colors=await page.locator('#feedNew .feednewskeleton .pic').first().evaluate(node=>{
-      const probe=document.createElement('i');probe.style.background='var(--hover)';node.append(probe);
-      const expected=getComputedStyle(probe).backgroundColor,actual=getComputedStyle(node).backgroundColor;
-      probe.remove();return {expected,actual};
-     });
-     assert.equal(colors.actual,colors.expected,'骨架圆角底色与占位层一致');
-    }
     assert.equal(await page.evaluate(()=>(window as any).__catalogSkeletons),1,'目录骨架只展示一轮');
-    assert.deepEqual(await page.evaluate(()=>(window as any).__catalogRatios),[hasFeed?3/4:16/9]);
-    release();
-    if(hasFeed)await page.locator('#feedNew [data-feed-id]').first().waitFor({state:'visible'});
+    assert.deepEqual(await page.evaluate(()=>(window as any).__catalogRatios),[layout==='big'?3/4:16/9]);
     await page.waitForTimeout(1400);
     const after=(await card.boundingBox())!;
-    assert.ok(Math.abs(after.y-before.y)<=1,`新作加载影响网格位置：${before.y} → ${after.y}`);
+    assert.ok(Math.abs(after.y-before.y)<=1,`首屏之后网格位置移动：${before.y} → ${after.y}`);
     assert.equal(await first!.evaluate(node=>node.isConnected),true);
     assert.equal(await tiers!.evaluate(node=>node.isConnected),true);
     assert.equal(await page.evaluate(()=>(window as any).__firstCard?.isConnected&&(window as any).__firstTier?.isConnected),true);
-    assert.equal(await page.locator('#feedNew [data-skeleton]').count(),0);
-    assert.equal(await page.locator('#feedNew').getAttribute('aria-label'),'未入库的新作');
     assert.ok(scopes.length>0);
-    assert.deepEqual([...new Set(scopes)],['local'],'默认筛选始终排除离线来源');
-   }finally{release();await context.close()}
+    assert.equal(new Set(scopes).size,1,'首屏的筛选项只按同一份来源口径取');
+   }finally{await context.close()}
   });
  }
 });

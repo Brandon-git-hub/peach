@@ -4,7 +4,7 @@ import { describe, it } from 'node:test';
 import type { Browser } from 'playwright-core';
 import type { MediaItem } from '../src/react/catalog-grid/types.ts';
 import { settle, visit } from './harness.ts';
-import { DESKTOP, MOBILE, tokenColor, openReview, REVIEW_ROW, lightness, WIDE, JUNK_COUNT, openJunk, junkItem, openJunkWith, openCatalog, openCatalogBars, openCatalogFixture, catalogVideo, stubFollowManage, holdApi, controlFaces, disabledTokens, waitingActionFaces, assertDisabledFace, installDesignBrowser } from './design-fixture.ts';
+import { DESKTOP, MOBILE, tokenColor, openReview, REVIEW_ROW, lightness, WIDE, JUNK_COUNT, openJunk, junkItem, openJunkWith, openCatalog, openCatalogBars, openCatalogFixture, catalogVideo, holdApi, installDesignBrowser } from './design-fixture.ts';
 
 function catalogVideos(count: number, firstId = 91_100): MediaItem[] {
   return Array.from({ length: count }, (_, index) => catalogVideo(firstId + index));
@@ -1113,61 +1113,4 @@ describe('设计决定：作品卡、管理页与复核', () => {
       await opened.close();
     }
   });
-
-  for (const viewport of [DESKTOP, MOBILE]) {
-    it(`关注列表骨架的偏好控件和接管后同一副长相，等数据的操作键是禁用态（${viewport.name}）`, { timeout: 60_000 }, async () => {
-      /* 骨架与真页面各量一遍。版式、排序和方向是这台浏览器的偏好，骨架里就是最终那一档；
-         检查全部、全部收起和行尾的移除键要等名单，骨架里是禁用态，只有尺寸与接管后一致。
-         窄屏上工具行收成纯图标，两边按同一条线收，尺寸也要对得上。 */
-      const opened = await visit(browser, '/subscriptions', viewport);
-      try {
-        const page = opened.page;
-        await stubFollowManage(page);
-        const release = await holdApi(page);
-        await page.reload({ waitUntil: 'load' });
-        await page.locator('[data-skeleton="board/subscriptions"] .ui-follow-skeleton-toolbar').waitFor({ timeout: 15_000 });
-        const toolbar = '[data-skeleton] .ui-follow-skeleton-toolbar';
-        const skeleton = await controlFaces(page, {
-          检查全部: `${toolbar} [data-follow-toolbar-actions] > button:nth-of-type(1)`,
-          默认视图: `${toolbar} [data-button-group] > button:first-child`,
-          表格视图: `${toolbar} [data-button-group] > button:last-child`,
-          排序框: `${toolbar} button[aria-haspopup="listbox"]`,
-          方向键: `${toolbar} [data-follow-toolbar-controls] > span:last-of-type > button:last-child`,
-          全部收起: `${toolbar} [data-follow-toolbar-controls] > button`,
-          移除来源: '[data-skeleton] .follow-skeleton-source [data-follow-source-controls] > span:last-child > button:last-child',
-        });
-        const expected = await disabledTokens(page);
-        const waiting = await waitingActionFaces(page, '[data-skeleton] [data-skeleton-action]');
-        assert.ok(waiting.length >= 3, '关注列表骨架里没有标出等数据的操作键');
-        for (const face of waiting) assertDisabledFace(face, expected);
-        release();
-        await page.locator('section[aria-label="kou 的关注来源"]').waitFor({ timeout: 15_000 });
-        await settle(page);
-        const final = await controlFaces(page, {
-          检查全部: 'button[aria-label="检查全部"]',
-          默认视图: '[aria-label="关注列表版式"] > button:first-child',
-          表格视图: '[aria-label="关注列表版式"] > button:last-child',
-          排序框: 'button[aria-label="关注列表排序"]',
-          方向键: 'button[aria-label^="按检查时间"]',
-          全部收起: 'button[aria-label="全部收起"]',
-          移除来源: '[data-source-divider] [data-follow-source-controls] > span:last-child > button:last-child',
-        });
-        const waitsForData = new Set(['检查全部', '全部收起', '移除来源']);
-        for (const name of Object.keys(final)) {
-          assert.ok(final[name], `接管后找不到 ${name}`);
-          if (waitsForData.has(name)) {
-            assert.equal(skeleton[name]!.size, final[name]!.size, `${name} 接管时尺寸跳了`);
-            continue;
-          }
-          assert.deepEqual(skeleton[name], final[name], `${name} 在骨架里和接管后长得不一样`);
-        }
-        assert.equal(final['默认视图']!.pressed, 'true', '默认版式下选中的不是网格那颗');
-      } finally {
-        await opened.close();
-      }
-    });
-  }
-
-  /* 整行都能点选之后，指着哪一行得看得出来。卡片视图的来源行和表格行走同一条规则；选中行
-     有自己的底色，指着它时不换。 */
 });

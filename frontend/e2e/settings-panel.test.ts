@@ -34,7 +34,7 @@ async function pick(page: Page, field: string, value: string): Promise<void> {
 /** 自建一份上下文：起始设置只在本地还没有时写一次，刷新之后不会被冲掉。 */
 async function persistentContext(browser: Browser): Promise<BrowserContext> {
   const context = await browser.newContext({
-    viewport: { width: DESKTOP.width, height: DESKTOP.height }, reducedMotion: 'reduce', colorScheme: 'light',
+    locale: 'zh-CN', viewport: { width: DESKTOP.width, height: DESKTOP.height }, reducedMotion: 'reduce', colorScheme: 'light',
   });
   await context.addInitScript(() => {
     if (!localStorage.getItem('peach.settings.v1')) {
@@ -110,7 +110,7 @@ describe('设置面板', () => {
     const getOrder = () => toolbar.locator('button').evaluateAll((nodes, ids) =>
       nodes.map(node => node.id).filter(id => ids.includes(id)), buttons);
     const list = page.locator('#topToolbarOrderSetting');
-    const hideNotifications = list.getByRole('button', { name: '隐藏 通知中心', exact: true });
+    const hideDensity = list.getByRole('button', { name: '隐藏 卡片密度', exact: true });
     const resetMenu = list.getByRole('button', { name: '顶部工具栏排序设置', exact: true });
     try {
       await stubServer(page);
@@ -121,19 +121,18 @@ describe('设置面板', () => {
       await list.locator('[data-sidebar-key="notificationCenter"][data-sidebar-move="-1"]').click();
       const reordered = ['immerseBtn', 'wallBtn', 'selectMode', 'notificationCenter', 'density'];
       assert.deepEqual(await getOrder(), reordered);
-      await hideNotifications.click();
-      const hiddenLast = ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter'];
-      assert.deepEqual((await stored(page)).topToolbar, { order: hiddenLast, hidden: ['notificationCenter'] });
+      await hideDensity.click();
+      assert.deepEqual((await stored(page)).topToolbar, { order: reordered, hidden: ['density'] });
       assert.equal(await resetMenu.count(), 0);
       await page.locator('#settingsClose').click();
-      assert.equal(await toolbar.locator('#notificationCenter').isVisible(), false);
+      assert.equal(await toolbar.locator('#density').isVisible(), false);
       assert.equal(await toolbar.locator('#q').isVisible(), true);
       await page.reload();
       await openPanel(page);
-      assert.deepEqual(await getOrder(), hiddenLast);
-      assert.equal(await hideNotifications.count(), 0);
+      assert.deepEqual(await getOrder(), reordered);
+      assert.equal(await hideDensity.count(), 0);
       await list.locator('[data-sidebar-add]').click();
-      assert.deepEqual(await getOrder(), hiddenLast);
+      assert.deepEqual(await getOrder(), reordered);
       await resetMenu.click();
       await page.getByRole('button', { name: '恢复顶部工具栏默认顺序', exact: true }).click();
       assert.deepEqual(await getOrder(), buttons);

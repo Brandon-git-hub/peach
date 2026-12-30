@@ -86,7 +86,7 @@ describe('设计决定：配置控件', () => {
         for (const row of measured.flatMap((group) => group.rows)) {
           assert.ok(Math.abs(row.left - 12) <= .5 && Math.abs(row.right) <= .5, JSON.stringify(row));
         }
-        const footer = await page.getByRole('form', { name: '自动发现新文件', exact: true })
+        const footer = await page.getByRole('form', { name: '番号识别规则', exact: true })
           .getByRole('button', { name: '保存配置', exact: true }).evaluate((button) => {
             const bar = button.parentElement!;
             const card = bar.parentElement!.getBoundingClientRect();
@@ -109,7 +109,7 @@ describe('设计决定：配置控件', () => {
       } finally { await opened.close(); }
     });
 
-    it(`设置导航字形可见，口味入口呈按钮并进入对应页面（${viewport.name}）`, { timeout: 60_000 }, async () => {
+    it(`设置导航字形可见（${viewport.name}）`, { timeout: 60_000 }, async () => {
       const opened = await openHome(browser, viewport);
       try {
         const page = opened.page;
@@ -121,29 +121,19 @@ describe('设计决定：配置控件', () => {
         }));
         for (const mark of marks) assert.ok(mark.width > 0 && mark.height > 0, `${mark.name} 字形为空`);
         assert.ok(marks.find((mark) => mark.name === 'JAV 与新作')?.text?.includes('番'));
-        await page.locator(PANEL).getByRole('tab', { name: '搜索与推荐' }).click();
-        const link = page.locator(PANEL).getByRole('link', { name: '打开口味与记录' });
-        const style = await link.evaluate((node) => ({ display: getComputedStyle(node).display,
-          height: node.getBoundingClientRect().height, decoration: getComputedStyle(node).textDecorationLine }));
-        assert.ok(['flex', 'inline-flex'].includes(style.display));
-        assert.ok(style.height >= 32);
-        assert.equal(style.decoration, 'none');
-        await link.click();
-        await page.waitForURL((url) => url.pathname === '/taste');
-        await page.locator(PANEL).waitFor({ state: 'hidden' });
         assert.deepEqual(opened.problems, []);
       } finally { await opened.close(); }
     });
 
-    it(`媒体状态居中，辅助动作与保存有层级，新手教程入口可见（${viewport.name}）`, { timeout: 60_000 }, async () => {
+    it(`媒体状态居中，辅助动作与保存有层级（${viewport.name}）`, { timeout: 60_000 }, async () => {
       const opened = await visit(browser, '/settings/library', viewport);
       try {
         const page = opened.page;
         await page.route(CONFIGURATION_ROUTE, async (route) => {
           const data = await (await route.fetch()).json();
-          const paths = ['R:\\media', 'B:\\', 'A:\\'];
+          const paths = ['R:\\media', 'S:\\', 'T:\\'];
           await route.fulfill({ json: { ...data, editable: true, windows: true, media_dirs: paths, media_sources: paths.map((path, index) => ({
-            path, location: ['local', '115', 'pikpak'][index], online: index > 0, library: ['media', '115', 'PikPak'][index],
+            path, location: 'local', online: index > 0, library: ['media', '资料盘', '备份盘'][index],
           })) } });
         });
         await page.reload({ waitUntil: 'load' });

@@ -403,7 +403,7 @@ describe('首页筛选条', () => {
   });
 
   for (const viewport of [DESKTOP, PHONE]) {
-  it(`${viewport.name} JAV 馆藏保留目录版式、筛选和顶部搜索，三个分区可往返`, { timeout: 60_000 }, async () => {
+  it(`${viewport.name} JAV 馆藏保留目录版式、筛选和顶部搜索，两个分区可往返`, { timeout: 60_000 }, async () => {
     const opened = await openHome(browser, '/', viewport);
     try {
       const { page, counts } = opened;
@@ -444,13 +444,13 @@ describe('首页筛选条', () => {
       assert.equal(new URL(page.url()).searchParams.get('jav'), '1');
       assert.equal(new URL(page.url()).searchParams.get('q'), '演示作品');
       if (viewport.mobile) await page.locator('#searchBack').click();
-      await page.getByRole('tab', { name: '发现', exact: true }).click();
-      await page.getByRole('tab', { name: '发现', exact: true, selected: true }).waitFor();
+      // 在线目录会让服务去问外站，这一问由桩回答。
+      await page.route(/\/api\/jav\/catalog\?/, route => route.fulfill({ json: {
+        items: [], total: 0, page: 1, pages: 1, size: 0, performer_options: [] } }));
+      await page.getByRole('tab', { name: '在线目录', exact: true }).click();
+      await page.getByRole('tab', { name: '在线目录', exact: true, selected: true }).waitFor();
       assert.equal(await page.locator('#javLibraryHeader').isVisible(), true, '换分区后页头仍是常驻的那一棵');
-      // 页签在常驻页头里立刻选中，分区正文随后才挂上：等正文到了再换下一个分区。
-      await settle(page);
-      await page.getByRole('tab', { name: '想要', exact: true }).click();
-      await page.getByRole('tab', { name: '想要', exact: true, selected: true }).waitFor();
+      // 页签在常驻页头里立刻选中，分区正文随后才挂上：等正文到了再换回馆藏。
       await settle(page);
       await page.getByRole('tab', { name: '馆藏', exact: true }).click();
       await page.getByRole('tab', { name: '馆藏', exact: true, selected: true }).waitFor();

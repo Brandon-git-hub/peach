@@ -9,7 +9,7 @@ describe('配置中的系统诊断', () => {
   let browser: Browser;
   installDesignBrowser(next => { browser = next; });
   it('通知按正封比例取景，悬停后点卡片空白可打开作品', async () => {
-    const opened = await visit(browser, '/jav?tab=discover', VIEWPORTS[0]!, async page => {
+    const opened = await visit(browser, '/jav', VIEWPORTS[0]!, async page => {
       await page.route('**/api/player/recent', route => route.fulfill({ json: { items: [{
         id: 55001, key: 'item:55001', kind: 'item', code: 'EXM-001', name: '续播样本',
         is_jav: true, has_cover: true, duration: 1000, position: { seconds: 120, updated_at: 1 }, tags: ['演示标签'],

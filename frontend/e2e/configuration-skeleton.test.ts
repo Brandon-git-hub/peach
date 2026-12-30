@@ -120,13 +120,12 @@ describe('配置页等待态', () => {
   /* 来源与订阅有三块另取数据的分区：整页骨架、分区骨架与读回后的终态画的是同一套结构，来源凭据的
      站点行取自静态登记，行数与终态一致。各块的位置与高度允许细小出入，不允许超过一行（40px）的位移。
      本机没有记录（冷启动）与正常再开两种都测：随配置变化的部分在冷启动时按最小结构画。 */
-  for (const cold of [true, false]) it(`来源与订阅的整页骨架、分区骨架与读回的分区结构一致、位移不超过一行（${cold ? '本机没有记录' : '再次打开'}）`, { timeout: 90_000 }, async () => {
+  for (const cold of [true, false]) it(`来源与订阅的整页骨架与读回的分区结构一致、位移不超过一行（${cold ? '本机没有记录' : '再次打开'}）`, { timeout: 90_000 }, async () => {
     const opened = await visit(browser, '/settings/subscriptions', VIEWPORTS[0]);
-    let release = () => {};
     let mount = () => {};
     try {
       const { page } = opened;
-      const names = ['来源凭据', '关注采集', '作品资料站点'];
+      const names = ['采集浏览器', '封面', '作品资料站点'];
       /* 骨架淡出时新旧两份 `.ui-configpage` 可能同时在：取最后挂上的那一份。 */
       const sections = () => page.locator('.ui-configpage').last().evaluate((root, names) => names.map((name) => {
         const section = root.querySelector(`[aria-label="${name}"]`);
@@ -134,40 +133,28 @@ describe('配置页等待态', () => {
         const r = section.getBoundingClientRect();
         return { name, y: r.y, height: r.height, sites: section.querySelectorAll('b').length };
       }), names);
-      const done = () => page.waitForFunction(() => document.querySelector('.ui-configpage section[aria-label="来源凭据"]')
+      const done = () => page.waitForFunction(() => document.querySelector('.ui-configpage section[aria-label="采集浏览器"]')
         && !document.querySelector('.ui-configpage [data-skeleton]'), null, { timeout: 30_000 });
       await done();
       await settle(page);
       if (cold) await page.evaluate(() => localStorage.removeItem('peach.configuration.shape.v1'));
-      /* 两道门：配置读回之前是整页骨架；配置放行、分区自己的数据还压着时是分区骨架。 */
       const configuration = new Promise<void>((resolve) => { mount = resolve });
-      const held = new Promise<void>((resolve) => { release = resolve });
       await page.route(CONFIGURATION_ROUTE, async (route) => { await configuration; await route.continue() });
-      for (const url of ['**/api/follow/credentials', '**/api/follow/schedule', '**/api/feeds/schedule']) {
-        await page.route(url, async (route) => { await held; await route.continue() });
-      }
       await page.reload({ waitUntil: 'commit' });
       await page.locator('[data-skeleton="board/settings/subscriptions"]').waitFor();
-      const pageSkeleton = await sections();
+      const skeleton = await sections();
       mount();
-      await page.getByLabel('正在读取来源凭据', { exact: true }).waitFor();
-      const sectionSkeleton = await sections();
-      release();
       await done();
       await settle(page);
       const live = await sections();
-      for (const [phase, shape] of [['整页骨架', pageSkeleton], ['分区骨架', sectionSkeleton]] as const) {
-        shape.forEach((section, i) => {
-          const end = live[i]!;
-          assert.ok(section && Math.abs(section.y - end.y) <= 40 && Math.abs(section.height - end.height) <= 40,
-            `${phase}「${names[i]}」${JSON.stringify(section)}，读回后 ${JSON.stringify(end)}`);
-        });
-        assert.equal(shape[0]!.sites, live[0]!.sites, `${phase}的来源凭据站点行数`);
-      }
+      skeleton.forEach((section, i) => {
+        const end = live[i]!;
+        assert.ok(section && end && Math.abs(section.y - end.y) <= 40 && Math.abs(section.height - end.height) <= 40,
+          `整页骨架「${names[i]}」${JSON.stringify(section)}，读回后 ${JSON.stringify(end)}`);
+      });
       assert.deepEqual(opened.problems, []);
     } finally {
       mount();
-      release();
       await opened.close();
     }
   });

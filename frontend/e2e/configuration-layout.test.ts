@@ -7,35 +7,6 @@ describe('配置表单与行间距', () => {
   let browser: Browser;
   before(async () => { browser = await launch() });
   after(async () => { await browser?.close() });
-  it('来源登录完成后从服务端刷新凭据状态', async () => {
-    let started = false;
-    let connected = false;
-    const opened = await visit(browser, '/settings/subscriptions', VIEWPORTS[0]!, async page => {
-      await page.route('**/api/follow/credentials', async route => {
-        const report = await (await route.fetch()).json();
-        const row = report.providers.find((provider: { provider: string }) => provider.provider === 'simpcity');
-        Object.assign(row, { browser_login: true, present: connected,
-          fields: connected ? ['cookie'] : [], missing: connected ? [] : ['cookie'] });
-        await route.fulfill({ json: report });
-      });
-      await page.route('**/api/source-browser-login/simpcity', async route => {
-        if (route.request().method() === 'POST') started = true;
-        await route.fulfill({ json: { available: true, state: connected ? 'done' : started ? 'waiting' : 'idle' } });
-      });
-    });
-    try {
-      const row = opened.page.locator('[data-credential-provider="simpcity"]');
-      const details = row.locator('details').first();
-      if (!await details.evaluate(node => (node as HTMLDetailsElement).open)) {
-        await details.locator(':scope > summary').click();
-      }
-      await row.locator('a[href^="https://simpcity.cr/"]').waitFor();
-      await row.getByRole('button', { name: '在浏览器登录并连接' }).click();
-      await row.getByRole('button', { name: '取消', exact: true }).waitFor();
-      connected = true;
-      await row.getByText('已配置', { exact: true }).waitFor();
-    } finally { await opened.close() }
-  });
   it('窄屏滚动时本页目录从吸顶配置分区下方经过', async () => {
     const opened = await visit(browser, '/settings/maintenance', { name: 'compact', width: 1050, height: 770, mobile: false });
     const { page } = opened;
@@ -62,7 +33,7 @@ describe('配置表单与行间距', () => {
       const opened = await visit(browser, '/settings/library', viewport);
       const { page } = opened;
       try {
-        for (const section of ['媒体库与入库', '来源与订阅', 'AI 接入', '网络与访问', '应用与维护', '系统诊断']) {
+        for (const section of ['媒体库与入库', '来源与订阅', '网络与访问', '应用与维护', '系统诊断']) {
           await page.getByRole('tab', { name: section, exact: true }).click();
           await page.getByRole('heading', { name: section, exact: true, level: 2 }).waitFor();
           const toc = page.getByRole('navigation', { name: '本页目录', exact: true });
@@ -119,22 +90,6 @@ describe('配置表单与行间距', () => {
         assert.deepEqual(opened.problems, []);
       } finally { await opened.close() }
     });
-    it(`${viewport.name}：来源站标本地提供`, async () => {
-      const opened = await visit(browser, '/settings/subscriptions', viewport);
-      const { page } = opened;
-      try {
-        const head = page.locator('b').filter({ hasText: /^F95zone$/ }).locator('..');
-        const icon = head.locator('img');
-        await icon.scrollIntoViewIfNeeded();
-        await page.waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>('img[src*="provider=f95zone"]')].some(image => image.complete && image.naturalWidth > 0));
-        assert.equal(await icon.getAttribute('src'), '/source-icon?provider=f95zone');
-        await icon.evaluate(image => image.dispatchEvent(new Event('error')));
-        await head.locator('svg').waitFor();
-        assert.equal(await head.locator('img').count(), 0);
-        assert.deepEqual((await layout(page)).offenders, []);
-        assert.deepEqual(opened.problems, []);
-      } finally { await opened.close() }
-    });
     it(`${viewport.name}：应用更新包说明和体积不越出视口`, async () => {
       const opened = await visit(browser, '/settings/library?section=' + encodeURIComponent('应用与维护'), viewport);
       const { page } = opened;
@@ -164,30 +119,17 @@ describe('配置表单与行间距', () => {
         await page.route(CONFIGURATION_ROUTE, async route => {
           const data = await (await route.fetch()).json();
           await route.fulfill({ json: { ...data, editable: true, windows: true, media_sources: [
-            { location: 'onedrive', root: 'O:\\Movies', path: 'O:\\Movies', cost: 'metered' },
-            { location: 'mounted', root: 'M:\\Movies', path: 'M:\\Movies', cost: 'free' },
-            { location: 'guangya', root: 'G:\\Movies', path: 'G:\\Movies', cost: 'free' },
-            { location: '115', root: 'B:\\Movies', path: 'B:\\Movies', cost: 'free' },
-            { location: 'pikpak', root: 'A:\\Movies', path: 'A:\\Movies', cost: 'metered' },
+            { location: 'local', root: 'O:\\Movies', path: 'O:\\Movies', cost: 'metered' },
+            { location: 'local', root: 'M:\\Movies', path: 'M:\\Movies', cost: 'free' },
+            { location: 'local', root: 'G:\\Movies', path: 'G:\\Movies', cost: 'free' },
+            { location: 'local', root: 'B:\\Movies', path: 'B:\\Movies', cost: 'free' },
+            { location: 'local', root: 'A:\\Movies', path: 'A:\\Movies', cost: 'metered' },
           ] } });
         });
         await page.reload();
         const form = page.getByRole('form', { name: '媒体库与目录', exact: true });
         const protectedFolder = form.locator('[data-media-read-policy="0"] [aria-haspopup="listbox"]');
         await protectedFolder.waitFor();
-        // 带品牌图的四个媒体库，标题行的图标、文件夹行的来源与所属媒体库各显示一枚站标。
-        await page.waitForFunction(() => {
-          const marks = [...document.querySelectorAll<HTMLImageElement>('[data-library-block] img')];
-          return marks.length === 12 &&marks.every(image => image.complete && image.naturalWidth > 0);
-        });
-        const marks = await form.locator('[data-library-block] img').evaluateAll(images => images.map(image => {
-          // 站标是行内字形，画框取 `--icon-inline`（所在文字字号的 1.2 倍）。
-          const box = image.getBoundingClientRect();
-          const glyph = parseFloat(getComputedStyle(image).fontSize) * 1.2;
-          return { inline: image.getAttribute('src')?.startsWith('data:image/png;base64,'),
-            sized: Math.abs(box.width - glyph) < 0.5 && Math.abs(box.height - glyph) < 0.5 };
-        }));
-        assert.deepEqual(marks, Array.from({ length: 12 }, () => ({ inline: true, sized: true })));
         assert.ok(!(await form.innerText()).includes('（只读）'));
         assert.ok((await protectedFolder.textContent())?.includes('流量保护'));
         assert.ok((await form.locator('[data-media-read-policy="1"]').textContent())?.includes('正常读取'));
@@ -236,7 +178,7 @@ describe('配置表单与行间距', () => {
         await settle(page);
         assert.ok((await protectedFolder.textContent())?.includes('正常读取'));
         assert.deepEqual((await layout(page)).offenders, []);
-        await form.screenshot({ path: `../build/cloud-source-icons-${viewport.name}.png` });
+        await form.screenshot({ path: `../build/library-folders-${viewport.name}.png` });
         assert.deepEqual(opened.problems, []);
       } finally { await opened.close() }
     });

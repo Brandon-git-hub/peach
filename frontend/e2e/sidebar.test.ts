@@ -38,8 +38,6 @@ async function serveEntity(page: Page): Promise<void> {
   } }));
   await page.route((url) => url.pathname === '/api/photos', (route) =>
     route.fulfill({ json: { total: 0, sample_total: 0, sets: [], items: [], has_more: false, seed: '' } }));
-  await page.route((url) => url.pathname === '/api/feeds/discoveries', (route) =>
-    route.fulfill({ json: { ok: true, more: false, items: [] } }));
   await page.route(/\/(?:thumb|poster|photo-thumb|cover)\?/, (route) =>
     route.fulfill({ contentType: 'image/svg+xml', body: THUMB }));
 }
@@ -90,7 +88,7 @@ describe('侧栏岛', () => {
     try {
       assert.deepEqual(await navKeys(page), ORDER, '侧栏没有按设置里的顺序画');
       const from = (await page.locator('#drawer [data-nav="tags"]').boundingBox())!;
-      const to = (await page.locator('#drawer [data-nav="follow"]').boundingBox())!;
+      const to = (await page.locator('#drawer [data-nav="performers"]').boundingBox())!;
       await page.mouse.move(from.x + 40, from.y + from.height / 2);
       await page.mouse.down();
       await page.mouse.move(from.x + 44, from.y + from.height / 2 - 6, { steps: 4 });
@@ -99,10 +97,10 @@ describe('侧栏岛', () => {
       assert.equal(await page.locator('#drawer [data-nav="tags"]').getAttribute('data-dragging'), '', '被拖的那一项没有标出来');
       const line = await page.locator('#drawer [data-sidebar-drop-line]').boundingBox();
       assert.ok(line && line.width > 0, '插入线没有显示');
-      assert.equal(await page.locator('#drawer [data-nav="follow"]').evaluate(node => node.style.getPropertyValue('--sidebar-nudge')), '10px');
+      assert.equal(await page.locator('#drawer [data-nav="performers"]').evaluate(node => node.style.getPropertyValue('--sidebar-nudge')), '10px');
       assert.equal(await page.locator('#drawer [data-nav="jav"]').evaluate(node => node.style.getPropertyValue('--sidebar-delay')), '24ms');
       await page.mouse.up();
-      const moved = ['', 'tags', 'follow', 'jav', 'performers', 'studios', 'flagged', 'manage'];
+      const moved = ['', 'tags', 'performers', 'jav', 'studios', 'flagged', 'manage'];
       await page.waitForFunction((want) => JSON.stringify([...document.querySelectorAll('#drawer [data-sidebar-nav] [data-nav]')]
         .map((node) => node.getAttribute('data-nav'))) === want, JSON.stringify(moved), { timeout: 5_000 });
       const posts = server.posts.filter((post) => post.path === '/api/settings' && 'sidebarOrder' in post.body);
@@ -125,7 +123,7 @@ describe('侧栏岛', () => {
     try {
       for (const escape of [true, false]) {
         const from = (await page.locator('#drawer [data-nav="tags"]').boundingBox())!;
-        const to = (await page.locator('#drawer [data-nav="follow"]').boundingBox())!;
+        const to = (await page.locator('#drawer [data-nav="performers"]').boundingBox())!;
         await page.mouse.move(from.x + 40, from.y + from.height / 2);
         await page.mouse.down();
         await page.mouse.move(to.x + 40, to.y + 4, { steps: 8 });

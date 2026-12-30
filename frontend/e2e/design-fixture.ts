@@ -71,40 +71,6 @@ export const qualityGoal = (id: number, name: string) => ({
 /** 1×1 的透明 PNG，够让 `<img>` 走完一次加载。 */
 export const PIXEL = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
-/** 口味页浏览器画像的五个维度：头一个是其余的十倍，和真实馆藏的分布一样。 */
-export const TASTE_CATEGORIES = [['剧情', 657], ['写真', 68], ['素人', 56], ['偶像', 4], ['企划', 1]]
-  .map(([name, score]) => ({ name, score }));
-
-/** 一张全身站姿照的人脸框：脸落在画面上半截的一小块里，小圆框要放大好几倍才看得清。 */
-export const TASTE_FACE = { cx: .439, cy: .224, faceW: 67, imgW: 640, imgH: 960 };
-
-/** 口味页按改写过的 `/api/taste` 打开：演示库没有浏览记录，也没有带人脸框的实体图。
- * 字段以 `src/peach/taste_history.py` 与 `src/peach/web_stats.py` 为准；实体图换成与人脸框同尺寸的纯色图。 */
-export async function openTaste(browser: Browser, viewport: typeof DESKTOP): Promise<Visit> {
-  const opened = await visit(browser, '/taste', viewport);
-  const face = (id: number, name: string) => ({
-    name, peach_items: 3, peach_score: 5, entity_id: id, has_image: true, avatar_focus: { box: TASTE_FACE },
-  });
-  await opened.page.route(/\/api\/taste\?/, async (route) => {
-    const json = await (await route.fetch()).json();
-    await route.fulfill({ json: { ...json, rankings: { ...json.rankings,
-      browser_categories: TASTE_CATEGORIES,
-      peach_performers: [face(901, '演示女优')],
-      peach_creators: [face(902, '演示创作者')],
-    } } });
-  });
-  await opened.page.route(/\/entity-image\?/, (route) => route.fulfill({
-    contentType: 'image/svg+xml',
-    body: `<svg xmlns="http://www.w3.org/2000/svg" width="${TASTE_FACE.imgW}" height="${TASTE_FACE.imgH}">`
-      + `<rect width="${TASTE_FACE.imgW}" height="${TASTE_FACE.imgH}" fill="#888"/></svg>`,
-  }));
-  await opened.page.reload({ waitUntil: 'load' });
-  await expectBody(opened.page, '/taste', [
-    opened.page.locator('#stats').getByRole('tab', { name: '浏览器记录', exact: true }),
-  ]);
-  return opened;
-}
-
 /** 高清版目标页按给定的一份 `/api/quality-goals` 打开：演示库里凑不齐很长的标题。 */
 export async function openQualityGoals(browser: Browser, items: unknown[]): Promise<Visit> {
   const opened = await visit(browser, '/quality-goals', DESKTOP);
@@ -312,9 +278,6 @@ export async function openIndexPage(browser: Browser, path: string): Promise<Vis
     status: 200, contentType: 'image/svg+xml',
     body: '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#888"/></svg>',
   }));
-  await opened.page.route('**/api/follow/tags?**', (route) => route.fulfill(json({
-    items: [{ k: 'some_artist', n: 5, cat: 'artist' }, { k: 'long_hair', n: 9, cat: 'general' }], has_more: false,
-    categories: { artist: 1, general: 1 } })));
   await opened.page.reload({ waitUntil: 'load' });
   await opened.page.locator('#index [data-index-cell], #index [data-alpha-tag], #index [data-tag-chip]').first()
     .waitFor({ timeout: 15_000 });
@@ -454,71 +417,6 @@ export const FAILED_JOB = {
   })),
 };
 
-/** 一条关注来源。字段以 `_source_payload`（`src/peach/web_follow.py`）为准。 */
-export const followSource = (id: number, author: string, provider: string, label: string, status = 'ok') => ({
-  id, provider: provider.toLowerCase(), provider_label: provider, ref: `ref/${id}`, label,
-  url: `https://example.com/${id}`, enabled: true, last_status: status,
-  last_checked_at: '2026-09-01T00:00:00Z', created_at: '2026-08-01T00:00:00Z',
-  author_key: `name:${author}`, author_name: author,
-});
-
-/** 一个站的凭据状态。字段以 `/api/follow/credentials` 为准。 */
-export const followCredential = (provider: string, requirement: string, present: boolean, missing: string[]) => ({
-  provider: provider.toLowerCase(), provider_label: provider, followable: true, requirement,
-  needs: missing, fields: present ? ['cookie'] : [], missing, present,
-});
-
-/** 关注管理页按一份造好的来源与凭据打开：演示库没有关注来源，也凑不齐四种凭据处境。
- *  站标同 `openScraping`：造出来的来源取不到图标，给一张能加载完的图。 */
-export async function openFollowManage(browser: Browser, viewport = DESKTOP, data: FollowManageData = {}): Promise<Visit> {
-  const opened = await visit(browser, '/subscriptions', viewport, page => stubFollowManage(page, data));
-  try {
-    await expectBody(opened.page, '关注来源', [opened.page.getByRole('region', { name: 'kou 的关注来源' })], opened.problems);
-    await settle(opened.page);
-    return opened;
-  } catch (error) {
-    await opened.close();
-    throw error;
-  }
-}
-
-/** 换掉计数、在三条来源之后再加几条：量极端内容时用。 */
-interface FollowManageData {
-  counts?: Record<string, number>;
-  extra?: Record<string, unknown>[];
-}
-
-export async function stubFollowManage(page: Page, { counts, extra = [] }: FollowManageData = {}): Promise<void> {
-  const json = (body: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
-  await page.route('**/api/follow?summary=1', (route) => route.fulfill(json({
-    sources: [
-      followSource(1, 'kou', 'Kemono', 'kou · Kemono'),
-      followSource(2, 'kou', 'Pawchive', 'kou · Pawchive'),
-      followSource(3, 'mira', 'Kemono', 'mira · Kemono', 'error'),
-      ...extra,
-    ],
-    counts: counts || { new: 0, seen: 0, saved: 0, ignored: 0 },
-    author_aliases: [{ canonical_key: 'kou', canonical_name: 'kou', aliases: [{ key: 'kou_art', name: 'kou_art' }] }],
-    alias_suggestions: [],
-    suggestions: [],
-  })));
-  await page.route('**/api/follow/credentials', (route) => route.fulfill(json({
-    root: 'C:\\peach\\creds',
-    providers: [
-      followCredential('Fanbox', 'required', false, ['FANBOXSESSID']),
-      followCredential('Patreon', 'optional', true, []),
-      followCredential('OnlyFans', 'blocked', false, []),
-      followCredential('Kemono', 'none', false, []),
-    ],
-  })));
-  await page.route('**/source-icon**', (route) => route.fulfill({
-    status: 200, contentType: 'image/png', body: Buffer.from(PIXEL, 'base64'),
-  }));
-  /* 服务端的定时检查可能正在跑，那一趟会让每颗检查键挂着 aria-busy，settle 等不到头。 */
-  await page.route('**/api/follow/check', (route) => (route.request().method() === 'GET'
-    ? route.fulfill(json({ status: 'idle' })) : route.fallback()));
-}
-
 /** 把 `/api/` 请求挂住，直到调用返回的 `release()`：首屏骨架停在屏幕上，量完再放行。
  *  先注册的桩照常生效：放行走 `fallback()`，交给它们或真实服务端。 */
 export async function holdApi(page: Page): Promise<() => void> {
@@ -531,22 +429,7 @@ export async function holdApi(page: Page): Promise<() => void> {
   return release;
 }
 
-/** 一组控件此刻的长相：面色、字色、边线、圆角与外框尺寸，以及按钮组的选中标记。 */
-export async function controlFaces(page: Page, selectors: Record<string, string>) {
-  return page.evaluate((map) => Object.fromEntries(Object.entries(map).map(([name, selector]) => {
-    const node = document.querySelector(selector);
-    if (!node) return [name, null];
-    const style = getComputedStyle(node);
-    const box = node.getBoundingClientRect();
-    return [name, {
-      face: `${style.backgroundColor} ${style.backgroundImage}`, ink: style.color,
-      edge: `${style.borderTopWidth} ${style.borderTopColor}`, radius: style.borderTopLeftRadius,
-      size: `${Math.round(box.width)}x${Math.round(box.height)}`, pressed: node.getAttribute('aria-pressed'),
-    }];
-  })), selectors);
-}
-
-/** 打开一位订了新作、有一排同台艺人的人物页。演示库里没有人物实体，资料照服务端下发的形状写。 */
+/** 打开一位有看片入口、有一排同台艺人的人物页。演示库里没有人物实体，资料照服务端下发的形状写。 */
 export async function openPerformer(browser: Browser, viewport = DESKTOP): Promise<Visit> {
   const name = '七沢みあ';
   const opened = await visit(browser, '/', viewport);
@@ -560,10 +443,8 @@ export async function openPerformer(browser: Browser, viewport = DESKTOP): Promi
       { site: 'javdb', label: 'JavDB', ordinal: '', slot: 'mark', mark: 'mark-javdb', url: 'https://javdb.com/actors/NPD3' },
       { site: 'missav', label: 'MISSAV', ordinal: '', slot: 'mark', mark: '', url: 'https://missav.ai/actresses/x' },
     ],
-    feed: { following: true },
   } }));
   await opened.page.goto(new URL(`/performers/${encodeURIComponent(name)}`, opened.page.url()).href, { waitUntil: 'load' });
-  await opened.page.locator('[data-entry-feed]').waitFor({ timeout: 15_000 });
   await opened.page.locator('[data-entity-foot] [data-related-performer]').first().waitFor({ timeout: 15_000 });
   await settle(opened.page);
   await opened.page.evaluate(() => {
@@ -581,7 +462,7 @@ export async function openPhotoWall(browser: Browser, viewport = DESKTOP): Promi
   await page.route(/\/api\/entity\?/, (route) => route.fulfill({ json: {
     id: 90_001, kind: 'performer', canonical_name: name, aliases: [], display_aliases: [], user_aliases: [],
     asset_count: 0, tags: [], related_performers: [], links: [], metadata: {}, has_image: false, has_avatar: false,
-    avatar_focus: null, representative_asset_id: null, entry_links: [], feed: { following: false },
+    avatar_focus: null, representative_asset_id: null, entry_links: [],
   } }));
   // 下一页一直不回：「载入更多」停在忙态，墙不再变，量得到那枚键的几何。
   await page.route(/\/api\/photos\?/, (route) => Number(new URL(route.request().url()).searchParams.get('offset') || 0) ? undefined : route.fulfill({ json: {
@@ -626,7 +507,7 @@ export async function openLightbox(browser: Browser, { count, width, height }: {
   await page.route(/\/api\/entity\?/, (route) => route.fulfill({ json: {
     id: 90_001, kind: 'performer', canonical_name: name, aliases: [], display_aliases: [], user_aliases: [],
     asset_count: 0, tags: [], related_performers: [], links: [], metadata: {}, has_image: false, has_avatar: false,
-    avatar_focus: null, representative_asset_id: null, entry_links: [], feed: { following: false },
+    avatar_focus: null, representative_asset_id: null, entry_links: [],
   } }));
   await page.route(/\/api\/photos\?/, (route) => route.fulfill({ json: {
     kind: 'performer', name, entity_id: 90_001, total: count, seed: '', has_more: false, sample_total: 0, sets: [],
@@ -667,7 +548,7 @@ export const PROFILED = {
 };
 
 /** 打开一位有资料的女优：资料表、名字行和外链照服务端下发的形状写，主题按参数切好。
- *  `extra` 覆盖资料里的字段：默认没有看片那一行（`entry_links` 只有 minnano-av 那枚 pill、没有 `feed`），
+ *  `extra` 覆盖资料里的字段：默认没有看片那一行（`entry_links` 只有 minnano-av 那枚 pill），
  *  要验两行都在的几何就从这里补。 */
 export async function openProfiledPerformer(browser: Browser, viewport = DESKTOP, theme: 'light' | 'dark' = 'light',
   extra: Record<string, unknown> = {}): Promise<Visit> {
@@ -805,12 +686,6 @@ export function assertDisabledFace(face: Awaited<ReturnType<typeof waitingAction
   assert.equal(face.ink, expected.ink, `${face.name} 在骨架里不是禁用字色`);
   // 分体键的外圈画在整组上，两半各画一圈的话中缝会出现两道线。
   if (!face.split) assert.ok(face.ring.includes(expected.ring), `${face.name} 在骨架里没有禁用描边：${face.ring}`);
-}
-
-/** 切到关注管理页的另一栏。栏名后面可能挂着待配置的数目，按开头认。 */
-export async function followTab(opened: Visit, name: string): Promise<void> {
-  await opened.page.locator('#stats').getByRole('tab', { name: new RegExp(`^${name}`) }).click({ timeout: 5_000 });
-  await settle(opened.page);
 }
 
 /** 每个设计决定文件一个浏览器，至多运行 8 项就换一个，页面与图像缓存的累积占用受限。

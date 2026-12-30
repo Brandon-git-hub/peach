@@ -33,8 +33,4 @@ export async function mockJavDetail(page: Page) {
       source_url: 'https://javdb.com/v/example', origins: ['JavDB'],
     })) } }));
   await page.route(/\/api\/downloads\?/, route => route.fulfill({ json: { available: false, providers: [], tasks: [] } }));
-  await page.route(/\/api\/wants$/, async route => {
-    if (route.request().method() !== 'POST') return route.fallback();
-    return route.fulfill({ json: { created: true, want: { id: 17, code: 'EXM-001' } } });
-  });
 }

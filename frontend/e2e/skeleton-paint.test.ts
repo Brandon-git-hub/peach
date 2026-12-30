@@ -4,11 +4,11 @@ import { join } from 'node:path';
 import type { Browser } from 'playwright-core';
 import { launch, layout, requiredEnv, VIEWPORTS } from './harness.ts';
 
-const routes = ['/', '/?browse=folders', '/jav', '/jav?tab=discover', '/jav?tab=releases', '/jav?tab=wants', '/follow', '/subscriptions', '/settings/maintenance/repairs', '/performers', '/creators', '/studios', '/agencies', '/series', '/tags',
+const routes = ['/', '/?browse=folders', '/jav', '/jav?tab=online', '/settings/maintenance/repairs', '/performers', '/creators', '/studios', '/agencies', '/series', '/tags',
   '/performers/演示艺人', '/creators/演示创作者', '/studios/演示厂牌', '/series/演示系列', '/agencies/演示事务所', '/tags/演示标签',
-  '/stats', '/taste', '/data-cleanup', '/tasks', '/duplicates', '/quality-goals', '/playlists', '/review', '/sources',
+  '/stats', '/data-cleanup', '/tasks', '/duplicates', '/quality-goals', '/playlists', '/review', '/sources',
   '/settings/library', '/settings/subscriptions', '/settings/network', '/settings/maintenance', '/settings/diagnostics',
-  '/unseen', '/watch-later', '/flagged', '/junk-files', '/trash', '/assets/1', '/posts/1', '/works/EXM-001'];
+  '/unseen', '/watch-later', '/flagged', '/junk-files', '/trash', '/assets/1', '/works/EXM-001'];
 
 /** 两块骨架条之间至少留 1px，否则圆角贴在一起看着就是压住了；被设了 overflow 的父框纵向截掉的条同样算。
  *  骨架条认两种：挂了 `.skeleton`／`.skeleton-sheen` 的，和骨架容器里没有子元素、没有文字、自己涂了底色的空块
@@ -80,25 +80,21 @@ describe('各页骨架的显示门槛与绘制边界', () => {
         const page = await context.newPage();
         await page.route('**/api/**', async route => {
           const url = new URL(route.request().url());
-          const overlay = /^\/(assets|posts|works)\//.test(path);
-          const pending = overlay ? ['/api/item', '/api/follow', '/api/jav/detail'].includes(url.pathname)
+          const overlay = /^\/(assets|works)\//.test(path);
+          const pending = overlay ? ['/api/item', '/api/jav/detail'].includes(url.pathname)
             : !['/api/settings', '/api/entity/shapes'].includes(url.pathname);
           if (route.request().method() === 'GET' && pending) await held;
-          // 来源资料会让服务去问外站；骨架量完才放行，这一问由桩回答。
+          // 来源资料与在线目录会让服务去问外站；骨架量完才放行，这两问由桩回答。
           if (url.pathname === '/api/jav/detail') {
             return route.fulfill({ json: { code: url.searchParams.get('code'), state: 'ready', preview_count: 0 } });
+          }
+          if (url.pathname === '/api/jav/catalog') {
+            return route.fulfill({ json: { items: [], total: 0, page: 1, pages: 1, size: 0, performer_options: [] } });
           }
           await route.continue();
         });
         await page.goto(requiredEnv('PEACH_E2E_ORIGIN') + path, { waitUntil: 'load' });
         await page.locator('[data-skeleton]:visible,[data-skeleton-tier]:visible').first().waitFor();
-        if (path === '/posts/1') {
-          const media = page.locator('#stage[open] [data-skeleton="detail"] [data-stage-media]');
-          await media.waitFor();
-          const { width, height } = (await media.boundingBox())!;
-          const expected = Math.min(width * 9 / 16, viewport.height * (viewport.width <= 760 ? 0.56 : 0.76));
-          assert.ok(Math.abs(height - expected) <= 1, `关注深链骨架的媒体格高 ${height}px，应为 ${expected}px`);
-        }
         const leaks = await page.evaluate(() => {
           const roots = [...document.querySelectorAll('[data-skeleton],[data-skeleton-tier]')];
           const marked = roots.filter(node => !node.classList.contains('skeleton-awaiting'));

@@ -62,21 +62,30 @@ describe('库外 JAV 作品详情', () => {
   });
   /* 详情浮窗是 `showModal()` 开的顶层 dialog：挂在 body 上的 Toast 再大的 z-index 也压不过它，
      看起来就是「点了没反应」。命中测试取回执自己的中心点。 */
-  it('操作回执盖在详情浮窗之上', { timeout: 60000 }, async () => {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  it('Toast 盖在详情浮窗之上', { timeout: 60000 }, async () => {
+    const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     try {
       const page = await context.newPage();
       await mockJavDetail(page);
+      let items: Array<{ id: number; kind: string; asset_id: number; label: string; at: number }> = [];
+      let reads = 0;
+      await page.route('**/api/result-updates', route => {
+        reads += 1;
+        return route.fulfill({ json: { ok: true, busy: true, result_versions: {}, ingest_notices: { epoch: 'toast-stage', items } } });
+      });
+      const baseline = page.waitForResponse('**/api/result-updates');
       await page.goto(requiredEnv('PEACH_E2E_ORIGIN') + '/works/EXM-001');
       await page.locator('[data-jav-info] h1').waitFor();
+      await baseline;
+      assert.ok(reads > 0, '通知基线没有读取');
       const hit = (selector: string) => page.locator(selector).first().evaluate(node => {
         const box = node.getBoundingClientRect();
         const target = document.elementFromPoint(box.left + box.width / 2, box.top + Math.min(24, box.height / 2));
         return { onTop: !!target && node.contains(target), inStage: !!node.closest('#stage') };
       });
-      await page.locator('[data-jav-actions]').getByRole('button', { name: '想要', exact: true }).click();
-      await page.locator('#toasts [data-sonner-toast]').filter({ hasText: '已加入想要' }).waitFor();
-      assert.deepEqual(await hit('#toasts [data-sonner-toast]'), { onTop: true, inStage: true }, '操作回执被详情浮窗盖住');
+      items = [{ id: 1, kind: 'download', asset_id: 1, label: 'EXM-001', at: 0 }];
+      await page.locator('#toasts [data-sonner-toast]').filter({ hasText: '已入库并整理完成' }).waitFor({ timeout: 15_000 });
+      assert.deepEqual(await hit('#toasts [data-sonner-toast]'), { onTop: true, inStage: true }, 'Toast 被详情浮窗盖住');
       await page.locator('#closeStage').click();
       await page.locator('#stage').waitFor({ state: 'detached' });
       assert.equal(await page.locator('#toasts').evaluate(node => node.parentElement?.tagName), 'BODY', '浮窗收起后 Toast 栈没回到 body');
@@ -198,8 +207,8 @@ describe('库外 JAV 作品详情', () => {
           JSON.stringify({ ready, bounds }));
       } finally { release(); await context.close() }
     });
-    it(`${viewport.name} 新作在站内打开、预览切换、评论分页与关闭返回`, { timeout: 60000 }, async () => {
-      const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, isMobile: viewport.mobile, hasTouch: viewport.mobile, reducedMotion: 'reduce' });
+    it(`${viewport.name} 在线目录的作品在站内打开、预览切换、评论分页与关闭返回`, { timeout: 60000 }, async () => {
+      const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: viewport.width, height: viewport.height }, isMobile: viewport.mobile, hasTouch: viewport.mobile, reducedMotion: 'reduce' });
       try {
         await context.addInitScript(() => localStorage.setItem('peach.settings.v1', JSON.stringify({ detailAutoplay: false, feedAutoScroll: false })));
         const page = await context.newPage();
@@ -213,14 +222,15 @@ describe('库外 JAV 作品详情', () => {
           await route.fulfill({ contentType: 'image/svg+xml',
             body: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#777"/></svg>` });
         });
-        await page.route(/\/api\/entity\/shapes/, route => route.fulfill({ json: { home: { feed: true }, entities: [] } }));
-        await page.route(/\/api\/feeds\/discoveries\?/, route => route.fulfill({ json: { ok: true, items: [
-          { id: 1, code: 'EXM-001', title: '示例新作', performers: '示例人物', release_date: '2026-10-30' },
-        ] } }));
-        await page.goto(requiredEnv('PEACH_E2E_ORIGIN') + '/');
-        const card = page.locator('#feedNew [data-feed-id="1"]');
+        await page.route(/\/api\/jav\/catalog\?/, route => route.fulfill({ json: {
+          items: [{ id: 'EXM-001', code: 'EXM-001', title: '示例作品', date: '2026-10-30', pre_order: false, url: '',
+            cover_url: '/jav-image?code=EXM-001&image=cover', people: [], studio: null, tags: [], duration: null }],
+          total: 1, page: 1, pages: 1, size: 1, performer_options: [],
+        } }));
+        await page.goto(requiredEnv('PEACH_E2E_ORIGIN') + '/jav?tab=online');
+        const card = page.locator('[data-jav-card]').first();
         await card.waitFor({ state: 'visible' });
-        await card.getByRole('link', { name: '打开 EXM-001 的作品详情' }).click();
+        await card.locator('[data-work-card-link]').first().click();
         await page.waitForURL('**/works/EXM-001');
         await page.locator('#stage [data-jav-detail] h1').waitFor({ state: 'visible' });
         assert.ok(await page.locator('#stage').evaluate(el => (el as HTMLDialogElement).open));
@@ -271,7 +281,7 @@ describe('库外 JAV 作品详情', () => {
         assert.equal(shared.icons, 2);
         assert.ok(Math.abs(shared.codeY - shared.titleY) < 2, '番号与标题在同一行开始');
         assert.equal(shared.tag, '痴女'); assert.equal(shared.tagCat, 'role');
-        assert.deepEqual(shared.tagShape, shared.tagTokens, '新作标签沿用本地详情的高度、圆角与边框');
+        assert.deepEqual(shared.tagShape, shared.tagTokens, '库外作品标签沿用本地详情的高度、圆角与边框');
         await page.locator('[data-id-gender="female"] [data-id-face] img').waitFor({ state: 'visible' });
         assert.equal(await page.locator('[data-id-cell="studio"]').evaluate(node => node.tagName), 'SPAN', '未登记厂牌只显示名称');
         assert.equal(await page.locator('[data-follow-image-dots] button').count(), 13);
@@ -346,7 +356,7 @@ describe('库外 JAV 作品详情', () => {
         assert.equal(await reviewsToggle.getAttribute('aria-expanded'), 'false');
         assert.equal(await reviewsToggle.locator('svg').count(), 2, '对象图标和展开箭头齐备');
         const sourceButton = page.getByRole('link', { name: '作品来源', exact: true });
-        assert.deepEqual(await page.locator('[data-jav-actions] :is(button, a)').allTextContents(), ['作品来源', '想要']);
+        assert.deepEqual(await page.locator('[data-jav-info] [data-jav-actions] :is(button, a)').allTextContents(), ['作品来源']);
         assert.ok(await sourceButton.evaluate(el => parseFloat(getComputedStyle(el).borderWidth) > 0));
         const side = page.locator('[data-jav-info]');
         const before = await page.locator('#stage').boundingBox();
@@ -375,7 +385,7 @@ describe('库外 JAV 作品详情', () => {
         assert.ok(Math.max(...centers) - Math.min(...centers) < 1, JSON.stringify(centers));
         assert.ok(await title!.evaluate(node => node.isConnected), '评论加载保留标题节点');
         assert.ok(await side.locator('h1').isVisible(), '评论加载后详情标题可见');
-        assert.ok(await page.locator('[data-jav-actions]').isVisible(), '评论加载后详情操作可见');
+        assert.ok(await page.locator('[data-jav-info] [data-jav-actions]').isVisible(), '评论加载后详情操作可见');
         if (!viewport.mobile) {
           const after = await page.locator('#stage').boundingBox();
           assert.ok(before && after && Math.abs(before.height - after.height) < 1 && Math.abs(before.y - after.y) < 1, '评论展开保持详情框几何');
@@ -397,23 +407,20 @@ describe('库外 JAV 作品详情', () => {
           const values = commentFrames.map(frame => frame[field]);
           assert.ok(Math.max(...values) - Math.min(...values) < 1, `评论切换 ${field} 保持一致：${JSON.stringify(values)}`);
         }
-        await page.getByRole('button', { name: '想要', exact: true }).click();
-        await page.getByRole('button', { name: '取消想要', exact: true }).click();
-        await page.getByRole('button', { name: '想要', exact: true }).waitFor({ state: 'visible' });
         await settle(page, '#stage[open]');
         const geometry = await layout(page);
         assert.ok(geometry.scrollWidth <= geometry.viewportWidth + 1);
         assert.deepEqual(errors, []);
         await page.screenshot({ path: `../build/jav-detail-${viewport.name}.png` });
         await page.locator('#closeStage').click();
-        await page.waitForURL(requiredEnv('PEACH_E2E_ORIGIN') + '/');
+        await page.waitForURL(requiredEnv('PEACH_E2E_ORIGIN') + '/jav?tab=online');
         await card.waitFor({ state: 'visible' });
         assert.equal(await page.locator('#stage').count(), 0);
         await page.goBack();
         await page.locator('#stage [data-jav-detail] h1').waitFor({ state: 'visible' });
         await page.keyboard.press('Escape');
-        await page.waitForURL(requiredEnv('PEACH_E2E_ORIGIN') + '/');
-        await card.getByRole('link', { name: '打开 EXM-001 的作品详情' }).click();
+        await page.waitForURL(requiredEnv('PEACH_E2E_ORIGIN') + '/jav?tab=online');
+        await card.locator('[data-work-card-link]').first().click();
         const detailUrl = page.url();
         await page.locator('[data-id-cell="studio"]').click();
         assert.equal(page.url(), detailUrl);
@@ -461,7 +468,7 @@ describe('库外 JAV 作品详情', () => {
         await page.reload();
         await page.getByText('作品资料未取得，请稍后重试', { exact: true }).waitFor({ state: 'visible' });
         await page.locator('#closeStage').click();
-        await page.waitForURL('**/jav?tab=discover');
+        await page.waitForURL('**/?jav=1');
       } finally { await context.close() }
     });
   }
