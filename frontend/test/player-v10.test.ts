@@ -216,18 +216,39 @@ describe('移动设备全屏方向', () => {
     } finally { pending.player.dispose() }
   });
 
-  it('浏览器拒绝转向时把原因交给画面提示', async () => {
+  it('浏览器拒绝转向时，半秒后仍在全屏才把原因交给画面提示', async () => {
+    vi.useFakeTimers();
     const { lock, enter } = environment();
     lock.mockRejectedValue(new DOMException('screen.orientation.lock() is not available on this device.', 'NotSupportedError'));
     const { player } = mounted();
     const notices: string[] = [];
     player.el().addEventListener('peach-player-notice', event => notices.push((event as CustomEvent<string>).detail));
     try {
-      enter(player.el()); await Promise.resolve(); await Promise.resolve();
+      enter(player.el()); await vi.advanceTimersByTimeAsync(0);
+      expect(notices).toHaveLength(0);
+      await vi.advanceTimersByTimeAsync(500);
       expect(notices).toHaveLength(1);
       expect(notices[0]).toContain('is not available on this device.');
       expect(player.isFullscreen()).toBe(true);
-    } finally { player.dispose() }
+    } finally { player.dispose(); vi.useRealTimers() }
+  });
+
+  it.each(['AbortError', 'SecurityError'] as const)('退出全屏时锁定以 %s 结束不提示转向失败', async name => {
+    vi.useFakeTimers();
+    const { lock, enter } = environment();
+    let reject!: (error: unknown) => void;
+    lock.mockReturnValue(new Promise<void>((_resolve, fail) => { reject = fail }));
+    const { player } = mounted();
+    const notices: string[] = [];
+    player.el().addEventListener('peach-player-notice', event => notices.push((event as CustomEvent<string>).detail));
+    try {
+      enter(player.el());
+      // Chrome 先取消锁定，fullscreenchange 随后才到。
+      reject(new DOMException('canceled', name)); await vi.advanceTimersByTimeAsync(0);
+      enter(null);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(notices).toEqual([]);
+    } finally { player.dispose(); vi.useRealTimers() }
   });
 
   it('桌面浏览器全屏同步状态但不改变方向', () => {
