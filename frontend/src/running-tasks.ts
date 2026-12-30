@@ -14,7 +14,6 @@ export interface RunningTask { task_key: string; run_id: number; status: 'pendin
 
 export interface ResultUpdatesPayload {
   result_versions?: Record<string, string>;
-  ingest_notices?: { epoch: string; items: { id: number; kind: 'download' | 'discovered'; asset_id: number; label: string; at: number }[] };
   busy?: boolean;
   running_tasks?: RunningTask[];
   task_notices?: { id: number; status: 'succeeded' | 'failed'; started_at: string | null; finished_at: string }[];

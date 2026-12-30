@@ -365,7 +365,7 @@ class TasksEndpointTests(unittest.TestCase):
         self.contract.candidate_root = Path(self.tmp.name) / 'candidates'
         self.contract.candidate_root.mkdir()
         idle = web_tasks.q_result_updates(self.contract, {})
-        self.assertEqual(set(idle), {'ok', 'result_versions', 'ingest_notices', 'busy', 'running_tasks'})
+        self.assertEqual(set(idle), {'ok', 'result_versions', 'busy', 'running_tasks'})
         self.assertFalse(idle['busy'])
         self.assertEqual(idle['running_tasks'], [])
         self.assertEqual(idle['result_versions'],
@@ -469,19 +469,6 @@ class TasksEndpointTests(unittest.TestCase):
         controlled = [row['id'] for row in (*payload['finished'], *payload['working_parents']) if 'control' in row]
         self.assertEqual(controlled, [parent.id])
         self.assertLess(len(opened), 20, f'连接数：{len(opened)}')
-
-    def test_ingest_notices_ride_along_with_the_task_list(self):
-        from unittest import mock
-
-        from peach.ingest_notices import IngestNotices
-        notices = IngestNotices()
-        notices.add('download', 7, 'SSIS-057')
-        notices.add('discovered', 0, '无效编号不记')
-        with mock.patch.object(web_tasks, 'NOTICES', notices):
-            payload = web_tasks.q_tasks(self.contract, {})['ingest_notices']
-        self.assertEqual(payload['epoch'], notices.epoch)
-        self.assertEqual([(item['id'], item['kind'], item['asset_id'], item['label']) for item in payload['items']],
-                         [(1, 'download', 7, 'SSIS-057')])
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

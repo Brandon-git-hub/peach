@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "c92f186e-6086-4957-9f40-394bf9f438b0", e._sentryDebugIdIdentifier = "sentry-dbid-c92f186e-6086-4957-9f40-394bf9f438b0");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "95f1cadb-0518-4668-a00e-c21470d4e8c7", e._sentryDebugIdIdentifier = "sentry-dbid-95f1cadb-0518-4668-a00e-c21470d4e8c7");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, i, o, s) => {
@@ -5951,14 +5951,9 @@ var Ge = "peach.settings.v1", Ke = {
 		deliveryHeading: "Notification delivery",
 		resumeLimit: "Continue watching limit",
 		recommendationLimit: "Recommendation limit",
-		followLimit: "Follow update limit",
 		taskLimit: "Manual task result limit",
-		ingestRecords: "Import history in Notification Center",
-		ingestRecordsHelp: "Keep recent results for new files and downloads in Notification Center.",
-		ingestToasts: "Import toasts",
-		ingestToastsHelp: "Show a brief message when a new file or download is imported while Peach is visible.",
 		browser: "Browser task notifications",
-		browserHelp: "While the Peach tab is open in the background, get notified when a download is imported, a long manual task completes, or a manual task fails.",
+		browserHelp: "While the Peach tab is open in the background, get notified when a long manual task completes or a manual task fails.",
 		browserUnavailable: "Open Peach in a browser that supports notifications, over HTTPS or on a local loopback address.",
 		browserPermission: "Allow notifications in your browser's site settings.",
 		desktop: "Desktop fault alerts",
@@ -7487,9 +7482,6 @@ var Ge = "peach.settings.v1", Ke = {
 		settingsSuggestion: "Settings suggestion",
 		lanPassword: "Devices on your local network can access Peach without a password. Set a password to require sign-in.",
 		openNetwork: "Open access settings",
-		ingested: "Added to the library · {{name}}",
-		ingestedMany_one: "{{count, number}} item added to your library",
-		ingestedMany_other: "{{count, number}} items added to your library",
 		empty: "No notifications in this category.",
 		partUnavailable: "Some updates could not be loaded.",
 		all: "All",
@@ -7511,10 +7503,8 @@ var Ge = "peach.settings.v1", Ke = {
 		issuesUnavailable: "Could not load issues",
 		castByline_one: "{{name}}",
 		castByline_other: "{{name}} and cast ({{count, number}})",
-		ingestedState: "Imported",
 		viewWork: "View video",
 		viewTask: "View task",
-		viewTasks: "Open tasks",
 		viewPost: "View post",
 		viewStartup: "View diagnostics"
 	},
@@ -7848,18 +7838,10 @@ var Ge = "peach.settings.v1", Ke = {
 	glowPicker: { title: "Glow colors" },
 	browserNotice: {
 		title: "Peach",
-		download: "A download was added to your library.",
 		completed: "A background task completed.",
 		failed: "A background task failed. Open Peach for details.",
 		multiple: "{{count}} background results are ready.",
 		multipleFailed: "{{count}} background results are ready. A task needs attention."
-	},
-	ingestToast: {
-		burst_one: "{{count, number}} video imported",
-		burst_other: "{{count, number}} videos imported",
-		downloadDone: "“{{name}}” imported and organized",
-		fallbackName: "A video",
-		newFile: "New file imported: “{{name}}”"
 	},
 	keyboardShortcut: {
 		needsModifier: "Include at least one modifier key; a single letter conflicts with player shortcuts",
@@ -12608,14 +12590,9 @@ var Ge = "peach.settings.v1", Ke = {
 		deliveryHeading: "提醒方式",
 		resumeLimit: "继续观看条数",
 		recommendationLimit: "推荐条数",
-		followLimit: "关注更新条数",
 		taskLimit: "手动任务结果条数",
-		ingestRecords: "通知中心显示入库记录",
-		ingestRecordsHelp: "在通知中心保留近期新文件和下载的入库结果。",
-		ingestToasts: "网页入库提示",
-		ingestToastsHelp: "查看 Peach 时，新文件或下载入库后短暂显示提示。",
 		browser: "浏览器任务提醒",
-		browserHelp: "Peach 标签页在后台且仍打开时，提醒下载已入库、手动长任务完成或手动任务失败。",
+		browserHelp: "Peach 标签页在后台且仍打开时，提醒手动长任务完成或手动任务失败。",
 		browserUnavailable: "请使用支持通知的浏览器，通过 HTTPS 或本机回环地址打开 Peach。",
 		browserPermission: "请在浏览器的站点权限中允许通知。",
 		desktop: "桌面故障提醒",
@@ -14122,8 +14099,6 @@ var Ge = "peach.settings.v1", Ke = {
 		settingsSuggestion: "设置建议",
 		lanPassword: "局域网设备访问 Peach 时无需密码。设置访问密码后，连接时需要登录。",
 		openNetwork: "打开访问设置",
-		ingested: "已入库 · {{name}}",
-		ingestedMany: "{{count, number}} 项已入库",
 		empty: "此分类暂无通知。",
 		partUnavailable: "部分结果未能加载。",
 		all: "全部",
@@ -14142,10 +14117,8 @@ var Ge = "peach.settings.v1", Ke = {
 		loading: "正在加载通知…",
 		issuesUnavailable: "待处理事项未能加载",
 		castByline: "{{name}} 等 {{count, number}} 人",
-		ingestedState: "已入库",
 		viewWork: "查看作品",
 		viewTask: "查看任务",
-		viewTasks: "打开任务中心",
 		viewPost: "查看帖子",
 		viewStartup: "查看诊断"
 	},
@@ -14441,17 +14414,10 @@ var Ge = "peach.settings.v1", Ke = {
 	glowPicker: { title: "配色" },
 	browserNotice: {
 		title: "Peach",
-		download: "1 项下载已入库。",
 		completed: "后台任务已完成。",
 		failed: "后台任务失败，请打开 Peach 查看。",
 		multiple: "{{count}} 项后台结果已就绪。",
 		multipleFailed: "有 {{count}} 项后台结果，其中有任务需要处理。"
-	},
-	ingestToast: {
-		burst: "{{count, number}} 部作品已入库",
-		downloadDone: "「{{name}}」已入库并整理完成",
-		fallbackName: "一部作品",
-		newFile: "新文件已入库：「{{name}}」"
 	},
 	keyboardShortcut: {
 		needsModifier: "至少要带一个修饰键，单独的字母会和播放器快捷键冲突",
@@ -38552,4 +38518,4 @@ zt();
 var Ty = document.getElementById("peach-page"), Ey = Ty ? wy[Ty.dataset.page ?? ""] : void 0;
 Ty && Ey && (0, Jt.createRoot)(Ty).render(/* @__PURE__ */ (0, U.jsx)(Cy, { children: /* @__PURE__ */ (0, U.jsx)(Ey, { data: { ...Ty.dataset } }) }));
 
-//# debugId=c92f186e-6086-4957-9f40-394bf9f438b0
+//# debugId=95f1cadb-0518-4668-a00e-c21470d4e8c7

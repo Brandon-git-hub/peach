@@ -17,7 +17,6 @@ import sqlite3
 import time
 from datetime import datetime, timedelta, timezone
 
-from .ingest_notices import NOTICES
 from .jobs import TaskRunMissing
 from .task_runs import ACTIVE_STATUSES, SETTLED_FOLLOWUP_LIMIT, TERMINAL_STATUSES, stamp
 from .task_results import RESULT_FIELDS, result_counts
@@ -35,7 +34,7 @@ NO_TABLE = "api.tasks.noTaskTable"
 
 
 def q_result_updates(contract, args):
-    """每个页面常驻的轻量轮询：结果版本、入库通知与在排或在跑的任务，不组装任务列表。
+    """每个页面常驻的轻量轮询：结果版本与在排或在跑的任务，不组装任务列表。
 
     全局组件只用这几样，却曾每两秒取一次完整的 `/api/tasks`；任务一多，那份组装就把服务进程
     占满，所有页面一起变慢。完整列表只留给任务中心页。
@@ -51,8 +50,7 @@ def q_result_updates(contract, args):
     versions = _throttled_versions(contract, busy)
     if library_revision is not None:
         versions = {**versions, 'library_processing': library_revision}
-    result = {"ok": True, "result_versions": versions,
-              "ingest_notices": NOTICES.snapshot(), "busy": busy, "running_tasks": running}
+    result = {"ok": True, "result_versions": versions, "busy": busy, "running_tasks": running}
     if library_revision is not None and (args or {}).get("task_notices") == "1":
         result["task_notices"] = _task_notices(contract)
     return result
@@ -161,8 +159,6 @@ def _tasks(contract, args):
         "filtered": False,
         "available": True,
         "result_versions": result_versions(contract),
-        # 逐部到来的入库通知，页面常驻的任务轮询拿去弹 toast（`ingest_notices`）。
-        "ingest_notices": NOTICES.snapshot(),
         "running": [payload(row) for row in running],
         # 被挡掉的那些也在 `finished` 里（它们是 `cancelled`），这里单独再挑一份：
         # 「为什么没跑」是用户来这一页的主要问题，不该让他在完成列表里自己找。

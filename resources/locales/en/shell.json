@@ -13,9 +13,6 @@
     "settingsSuggestion": "Settings suggestion",
     "lanPassword": "Devices on your local network can access Peach without a password. Set a password to require sign-in.",
     "openNetwork": "Open access settings",
-    "ingested": "Added to the library · {{name}}",
-    "ingestedMany_one": "{{count, number}} item added to your library",
-    "ingestedMany_other": "{{count, number}} items added to your library",
     "empty": "No notifications in this category.",
     "partUnavailable": "Some updates could not be loaded.",
     "all": "All",
@@ -37,10 +34,8 @@
     "issuesUnavailable": "Could not load issues",
     "castByline_one": "{{name}}",
     "castByline_other": "{{name}} and cast ({{count, number}})",
-    "ingestedState": "Imported",
     "viewWork": "View video",
     "viewTask": "View task",
-    "viewTasks": "Open tasks",
     "viewPost": "View post",
     "viewStartup": "View diagnostics"
   },
@@ -386,18 +381,10 @@
   },
   "browserNotice": {
     "title": "Peach",
-    "download": "A download was added to your library.",
     "completed": "A background task completed.",
     "failed": "A background task failed. Open Peach for details.",
     "multiple": "{{count}} background results are ready.",
     "multipleFailed": "{{count}} background results are ready. A task needs attention."
-  },
-  "ingestToast": {
-    "burst_one": "{{count, number}} video imported",
-    "burst_other": "{{count, number}} videos imported",
-    "downloadDone": "“{{name}}” imported and organized",
-    "fallbackName": "A video",
-    "newFile": "New file imported: “{{name}}”"
   },
   "keyboardShortcut": {
     "needsModifier": "Include at least one modifier key; a single letter conflicts with player shortcuts",

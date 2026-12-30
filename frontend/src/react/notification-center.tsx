@@ -13,13 +13,11 @@ import { realDuration } from '@peach/legacy/core';
 import { t } from '../i18n';
 import { backgroundIssuesInterval } from './activity/background-issues';
 import { BACKGROUND_ISSUES_KEY, fetchBackgroundIssues, momentText, statusLabel, taskName, type BackgroundIssue, type TaskRunPayload } from './activity/tasks';
-import { fetchResultUpdates, RESULT_UPDATES_KEY } from '../running-tasks';
 import { MenuDialog } from './components/menu-dialog';
 import { BoardNotificationCenter, type NotificationCenterAction, type NotificationCenterItem, type NotificationLink } from './components/board-notification-center';
 import { busyProps } from './settings/use-action';
 import type { ShellActions } from './router/shell-actions';
 import type { Discovery } from './jav/jav';
-import { fetchItem, itemKey } from './item-detail/item-detail';
 import { startupStatusText, startupStageText } from './diagnostics/startup-capture';
 import { TaskIcon } from './activity/task-icon';
 import {
@@ -194,8 +192,7 @@ function useNotificationCards({ open, actions, issueCards, loadingIssues, close,
   linkFor(href: string, readId?: string): NotificationLink;
   preferences: AppSettings;
 }) {
-  const { notificationLimits: limits, resumeRestartPercent: restart, ingestNotices } = preferences;
-  const resultUpdates = useQuery({ queryKey: RESULT_UPDATES_KEY, queryFn: ({ signal }) => fetchResultUpdates(signal), enabled: false }).data;
+  const { notificationLimits: limits, resumeRestartPercent: restart } = preferences;
   const recent = useQuery({ queryKey: ['notification-recent-playback'],
     queryFn: ({ signal }) => apiGet<{ items: ResumeItem[] }>('/api/player/recent', signal), enabled: open && limits.resume > 0, retry: false });
   const context = useQuery({ queryKey: ['notification-context'],
@@ -209,11 +206,6 @@ function useNotificationCards({ open, actions, issueCards, loadingIssues, close,
     seconds: playbackPosition(item.key, { ...item }, restart, item.position ?? undefined) }))
     .filter(item => item.seconds > 0)
     .sort((a, b) => (b.position?.updated_at || 0) - (a.position?.updated_at || 0)).slice(0, limits.resume);
-  const notices = ingestNotices ? (resultUpdates?.ingest_notices?.items || []) : [];
-  const latestIngest = notices.at(-1);
-  const ingestId = notices.length === 1 ? latestIngest?.asset_id : undefined;
-  const ingested = useQuery({ queryKey: itemKey(ingestId ?? 0), enabled: open && !!ingestId,
-    queryFn: ({ signal }) => fetchItem(ingestId!, signal), staleTime: 60_000, retry: false });
   const manual = (tasks.data?.runs || []).filter(task => task.trigger === 'manual' && task.parent_run_id == null
     && task.status !== 'cancelled').slice(0, limits.task);
   const recommendations = (recommendation.data?.jav?.items || [])
@@ -244,23 +236,6 @@ function useNotificationCards({ open, actions, issueCards, loadingIssues, close,
         if (actions.resumePlayback) actions.resumePlayback('item', item.id, item.seconds);
         else actions.navigate(`${href}?t=${item.seconds}`);
       } }],
-    });
-  }
-  if (latestIngest) {
-    const id = `ingest:${latestIngest.asset_id}:${latestIngest.at}`;
-    const item = ingested.data;
-    const asset = item ? { ...item, tags: item.tags?.map(tag => tag.k) } : undefined;
-    const title = asset ? notificationAssetTitle(asset) : ingestId ? t('shell:notifications.ingested', { name: latestIngest.label })
-      : t('shell:notifications.ingestedMany', { count: notices.length });
-    const link = ingestId ? linkFor(`/assets/${ingestId}`, id) : undefined;
-    cards.push({
-      id, category: 'updates', status: 'success', timestamp: timeOf(latestIngest.at), unread: true,
-      title, titleLink: link,
-      visual: asset && link ? <NotificationArtwork item={asset} title={title} link={link} /> : undefined,
-      metadata: asset ? <NotificationAssetMetadata item={asset} linkFor={linkFor} /> : undefined,
-      description: asset ? t('shell:notifications.ingestedState') : undefined,
-      actions: [ingestId ? actionLink(`/assets/${ingestId}`, t('shell:notifications.viewWork'), id)
-        : actionLink('/tasks', t('shell:notifications.viewTasks'), id)],
     });
   }
   for (const item of manual) {

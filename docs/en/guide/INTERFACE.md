@@ -1,4 +1,4 @@
-<!-- translated-from: docs/guide/INTERFACE.md sha256:7c77bac54383 -->
+<!-- translated-from: docs/guide/INTERFACE.md sha256:edb4b5b6246d -->
 
 # Interface: notifications and customization
 
@@ -15,8 +15,8 @@ Notifications are grouped into **All**, **Needs attention**, **Updates**, and **
 | Category | What it shows | Actions on the card |
 | --- | --- | --- |
 | Needs attention | Background problems that need you, such as errors with the network, media folders, source sign-in, or scheduled tasks. If devices on your local network can open Peach without a password, there is also a **Settings suggestion** | Open the related settings or page; problems that can be retried in place have **Retry now** |
-| Updates | Recent import results, results of tasks you started manually, the latest posts from sources you follow, and the result of the most recent startup diagnostics | **View video**, **View task**, **Open tasks**, **View post**, **View diagnostics** |
-| Watch | Works and follow posts you stopped partway through, and works recommended from your library's taste | **Resume** continues from where you left off; on a recommended card, click **View video** |
+| Updates | Results of tasks you started manually and the result of the most recent startup diagnostics | **View task**, **View diagnostics** |
+| Watch | Works you stopped partway through, and works picked at random from your library | **Resume** continues from where you left off; on a recommended card, click **View video** |
 
 If part of the content can't be loaded, the list shows "Some updates could not be loaded." Click **Retry now** to load it again.
 
@@ -35,22 +35,16 @@ Click the **Notification settings** button at the top of the notification center
 
 | Setting | What it does |
 | --- | --- |
-| Continue watching limit, Recommendation limit, Follow update limit, Manual task result limit | The most cards shown for each kind; set it to 0 to hide that kind |
-| Import history in Notification Center | When off, **Updates** no longer shows import results for new files and downloads |
+| Continue watching limit, Recommendation limit, Manual task result limit | The most cards shown for each kind; set it to 0 to hide that kind |
 
 ## Notification delivery
 
-**Notification settings → Notification delivery** has three kinds of alerts. Each has its own switch. They don't affect each other or what the notification center shows:
+**Notification settings → Notification delivery** has two kinds of alerts. Each has its own switch. They don't affect each other or what the notification center shows:
 
 | Alert | When it appears | What it needs |
 | --- | --- | --- |
-| Import toasts | A new file or download is imported while you're looking at a Peach page | Nothing |
-| Browser task notifications | While a Peach tab is open in the background: a download is imported, a long manual task completes, or a manual task fails | A browser that supports notifications; Peach opened over HTTPS or on a local loopback address; notifications allowed for the site |
+| Browser task notifications | While a Peach tab is open in the background: a long manual task completes or a manual task fails | A browser that supports notifications; Peach opened over HTTPS or on a local loopback address; notifications allowed for the site |
 | Desktop fault alerts | Startup runs into a problem, the service stays unavailable, the library database can't be read, a library directory stays unavailable, or storage limits paused some background processing | The Windows tray or Mac menu bar version of Peach; set on the computer running Peach |
-
-### Import toasts
-
-With **Import toasts** on, a brief message in the bottom-right corner of the page shows a work that was just imported. Click **Open** to go to the work. Which imports show a message, and when several are combined into one, is described in [Automatic discovery of new files](../deploy/OPERATIONS.md#automatic-discovery-of-new-files).
 
 ### Browser task notifications
 
@@ -175,7 +169,7 @@ Peach has no personal accounts. In the table below, "Current browser" means the 
 | Setting | Saved in | On another device or browser |
 | --- | --- | --- |
 | Read and hidden notifications | Current browser | Not kept |
-| Notification center content, Import toasts, Browser task notifications | Current browser | Not kept |
+| Notification center content, Browser task notifications | Current browser | Not kept |
 | Desktop fault alerts | The computer running Peach | Applies only to that computer's tray or menu bar |
 | Top toolbar | Current browser | Not kept |
 | Sidebar, sidebar filters, menus and tabs, library order, filters and sorting | Peach database, with a copy in the current browser | Shared by all devices; if syncing fails, the change applies only in the current browser |

@@ -7,7 +7,7 @@ export const browserNoticePermission = () =>
 
 export interface BrowserNotice {
   id: string;
-  kind: 'download' | 'completed' | 'failed';
+  kind: 'completed' | 'failed';
   href: string;
 }
 

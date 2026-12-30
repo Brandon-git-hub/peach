@@ -95,8 +95,6 @@ export interface AppSettings extends BrowsePreferences {
   /** 聚焦空搜索框时的推荐栏、推荐词与轮换的占位字。 */
   searchRecommendations: boolean;
   /** 新文件入库、下载完成时的 toast。 */
-  ingestNotices: boolean;
-  ingestToasts: boolean;
   browserNotices: boolean;
   notificationLimits: NotificationLimits;
   topToolbar: TopToolbarPreferences;
@@ -176,9 +174,6 @@ export function normalizeAppSettings(raw: unknown): { settings: AppSettings; mig
   settings.containHomeScroll = settings.containHomeScroll === true;
   settings.completionPrompt = settings.completionPrompt !== false;
   settings.searchRecommendations = settings.searchRecommendations !== false;
-  settings.ingestNotices = settings.ingestNotices !== false;
-  settings.ingestToasts = saved.ingestToasts ?? settings.ingestNotices;
-  settings.ingestToasts = settings.ingestToasts !== false;
   settings.browserNotices = saved.browserNotices === true;
   const limits = saved.notificationLimits as Partial<NotificationLimits> | null | undefined;
   const notificationLimits: NotificationLimits = { ...NOTIFICATION_DEFAULTS };

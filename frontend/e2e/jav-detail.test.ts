@@ -60,37 +60,6 @@ describe('库外 JAV 作品详情', () => {
       await page.screenshot({ path: '../build/jav-comments-expanded.png' });
     } finally { await context.close() }
   });
-  /* 详情浮窗是 `showModal()` 开的顶层 dialog：挂在 body 上的 Toast 再大的 z-index 也压不过它，
-     看起来就是「点了没反应」。命中测试取回执自己的中心点。 */
-  it('Toast 盖在详情浮窗之上', { timeout: 60000 }, async () => {
-    const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
-    try {
-      const page = await context.newPage();
-      await mockJavDetail(page);
-      let items: Array<{ id: number; kind: string; asset_id: number; label: string; at: number }> = [];
-      let reads = 0;
-      await page.route('**/api/result-updates', route => {
-        reads += 1;
-        return route.fulfill({ json: { ok: true, busy: true, result_versions: {}, ingest_notices: { epoch: 'toast-stage', items } } });
-      });
-      const baseline = page.waitForResponse('**/api/result-updates');
-      await page.goto(requiredEnv('PEACH_E2E_ORIGIN') + '/works/EXM-001');
-      await page.locator('[data-jav-info] h1').waitFor();
-      await baseline;
-      assert.ok(reads > 0, '通知基线没有读取');
-      const hit = (selector: string) => page.locator(selector).first().evaluate(node => {
-        const box = node.getBoundingClientRect();
-        const target = document.elementFromPoint(box.left + box.width / 2, box.top + Math.min(24, box.height / 2));
-        return { onTop: !!target && node.contains(target), inStage: !!node.closest('#stage') };
-      });
-      items = [{ id: 1, kind: 'download', asset_id: 1, label: 'EXM-001', at: 0 }];
-      await page.locator('#toasts [data-sonner-toast]').filter({ hasText: '已入库并整理完成' }).waitFor({ timeout: 15_000 });
-      assert.deepEqual(await hit('#toasts [data-sonner-toast]'), { onTop: true, inStage: true }, 'Toast 被详情浮窗盖住');
-      await page.locator('#closeStage').click();
-      await page.locator('#stage').waitFor({ state: 'detached' });
-      assert.equal(await page.locator('#toasts').evaluate(node => node.parentElement?.tagName), 'BODY', '浮窗收起后 Toast 栈没回到 body');
-    } finally { await context.close() }
-  });
   for (const viewport of VIEWPORTS) {
     it(`${viewport.name}：预告失败提示保持横排，重试恢复播放，资料提示上下等距`, { timeout: 60000 }, async () => {
       const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, reducedMotion: 'reduce' });

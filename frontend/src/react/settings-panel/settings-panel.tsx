@@ -563,9 +563,6 @@ function NotificationDeliverySettings({ host }: Pick<GroupProps, 'host'>) {
     host.saveLocal();
   };
   return <SettingsCard heading="h5" title={t('settings:notificationCenter.deliveryHeading')} copyKey="settings.notificationCenter.deliveryHeading">
-    <ToggleRow id="ingestToastsSetting" title={t('settings:notificationCenter.ingestToasts')}
-      description={t('settings:notificationCenter.ingestToastsHelp')} copyKey="notificationCenter.ingestToasts"
-      checked={settings.ingestToasts} onToggle={on => { settings.ingestToasts = on; host.saveLocal() }} />
     <ToggleRow id="browserNoticesSetting" title={t('settings:notificationCenter.browser')}
       description={t('settings:notificationCenter.browserHelp')} copyKey="notificationCenter.browser"
       checked={settings.browserNotices} disabled={requesting || (!settings.browserNotices && permission === 'unavailable')}
@@ -601,9 +598,6 @@ function NotificationSettings({ host, epoch }: Pick<GroupProps, 'host' | 'epoch'
             </div>
           </Row>
         ))}
-        <ToggleRow id="ingestNoticesSetting" title={t('settings:notificationCenter.ingestRecords')}
-          description={t('settings:notificationCenter.ingestRecordsHelp')} copyKey="notificationCenter.ingestRecords" checked={settings.ingestNotices}
-          onToggle={(on) => { settings.ingestNotices = on; host.saveLocal() }} />
       </SettingsCard>
       <NotificationDeliverySettings key={epoch} host={host} />
     </section>
