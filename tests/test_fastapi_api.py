@@ -410,51 +410,32 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         await self.client.aclose()
         self.tmp.cleanup()
 
-    async def test_background_precompute_is_local_explicit_and_saved(self):
-        from peach import background_work
-
+    async def test_background_loudness_settings_are_local_and_saved(self):
         endpoint = "/api/configuration/background-work"
         self.assertEqual((await self.client.get(endpoint)).status_code, 401)
         endpoint += "?t=secret"
-        initial = await self.client.get(endpoint)
-        default = {"precompute": False, "loudness_idle": False, "previews_idle": False,
-                   "timeline_idle": False, "images_idle": False, "precompute_idle": False, "window": None}
-        self.assertEqual(initial.json(), default)
-        malformed = await self.client.post(endpoint, json={"precompute": "true"})
-        self.assertEqual(malformed.status_code, 400)
-        self.assertFalse((self.settings.follow_state_root / background_work.FILENAME).exists())
-        for enabled in (True, False):
-            saved = await self.client.post(endpoint, json={"precompute": enabled})
-            self.assertEqual(saved.json(), {**default, "precompute": enabled})
-            self.assertIs(background_work.enabled(self.settings.follow_state_root), enabled)
-        malformed = await self.client.post(endpoint, json={"loudness_idle": "true"})
-        self.assertEqual(malformed.status_code, 400)
+        default = {"loudness_idle": False, "window": None}
+        self.assertEqual((await self.client.get(endpoint)).json(), default)
+        for body in ({"loudness_idle": "true"}, {}):
+            self.assertEqual((await self.client.post(endpoint, json=body)).status_code, 400)
         self.assertFalse(self.app.state.loudness_queue.path.exists())
         started = await self.client.post(endpoint, json={"loudness_idle": True})
         self.assertEqual(started.json(), {**default, "loudness_idle": True})
         self.app.state.loudness_queue.enqueue((1,))
         self.assertEqual(self.app.state.loudness_queue.first()[0], "1")
-        saved = await self.client.post(endpoint, json={"precompute": True})
-        self.assertEqual(saved.json(), {**default, "precompute": True, "loudness_idle": True})
         with patch.object(self.app.state.playback_loudness, "interrupt_background") as interrupt:
             stopped = await self.client.post(endpoint, json={"loudness_idle": False})
-        self.assertEqual(stopped.json(), {**default, "precompute": True})
+        self.assertEqual(stopped.json(), default)
         interrupt.assert_called_once_with()
         self.app.state.loudness_queue.enqueue((2,))
         self.assertEqual(self.app.state.loudness_queue.first()[0], "1")
         window = {"start": "22:00", "end": "06:00"}
-        changed = await self.client.post(endpoint, json={
-            "window": window, "previews_idle": True, "timeline_idle": True,
-        })
-        selected = {**default, "precompute": True, "window": window, "previews_idle": True, "timeline_idle": True}
-        self.assertEqual(changed.json(), selected)
+        changed = await self.client.post(endpoint, json={"window": window})
+        self.assertEqual(changed.json(), {**default, "window": window})
         for bad_window in ({"start": "25:00", "end": "06:00"}, {"start": "06:00", "end": "06:00"}, {}, []):
-            self.assertEqual((await self.client.post(endpoint, json={
-                "window": bad_window, "previews_idle": False,
-            })).status_code, 400)
-        self.assertEqual((await self.client.get(endpoint)).json(), selected)
-        self.assertEqual((await self.client.post(endpoint, json={"window": None})).json(),
-                         {**selected, "window": None})
+            self.assertEqual((await self.client.post(endpoint, json={"window": bad_window})).status_code, 400)
+        self.assertEqual((await self.client.get(endpoint)).json(), {**default, "window": window})
+        self.assertEqual((await self.client.post(endpoint, json={"window": None})).json(), default)
         transport = httpx.ASGITransport(app=self.app, client=("192.0.2.5", 12345))
         async with httpx.AsyncClient(transport=transport, base_url="http://test") as remote:
             self.assertEqual((await remote.get(endpoint)).status_code, 403)

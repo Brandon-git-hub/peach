@@ -1101,8 +1101,6 @@
   },
   "backgroundWork": {
     "title": "Background tasks",
-    "precompute": "Prepare pages after startup",
-    "precomputeHelp": "Prepares Taste, Review, Junk Review, and Following after startup. In a sample library of about 300 items, the extra work took 0.3 seconds and used about one CPU core briefly.",
     "loudness": "Analyze loudness when idle",
     "loudnessHelp": "Measures newly imported local videos and newly cached full videos from Following. A two-hour sample took 18–19 seconds, used about 1.3 CPU cores on average, and read about 1.9 GB.",
     "windowLabel": "Idle task hours",
@@ -1113,14 +1111,6 @@
     "endTime": "End time",
     "saveWindow": "Save hours",
     "differentTimes": "Choose different start and end times.",
-    "previews": "Generate video previews when idle",
-    "previewsHelp": "Makes contact sheets for newly imported local videos. A 20-minute 1080p sample took about 4 seconds and used about 0.8 CPU cores on average.",
-    "timeline": "Generate timeline thumbnails when idle",
-    "timelineHelp": "Prepares timeline thumbnails for newly imported local videos. A 20-minute 1080p sample took about 21 seconds and used about 0.7 CPU cores on average.",
-    "images": "Generate image thumbnails when idle",
-    "imagesHelp": "Prepares thumbnails for local photos and new or updated covers and avatars. Ten sample 12-megapixel photos took about one second and used about 0.8 CPU cores on average.",
-    "idlePages": "Prepare pages when idle",
-    "idlePagesHelp": "Prepares Taste, Review, Junk Review, and Following after changes to the library database. The first run on a sample library of about 300 items took 3.5 seconds and used about one CPU core.",
     "loadFailed": "Could not load background task settings"
   },
   "retention": {

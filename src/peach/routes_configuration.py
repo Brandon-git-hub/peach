@@ -766,31 +766,25 @@ def restore_ledger(request: Request, body: dict[str, Any] = Body(default_factory
 
 @router.get("/api/configuration/background-work")
 def read_background_work(request: Request, _args=Depends(require_auth)):
-    from . import background_work
     local_only(request)
-    state = request.app.state
-    return {"precompute": background_work.enabled(state.web_contract.follow_state_root),
-            **state.loudness_queue.preferences()}
+    return request.app.state.loudness_queue.preferences()
 
 
 @router.post("/api/configuration/background-work")
 def save_background_work(request: Request, body: dict[str, Any] = Body(default_factory=dict),
                          _args=Depends(require_auth)):
-    from . import background_work
+    from . import loudness_background
     local_only(request)
     same_origin(request)
     state = request.app.state
-    root = state.web_contract.follow_state_root
-    idle = background_work.idle_preferences(body)
-    if "precompute" in body or not idle:
-        value = background_work.save(root, body.get("precompute"))
-    else:
-        value = background_work.enabled(root)
-    if idle:
-        state.loudness_queue.configure(idle)
-        if idle.get("loudness_idle") is False or ("window" in idle and not background_work.window_open(idle["window"])):
-            state.playback_loudness.interrupt_background()
-    return {"precompute": value, **state.loudness_queue.preferences()}
+    changes = loudness_background.idle_preferences(body)
+    if not changes:
+        raise HTTPException(400, error_detail(UserValueError("errors.backgroundWork.invalidLoudness")))
+    state.loudness_queue.configure(changes)
+    if changes.get("loudness_idle") is False or (
+            "window" in changes and not loudness_background.window_open(changes["window"])):
+        state.playback_loudness.interrupt_background()
+    return state.loudness_queue.preferences()
 
 
 @router.get("/api/configuration/retention")

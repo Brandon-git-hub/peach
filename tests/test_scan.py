@@ -144,7 +144,7 @@ class WindowsShapeTests(_ScanCase):
 class PosixShapeTests(_ScanCase):
     """macOS：账本里写 `R:\\media\\...`，遍历的是挂载点，读取侧按挂载表翻回去。"""
 
-    def test_idle_work_queues_selected_new_local_media_from_scan_and_direct_ingest(self):
+    def test_idle_work_queues_new_local_videos_from_scan_and_direct_ingest(self):
         from peach.loudness_background import LoudnessQueue
 
         options = dict(declared_roots={'local': ('R:\\media',)}, mounts={'local': (self.media,)}, windows=False)
@@ -152,22 +152,13 @@ class PosixShapeTests(_ScanCase):
         queue = LoudnessQueue(self.db)
         self.assertFalse(queue.path.exists())
         queue.set_enabled(True)
-        queue.configure({"previews_idle": True, "timeline_idle": True, "images_idle": True})
         (self.media / 'new.mp4').write_bytes(b'video')
         (self.media / 'new-photo.jpg').write_bytes(b'image')
         self._scan('R:\\media', **options)
         with closing(sqlite3.connect(self.db)) as connection:
             (scanned_id,) = connection.execute("SELECT id FROM asset WHERE name='new.mp4'").fetchone()
-            (photo_id,) = connection.execute("SELECT id FROM asset WHERE name='new-photo.jpg'").fetchone()
         first = queue.first()
         self.assertEqual(first[0], str(scanned_id))
-        self.assertEqual(queue.first(kinds={"preview"})[0], f"preview:{scanned_id}")
-        self.assertEqual(queue.first(kinds={"timeline"})[0], f"timeline:{scanned_id}")
-        self.assertEqual(queue.first(kinds={"photo"})[0], f"photo:{photo_id}")
-        queue.configure({"previews_idle": False})
-        self.assertIsNone(queue.first(kinds={"preview"}))
-        queue.configure({"previews_idle": True})
-        self.assertEqual(queue.first(kinds={"preview"})[0], f"preview:{scanned_id}")
         queue.complete(first)
         self._scan('R:\\media', **options)
         self.assertIsNone(queue.first())

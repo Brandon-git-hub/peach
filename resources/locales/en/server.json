@@ -1494,7 +1494,6 @@
       "qualityRequired": "Quality limit only accepts {{choices}}"
     },
     "backgroundWork": {
-      "invalidPrecompute": "Background computation must be on or off.",
       "invalidLoudness": "Idle tasks must be on or off.",
       "invalidWindow": "Choose different start and end times."
     },

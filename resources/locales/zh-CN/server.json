@@ -1494,7 +1494,6 @@
       "qualityRequired": "画质上限只收 {{choices}}"
     },
     "backgroundWork": {
-      "invalidPrecompute": "启动后准备页面只接受开启或关闭。",
       "invalidLoudness": "闲时任务设置必须为开启或关闭。",
       "invalidWindow": "请选择不同的开始与结束时间。"
     },

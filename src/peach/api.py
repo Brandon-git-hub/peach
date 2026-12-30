@@ -322,20 +322,17 @@ def _restore_task_center(contract) -> None:
 WARM_AGGREGATES = (("/api/entity/shapes", {}), ("/api/items", {"limit": "60"}), ("/api/stats", {}),
                    ("/api/search/recommendations", {}))
 #: 独立页面的聚合平时按需加载。资源充足时可在本机启用它们的后台预计算。
-OPTIONAL_AGGREGATES = (("/api/review", {}), ("/api/ads", {}))
 #: 关停时最多等在算的那份预热这么久（秒）：比存储卷探测的期限长一点，正常都等得到它放下连接；
 #: 等不到就不再等，免得一份卡住的预热让服务停不下来。
 WARMUP_STOP_SECONDS = 15.0
 
 
-def _idle_media_worker(state, config, resolver, stop):
-    """把闲时队列接到当前实例的媒体服务、播放活动和资料处理状态。"""
-    from .web_idle_work import IdleWork
+def _idle_loudness_worker(state, resolver, config, stop):
+    """把闲时响度队列接到当前实例的媒体服务、播放活动和资料处理状态。"""
     from .library_processing import ProcessingBusy
     from .loudness_background import IdleLoudness
     from .playback_loudness import cached_video, local_video
     from .remote_media_cache import cache_for
-    from .storage_budget import CapacityGuard
     from .update_tasks import is_pausing
 
     contract = state.web_contract
@@ -353,13 +350,7 @@ def _idle_media_worker(state, config, resolver, stop):
         return (not stopping() and not is_pausing(contract.db_path) and processing.ready()
                 and resolver.ffmpeg() is not None and resolver.ffprobe() is not None)
 
-    derived = IdleWork(
-        state.loudness_queue, contract, config, state.media_engine, resolver, CapacityGuard(config),
-        idle=state.playback_loudness.background_ready, writable=lambda: _writer(state.sync),
-        stopping=stopping, aggregates=OPTIONAL_AGGREGATES, photo=state.photo_service,
-        cover=state.cover_small_thumb_service, avatar=state.entity_thumb_service,
-    )
-    return IdleLoudness(state.loudness_queue, state.playback_loudness, locate, available, other_work=derived)
+    return IdleLoudness(state.loudness_queue, state.playback_loudness, locate, available)
 
 
 def _prune_ledger_backups(settings: PeachSettings) -> None:
@@ -441,9 +432,7 @@ async def _warm_ledger_aggregates(ledger_ready: bool, contract, stopping: asynci
     """走和真实请求同一条分派，缓存键一致，页面第一次打开就是现成的。"""
     if not ledger_ready:
         return
-    from . import background_work
-    optional = await asyncio.to_thread(background_work.enabled, contract.follow_state_root)
-    for path, args in WARM_AGGREGATES + (OPTIONAL_AGGREGATES if optional else ()):
+    for path, args in WARM_AGGREGATES:
         if stopping.is_set():
             return
         try:
@@ -814,7 +803,7 @@ def create_app(
         aggregate_stop = asyncio.Event()
         aggregate_warmup = asyncio.create_task(_warm_ledger_aggregates(ledger_ready, contract, aggregate_stop))
         loudness_stop = asyncio.Event()
-        idle_loudness = _idle_media_worker(_app.state, settings_file.active(), resolver, loudness_stop)
+        idle_loudness = _idle_loudness_worker(_app.state, resolver, settings_file.active(), loudness_stop)
         loudness_work = asyncio.create_task(idle_loudness.run(loudness_stop))
         if mdns is not None:
             try:
