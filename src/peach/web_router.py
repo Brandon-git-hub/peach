@@ -23,6 +23,14 @@ from .web_activity import (
     w_watch_later,
 )
 from .web_batch import q_ads, q_duplicates, w_ads_dispose_all, w_ads_restore_all, w_batch, w_empty_trash
+from .web_downloads import (
+    q_downloads,
+    w_download_add,
+    w_download_cancel,
+    w_download_cookies,
+    w_download_cookies_delete,
+    w_download_tool,
+)
 from .web_entity_batch import q_entity_batch_plan, w_entity_batch
 from .web_performer_delete import q_performer_delete_candidates, q_performer_delete_plan, w_performer_delete
 from .web_tags import q_tag_management, w_tag_management, w_tag_preview
@@ -266,6 +274,7 @@ def _post_face_models(contract, _body):
 
 
 GET_HANDLERS = {
+    "/api/downloads": q_downloads,
     "/api/tag-management": q_tag_management,
     "/api/media-processing": q_media_processing,
     "/api/folders": q_folders,
@@ -328,6 +337,11 @@ GET_HANDLERS = {
 }
 
 POST_HANDLERS = {
+    "/api/downloads": w_download_add,
+    "/api/downloads/cancel": w_download_cancel,
+    "/api/downloads/tool": w_download_tool,
+    "/api/downloads/cookies": w_download_cookies,
+    "/api/downloads/cookies/delete": w_download_cookies_delete,
     "/api/tag-management": w_tag_management,
     "/api/tag-management/preview": w_tag_preview,
     "/api/media-processing": w_media_processing,
@@ -402,6 +416,9 @@ READ_ONLY_POST_ROUTES = frozenset({
     "/api/organize/preview",
     # 人脸模型存在本机 tools 目录，取一次不碰账本。
     "/api/face-models",
+    # 下载只往媒体库目录写文件、往 secrets 存 cookie，登记交给同步新增文件。
+    "/api/downloads", "/api/downloads/cancel", "/api/downloads/tool",
+    "/api/downloads/cookies", "/api/downloads/cookies/delete",
 })
 # `/api/resource-sync/apply` 不在上面：它永久删除文件已不在盘上的账本行，走的是
 # `purge_assets`。检查那一步只读盘，候选留在进程内存里；它在任务中心的那一行

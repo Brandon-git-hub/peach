@@ -597,7 +597,8 @@
     "tags": "Tags",
     "tasks": "Tasks",
     "taste": "Taste",
-    "videoWall": "Video wall"
+    "videoWall": "Video wall",
+    "downloads": "Downloads"
   },
   "router": {
     "chunkNotLoaded": "Page code hasn't loaded yet",

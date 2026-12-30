@@ -223,6 +223,8 @@ class WebContract:
         self.amane_bridge_job = self._job("PeachAmaneBridgeJob", "amane-bridge")
         self.source_check_job = self._job("PeachSourceCheckJob", "source-check")
         self.face_models_job = self._job("PeachFaceModelsJob", "face-models")
+        from .video_download import DownloadQueue
+        self.video_downloads = DownloadQueue(self.tools_root, self.follow_secrets_root)
         self.library_processing_job = self._job(
             "PeachLibraryProcessingJob", "library-processing")
         self.thumbnail_job = self._job(

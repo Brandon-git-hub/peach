@@ -1769,8 +1769,11 @@ class WebDataTests(unittest.TestCase):
             "/api/jav/detail", "/api/jav/reviews",
             "/api/jav/catalog",
             "/api/result-updates",
+            "/api/downloads",
         })
         self.assertEqual(set(rm_web.POST_HANDLERS), {
+            "/api/downloads", "/api/downloads/cancel", "/api/downloads/tool",
+            "/api/downloads/cookies", "/api/downloads/cookies/delete",
             "/api/tag-management", "/api/tag-management/preview",
             "/api/library-processing", "/api/thumbnail-jobs", "/api/media-repair",
             "/api/media-processing",

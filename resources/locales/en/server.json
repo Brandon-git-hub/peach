@@ -510,7 +510,7 @@
     "mediaRepair": {
       "scan": "Scanning",
       "repair": "Repairing",
-      "done": "Done",
+      "done": "Completed",
       "readTimestamps": "Reading frame timestamps"
     },
     "organize": {
@@ -992,14 +992,14 @@
       "invalidDataKey": "Invalid data-* key name: {{key}}"
     },
     "downloads": {
-      "disabled": "Cloud download isn't enabled.",
-      "invalidCursor": "Invalid page position for download tasks.",
-      "invalidPage": "Invalid page number for download tasks.",
-      "bodyNotObject": "The request body must be an object.",
-      "missingTaskId": "Missing task ID.",
-      "settingsNotObject": "Settings must be an object.",
-      "writableDeviceOnly": "Cloud download is only available on a device that can change the database.",
-      "browserLoginDisabled": "Browser sign-in isn't enabled."
+      "urlInvalid": "Paste a URL that starts with http:// or https://.",
+      "libraryUnavailable": "This library has no writable local directory to download into.",
+      "busy": "A download is running. Update the downloader after it finishes.",
+      "toolFetchFailed": "Could not fetch the downloader (HTTP {{status}}).",
+      "toolChecksumMissing": "The release has no checksum for the downloader, so it was not updated.",
+      "toolChecksumMismatch": "The downloader checksum does not match, so it was not updated.",
+      "cookieInvalid": "This is not a Netscape-format cookies.txt.",
+      "cookieTooLarge": "cookies.txt is larger than 1 MB."
     },
     "javDiscovery": {
       "invalidMetadataAction": "action must be start, refresh, or cancel.",

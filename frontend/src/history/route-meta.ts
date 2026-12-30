@@ -35,6 +35,7 @@ const ROUTE_ENTRIES = {
   '/jav': { nav: 'jav', title: 'JAV', refresh: 'reopen' },
   '/stats': { section: 'stats', title: t('shell:routeTitle.stats') },
   '/photos': { title: t('shell:routeTitle.album'), refresh: 'reopen' },
+  '/downloads': { nav: 'downloads', title: t('shell:routeTitle.downloads'), refresh: 'reopen' },
   '/review': { section: 'review', title: t('shell:routeTitle.review'), refresh: 'reopen' },
   '/data-cleanup': { section: 'cleanup', title: t('shell:routeTitle.libraryTools') },
   ...Object.fromEntries(Object.entries(CLEANUP_CRUMB_PAGES).map(([path, title]) => [path, { section: 'cleanup', title, refresh: 'reopen' }])),

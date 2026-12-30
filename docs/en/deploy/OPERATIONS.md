@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/OPERATIONS.md sha256:bb76e684faea -->
+<!-- translated-from: docs/deploy/OPERATIONS.md sha256:478f792089d8 -->
 
 # Daily use and maintenance
 
@@ -61,6 +61,14 @@ A source being offline doesn't mean its files were deleted.
 ### Scheduled sync
 
 Set the environment variable `PEACH_AUTO_SYNC_MINUTES` (for example `10`) in the deployment, and Peach runs "Sync new files" every this many minutes, so files placed directly in a library directory are added on their own. Each round first walks the local library directories and compares only the file list, without reading file contents: when the list matches the last sync, nothing starts; when a file is still being written (a partial download less than an hour old, or a new file unmodified for less than 60 seconds), it waits for the next round; when a processing task is already running, it also waits for the next round. Sources given as SMB addresses don't take part in scheduled sync.
+
+### Download by URL
+
+The Downloads page can be added to the sidebar: paste a video URL and pick a library, and the server downloads it with yt-dlp into that library's first local root, named `first 50 characters of the title [video ID].ext` and remuxed to MP4. After the settle period, "Sync new files" runs once on its own. Library folders must be writable by Peach, so in a Docker deployment `/media` can't be mounted read-only; libraries without a writable local folder don't appear on the page.
+
+- yt-dlp installs from the official release into the data root's `tools/yt-dlp/` on the first download and is swapped in only after its checksum matches; when a site stops working, click "Update yt-dlp" on the page.
+- For sites that need a login, upload a browser-exported cookies.txt once. It is split per site into `secrets/yt-dlp-cookies/` (mode 600) and picked by the URL's host name.
+- The queue lives in memory, downloads one at a time, and is cleared on restart; downloading the same URL again resumes a leftover `.part`.
 
 ### Recognition after renaming and moving
 
