@@ -1515,11 +1515,6 @@
       "hostTooLong": "{{site}} 的地址请控制在 {{limit}} 个字符以内",
       "hostShape": "{{site}} 只需填写域名，例如 {{example}}"
     },
-    "gpuLinux": {
-      "clientIdMissing": "GPU 驱动未提供可去重的 DRM 客户端编号",
-      "engineFormatInvalid": "GPU 引擎时间或容量格式无效",
-      "engineTimeMissing": "GPU 驱动未提供 DRM 引擎忙碌时间"
-    },
     "remoteMediaCache": {
       "capacityDenied": "{{detail}}",
       "incompleteResponse": "媒体响应长度不完整",
@@ -3808,28 +3803,12 @@
       "meterMissing": "这轮任务尚未登记传输计量",
       "cpuCounter": "任务 CPU 计数器读取失败：{{error}}",
       "cpuCapacity": "执行端 CPU 可用容量读取失败：{{error}}",
-      "gpuIdentity": "无法确定 GPU 进程身份：{{error}}",
-      "gpuShared": "共享服务进程的 GPU 使用无法准确归属到这一轮",
       "readingMissing": "执行端没有返回资源读数",
       "transferMissing": "执行端没有返回传输读数",
       "network": {
         "smb": "SMB 的缓存与预读无法按任务取得实际网速",
         "fingerprint": "浏览器指纹传输流量未观测"
       }
-    },
-    "gpuUsage": {
-      "noCounters": "当前平台未提供逐进程 GPU 计数器",
-      "macos": "当前版本尚未接入 macOS 的逐进程 GPU 计数；不能使用整机占用代替任务占用",
-      "windowsComponent": "Windows GPU 计数器组件不可用",
-      "openFailed": "无法打开 GPU 计数器（{{code}}）",
-      "collectFailed": "GPU 计数器读取失败（{{code}}）",
-      "waiting": "等待下一次 GPU 采样",
-      "detailMissing": "GPU 计数器明细读取失败（{{code}}）",
-      "detailFailed": "GPU 计数器明细读取失败（{{code}}）",
-      "waitingProcesses": "等待读取任务的 GPU 进程",
-      "noDrmDevice": "未发现可读取的 DRM GPU 设备；容器需映射设备，驱动需支持逐进程计数",
-      "sharedClient": "多个进程共享 GPU 客户端，使用量无法准确归属",
-      "taskCounter": "任务 GPU 计数器读取失败：{{error}}"
     },
     "processingTraffic": {
       "metadata": "影片资料",

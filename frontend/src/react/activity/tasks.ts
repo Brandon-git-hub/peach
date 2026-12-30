@@ -40,7 +40,6 @@ export interface TaskResourceMetric { state: TaskResourceState; high: boolean; r
 export interface TaskPercentMetric extends TaskResourceMetric { percent: number | null }
 export interface TaskResourcesPayload {
   cpu: TaskPercentMetric;
-  gpu: TaskPercentMetric;
   network: TaskResourceMetric & { bytes_per_second: number | null };
   sampled_at: string;
 }

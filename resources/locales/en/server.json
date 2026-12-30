@@ -1515,11 +1515,6 @@
       "hostTooLong": "Keep the address for {{site}} within {{limit}} characters",
       "hostShape": "Enter only the domain name for {{site}}, for example {{example}}"
     },
-    "gpuLinux": {
-      "clientIdMissing": "The GPU driver did not provide a DRM client ID for deduplication",
-      "engineFormatInvalid": "The GPU engine time or capacity format is invalid",
-      "engineTimeMissing": "The GPU driver did not provide DRM engine busy time"
-    },
     "remoteMediaCache": {
       "capacityDenied": "{{detail}}",
       "incompleteResponse": "The media response length is incomplete",
@@ -3808,28 +3803,12 @@
       "meterMissing": "This run hasn't registered transfer metering",
       "cpuCounter": "Task CPU counter unavailable: {{error}}",
       "cpuCapacity": "CPU capacity on the running device unavailable: {{error}}",
-      "gpuIdentity": "GPU process identity unavailable: {{error}}",
-      "gpuShared": "GPU use by the shared server process can't be attributed to this run",
       "readingMissing": "Resource readings from the running device unavailable",
       "transferMissing": "Transfer readings from the running device unavailable",
       "network": {
         "smb": "SMB caching and read-ahead hide the real speed per task",
         "fingerprint": "Data usage through the browser fingerprint transport isn't measured"
       }
-    },
-    "gpuUsage": {
-      "noCounters": "This platform has no per-process GPU counters",
-      "macos": "This version doesn't read per-process GPU counters on macOS yet, and whole-machine usage can't stand in for task usage",
-      "windowsComponent": "Windows GPU counter component unavailable",
-      "openFailed": "GPU counter unavailable ({{code}})",
-      "collectFailed": "Couldn't read the GPU counter ({{code}})",
-      "waiting": "Waiting for the next GPU sample",
-      "detailMissing": "GPU counter details unavailable ({{code}})",
-      "detailFailed": "Couldn't read GPU counter details ({{code}})",
-      "waitingProcesses": "Waiting to read the task's GPU processes",
-      "noDrmDevice": "No readable DRM GPU device found. Containers need the device mapped, and the driver must support per-process counters",
-      "sharedClient": "Several processes share a GPU client, so usage can't be attributed",
-      "taskCounter": "Task GPU counter unavailable: {{error}}"
     },
     "processingTraffic": {
       "metadata": "Video metadata",

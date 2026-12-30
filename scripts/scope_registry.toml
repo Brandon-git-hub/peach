@@ -204,9 +204,7 @@ packaging = [
 "tests/test_task_resources.py" = ["media", "tooling"]
 "tests/test_resource_platform.py" = ["media", "tooling"]
 "src/peach/resource_platform.py" = ["media", "tooling", "web"]
-"src/peach/gpu_linux.py" = ["media", "tooling", "web"]
 "src/peach/task_resources.py" = ["catalog", "media", "metadata", "sync", "tooling", "web"]
-"src/peach/gpu_usage.py" = ["media", "tooling", "web"]
 # 托盘重启的实现由 `test_restart_windows_tray.py` 验，模块名推不出来。
 "src/peach/windows_restart.py" = ["tooling"]
 # 托盘「重启服务」按路径拉起这个脚本（`--source --force`），托盘测试也要跑到。
