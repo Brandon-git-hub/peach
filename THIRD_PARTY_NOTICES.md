@@ -2,7 +2,7 @@
 
 Peach is licensed under the GNU Affero General Public License v3.0 or later ([LICENSE](LICENSE)). The components, models and assets listed below remain under their own licenses; this file only lists them and does not change those terms. Trademarks and third-party marks are covered in [docs/TRADEMARKS.md](docs/TRADEMARKS.md).
 
-This file lists names, licenses and purposes only. Exact versions are pinned in the manifests and lock files: [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock), [frontend/package.json](frontend/package.json) and its lock file, the root [package.json](package.json) and its lock file, [tools/amane-bridge/pyproject.toml](tools/amane-bridge/pyproject.toml), [resources/ocr/environment/pyproject.toml](resources/ocr/environment/pyproject.toml), and the tool manifests under [scripts/](scripts/) (`ffmpeg-sources.json`, `untrunc-sources.json`, `cloudflared-windows.json`, `sparkle-macos.json`). Source code copied verbatim into this repository is identified by the commit or hashes in its `ORIGIN.md`. Where the license texts live is listed in the [last section](#license-texts).
+This file lists names, licenses and purposes only. Exact versions are pinned in the manifests and lock files: [pyproject.toml](pyproject.toml) and [uv.lock](uv.lock), [frontend/package.json](frontend/package.json) and its lock file, the root [package.json](package.json) and its lock file, [tools/amane-bridge/pyproject.toml](tools/amane-bridge/pyproject.toml), and the tool manifests under [scripts/](scripts/) (`ffmpeg-sources.json`, `untrunc-sources.json`, `cloudflared-windows.json`, `sparkle-macos.json`). Source code copied verbatim into this repository is identified by the commit or hashes in its `ORIGIN.md`. Where the license texts live is listed in the [last section](#license-texts).
 
 ## Python runtime dependencies
 
@@ -48,8 +48,6 @@ Optional groups from `[project.optional-dependencies]`, plus the isolated Linux 
 | pyobjc-framework-Vision | MIT | macOS text recognition (`vision` group) | [ronaldoussoren/pyobjc](https://github.com/ronaldoussoren/pyobjc) |
 | opencc | Apache-2.0 | Traditional and Simplified Chinese conversion (`naming` group) | [BYVoid/OpenCC](https://github.com/BYVoid/OpenCC) |
 | wordninja-enhanced | MIT | Splitting English media file names (`naming` group) | [timminator/wordninja-enhanced](https://github.com/timminator/wordninja-enhanced) |
-| rapidocr | Apache-2.0 | Linux text recognition, isolated subprocess | [RapidAI/RapidOCR](https://github.com/RapidAI/RapidOCR) |
-| onnxruntime | MIT | Inference runtime for RapidOCR | [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) |
 
 ## Frontend dependencies and static vendor files
 
@@ -116,7 +114,6 @@ Tools shipped in the Windows and macOS packages or fetched at first use. GPL-lic
 | PP-OCRv3 text detection model | Apache-2.0 | Watermark and spine text detection | [opencv/opencv_zoo](https://github.com/opencv/opencv_zoo) |
 | CRNN text recognition model | Apache-2.0 | Reading release codes on cover spines | [opencv/opencv_zoo](https://github.com/opencv/opencv_zoo) |
 | NudeNet 320n model | AGPL-3.0 | Locating the subject on full-wrap covers | [notAI-tech/NudeNet](https://github.com/notAI-tech/NudeNet) |
-| RapidOCR models (PP-OCRv6, PP-OCRv4) | Apache-2.0 | Linux text recognition | [RapidAI/RapidOCR](https://github.com/RapidAI/RapidOCR) |
 | Debian packages in the Docker image (FFmpeg, Mesa VA drivers, vainfo) | Per package, see `/usr/share/doc/*/copyright` in the image | Media tools and hardware acceleration in the container | [Debian](https://www.debian.org/) |
 
 The OpenCV model files are pinned to an opencv_zoo commit and verified by SHA-256 in `scripts/fetch_face_models.py`; their license files ship next to them in `tools/face-models/`.

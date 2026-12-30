@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/RUNTIME_INTERNALS.md sha256:0e7ae88b69bf -->
+<!-- translated-from: docs/dev/RUNTIME_INTERNALS.md sha256:6172287864d2 -->
 
 # Runtime internals
 
@@ -6,13 +6,13 @@ This document is for contributors who change Peach's runtime code. It covers sev
 
 ## First-run setup
 
-The tray reads the settings file once at startup. First-run setup is needed only when **there is no `config.toml` and no database**. In that case the tray doesn't build the normal service spec. Instead it starts a setup service on the loopback address with `peach serve --setup --host 127.0.0.1 --port <port> --no-mdns --no-ledger-sync` (the port comes from settings and defaults to 8900), then opens the browser at that address. After the web form is submitted, `onboarding.apply()` creates the directories, migrates the database, generates the CA and access token, and writes the settings file. The tray's health poll (every 10 seconds on Windows, 5 seconds on macOS) rereads the settings file on each round; when it finds that setup is no longer needed, it stops the setup service, builds the normal spec from the new data directory, and starts it. The tray process itself doesn't restart. The Windows tray and the macOS menu bar share this switch (`tray.SetupGate`). A fresh Docker data volume doesn't run `peach init`: the container entry point listens on the container port directly with `serve --setup`, and switches to the normal service once the settings file appears ([ADR-0149](../../adr/0149-docker-first-access-setup.md)).
+The tray reads the settings file once at startup. First-run setup is needed only when **there is no `config.toml` and no database**. In that case the tray doesn't build the normal service spec. Instead it starts a setup service on the loopback address with `peach serve --setup --host 127.0.0.1 --port <port> --no-mdns --no-ledger-sync` (the port comes from settings and defaults to 8900), then opens the browser at that address. After the web form is submitted, `onboarding.apply()` creates the directories, migrates the database, generates the CA and access token, and writes the settings file. The tray's health poll (every 10 seconds on Windows, 5 seconds on macOS) rereads the settings file on each round; when it finds that setup is no longer needed, it stops the setup service, builds the normal spec from the new data directory, and starts it. The tray process itself doesn't restart. The Windows tray and the macOS menu bar share this switch (`tray.SetupGate`).
 
 Constraints:
 
 - Don't use `PeachConfig.configured` to decide whether setup is needed. The single-instance lock creates `state/` under the data directory as soon as it starts, so one failed startup could make the next one wrongly conclude that setup is done. Conversely, an older deployment without `config.toml` still has its database and must not be dragged into first-run setup.
 - The setup service has no TLS and forces an empty access token; its security boundary is the loopback bind address. A fresh machine lacks TLS material, and building the normal service spec raises `FileNotFoundError`, so you can't use the normal spec when setup is needed.
-- The two setup endpoints, `GET /api/setup/questions` and `POST /api/setup`, share a guard: they return 404 once configured, 403 for non-loopback sources, and 403 if the standalone package's address bar host isn't written as a loopback form. Submission additionally checks Origin (403) and whether the settings file already exists (409). Both endpoints are under `/api/`, so errors are always returned as JSON. Under Docker, the guard instead accepts sources from the local computer and private networks without proxy forwarding headers; the 403 body includes `docker: true`, and until setup completes, `/api/` and write requests are blocked by the same check.
+- The two setup endpoints, `GET /api/setup/questions` and `POST /api/setup`, share a guard: they return 404 once configured, 403 for non-loopback sources, and 403 if the standalone package's address bar host isn't written as a loopback form. Submission additionally checks Origin (403) and whether the settings file already exists (409). Both endpoints are under `/api/`, so errors are always returned as JSON.
 - The questions, default values, and file-writing logic live only in `src/peach/onboarding.py`. The CLI `peach init`, web first-run setup, and the configuration page all call the same `apply()` and differ only in how they present output. When you add a question, add it there; don't write a separate set of defaults in routes or the frontend.
 - The first scan doesn't run in the setup service, because that process is stopped during the switch. If the form has "Scan now" checked, it only writes a one-time marker `<data directory>/state/first-scan.request` (whose content is the source ID). After the switch completes, the tray reads and deletes it, then runs `peach scan <source>` in a subprocess with output in `logs/tray-scan.out.log`. Checking scan when saving the configuration page uses the same marker.
 - The "Peach proxy" setting is written to disk before `config.toml` and the first-scan request, so that the tray uses the selected connection method after the switch. Proxy credentials are stored in the local secrets of the selected data directory, and the questions endpoint only returns the connection method and whether an address has been saved.
@@ -55,10 +55,9 @@ Constraints:
 
 ### Resource usage readings
 
-The CPU, GPU, and network labels in **Tasks** are display hints only. The rule is: if a value can't be read, say so.
+The CPU and network labels in **Tasks** are display hints only. The rule is: if a value can't be read, say so.
 
-- CPU treats the available compute capacity of the executing host as 100%, and counts registered worker threads and their subprocesses; shared native threads that can't be attributed accurately aren't counted. On Linux and Docker, both CPU affinity and the cgroup quota visible in the current namespace are taken into account.
-- GPU shows the utilization of the busiest engine used by the owning subprocesses: Windows uses the system engine counters, and Linux uses the DRM fdinfo engine time provided by the driver. macOS, drivers without engine time, unmapped devices, insufficient permissions, and shared activity that can't be attributed show "not obtained" with the reason.
+- CPU treats the available compute capacity of the executing host as 100%, and counts registered worker threads and their subprocesses; shared native threads that can't be attributed accurately aren't counted. On Linux, both CPU affinity and the cgroup quota visible in the current namespace are taken into account.
 - Network shows the observed download speed. Caching, read-ahead, and unmetered external requests for mounts and SMB show "not obtained" rather than zero.
 
 ### Media source status
@@ -126,7 +125,6 @@ The last two rows also require: backing from a domain, QR code, or brand; at lea
 Constraints:
 
 - Each check only reads cached images, and list requests only read saved results. Evidence is stored in the derived cache `.junk-visual.sqlite3` next to the database, bound to the media identity, contact sheet generation, and verdict version. After the media or images change, the next background processing run recognizes them again.
-- OCR runs locally: Windows uses the installed Chinese system OCR, macOS uses Vision, and Linux uses RapidOCR in a separate Python environment (preinstalled in Docker; source or wheel deployments prepare the environment from a separate manifest and lock on first use and download pinned models, which are verified by SHA-256).
 - Probes keep the source's billing and proxy protections and don't read media just for the junk check. After a probe, personal activity whose ownership can be determined is reattached first, then junk is judged again. Videos without a valid duration only go to review.
 - Frame extraction skips online sources, ISO, and directories with data saver enabled. Full processing skips frame extraction when video previews are turned off.
 - Automatic quarantine requires reaching the automatic line, and protects personal activity such as manual keeps, likes, views, or playlists, paired subtitles, files whose own name carries the video code, and the downloaded full video bound in this run. The current asset is rechecked before writing; items that have left the collection don't go on to later fetching or organizing.

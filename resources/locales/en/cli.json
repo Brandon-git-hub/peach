@@ -172,28 +172,12 @@
     "accessWriteFailed": "{{env}} could not be saved: {{error}}",
     "accessSet": "Access password set from {{env}}.",
     "processFailed": "Library processing failed with exit code {{code}}",
-    "updateTokenFailed": "The one-click update token could not be created: {{error}}",
     "listening": "Peach is listening on {{host}}:{{port}}. Access from outside the container follows the host port mapping.",
-    "firstSetup": "First-time setup: open Peach in a browser on the host or the LAN and follow the page.",
-    "firstOpen": "First open: open Peach in a browser on the host or the LAN, then set an access password or turn off sign-in.",
-    "firstSignIn": "First sign-in: run peach token where Peach runs to see the access token, then set an access password after signing in.",
-    "lanAccess": "NAS / LAN access: set PEACH_BIND in Compose to the host's LAN IP; 127.0.0.1 allows only the host."
+    "firstSignIn": "First sign-in: run peach token where Peach runs to see the access token, then set an access password after signing in."
   },
   "trayCommand": {
     "description": "Start the Peach tray (the menu bar item on macOS) and manage services on this device; usually run without arguments.",
     "silent": "Show only the tray after starting",
     "show": "Open the browser after starting"
-  },
-  "nasSetup": {
-    "description": "Generate a Compose file for a NAS container manager. It does not talk to Docker or start or overwrite an existing deployment.",
-    "help": {
-      "bind": "LAN IP address of the NAS",
-      "media": "Existing media directory on the host; read-only /media inside the container",
-      "hostname": "Keep this name so tasks stay with the same worker after the container is recreated",
-      "uid": "Numeric UID that runs Peach, 1000 by default; use it to keep the NAS share permissions",
-      "gid": "Numeric GID that runs Peach, 1000 by default",
-      "prepareRender": "For a render node with mode 0600, the container entrypoint hands it to the service group; the host node is not changed",
-      "output": "Save to a new file and refuse to overwrite an existing one; prints to standard output by default"
-    }
   }
 }

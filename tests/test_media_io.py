@@ -148,10 +148,8 @@ class MediaIoTests(unittest.TestCase):
         config = replace(settings_file.load_config(),
                          locations={'local': ('R:\\media',)},
                          mounts={'local': (str(self.root),)})
-        with patch('peach.settings_file.active', return_value=config), \
-                patch.dict('os.environ', {'PEACH_DISTRIBUTION': 'docker'}):
+        with patch('peach.settings_file.active', return_value=config):
             result = file_position(self.root / 'series' / 'video.mp4', 'R:\\media\\series\\video.mp4')
-        self.assertTrue(result['container'])
         self.assertEqual(result['media_root'], str(self.root))
         self.assertEqual(result['relative_path'], 'series/video.mp4')
 

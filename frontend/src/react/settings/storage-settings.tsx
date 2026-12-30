@@ -27,7 +27,7 @@ import { ActivityStatus } from '../components/activity-motion';
 import { PathLine } from '../components/path-line';
 import { pickServerFolder, type FolderReply } from '../components/server-path-dialog';
 import { Progress } from '../components/progress';
-import { CommandSteps, ErrorText, Fact, FactList, Footer, Help, Stack, Section, translateWithNodes } from './section';
+import { ErrorText, Fact, FactList, Footer, Help, Stack, Section, translateWithNodes } from './section';
 import { CATEGORY_SWATCH, REST_SWATCH, StorageOverview } from './storage-charts';
 import { busyProps, useAction } from './use-action';
 import { StorageBudgetSettings } from './storage-budget-settings';
@@ -65,8 +65,6 @@ const relocationLines = (last: StorageRelocation) =>
   [codedText(last, 'message'), ...(last.notes ?? []).map((note, index) =>
     serverLabel(last.note_codes?.[index]?.code ?? '', note, last.note_codes?.[index]?.params))];
 /** 宿主机上的迁移步骤：说明与带占位名的命令都按当前界面语言。 */
-const localizeStep = (step: { text: string; command: string }) =>
-  ({ text: codedText(step, 'text'), command: codedText(step, 'command') });
 
 /** 统计进行中：知道上次有多少文件就按它画一条估算的进度条（文案写明是估算），不知道就画检查动画、只说走过多少。 */
 function Measuring({ job }: { job: StorageState['job'] }) {
@@ -246,10 +244,6 @@ export function StorageSettings({ initial, receipt, active = true }: { initial: 
           : storage.job.state === 'measuring' ? null
             : <Help>{t('settings:diskUsage.emptyHelp')}</Help>}
         {!storage.relocation.available ? <Help>{codedText(storage.relocation, 'message')}</Help> : null}
-        {/* 设置页迁移不了的部署（容器）：宿主机上该做的几步，每步一句说明加一条可照抄的命令。 */}
-        {!storage.relocation.available && storage.relocation.steps?.length
-          ? <CommandSteps label={t('settings:storageSpace.moveOnHost')} steps={storage.relocation.steps.map(localizeStep)} />
-          : null}
         {storage.job.error ? <ErrorText>{codedText(storage.job, 'message')}</ErrorText> : null}
         {action.error ? <ErrorText>{action.error}</ErrorText> : null}
         {recent && last ? (last.state === 'error'

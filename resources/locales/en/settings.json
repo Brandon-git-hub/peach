@@ -339,14 +339,6 @@
     "measureAgain": "Measure again",
     "title": "Disk usage"
   },
-  "dockerUpdate": {
-    "done": "Updated to Peach {{version}}. Refresh the page to use it.",
-    "logsLabel": "View update logs",
-    "peachLog": "Peach startup and database migration log",
-    "timeout": "The new version didn't start within 15 minutes. Check the Watchtower and Peach logs in the directory that contains compose.yaml:",
-    "updating": "Watchtower is pulling the new image and recreating the container. Peach disconnects briefly and prompts you to refresh when the new version starts.",
-    "watchtowerLog": "Watchtower pull and recreate log"
-  },
   "entryLinks": {
     "help": "If JavDB or MISSAV won't open, enter a mirror domain that works.",
     "hint": "Domain only. Leave blank for the default.",
@@ -996,7 +988,6 @@
     "checkedAt": "Checked {{time}}",
     "connectionLost": "Can't reach Peach. Make sure it is running, then refresh the page.",
     "currentVersion": "Current version",
-    "dockerUpdateBody": "Watchtower pulls the Peach {{version}} image and recreates the container. The /data volume is kept, and running tasks resume after startup.",
     "downloadAndInstall": "Download and install",
     "downloadNewVersion": "Download new version",
     "highlightTitle": "{{title}}: ",
@@ -1008,25 +999,17 @@
     "latestVersion": "Latest version",
     "macosDiskImage": "macOS disk image",
     "notChecked": "Not checked",
-    "oneClickUpdate": "Update now",
     "package": "Package",
     "preparing": "Preparing update",
     "progressLabel": "Update progress",
     "progressSteps": "Download → Verify → Extract → Prepare ·",
     "readyToInstall": "Ready to install",
-    "refreshPage": "Refresh page",
     "releasePage": "Release page",
     "restartNow": "Restart now",
     "restartToInstall": "Restart to install",
-    "startUpdate": "Start update",
     "updateAvailable": "Update available",
-    "updateIncomplete": "Update incomplete",
-    "updateOnHost": "Update on the host",
     "updatePackageHelp": "The app update reuses installed tools. Missing, damaged, or outdated tools are downloaded separately.",
-    "updateReady": "Update ready",
-    "updated": "Updated",
-    "updating": "Updating",
-    "watchtowerHint": "Start Watchtower with the Compose watchtower profile to enable updates. See the Docker deployment guide for setup."
+    "updateReady": "Update ready"
   },
   "remoteAccess": {
     "hostname": "Public hostname",
@@ -1101,8 +1084,6 @@
   },
   "backgroundWork": {
     "title": "Background tasks",
-    "precompute": "Prepare pages after startup",
-    "precomputeHelp": "Prepares Taste, Review, Junk Review, and Following after startup. In a sample library of about 300 items, the extra work took 0.3 seconds and used about one CPU core briefly.",
     "loudness": "Analyze loudness when idle",
     "loudnessHelp": "Measures newly imported local videos and newly cached full videos from Following. A two-hour sample took 18–19 seconds, used about 1.3 CPU cores on average, and read about 1.9 GB.",
     "windowLabel": "Idle task hours",
@@ -1113,14 +1094,6 @@
     "endTime": "End time",
     "saveWindow": "Save hours",
     "differentTimes": "Choose different start and end times.",
-    "previews": "Generate video previews when idle",
-    "previewsHelp": "Makes contact sheets for newly imported local videos. A 20-minute 1080p sample took about 4 seconds and used about 0.8 CPU cores on average.",
-    "timeline": "Generate timeline thumbnails when idle",
-    "timelineHelp": "Prepares timeline thumbnails for newly imported local videos. A 20-minute 1080p sample took about 21 seconds and used about 0.7 CPU cores on average.",
-    "images": "Generate image thumbnails when idle",
-    "imagesHelp": "Prepares thumbnails for local photos and new or updated covers and avatars. Ten sample 12-megapixel photos took about one second and used about 0.8 CPU cores on average.",
-    "idlePages": "Prepare pages when idle",
-    "idlePagesHelp": "Prepares Taste, Review, Junk Review, and Following after changes to the library database. The first run on a sample library of about 300 items took 3.5 seconds and used about one CPU core.",
     "loadFailed": "Could not load background task settings"
   },
   "retention": {
@@ -1370,7 +1343,6 @@
     "measuring_other": "Counted {{files}} files · {{size}}",
     "moveConfirm": "Moves {{size}} of data from {{from}} to {{to}}. Peach quits during the move and reopens when it's done. The original data is deleted once it's verified at the new location.",
     "moveDataDirectory": "Move data directory",
-    "moveOnHost": "Move on the host",
     "nothingToClean": "Nothing to clean up",
     "reviewFollowSnapshots": "Review snapshots eligible for cleanup",
     "selectedSummary_one": "{{count, number}} category selected, {{size}} can be freed",

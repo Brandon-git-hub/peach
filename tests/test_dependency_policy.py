@@ -78,43 +78,13 @@ def _docker_context_includes(rules, relative):
     return included
 
 
-class DockerBuildContextTests(unittest.TestCase):
-    def test_build_stage_receives_every_bundled_runtime_resource(self):
-        from peach.bundle_resources import data_files
-        rules = []
-        for line in (ROOT / '.dockerignore').read_text(encoding='utf-8').splitlines():
-            if line.strip() and not line.startswith('#'):
-                negated, pattern = line.startswith('!'), line.lstrip('!').rstrip('/')
-                regex = re.escape(pattern).replace(r'\*\*', '.*').replace(r'\*', '[^/]*')
-                rules.append((negated, re.compile(regex)))
-        stage = (ROOT / 'Dockerfile').read_text(encoding='utf-8').split(' AS build\n', 1)[1].split('\nFROM ', 1)[0]
-        with tempfile.TemporaryDirectory() as folder:
-            app = Path(folder)
-            for line in stage.splitlines():
-                words = line.split()
-                if not words or words[0] != 'COPY' or words[1].startswith('--'):
-                    continue
-                *sources, destination = words[1:]
-                for source in sources:
-                    origin = ROOT / source
-                    files = [origin] if origin.is_file() else [p for p in origin.rglob('*') if p.is_file()]
-                    for path in files:
-                        if not _docker_context_includes(rules, path.relative_to(ROOT).as_posix()):
-                            continue
-                        target = app / destination / (path.name if origin.is_file() else path.relative_to(origin))
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        target.write_bytes(b'')
-            data_files(app)
-
-
 class NpmAuditTests(unittest.TestCase):
     def setUp(self):
         self.output = io.StringIO()
         self.enterContext(contextlib.redirect_stdout(self.output))
 
     def test_docker_dependency_updates_have_a_takeover_recipe(self):
-        for manifest in ('Dockerfile', '.github/actions/actionlint/Dockerfile', 'compose.yaml'):
-            self.assertEqual(adopt.recipe_for([manifest])[0], 'docker')
+        self.assertEqual(adopt.recipe_for(['.github/actions/actionlint/Dockerfile'])[0], 'docker')
 
     def test_high_and_critical_vulnerabilities_fail_without_network_retries(self):
         from scripts import npm_audit
@@ -267,8 +237,6 @@ class DependencyPolicyTests(unittest.TestCase):
 
     def test_python_dependencies_are_exactly_pinned(self):
         declared = list(self.pyproject["project"]["dependencies"])
-        ocr = tomllib.loads((ROOT / 'resources/ocr/environment/pyproject.toml').read_text(encoding='utf-8'))
-        declared.extend(ocr['project']['dependencies'])
         for values in self.pyproject["project"]["optional-dependencies"].values():
             declared.extend(values)
         self.assertTrue(declared)
@@ -356,18 +324,6 @@ class DependencyPolicyTests(unittest.TestCase):
             {owner.casefold() for module, owner in owners.items() if module in external} - names,
             set(),
         )
-
-    def test_ocr_environment_has_isolated_dependencies_and_a_takeover_recipe(self):
-        root = ROOT / 'resources/ocr/environment'
-        manifest = tomllib.loads((root / 'pyproject.toml').read_text(encoding='utf-8'))
-        self.assertEqual(manifest['project']['requires-python'], '>=3.14,<3.15')
-        requirements = manifest['project']['dependencies']
-        self.assertEqual({item.split('==')[0] for item in requirements},
-                         {'rapidocr', 'onnxruntime', 'opencv-python-headless', 'numpy'})
-        key, recipe = adopt.recipe_for(['resources/ocr/environment/uv.lock'])
-        self.assertEqual(key, 'ocr')
-        self.assertEqual(recipe['checks'],
-                         (('uv', 'lock', '--project', 'resources/ocr/environment', '--check'),))
 
     def test_frontend_manifest_is_exact_and_matches_vendored_paths(self):
         manifest = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))

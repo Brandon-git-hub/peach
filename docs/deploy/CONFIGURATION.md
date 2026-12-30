@@ -1,6 +1,6 @@
 # 配置参考
 
-本文是部署者查阅用的参考：设置文件在哪、各段设置项、媒体库与路径映射、端口、环境变量、命令行、健康检查，以及 Peach 按什么顺序找 FFmpeg、untrunc、人脸模型和 cloudflared。日常在页面上怎么改设置见 [日常使用与维护](OPERATIONS.md)；Docker 专属的卷、端口和 UID 见 [Docker 部署](DOCKER.md)；访问密码与访问口令的规则见 [安全说明](../../SECURITY.zh-CN.md)。设置文件损坏、服务打不开时怎么办，见 [故障排查](../guide/TROUBLESHOOTING.md)。
+本文是部署者查阅用的参考：设置文件在哪、各段设置项、媒体库与路径映射、端口、环境变量、命令行、健康检查，以及 Peach 按什么顺序找 FFmpeg、untrunc、人脸模型和 cloudflared。日常在页面上怎么改设置见 [日常使用与维护](OPERATIONS.md)；访问密码与访问口令的规则见 [安全说明](../../SECURITY.zh-CN.md)。设置文件损坏、服务打不开时怎么办，见 [故障排查](../guide/TROUBLESHOOTING.md)。
 
 多数设置在首次设置页和配置页里改即可，保存时 Peach 自动维护设置文件。只有手动编辑设置文件、写启动脚本或排查问题时才需要本文。
 
@@ -14,8 +14,6 @@
 2. 安装包：Windows 是 `%LOCALAPPDATA%\Peach\peach-data`，macOS 是 `~/Library/Application Support/Peach/peach-data`。
 3. 源码运行：从项目目录向上最多找四层，第一个名为 `peach-data/` 的目录。
 4. 都没有，就是「未配置」：服务照常启动，页面提示先完成设置，`/healthz` 返回 `configured=false`。
-
-Docker 的设置文件在容器内 `/data/config.toml`，见 [Docker 部署](DOCKER.md#配置文件与路径)。
 
 首次设置选择了别的数据目录时，默认数据目录的 `state/data-root.txt` 记下所选的绝对路径；托盘、后台服务和下次启动都按这份记录找到设置。这份文件只保存本机路径，数据库和媒体留在各自目录。记录读不出、路径无效或互相指向形成循环时，Peach 报错而不是猜一个目录。
 
@@ -73,9 +71,9 @@ Docker 的设置文件在容器内 `/data/config.toml`，见 [Docker 部署](DOC
 
 ## 路径映射
 
-一般只需要在首次设置或配置页里填写这台设备能读取的目录，例如 macOS 的 `/Volumes/Media`、Linux 的 `/mnt/media` 或 Docker 容器内的 `/media`，Peach 会自动维护下面两张表。本节供手动编辑设置文件，或在多台 Peach 之间对应已有媒体目录时参考。
+一般只需要在首次设置或配置页里填写这台设备能读取的目录，例如 macOS 的 `/Volumes/Media`或 Linux 的 `/mnt/media`，Peach 会自动维护下面两张表。本节供手动编辑设置文件，或在多台 Peach 之间对应已有媒体目录时参考。
 
-Peach 数据库里每部影片的路径都使用 Windows 格式，例如 `R:\media\x.mp4`，即使服务运行在 macOS、Linux 或 Docker 里。这个值只是数据库里的字符串；本机没有对应盘符时，Peach 用两张表把它换算成实际路径：
+Peach 数据库里每部影片的路径都使用 Windows 格式，例如 `R:\media\x.mp4`，即使服务运行在 macOS 或 Linux 上。这个值只是数据库里的字符串；本机没有对应盘符时，Peach 用两张表把它换算成实际路径：
 
 - 两张表使用相同的媒体来源键，例如 `local`、`115`。
 - `[media.locations] local = 'R:\media'` 表示数据库里这个来源的路径以 `R:\media` 开头，不要求本机真的有这个目录。
@@ -96,14 +94,14 @@ local = ['/Volumes/Media/media', '/Volumes/Backup/media']
 不同系统的差别：
 
 - **Windows**：`[media.mounts]` 可以留空，直接读取 `[media.locations]` 里的目录。
-- **macOS、Linux、Docker**：必须在 `[media.mounts]` 里给出实际目录。缺少对应目录时，该目录显示离线，媒体记录保留，但无法读取文件。
+- **macOS、Linux**：必须在 `[media.mounts]` 里给出实际目录。缺少对应目录时，该目录显示离线，媒体记录保留，但无法读取文件。
 - 在 macOS、Linux 上用终端 `peach init` 添加本地目录时，第一个目录登记为 `R:\media`，第二个起依次是 `R:\media2`……，本机目录按同样顺序写进 `[media.mounts] local`。
 
 把 `[media.locations]` 的值改成 macOS 或 Linux 路径不会修改已有影片的记录，影片会因此读不到。实际目录搬家时只改 `[media.mounts]`，或在配置页重定位。
 
 临时诊断时可以用环境变量覆盖实际目录，例如 `PEACH_MEDIA_MOUNTS=local=/mnt/res,115=/mnt/115`。
 
-Docker 的卷映射与路径示例见 [Docker 部署](DOCKER.md#配置文件与路径)，网盘挂载见 [CloudDrive 配置与调优](../guide/CLOUDDRIVE.md)。
+网盘挂载见 [CloudDrive 配置与调优](../guide/CLOUDDRIVE.md)。
 
 ## 两台电脑之间的复制
 
@@ -127,7 +125,6 @@ Docker 的卷映射与路径示例见 [Docker 部署](DOCKER.md#配置文件与�
 | 源码部署（Windows） | 托盘在 80 提供 HTTP 跳转、在 443 提供 HTTPS，见 [从源码运行](INSTALL_SOURCE.md#访问地址与-https) |
 | 源码部署（macOS） | HTTP 8900、HTTPS 8443，可以用 pf 转发 80、443 |
 | 首次设置页 | 只监听本机回环地址，使用设置里的端口，默认 `8900` |
-| Docker | 容器内固定监听 `0.0.0.0:8900`，宿主机端口由 Compose 映射 |
 | 直接运行 `peach serve` | `[server]` 的 `host`、`port`，或 `--host`、`--port` |
 
 源码部署的托盘服务保持固定的 HTTPS 地址和端口，配置页不能改端口；安装包可以在配置页修改。修改端口时页面会检查冲突。
@@ -142,10 +139,10 @@ Docker 的卷映射与路径示例见 [Docker 部署](DOCKER.md#配置文件与�
 | `PEACH_LANGUAGE` | 命令行与托盘的语言，`zh-CN` 或 `en`；不设时跟系统显示语言。日志固定用英文 |
 | `PEACH_MDNS_NAME` | 临时覆盖 `[server].mdns_name` |
 | `PEACH_LAN_ADDRESS` | 指定发布的局域网 IPv4 地址，不设时自动选择 |
-| `PEACH_LAN_IPV6_PREFIXES` | 逗号分隔的额外局域网 IPv6 前缀。Docker 开了 IPv6 时，宿主机局域网的前缀不在容器网卡上，要在这里写明 |
+| `PEACH_LAN_IPV6_PREFIXES` | 逗号分隔的额外局域网 IPv6 前缀。局域网前缀不在本机网卡上时在这里写明 |
 | `PEACH_MEDIA_MOUNTS` | 临时覆盖 `[media.mounts]`，格式 `local=/mnt/res,115=/mnt/115` |
 | `PEACH_TOKEN` | 覆盖访问口令文件。设置后配置页不能更换口令，见 [安全说明](../../SECURITY.zh-CN.md#访问口令) |
-| `PEACH_ACCESS_PASSWORD` | 还没有访问密码时，在无桌面服务或 Docker 启动时设下访问密码；已有访问密码时忽略。见 [Docker 部署](DOCKER.md) |
+| `PEACH_ACCESS_PASSWORD` | 还没有访问密码时，在无桌面服务启动时设下访问密码；已有访问密码时忽略 |
 | `PEACH_REVIEW_WRITER_ORIGIN`、`PEACH_REVIEW_WRITER_PROXY` | 覆盖 `[server]` 里同名的两项 |
 | `PEACH_SHARED_DATA_ROOT`、`PEACH_SHARED_SMB_HOST`、`PEACH_SHARED_SMB_SHARE`、`PEACH_SHARED_SMB_USER` | 覆盖 `[replication]` 里对应的四项 |
 | `PEACH_FFMPEG`、`PEACH_FFPROBE`、`PEACH_UNTRUNC` | 指定 FFmpeg、ffprobe、untrunc 可执行文件 |
@@ -153,12 +150,9 @@ Docker 的卷映射与路径示例见 [Docker 部署](DOCKER.md#配置文件与�
 | `PEACH_CLOUDFLARED` | 指定 cloudflared 可执行文件，优先于 `[tunnel] binary` |
 | `PEACH_TRANSCODE_BACKEND` | 转码后端诊断开关：`auto`、`software`、`nvenc`、`amf`、`qsv`、`vaapi`、`videotoolbox`。显式 `software` 同时禁用抽帧的硬件解码 |
 | `PEACH_VAAPI_DEVICE` | Linux 上指定 VAAPI 渲染节点，不设时按序号使用第一个可用节点 |
-| `PEACH_OCR_PYTHON` | 指定垃圾文件检查使用的 OCR Python，不设时由 uv 准备独立环境 |
 | `PEACH_UV` | 指定 uv 可执行文件 |
 | `PEACH_BROWSER` | 指定来源登录验证使用的 Chromium 系浏览器 |
 | `PEACH_SENTRY_DSN` | 远程诊断的接收地址，见 [遥测与反馈后台](../maintain/TELEMETRY_BACKEND.md#配置接收端) |
-
-Docker 镜像专属的 `PEACH_UID`、`PEACH_GID`、`PEACH_VAAPI_PREPARE` 等见 [Docker 部署](DOCKER.md)。
 
 ## 命令行
 
@@ -219,8 +213,6 @@ Docker 镜像专属的 `PEACH_UID`、`PEACH_GID`、`PEACH_VAAPI_PREPARE` 等见 
 
 源码部署的托盘同时运行 HTTP 和 HTTPS 两个服务，HTTP 那个只负责跳转，所以 HTTP 端口的 `/healthz` 正常只说明它自己活着。托盘菜单的状态行逐个列出每个服务，例如 `HTTP 正常 · HTTPS 异常（状态码 503）`，异常时附上最近一次失败的原因。
 
-Docker 的健康检查与日志见 [Docker 部署](DOCKER.md#健康检查与容器日志)。
-
 ## 工具查找顺序
 
 FFmpeg 与 ffprobe：
@@ -232,9 +224,9 @@ FFmpeg 与 ffprobe：
 
 untrunc 按相同顺序查找：`PEACH_UNTRUNC`、安装包的 `tools/untrunc`、数据目录的 `tools/untrunc`、PATH。
 
-人脸检出（YuNet）与比对（SFace）模型随 Windows 完整安装包、完整免安装包、macOS 应用和 Docker 镜像分发，离线可用：
+人脸检出（YuNet）与比对（SFace）模型随 Windows 完整安装包、完整免安装包和 macOS 应用分发，离线可用：
 
-1. 环境变量 `PEACH_FACE_MODELS` 指定的目录（Docker 镜像设为 `/app/tools/face-models`）；没设时读安装包程序目录的 `tools/face-models`。两处都按 SHA-256 校验。
+1. 环境变量 `PEACH_FACE_MODELS` 指定的目录；没设时读安装包程序目录的 `tools/face-models`。两处都按 SHA-256 校验。
 2. 不在或校验不符时，改用数据目录 `tools/yunet`、`tools/sface` 里的那份。
 3. 再没有才联网下载。随包的那份不会复制到数据目录。
 

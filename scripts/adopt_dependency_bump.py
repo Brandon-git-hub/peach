@@ -60,8 +60,8 @@ def delivery_steps() -> list[str]:
 #: 目录算，其余按整条路径比。
 RECIPES = {
     "docker": {
-        "label": "应用与工作流 Docker 镜像",
-        "manifests": ("Dockerfile", ".github/actions/actionlint/Dockerfile", "compose.yaml"),
+        "label": "工作流 Docker 镜像",
+        "manifests": (".github/actions/actionlint/Dockerfile",),
         "derived": (),
         "commands": (),
         "checks": (),
@@ -92,13 +92,6 @@ RECIPES = {
         "derived": (),
         "commands": (),
         "checks": (("uv", "lock", "--check"),),
-    },
-    "ocr": {
-        "label": t("adopt_dependency_bump.ocrRuntime"),
-        "manifests": ("resources/ocr/environment/pyproject.toml", "resources/ocr/environment/uv.lock"),
-        "derived": (),
-        "commands": (),
-        "checks": (("uv", "lock", "--project", "resources/ocr/environment", "--check"),),
     },
     "amane": {
         "label": "amane 桥的独立 Python 依赖",

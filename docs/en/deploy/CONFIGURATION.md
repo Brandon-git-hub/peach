@@ -1,8 +1,8 @@
-<!-- translated-from: docs/deploy/CONFIGURATION.md sha256:0d325b9bbf02 -->
+<!-- translated-from: docs/deploy/CONFIGURATION.md sha256:e430f5e570a9 -->
 
 # Configuration reference
 
-This is a reference for deployers: where the settings file is, the settings in each section, libraries and path mapping, ports, environment variables, the command line, health checks, and the order in which Peach looks for FFmpeg, untrunc, face models, and cloudflared. For changing settings in the web app day to day, see [Daily use and maintenance](OPERATIONS.md). For Docker-specific volumes, ports, and UID, see [Docker deployment](DOCKER.md). For the rules on the access password and access token, see the [Security policy](../../../SECURITY.md). If the settings file is corrupted or the service doesn't open, see [Troubleshooting](../guide/TROUBLESHOOTING.md).
+This is a reference for deployers: where the settings file is, the settings in each section, libraries and path mapping, ports, environment variables, the command line, health checks, and the order in which Peach looks for FFmpeg, untrunc, face models, and cloudflared. For changing settings in the web app day to day, see [Daily use and maintenance](OPERATIONS.md). For the rules on the access password and access token, see the [Security policy](../../../SECURITY.md). If the settings file is corrupted or the service doesn't open, see [Troubleshooting](../guide/TROUBLESHOOTING.md).
 
 You can change most settings on the first-time setup page and the settings page; Peach maintains the settings file automatically when you save. You need this document only when you edit the settings file by hand, write startup scripts, or troubleshoot.
 
@@ -16,8 +16,6 @@ The settings file is always `<Peach data directory>/config.toml`. Peach looks fo
 2. Installer: `%LOCALAPPDATA%\Peach\peach-data` on Windows, `~/Library/Application Support/Peach/peach-data` on macOS.
 3. Running from source: the first directory named `peach-data/` found by searching up to four levels above the project directory.
 4. If none is found, Peach is "not configured": the service starts as usual, the page asks you to finish setup first, and `/healthz` returns `configured=false`.
-
-In Docker, the settings file is `/data/config.toml` inside the container. See [Docker deployment](DOCKER.md#configuration-file-and-paths).
 
 If you chose a different data directory during first-time setup, `state/data-root.txt` in the default data directory records the absolute path you chose. The tray, the background service, and the next startup all find the settings through this record. This file stores only a local path; the database and media stay in their own directories. If the record can't be read, the path is invalid, or records point to each other in a loop, Peach reports an error instead of guessing a directory.
 
@@ -75,9 +73,9 @@ In a library with multiple directories, if one directory is offline, only the vi
 
 ## Path mapping
 
-Usually you only need to enter the directories this device can read on the first-time setup page or the settings page, for example `/Volumes/Media` on macOS, `/mnt/media` on Linux, or `/media` inside a Docker container. Peach maintains the two tables below automatically. This section is a reference for editing the settings file by hand, or for matching existing media directories across multiple Peach instances.
+Usually you only need to enter the directories this device can read on the first-time setup page or the settings page, for example `/Volumes/Media` on macOS or `/mnt/media` on Linux. Peach maintains the two tables below automatically. This section is a reference for editing the settings file by hand, or for matching existing media directories across multiple Peach instances.
 
-Every video path in the Peach database uses Windows format, for example `R:\media\x.mp4`, even when the service runs on macOS, Linux, or Docker. This value is only a string in the database. When this machine has no matching drive letter, Peach converts it to an actual path with two tables:
+Every video path in the Peach database uses Windows format, for example `R:\media\x.mp4`, even when the service runs on macOS or Linux. This value is only a string in the database. When this machine has no matching drive letter, Peach converts it to an actual path with two tables:
 
 - Both tables use the same media source keys, for example `local`, `115`.
 - `[media.locations] local = 'R:\media'` means paths for this source in the database start with `R:\media`. This machine doesn't need to have that directory.
@@ -98,14 +96,14 @@ local = ['/Volumes/Media/media', '/Volumes/Backup/media']
 Differences between systems:
 
 - **Windows**: `[media.mounts]` can be empty; Peach reads the directories in `[media.locations]` directly.
-- **macOS, Linux, Docker**: You must give the actual directories in `[media.mounts]`. If a matching directory is missing, that directory shows as offline; media records are kept, but files can't be read.
+- **macOS, Linux**: You must give the actual directories in `[media.mounts]`. If a matching directory is missing, that directory shows as offline; media records are kept, but files can't be read.
 - When you add local directories with `peach init` in a terminal on macOS or Linux, the first directory is registered as `R:\media`, and later ones as `R:\media2` and so on. The local directories are written to `[media.mounts] local` in the same order.
 
 Changing the values in `[media.locations]` to macOS or Linux paths doesn't update existing video records, so those videos can no longer be read. When the actual directory moves, change only `[media.mounts]`, or relocate it on the settings page.
 
 For temporary diagnosis, you can override the actual directories with an environment variable, for example `PEACH_MEDIA_MOUNTS=local=/mnt/res,115=/mnt/115`.
 
-For Docker volume mapping and path examples, see [Docker deployment](DOCKER.md#configuration-file-and-paths). For cloud drive mounts, see [CloudDrive configuration and tuning](../guide/CLOUDDRIVE.md).
+For cloud drive mounts, see [CloudDrive configuration and tuning](../guide/CLOUDDRIVE.md).
 
 ## Replication between two computers
 
@@ -129,7 +127,6 @@ When it's on, only one of the two computers writes to the database, and the othe
 | Source deployment (Windows) | The tray serves HTTP redirects on 80 and HTTPS on 443. See [Running from source](INSTALL_SOURCE.md#access-address-and-https) |
 | Source deployment (macOS) | HTTP 8900, HTTPS 8443. You can forward 80 and 443 with pf |
 | First-time setup page | Listens only on the local loopback address, using the port in the settings. Default `8900` |
-| Docker | Always listens on `0.0.0.0:8900` inside the container. The host port is mapped by Compose |
 | Running `peach serve` directly | `host` and `port` in `[server]`, or `--host` and `--port` |
 
 The tray service in a source deployment keeps a fixed HTTPS address and port, and the settings page can't change the port. With the installer, you can change it on the settings page. The page checks for conflicts when you change the port.
@@ -144,10 +141,10 @@ The table below lists only variables that deployers may need. Other variables st
 | `PEACH_LANGUAGE` | Language of the command line and tray, `zh-CN` or `en`. If unset, follows the system display language. Logs are always in English |
 | `PEACH_MDNS_NAME` | Temporarily overrides `[server].mdns_name` |
 | `PEACH_LAN_ADDRESS` | The LAN IPv4 address to publish. If unset, chosen automatically |
-| `PEACH_LAN_IPV6_PREFIXES` | Extra LAN IPv6 prefixes, comma-separated. When Docker has IPv6 on, the host LAN prefix isn't on the container's network interface, so list it here |
+| `PEACH_LAN_IPV6_PREFIXES` | Extra LAN IPv6 prefixes, comma-separated. List the LAN prefix here when it isn't on a local network interface |
 | `PEACH_MEDIA_MOUNTS` | Temporarily overrides `[media.mounts]`, in the format `local=/mnt/res,115=/mnt/115` |
 | `PEACH_TOKEN` | Overrides the access token file. When set, the settings page can't change the token. See [Security policy](../../../SECURITY.md#access-token) |
-| `PEACH_ACCESS_PASSWORD` | Sets the access password when the headless service or Docker starts, if there's no access password yet. Ignored if an access password already exists. See [Docker deployment](DOCKER.md) |
+| `PEACH_ACCESS_PASSWORD` | Sets the access password when the headless service starts, if there's no access password yet. Ignored if an access password already exists. |
 | `PEACH_REVIEW_WRITER_ORIGIN`, `PEACH_REVIEW_WRITER_PROXY` | Override the two settings with the same names in `[server]` |
 | `PEACH_SHARED_DATA_ROOT`, `PEACH_SHARED_SMB_HOST`, `PEACH_SHARED_SMB_SHARE`, `PEACH_SHARED_SMB_USER` | Override the corresponding four settings in `[replication]` |
 | `PEACH_FFMPEG`, `PEACH_FFPROBE`, `PEACH_UNTRUNC` | Specify the FFmpeg, ffprobe, and untrunc executables |
@@ -155,12 +152,9 @@ The table below lists only variables that deployers may need. Other variables st
 | `PEACH_CLOUDFLARED` | Specifies the cloudflared executable. Takes precedence over `[tunnel] binary` |
 | `PEACH_TRANSCODE_BACKEND` | Diagnostic switch for the transcoding backend: `auto`, `software`, `nvenc`, `amf`, `qsv`, `vaapi`, `videotoolbox`. An explicit `software` also disables hardware decoding for frame extraction |
 | `PEACH_VAAPI_DEVICE` | Specifies the VAAPI render node on Linux. If unset, the first available node by number is used |
-| `PEACH_OCR_PYTHON` | Specifies the OCR Python used by the junk file check. If unset, uv prepares a separate environment |
 | `PEACH_UV` | Specifies the uv executable |
 | `PEACH_BROWSER` | Specifies the Chromium-based browser used for source sign-in verification |
 | `PEACH_SENTRY_DSN` | Receiving address for remote diagnostics. See [Telemetry and feedback backend](../../maintain/TELEMETRY_BACKEND.md#配置接收端) |
-
-For Docker image–specific variables such as `PEACH_UID`, `PEACH_GID`, and `PEACH_VAAPI_PREPARE`, see [Docker deployment](DOCKER.md).
 
 ## Command line
 
@@ -221,8 +215,6 @@ If you don't run `--from-existing`, built-in defaults are used, and at least the
 
 The tray in a source deployment runs two services, HTTP and HTTPS, and the HTTP one only redirects. So a healthy `/healthz` on the HTTP port only shows that the HTTP service itself is alive. The status line in the tray menu lists each service, for example `HTTP OK · HTTPS Error (Status code 503)`, and adds the reason for the most recent failure when there's a problem.
 
-For Docker health checks and logs, see [Docker deployment](DOCKER.md#health-checks-and-container-logs).
-
 ## Tool lookup order
 
 FFmpeg and ffprobe:
@@ -234,9 +226,9 @@ FFmpeg and ffprobe:
 
 untrunc is looked up in the same order: `PEACH_UNTRUNC`, `tools/untrunc` in the installer, `tools/untrunc` in the data directory, PATH.
 
-Face detection (YuNet) and face recognition (SFace) models are distributed with the full Windows installer, the full portable package, the macOS app, and the Docker image, and work offline:
+Face detection (YuNet) and face recognition (SFace) models are distributed with the full Windows installer, the full portable package, and the macOS app, and work offline:
 
-1. The directory specified by the environment variable `PEACH_FACE_MODELS` (set to `/app/tools/face-models` in the Docker image). If unset, Peach reads `tools/face-models` in the installer's program directory. Both locations are verified by SHA-256.
+1. The directory specified by the environment variable `PEACH_FACE_MODELS`. If unset, Peach reads `tools/face-models` in the installer's program directory. Both locations are verified by SHA-256.
 2. If they're missing or fail verification, Peach uses the copies in `tools/yunet` and `tools/sface` under the data directory.
 3. Only if those are missing too does Peach download them. The bundled copy isn't copied into the data directory.
 

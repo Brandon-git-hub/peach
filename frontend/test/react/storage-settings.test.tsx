@@ -1,5 +1,4 @@
-/* 「存储空间」：勾选几类一起清理或全部清理，不能清理的写明原因；统计中按上次的文件数报进度；
- * 容器部署给出宿主机上的迁移步骤。 */
+/* 「存储空间」：勾选几类一起清理或全部清理，不能清理的写明原因；统计中按上次的文件数报进度； */
 import { expect, it, vi } from 'vitest';
 import * as legacyUi from '@peach/legacy/ui';
 
@@ -126,22 +125,6 @@ it('统计中按上次的文件数画进度，读数是已走过的文件与大�
   expect(buttonNamed('全部清理', host)!.disabled).toBe(true);
 });
 
-it('容器部署不给更改位置，列出在宿主机上迁移的几步', async () => {
-  vi.stubGlobal('fetch', fetchMock(200, measured));
-  const docker: StorageState = {
-    ...measured,
-    relocation: {
-      available: false, message: '容器的数据目录是宿主机上的数据卷', last: null,
-      steps: [{ text: '停止 Peach', command: 'docker compose down' }, { text: '再启动', command: 'docker compose up -d' }],
-    },
-  };
-  const host = await mount(<StorageSettings initial={docker} receipt={vi.fn()} />);
-  expect(buttonNamed('更改位置', host)!.disabled).toBe(true);
-  const steps = host.querySelector('ol[aria-label="在宿主机上迁移"]')!;
-  expect([...steps.querySelectorAll('code')].map((node) => node.textContent))
-    .toEqual(['docker compose down', 'docker compose up -d']);
-});
-
 it('容量字段带 GiB 单位，保存整数上限及留空的不设限，并保留占比与分类清理', async () => {
   const policy = { enabled: true, minimum_free_gib: 0, data_max_gib: 0, cache_max_gib: 0, auto_clean: true,
     external_cache_path: '/cache', external_cache_max_gib: 0 };
@@ -179,7 +162,7 @@ it('关闭容量保护隐藏限制并保存开关，重新开启保留原设置'
 
 it('服务端迁移选择数据目录，确认前不提交迁移', async () => {
   const seen = confirmWith(false);
-  const fetcher = fetchMock(200, { mode: 'manual', path: '/data', editable: true, container: false });
+  const fetcher = fetchMock(200, { mode: 'manual', path: '/data', editable: true });
   vi.stubGlobal('fetch', fetcher);
   const host = await mount(<StorageSettings initial={measured} receipt={vi.fn()} />);
   await click(buttonNamed('更改位置', host));

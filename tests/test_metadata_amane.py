@@ -515,19 +515,6 @@ class PackagedRuntimeTests(unittest.TestCase):
                 self.assertFalse(rebuilt['ok'])
                 self.assertIn('重新安装', rebuilt['error'])
 
-    def test_missing_or_malformed_docker_runtime_requests_reinstallation(self):
-        for content in (None, '[]', 'null', '{', '{}'):
-            with self.subTest(content=content):
-                if content is None:
-                    self.manifest.unlink(missing_ok=True)
-                else:
-                    self.manifest.write_text(content, encoding='utf-8')
-                with patch.dict(os.environ, {'PEACH_DISTRIBUTION': 'docker'}), \
-                        patch.object(metadata_amane, 'find_uv', side_effect=AssertionError('无需 uv')):
-                    result = metadata_amane.rebuild(self.tools)
-                self.assertFalse(result['ok'])
-                self.assertIn('重新安装', result['error'])
-
     def test_desktop_runtime_is_discovered_beside_the_bridge_resources(self):
         self.write_runtime()
         with patch.dict(os.environ, {'PEACH_AMANE_RUNTIME': ''}), \

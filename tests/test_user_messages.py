@@ -115,7 +115,6 @@ def registered_keys() -> set[str]:
     keys |= {f"release.installation.{key}" for key in release_updates.INSTALLATIONS}
     keys |= {f"release.channel.{key}" for key in release_updates.CHANNELS}
     keys |= {f"release.message.{key}" for key in release_updates.MESSAGES}
-    keys |= {f"release.dockerStep.{step}" for step, _ in release_updates.DOCKER_STEPS}
     keys |= {f"repairCenter.items.{key}.{field}" for key, _, _ in repair_center.ITEMS for field in ("title", "summary")}
     keys |= {f"repairCenter.history.{prefix.rstrip('-')}" for prefix, _ in repair_center.RULES}
     keys |= {f"storage.category.{item.key}.{field}" for item in data_storage.CATEGORIES

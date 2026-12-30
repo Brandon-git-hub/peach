@@ -331,14 +331,6 @@
     "measureAgain": "重新统计",
     "title": "存储空间"
   },
-  "dockerUpdate": {
-    "done": "已更新到 Peach {{version}}，刷新页面即可使用。",
-    "logsLabel": "查看更新日志",
-    "peachLog": "Peach 的启动与数据库迁移记录",
-    "timeout": "15 分钟内没有看到新版本启动。在 compose.yaml 所在目录查看 Watchtower 与 Peach 的日志：",
-    "updating": "Watchtower 正在拉取新镜像并重建容器。Peach 会短暂断开，新版本启动后会提示刷新。",
-    "watchtowerLog": "Watchtower 的拉取与重建记录"
-  },
   "entryLinks": {
     "help": "JavDB 或 MISSAV 打不开时，填一个能打开的镜像域名。",
     "hint": "只填域名，留空用默认地址",
@@ -983,7 +975,6 @@
     "checkedAt": "检查于 {{time}}",
     "connectionLost": "尚未连接到 Peach，请确认 Peach 正在运行后刷新页面。",
     "currentVersion": "当前版本",
-    "dockerUpdateBody": "Watchtower 会拉取 Peach {{version}} 的镜像并重建容器，/data 数据卷保留，进行中的任务在启动后续跑。",
     "downloadAndInstall": "下载并安装",
     "downloadNewVersion": "下载新版本",
     "highlightTitle": "{{title}}：",
@@ -995,25 +986,17 @@
     "latestVersion": "最新版本",
     "macosDiskImage": "macOS 安装镜像",
     "notChecked": "尚未检查",
-    "oneClickUpdate": "一键更新",
     "package": "下载内容",
     "preparing": "准备更新中",
     "progressLabel": "更新准备进度",
     "progressSteps": "下载 → 校验 → 解压 → 准备安装 ·",
     "readyToInstall": "可安装",
-    "refreshPage": "刷新页面",
     "releasePage": "查看发布页",
     "restartNow": "立即重启",
     "restartToInstall": "重启安装",
-    "startUpdate": "开始更新",
     "updateAvailable": "有可用更新",
-    "updateIncomplete": "更新未完成",
-    "updateOnHost": "在宿主机上更新",
     "updatePackageHelp": "应用更新包复用已安装工具；工具缺失、损坏或版本变化时会另行下载所需工具包。",
-    "updateReady": "更新已准备好",
-    "updated": "已更新",
-    "updating": "正在更新",
-    "watchtowerHint": "需先用 Compose 的 watchtower profile 启动 Watchtower。启用步骤见 Docker 部署说明。"
+    "updateReady": "更新已准备好"
   },
   "remoteAccess": {
     "hostname": "公开主机名",
@@ -1082,8 +1065,6 @@
   },
   "backgroundWork": {
     "title": "后台任务",
-    "precompute": "启动后准备页面",
-    "precomputeHelp": "在启动后提前准备口味、复核、垃圾复核和关注。约 300 项的样本库额外运行约 0.3 秒，短时占用约 1 个 CPU 核心。",
     "loudness": "闲时预分析响度",
     "loudnessHelp": "提前测量新入库的本地视频和刚完整缓存的关注视频。2 小时样片实测 18–19 秒，平均占用约 1.3 个 CPU 核心，读盘约 1.9 GB。",
     "windowLabel": "闲时任务时段",
@@ -1094,14 +1075,6 @@
     "endTime": "结束时间",
     "saveWindow": "保存时段",
     "differentTimes": "开始时间和结束时间需不同。",
-    "previews": "闲时生成九宫格",
-    "previewsHelp": "为新入库的本地视频补齐九宫格。20 分钟的 1080p 样片约用 4 秒，平均占用约 0.8 个 CPU 核心。",
-    "timeline": "闲时生成时间轴缩略图",
-    "timelineHelp": "为新入库的本地视频预先生成时间轴缩略图。20 分钟的 1080p 样片约用 21 秒，平均占用约 0.7 个 CPU 核心。",
-    "images": "闲时生成图片缩略图",
-    "imagesHelp": "提前为本地照片和新增或更新的封面、头像生成缩略图。实测 10 张 1,200 万像素的照片约用 1 秒，平均占用约 0.8 个 CPU 核心。",
-    "idlePages": "闲时准备页面",
-    "idlePagesHelp": "账本变化后，提前准备口味、复核、垃圾复核和关注。约 300 项的样本库首次约用 3.5 秒，期间约占用 1 个 CPU 核心。",
     "loadFailed": "无法读取后台任务设置"
   },
   "retention": {
@@ -1346,7 +1319,6 @@
     "measuringStatus": "正在统计占用空间…",
     "moveConfirm": "将 {{size}} 数据从 {{from}} 移到 {{to}}。迁移期间 Peach 会退出，完成后自动重新打开；原位置的数据在新位置核对无误后删除。",
     "moveDataDirectory": "迁移数据目录",
-    "moveOnHost": "在宿主机上迁移",
     "nothingToClean": "没有可以清理的文件",
     "reviewFollowSnapshots": "查看可清理的快照",
     "selectedSummary": "已选 {{count, number}} 类，可释放 {{size}}",

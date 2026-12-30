@@ -9,7 +9,6 @@ import { interfaceLanguage, t } from '../../i18n';
 
 const METRICS = {
   cpu: { name: 'CPU', color: 'blue' },
-  gpu: { name: 'GPU', color: 'purple' },
   network: { name: t('manage:taskResources.network'), color: 'cyan' },
 } as const;
 
@@ -19,7 +18,7 @@ function unavailable(metric: TaskResourceMetric) {
 }
 
 /* 读数为 0 说的是这一轮没占用这项资源，直接写「未使用」，不让人去读一个 0。 */
-function reading(key: 'cpu' | 'gpu' | 'network', value: number) {
+function reading(key: 'cpu' | 'network', value: number) {
   if (value === 0) return t('manage:taskResources.idle');
   return key === 'network' ? `${fmtSize(value)}/s` : `${value.toLocaleString(interfaceLanguage, { maximumFractionDigits: 1 })}%`;
 }
@@ -30,7 +29,7 @@ export function TaskResources({ run, active = isActive(run) || Boolean(run.contr
   if (!active || !run.resources) return null;
   const resources = run.resources;
   return <div data-task-resources={run.id} className="flex min-w-0 flex-wrap items-center gap-2">
-    {(['cpu', 'gpu', 'network'] as const).map((key) => {
+    {(['cpu', 'network'] as const).map((key) => {
       const metric = resources[key];
       const appearance = METRICS[key];
       const value = key === 'network' ? resources.network.bytes_per_second : resources[key].percent;

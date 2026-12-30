@@ -22,10 +22,9 @@ def available() -> bool:
 
 
 def file_position(path, ledger_path: str = '') -> dict:
-    """回执只描述已知容器/服务端位置，不推测宿主机的共享路径。"""
+    """回执只描述已知服务端位置，不推测宿主机的共享路径。"""
     from .platform import location_mount_values, resolve_root
-    result = {'mode': 'server', 'path': str(path),
-              'container': os.environ.get('PEACH_DISTRIBUTION') == 'docker'}
+    result = {'mode': 'server', 'path': str(path)}
     if ledger_path:
         location, index, tail = resolve_root(ledger_path)
         mounts = location_mount_values().get(location, ())
@@ -45,8 +44,6 @@ def roots(config) -> list[str]:
     values = [value for group in config.mounts.values() for value in group]
     if os.name == 'nt':
         values.extend(value for group in config.locations.values() for value in group)
-    if os.environ.get('PEACH_DISTRIBUTION') == 'docker':
-        values.insert(0, '/media')
     return list(dict.fromkeys(str(Path(value)) for value in values if is_browsable_root(value)))
 
 

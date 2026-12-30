@@ -8,7 +8,6 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 from urllib.parse import urlsplit
@@ -19,12 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from peach.interface_text import dev as t
 from peach.user_agent import USER_AGENT
 
-#: Docker 镜像按架构各在原生 runner 上构建验收，发布时合成同一个多架构 index（ADR-0121）。
-DOCKER_ARCHITECTURES = ("amd64", "arm64")
-REQUIRED_ARTIFACTS = {"desktop-candidate", "macos-candidate-arm64", "macos-candidate-x86_64",
-    *(f"docker-candidate-{arch}" for arch in DOCKER_ARCHITECTURES)}
+REQUIRED_ARTIFACTS = {"desktop-candidate", "macos-candidate-arm64", "macos-candidate-x86_64"}
 REQUIRED_JOBS = {"Windows x64 独立测试包", "仅下载制品验收",
-    *(f"Linux {arch} 镜像构建与验收" for arch in DOCKER_ARCHITECTURES),
     "macOS arm64 独立测试包", "macOS x86_64 独立测试包",
     "macOS arm64 仅下载制品验收", "macOS x86_64 仅下载制品验收"}
 
@@ -101,8 +96,7 @@ def extract(package: Path, destination: Path) -> None:
 
 def download(repo: str, sha: str, group: str, destination: Path) -> dict:
     receipt = select(repo, sha)
-    names = {"desktop": {"desktop-candidate"}, "macos": {"macos-candidate-arm64", "macos-candidate-x86_64"},
-             "docker": {f"docker-candidate-{arch}" for arch in DOCKER_ARCHITECTURES}}[group]
+    names = {"desktop": {"desktop-candidate"}, "macos": {"macos-candidate-arm64", "macos-candidate-x86_64"}}[group]
     destination.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="peach-candidate-") as directory:
         for name in sorted(names):
@@ -118,58 +112,12 @@ def download(repo: str, sha: str, group: str, destination: Path) -> dict:
     return {"promoted": True, "run_id": receipt["run_id"], "commit": sha, "group": group}
 
 
-#: 构成镜像内容身份的启动配置字段；其余字段（主机名、空端口表等）随 Docker 版本与存储方式变化。
-IMAGE_CONFIG_FIELDS = ("Entrypoint", "Cmd", "Env", "User", "WorkingDir", "Labels")
-
-
-def image_identity(inspected: dict) -> str:
-    """跨 Docker 镜像存储一致的内容身份：架构、各层内容摘要与启动配置。
-
-    `docker image inspect` 的 `Id` 在 containerd 存储里是 manifest 摘要，在 overlay2 存储里是 config 摘要；
-    arm64 runner 与发布用的 amd64 runner 存储不同，同一镜像 `docker load` 后 `Id` 对不上。层摘要按未压缩
-    内容计算，两种存储一致。"""
-    config = inspected.get("Config") or {}
-    content = {"architecture": inspected.get("Architecture"), "os": inspected.get("Os"),
-               "layers": (inspected.get("RootFS") or {}).get("Layers") or [],
-               "config": {field: config.get(field) for field in IMAGE_CONFIG_FIELDS}}
-    encoded = json.dumps(content, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-    return "sha256:" + hashlib.sha256(encoded).hexdigest()
-
-
-def image_receipt(destination: Path, version: str, architecture: str, *, verify: bool) -> dict:
-    actual = json.loads(subprocess.check_output(["docker", "image", "inspect", "--format", "{{json .}}",
-                                                f"longmeidao/peach:candidate-{architecture}"], text=True, encoding="utf-8"))
-    labels = actual.get("Config", {}).get("Labels", {})
-    sha = os.environ["GITHUB_SHA"]
-    if labels.get("org.opencontainers.image.revision") != sha or labels.get("org.opencontainers.image.version") != version:
-        raise ValueError(t("github_release_candidate.imageTagMismatch"))
-    if actual.get("Architecture") != architecture:
-        raise ValueError(t("github_release_candidate.imageArchitectureMismatch"))
-    if not (actual.get("RootFS") or {}).get("Layers"):
-        raise ValueError(t("github_release_candidate.imageDigestMismatch"))
-    expected = {"image_identity": image_identity(actual), "commit": sha, "version": version,
-                "architecture": architecture}
-    if verify:
-        if json.loads(destination.read_text(encoding="utf-8")) != expected:
-            raise ValueError(t("github_release_candidate.imageDigestMismatch"))
-    else:
-        destination.write_text(json.dumps(expected, indent=2) + "\n", encoding="utf-8")
-    return expected
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=t("github_release_candidate.description"))
-    parser.add_argument("group", choices=("desktop", "macos", "docker", "image-record", "image-verify"))
+    parser.add_argument("group", choices=("desktop", "macos"))
     parser.add_argument("--destination", required=True, type=Path)
-    parser.add_argument("--version")
-    parser.add_argument("--arch", choices=DOCKER_ARCHITECTURES)
     args = parser.parse_args()
-    if args.group.startswith("image-"):
-        if not args.version or not args.arch:
-            parser.error(t("github_release_candidate.imageVersionRequired"))
-        result = image_receipt(args.destination, args.version, args.arch, verify=args.group == "image-verify")
-    else:
-        result = download(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_SHA"], args.group, args.destination)
+    result = download(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_SHA"], args.group, args.destination)
     print(json.dumps(result))
 
 

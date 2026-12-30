@@ -53,15 +53,15 @@ it('文件占满前一批时可以继续读取后面的文件夹', async () => {
   await selected;
 });
 
-it('无桌面的数据目录可手填，容器数据卷只提供配置说明', async () => {
-  const request = vi.fn().mockResolvedValue({ mode: 'manual', path: '/data', editable: true, container: false });
+it('无桌面的数据目录可手填，只读时不给使用键', async () => {
+  const request = vi.fn().mockResolvedValue({ mode: 'manual', path: '/data', editable: true });
   let selected!: Promise<string | null>;
   await act(async () => { selected = pickServerFolder('/data', request, 'data') });
   await type(document.querySelector<HTMLInputElement>('input[aria-label="服务端数据目录"]'), '/srv/peach-data');
   await click(buttonNamed('使用此目录'));
   expect(await selected).toBe('/srv/peach-data');
   expect(request).toHaveBeenCalledWith({ initial: '/data', purpose: 'data', start: true });
-  request.mockResolvedValue({ mode: 'manual', path: '/data', editable: false, container: true });
+  request.mockResolvedValue({ mode: 'manual', path: '/data', editable: false });
   await act(async () => { selected = pickServerFolder('/data', request, 'data') });
   expect(buttonNamed('使用此目录')).toBeNull();
   expect(document.querySelector<HTMLInputElement>('input')?.readOnly).toBe(true);
@@ -71,7 +71,7 @@ it('无桌面的数据目录可手填，容器数据卷只提供配置说明', a
 
 it('服务端位置提供可选中的路径，不声称已打开桌面', async () => {
   let done!: Promise<void>;
-  await act(async () => { done = showServerPath({ path: '/media/影片.mp4', container: true, media_root: '/media', relative_path: '影片.mp4' }) });
+  await act(async () => { done = showServerPath({ path: '/media/影片.mp4', media_root: '/media', relative_path: '影片.mp4' }) });
   const input = document.querySelector<HTMLInputElement>('input[aria-label="服务端文件位置"]')!;
   expect(input.value).toBe('/media/影片.mp4');
   expect(input.readOnly).toBe(true);

@@ -15,10 +15,9 @@ from collections import OrderedDict
 import threading
 import time
 from urllib.parse import urlsplit
-from . import access, distribution, interface_text, tunnel
+from . import access, interface_text, tunnel
 from .user_messages import message_fields
 from .web_entry import page_shell
-from .web_local_access import local_client
 from starlette.concurrency import run_in_threadpool
 from urllib.parse import parse_qs
 
@@ -329,23 +328,12 @@ def set_auth_cookie(response: Response, request: Request, *, days: int = 30, log
         response.delete_cookie("tok", path="/")
 
 
-#: Docker 首次设置或访问设置的来源不满足时给的那句话；页面上的同一句写在页面包里。
-FIRST_ACCESS_DENIED_CODE = "setup.firstAccessDenied"
-
-
 def login_mode(request: Request) -> str:
     """登录页画哪一种，由服务端判定后交给页面，页面不自己猜。
 
-    有访问策略时是 `password`，框里填访问密码。没有策略（`legacy`）时，非 Docker 部署
-    填自动生成的访问口令；Docker 已经配置过（全新部署走首次设置页）时改在这里设访问密码或选免登录
-    （`setup`），来源须过 `local_client`：本机或私有网络、不带代理转发头。来源不满足的是
-    `denied`，只能用口令登录（ADR-0149）。
+    有访问策略时是 `password`，框里填访问密码；没有策略时是 `legacy`，填自动生成的访问口令。
     """
-    if access.load(request.app.state.settings.access_path)["mode"] != "legacy":
-        return "password"
-    if not distribution.docker():
-        return "legacy"
-    return "setup" if local_client(request) else "denied"
+    return "legacy" if access.load(request.app.state.settings.access_path)["mode"] == "legacy" else "password"
 
 
 def login_html(next_path: str, *, mode: str = "password", invalid: bool = False, error: str = "",
@@ -360,8 +348,7 @@ def login_html(next_path: str, *, mode: str = "password", invalid: bool = False,
         data["invalid"] = "true"
     if error:
         data["error"] = error
-    title = "pages.login.accessSetupTitle" if mode == "setup" else "pages.login.title"
-    return page_shell(interface_text.text(f"server:{title}", None, language), "login", data, language=language)
+    return page_shell(interface_text.text("server:pages.login.title", None, language), "login", data, language=language)
 
 
 def _page_language(request: Request) -> str:

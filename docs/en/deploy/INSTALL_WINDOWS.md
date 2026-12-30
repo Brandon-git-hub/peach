@@ -1,8 +1,8 @@
-<!-- translated-from: docs/deploy/INSTALL_WINDOWS.md sha256:f5460a9bbcf2 -->
+<!-- translated-from: docs/deploy/INSTALL_WINDOWS.md sha256:55a0868c47e6 -->
 
 # Windows installation and first use
 
-This page is for anyone using the Peach installer or portable package on a Windows computer. It walks through download and verification, installation, first-time setup, opening Peach from other devices, updates, uninstalling, and reporting problems. The installer copies this page into the program folder as "开始使用.md", so all links here are full URLs. For macOS, see [macOS installation](https://github.com/peach-mitao/peach/blob/master/docs/deploy/INSTALL_MACOS.md). For NAS and Docker, see [Docker deployment](https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md). To run from source, see [Run from source](https://github.com/peach-mitao/peach/blob/master/docs/deploy/INSTALL_SOURCE.md).
+This page is for anyone using the Peach installer or portable package on a Windows computer. It walks through download and verification, installation, first-time setup, opening Peach from other devices, updates, uninstalling, and reporting problems. The installer copies this page into the program folder as "开始使用.md", so all links here are full URLs. For macOS, see [macOS installation](https://github.com/peach-mitao/peach/blob/master/docs/deploy/INSTALL_MACOS.md). To run from source, see [Run from source](https://github.com/peach-mitao/peach/blob/master/docs/deploy/INSTALL_SOURCE.md).
 
 ## Choose a package
 

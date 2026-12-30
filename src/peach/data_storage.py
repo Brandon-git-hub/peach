@@ -462,8 +462,6 @@ def format_size(size: int) -> str:
 
 def blocked(config) -> str:
     """这份部署为什么不能在设置页迁移数据目录：`labels.dataStorage.relocation` 下的 code，能迁移时是空串。"""
-    if os.environ.get("PEACH_DISTRIBUTION") == "docker":
-        return "labels.dataStorage.relocation.docker"
     if not (distribution.standalone() or os.environ.get("PEACH_TRAY_MANAGED") == "1"
             or os.environ.get("PEACH_HEADLESS_MANAGED") == "1"):
         return "labels.dataStorage.relocation.unmanaged"
@@ -482,30 +480,6 @@ def availability(config) -> tuple[bool, str]:
     """这份部署能不能在设置页迁移数据目录；不能时说清为什么、该怎么手动做（zh-CN 原文）。"""
     code = blocked(config)
     return not code, _phrase(code) if code else ""
-
-
-#: 容器部署在宿主机上迁移数据目录的几步：每步一句说明（`labels.dataStorage.dockerStep.<id>`）加一条命令；
-#: 命令里有要换成实际值的占位名时，命令本身也在语言资源里（`<id>Command`）。命令按仓库的 compose.yaml 写，
-#: 数据卷名带 compose 项目名前缀，第一步先查出来。
-DOCKER_STEPS = (
-    ("volume", "docker volume ls"),
-    ("stop", "docker compose down"),
-    ("copy", None),
-    ("edit", "docker compose up -d"),
-)
-
-
-def manual_steps() -> list[dict[str, str]]:
-    """设置页不能迁移时，给出的手动步骤。目前只有容器有。"""
-    if os.environ.get("PEACH_DISTRIBUTION") != "docker":
-        return []
-    steps = []
-    for step, command in DOCKER_STEPS:
-        code = f"labels.dataStorage.dockerStep.{step}"
-        row = {"id": step, "text": _phrase(code), "text_code": code}
-        row.update({"command": command} if command else _coded(code + "Command", key="command"))
-        steps.append(row)
-    return steps
 
 
 def _vacant(folder: Path) -> bool:
@@ -660,7 +634,6 @@ def snapshot(config) -> dict:
             "external_cache_bytes": usage.get('external_cache_bytes')},
         "job": JOBS.snapshot(),
         "relocation": {"available": not reason, **(_coded(reason) if reason else {"message": ""}),
-                       "steps": manual_steps(),
                        "last": read_result(config)},
     }
 

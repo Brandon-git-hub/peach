@@ -82,7 +82,7 @@
 
 有些站不是 Peach 自己的解析器，由 amane 经 `tools/amane-bridge/` 的子进程回答（[ADR-0043](../adr/0043-amane-sites-via-thin-bridge-subprocess.md)、[ADR-0125](../adr/0125-packaged-scraping-runtime.md)）。
 
-- 钉住的版本只在桥的 `pyproject.toml` 一处，只由人改。桌面与 Docker 使用随包独立运行环境；源码运行在数据目录的工具区自动准备 venv，也可以在「来源和凭证」页的 amane 卡片上重建。venv 里读到 amane 的包元数据才算已安装，重建中途失败留下的半截环境照旧显示未安装。Docker 镜像里的运行环境见 [Docker 部署](../deploy/DOCKER.md)。
+- 钉住的版本只在桥的 `pyproject.toml` 一处，只由人改。桌面使用随包独立运行环境；源码运行在数据目录的工具区自动准备 venv，也可以在「来源和凭证」页的 amane 卡片上重建。venv 里读到 amane 的包元数据才算已安装，重建中途失败留下的半截环境照旧显示未安装。
 - 子进程按 Peach 代理设置与逐站「直接连接」出网（`direct_sites`）。
 - 桥的标准输出与错误输出固定为 UTF-8，源码运行和独立制品同一协议。主程序严格解码；编码不符时记录 `bridge_stdio_decode`、番号、来源、运行方式、字节位置与 SHA-256，不把替换字符当成正常资料。来源快照中的 `collection_diagnostics` 随诊断包与刮削记录导出，包含编码和采集器版本，不含代理凭据或响应正文。
 - 含 `�` 的来源文字快照由升级补修定向失效，原文件保留供诊断，受影响影片安排重新采集；正常缓存和人工资料保留。已入库文字沿用升级补修与人工复核，不通过删字或猜测编码还原。

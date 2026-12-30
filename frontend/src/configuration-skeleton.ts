@@ -248,8 +248,7 @@ const maintenance = () => {
     button(t('settings:shared.saveSettings')));
   const backgroundTasks = section(t('settings:backgroundWork.title'),
     controlRow(t('settings:backgroundWork.windowLabel'), t('settings:backgroundWork.windowHelp'), block('8em', '36px'))
-    + ['loudness', 'previews', 'timeline', 'images', 'idlePages', 'precompute'].map(key =>
-      row(t(`settings:backgroundWork.${key}`), t(`settings:backgroundWork.${key}Help`))).join(''));
+    + row(t('settings:backgroundWork.loudness'), t('settings:backgroundWork.loudnessHelp')));
   const runtimeCards = section(t('settings:startup.title'), row(t('settings:startup.launchAtStartup'), t('settings:startup.launchAtStartupHelp')) + row(t('settings:startup.trayOnly'), t('settings:startup.trayOnlyHelp')) +row(t('settings:startup.desktopShortcut'), on(shape?.desktopNote) ? text('12em') : '')
       + (on(shape?.startupNote) ? stack(help(text('60%')), true) : ''), button(t('settings:shared.saveSettings')))
     + (storage ? backgroundTasks + section(t('settings:diskUsage.title'), facts([t('settings:shared.dataDirectory'), t('settings:diskUsage.disk')])

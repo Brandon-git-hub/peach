@@ -27,7 +27,7 @@ import {
 import { LibraryIconPicker, libraryAutoChoice } from '../../settings/library-icon-picker';
 import { AUTO_STAGES, LibraryColorPicker, PresetSelect, StageChooser, type Stage } from '../../settings/library-policy-settings';
 import { PasswordPair } from '../../settings/password-pair';
-import { isLoopbackProxy, ProxyAddressField, ProxyModeSelect } from '../../settings/peach-proxy-fields';
+import { ProxyAddressField, ProxyModeSelect } from '../../settings/peach-proxy-fields';
 import { ReportingChoices } from '../../settings/remote-reporting-settings';
 import { Disclosure, ErrorText, Fact, FactList, Help, SourceMark } from '../../settings/section';
 import { CardGroup, GroupTitle } from '../auth-card';
@@ -95,8 +95,7 @@ export function SetupForm({ setup, onDone, onRestore }: { setup: SetupQuestions;
   const blank = (path = ''): SetupFolder => ({ path, location: setup.media_source_default, root: '', ...firstLibrary.current,
     cost: setup.media_source_default === 'local' ? 'free' : '' });
   const folders = useFolderRows<SetupFolder>({
-    // 第一行带上服务端给的默认目录：Docker 是 Compose 挂载媒体的 `/media`，桌面没有默认值。
-    initial: () => [blank(setup.docker ? media?.default ?? '' : '')], blank: () => blank(), pickFolder, describe: describeFailure,
+    initial: () => [blank('')], blank: () => blank(), pickFolder, describe: describeFailure,
     focusAfterPick: true,
   });
   firstLibrary.current = libraryFields(folders.rows[0]);
@@ -299,11 +298,11 @@ export function SetupForm({ setup, onDone, onRestore }: { setup: SetupQuestions;
         {/* 标题与底部操作区按步骤换 key 重新挂载：复用同一节点时，源码文案编辑的草稿映射会串到别的步骤。 */}
         <header data-setup-step-heading="" key={step}>
           <h1 id="auth-card-title" data-copy-key={`setup.title.${step}`} ref={stepTitle} tabIndex={-1} className="text-title-1-semibold text-text-primary">
-            {step === 0 ? t('shell:setupForm.welcomeTitle') : step === 1 ? t('shell:setupForm.mediaTitle') : step === 2 ? (setup.docker ? t('shell:setupForm.accessTitleDocker') : t('shell:setupForm.accessTitle')) : t('shell:setupForm.confirmTitle')}
+            {step === 0 ? t('shell:setupForm.welcomeTitle') : step === 1 ? t('shell:setupForm.mediaTitle') : step === 2 ? t('shell:setupForm.accessTitle') : t('shell:setupForm.confirmTitle')}
           </h1>
           <p data-copy-key={`setup.description.${step}`} className="text-body-regular text-text-secondary">
             {step === 0 ? t('shell:setupForm.welcomeLede') : step === 1 ? t('shell:setupForm.mediaLede')
-              : step === 2 ? (setup.docker ? t('shell:setupForm.accessLedeDocker') : t('shell:setupForm.accessLede'))
+              : step === 2 ? t('shell:setupForm.accessLede')
               : t('shell:setupForm.confirmLede')}
           </p>
         </header>
@@ -431,7 +430,7 @@ export function SetupForm({ setup, onDone, onRestore }: { setup: SetupQuestions;
           <Switch aria-labelledby="setup-password-title" aria-describedby="setup-access-description"
             isSelected={accessOn} onChange={setAccessOn} />
         </div>
-        <Help>{lan || setup.docker ? t('shell:accessSetup.lanPasswordHint')
+        <Help>{lan ? t('shell:accessSetup.lanPasswordHint')
           : t('shell:setupForm.localOnlyHint')}</Help>
         </>}
         {accessOn
@@ -454,21 +453,17 @@ export function SetupForm({ setup, onDone, onRestore }: { setup: SetupQuestions;
               saved={setup.peach_proxy?.proxy_saved} required={!setup.peach_proxy?.proxy_saved}
               error={announce(text(errors.peach_proxy))} />
           : errors.peach_proxy ? <ErrorText key={errorRound}>{text(errors.peach_proxy)}</ErrorText> : null}
-        {setup.docker && proxyMode === 'proxy' && isLoopbackProxy(proxyAddress)
-          ? <Note tone="warning" title={t('shell:setupForm.loopbackProxyTitle')}>{t('shell:setupForm.loopbackProxyBody')}</Note>
-          : null}
         {setup.peach_proxy?.needs_selection
           ? <Note tone="warning" title={t('shell:setupForm.proxySelectionTitle')}>{t('shell:setupForm.proxySelectionBody')}</Note>
           : null}
       </CardGroup>
 
-      {/* Docker 的端口与局域网名由 Compose 决定，不出题，也算不出外部访问地址。 */}
-      {setup.docker ? null : <CardGroup>
+      <CardGroup>
         <Disclosure key={advancedOpenings} summary={t('shell:setupForm.advanced')} defaultOpen={advancedOpenings > 0}>
           <div className="flex flex-col gap-4">{others.filter(visible).map(field)}</div>
         </Disclosure>
         <Help><span className="break-all">{t('shell:setupForm.address', { address })}</span></Help>
-      </CardGroup>}
+      </CardGroup>
 
       </div>
       <div hidden={step !== 3}>
@@ -496,8 +491,8 @@ export function SetupForm({ setup, onDone, onRestore }: { setup: SetupQuestions;
           <Fact term={t('settings:interfaceLanguage.title')}>{languageChoice === 'auto'
             ? t('settings:interfaceLanguage.auto') : LANGUAGE_SELF_NAMES[languageChoice]}</Fact>
           <Fact term={t('shell:setupForm.mediaDirectories')}>{skipMedia ? t('shell:setupForm.addLater') : filled.length ? `${t('shell:setupForm.directoryCount', { count: filled.length })} · ${t('shell:setupForm.libraryCount', { count: libraries.length })}` : t('shell:setupForm.notFilled')}</Fact>
-          <Fact term={t('shell:setupForm.dataDirectory')}><span className="break-all">{dataRoot ? values[dataRoot.key] || t('shell:setupForm.notFilled') : setup.data_root || t('shell:shared.notFound')}</span></Fact>
-          <Fact term={t('shell:setupForm.accessScope')}>{setup.docker ? t('shell:setupForm.scopeCompose') : lan ? t('shell:setupForm.scopeLan') : t('shell:setupForm.scopeLocal')} · {
+          <Fact term={t('shell:setupForm.dataDirectory')}><span className="break-all">{dataRoot ? values[dataRoot.key] || t('shell:setupForm.notFilled') : t('shell:shared.notFound')}</span></Fact>
+          <Fact term={t('shell:setupForm.accessScope')}>{lan ? t('shell:setupForm.scopeLan') : t('shell:setupForm.scopeLocal')} · {
             preset ? t('shell:setupForm.scopePresetPassword') : accessOn ? t('shell:setupForm.scopePasswordOn') : t('shell:setupForm.scopePasswordOff')}</Fact>
           <Fact term={t('shell:setupForm.firstScan')}>{!skipMedia && scanNow ? t('shell:setupForm.scanAfterFinish') : t('shell:setupForm.scanManually')}</Fact>
           {reporting ? <Fact term={t('shell:setupForm.diagnostics')}>{reporting.usage || reporting.errors ? t('shell:setupForm.reportingOn') : t('shell:shared.off')}</Fact> : null}

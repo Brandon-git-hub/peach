@@ -47,7 +47,7 @@ Movie demo data; see [asset credits and licenses](https://peach.video/en/credits
 - **Local libraries**: browse local drives, SMB shares and mounted folders together, or browse by folder to search, rename and move files.
 - **Playback and history**: web and external players, subtitles, playback speed, rotation, resume, picture-in-picture and timeline previews.
 - **Library management**: create performers, studios, series and tags and file videos under them in bulk; manage duplicates, versions and parts; permanently delete videos by performer while keeping profiles and photos. Metadata and watch history are stored locally.
-- **Task center**: pause, resume or cancel local background tasks and view their CPU, GPU and download activity where available.
+- **Task center**: pause, resume or cancel local background tasks and view their CPU and download activity where available.
 
 ## Download and use
 
@@ -55,7 +55,6 @@ Movie demo data; see [asset credits and licenses](https://peach.video/en/credits
 | --- | --- |
 | Windows x64 | [Installer](https://github.com/peach-mitao/peach/releases/download/v0.64.0/Peach-0.64.0-windows-x64-setup.exe) · [Portable](https://github.com/peach-mitao/peach/releases/download/v0.64.0/Peach-0.64.0-windows-x64.zip) |
 | macOS | [Apple Silicon / ARM64](https://github.com/peach-mitao/peach/releases/download/v0.64.0/Peach-0.64.0-macos-arm64.dmg) · [Intel / x86_64](https://github.com/peach-mitao/peach/releases/download/v0.64.0/Peach-0.64.0-macos-x86_64.dmg) |
-| Docker / NAS | [Deployment guide](docs/en/deploy/DOCKER.md) |
 | Source | [Setup instructions](docs/en/deploy/INSTALL_SOURCE.md); requires Git, uv and Python 3.14+ |
 
 Choose your media folders after installation, then scan to start browsing and playing. Windows test packages lack code signing. macOS test packages use ad-hoc signatures and lack Apple notarization. Verify the download before opening it. See the [Windows guide](docs/en/deploy/INSTALL_WINDOWS.md) and [macOS guide](docs/en/deploy/INSTALL_MACOS.md).

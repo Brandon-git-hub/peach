@@ -1,54 +1,54 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "55f274a3-6f1a-4e31-ae94-1a4e43bc64b0", e._sentryDebugIdIdentifier = "sentry-dbid-55f274a3-6f1a-4e31-ae94-1a4e43bc64b0");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "340b8b35-a6af-40da-a0ea-0761cc8d604d", e._sentryDebugIdIdentifier = "sentry-dbid-340b8b35-a6af-40da-a0ea-0761cc8d604d");
 	} catch {}
 })();
-import { $03e8ab2d84d7657a$export$4338b53315abf666 as e, $0c4a58759813079a$export$4e328f61c538687f as t, $121970af65029459$export$f8aeda7b10753fa1 as n, $12a3c853105e5a70$export$ad991b66133851cf as r, $191c9b6d48a0a4e2$export$294aa081a6c6f55d as i, $1dfb119a85e764e5$export$cc77c4ff7e8673c5 as a, $1f3c3b1a70cec653$export$ff05c3ac10437e03 as o, $23f2114a1b82827e$export$4282f70798064fe0 as s, $23f2114a1b82827e$export$cd4e5573fbe2b576 as c, $23f2114a1b82827e$export$e58f029f0fbfdb29 as l, $2aaf608024c21ca1$export$680ea196effce5f as u, $2aaf608024c21ca1$export$99faa760c7908e4f as d, $2add3ce32c6007eb$export$fedb369cb70207f1 as f, $2c9edc598a03d523$export$420e68273165f4ec as p, $2eb8e6d23f3d0cb0$export$43bb16f9c6d9e3f7 as m, $2ec61d1d4f780267$export$a8a3e93435678ff9 as h, $3274bf1495747a7b$export$5add1d006293d136 as g, $3578607fe3d4b096$export$cfa2225e87938781 as _, $390e54f620492c70$export$f680877a34711e37 as v, $3a442827418ebe87$export$eb2fcfdbd7ba97d4 as y, $3a442827418ebe87$export$f9c6924e160136d1 as b, $3e6197669829fe11$export$40bfa8c7b0832715 as x, $41fb335299a4a39e$export$37fb8590cf2c088c as S, $41fb335299a4a39e$export$f5b8910cec6cf069 as C, $43a3b93638fe5db9$export$75b6ee27786ba447 as w, $48a7d519b337145d$export$4eaf04e54aa8eed6 as T, $51a3e22a5186a962$export$c826860796309d1b as E, $535772f9d2c1f38d$export$2d6ec8fc375ceafa as D, $535772f9d2c1f38d$export$c5251b9e124bf29 as O, $542a13ca2fa5b484$export$5b6b19405a83ff9d as k, $58246871e4652552$export$c9698ec7f05a07e1 as A, $600b3cf69ae46262$export$90fc3a17d93f704c as ee, $60f33508b4cd9d3b$export$85fd5fdf27bacc79 as te, $673d46fce3e5717d$export$a16aca283550c30d as ne, $7230ffa83bc0c2cf$export$2881499e37b75b9a as re, $7230ffa83bc0c2cf$export$29f1550f4b0d4415 as ie, $7230ffa83bc0c2cf$export$4d86445c2cf5e3 as ae, $7230ffa83bc0c2cf$export$9d4c57ee4c6ffdd8 as oe, $7230ffa83bc0c2cf$export$df3a06d6289f983e as se, $7230ffa83bc0c2cf$export$ef03459518577ad4 as ce, $7230ffa83bc0c2cf$export$fabf2dc03a41866e as le, $72abaeab4d80592f$export$78efe591171d7d45 as ue, $8296dad1a4c5e0dc$export$8f71654801c2f7cd as de, $84102b64e5ca022f$export$dd0bbc9b26defe37 as fe, $860f7da480e22816$export$b8473d3665f3a75a as pe, $8e9d2fae0ecb9001$export$457c3d6518dd4c6f as me, $93635573935797de$export$80ee6245ec4f29ec as he, $a46cf152bb926da5$export$a9b970dcc4ae71a9 as ge, $a46cf152bb926da5$export$d10ae4f68404609a as _e, $a747a10fe70a57da$export$c17fa47878dc55b6 as ve, $ad063034c8620db8$export$461939dd4422153 as ye, $ad063034c8620db8$export$aa8b41735afcabd2 as be, $ad063034c8620db8$export$d0bdf45af03a6ea3 as xe, $ad063034c8620db8$export$dbc69fd56b53d5e as Se, $b27c684a33948c64$export$2f817fcdc4b89ae0 as Ce, $bbaa08b3cd72f041$export$9d1611c77c2fe928 as we, $c4867b2f328c2698$export$e5c5a5f917a5871c as Te, $cdaed739b1139372$export$c24727297075ec6a as Ee, $cf2482eff2eeeec2$export$87b761675e8eaa10 as De, $cf2482eff2eeeec2$export$f12b703ca79dfbb1 as Oe, $d07e34cce18680fd$export$84c95a83c799e074 as ke, $d07e34cce18680fd$export$93522d1a439f3617 as Ae, $d07e34cce18680fd$export$b21e0b124e224484 as je, $d07e34cce18680fd$export$b4a036af3fc0b032 as Me, $d07e34cce18680fd$export$d33f79e3ffc3dc83 as Ne, $d27d541f9569d26d$export$45712eceda6fad21 as Pe, $e8ac3c3f5d4bae7f$export$d6875122194c7b44 as Fe, $e969f22b6713ca4a$export$ae780daf29e6d456 as Ie, $ea3928288112382f$export$439d29a4e110a164 as Le, $efe09c6d1c304b50$export$9afb8bc826b033ea as Re, $f2ff30fde7b014be$export$3ddf2d174ce01153 as ze, $fd2148440a13ec26$export$fc1a364ae1f3ff10 as Be, $fe16bffc7a557bf0$export$7f54fc3180508a52 as Ve, $fe21c36db05242bb$export$a98f0dcb43a68a25 as He, $fe21c36db05242bb$export$d7b12c4107be0d61 as Ue, ACCENTS as We, ActivityStatus as Ge, AnimatedNumber as Ke, ApiError as qe, Button as j, ButtonLink as Je, CONFIGURATION_KEY as Ye, CONFIGURATION_SECTIONS as Xe, CONFIGURATION_URL as Ze, Checkbox as Qe, Chip as $e, CommandSteps as et, Disclosure as tt, E3 as nt, ENTRY_LINKS_HELP as rt, ENTRY_LINKS_HINT as it, ErrorText as M, Eu as at, ExternalLink as ot, Fact as N, FactList as st, Footer as P, Help as F, HintText as ct, Input as I, L1 as lt, LIBRARY_FOLDER_HELP as ut, LIBRARY_PROCESSING_KEY as dt, Label as ft, LinkButton as pt, MEDIA_PROCESSING_KEY as mt, MEDIA_PROCESSING_URL as ht, MEDIA_SOURCE_ICONS as gt, MENU_POPOVER_SURFACE as _t, Note as L, PICK_FOLDER_URL as vt, POLICY_COLUMNS as yt, POLICY_COVER_NOTE as bt, POLICY_MATRIX as xt, POLICY_SUMMARY as St, PathLine as Ct, ProcessingMode as wt, Progress as Tt, QueryErrorNote as Et, REPAIR_CENTER_PATH as Dt, Rows as R, SCRAPING_KEY as Ot, SCRAPING_SETTINGS_URL as kt, SEGMENT as At, SEGMENTED_TRACK as jt, SETTINGS_KEY as Mt, SETTINGS_URL as Nt, Section as z, SectionSkeleton as Pt, SegmentedControl as Ft, SegmentedControlItem as It, SegmentedRadioGroup as Lt, Select as Rt, Select$1 as zt, SelectItem as Bt, SelectItem$1 as Vt, SettingsRow as B, SiteLabel as Ht, SortableBoardTabs as Ut, SourceMark as Wt, Stack as V, StatusLabel as Gt, Switch as Kt, THUMBNAIL_JOBS_KEY as qt, TaskCenterLink as Jt, TaskProgress as Yt, Textarea as Xt, Uz as Zt, __toESM as Qt, _p as $t, activityKind as en, apiGet as tn, apiSend as H, bodyFieldErrors as nn, busyProps as U, cardClass as rn, checkClientUpdates as an, codedText as W, configurationDescriptionKey as on, confirmModal as sn, cx as cn, d6 as ln, devicesSkeleton as un, errorMessage as G, fetchConfiguration as dn, fetchLibraryProcessing as fn, fetchMediaProcessing as pn, fetchSettings as mn, fetchSources as hn, fetchThumbnailJobs as gn, fmtSize as _n, gB as vn, h8 as yn, i2 as bn, inputFieldClassName as xn, interfaceLanguage as Sn, jobText as Cn, joinList as wn, l1 as Tn, ledgerBackupsSkeleton as En, localizedFact as Dn, motion as On, overlayHost as kn, peachHistory$1 as An, pickServerFolder as jn, pollUntil as Mn, previewLibraryColor as Nn, processingActive as Pn, queryClient as K, randomId as Fn, rememberShape as In, require_jsx_runtime as Ln, require_react as Rn, restartEffectText as zn, sectionTitle as Bn, serverLabel as q, serverLabelList as Vn, serverText as Hn, settingsPath as Un, shellNavigate as Wn, sourceDefaultCost as Gn, stageText as Kn, t as J, t3 as qn, translateWithNodes as Jn, useAction as Y, useClientUpdates as Yn, useLibraryTints as Xn, useMutation as Zn, useOrderedLibraries as Qn, useQuery as X, useQueryClient as $n, useSaveSettings as er, useSaveThumbnailMode as tr, we as nr, z3 as rr } from "./peach-app.js";
-import { SectionToc as ir } from "./peach-app.section-toc-fA1XeL5W.js";
-import { useCheckReceipt as ar } from "./peach-app.use-check-receipt-CVw_ZYdx.js";
-import { AnimatedItems as or, Cell as sr, ChartBackground as cr, ChartContainer as lr, ChartLegend as ur, ChartLegendContent as dr, ChartTip as fr, ChartTooltip as pr, ChartTooltipContent as mr, Curve as hr, DATA_ITEM_GRAPHICAL_ITEM_ID_ATTRIBUTE_NAME as gr, DATA_ITEM_INDEX_ATTRIBUTE_NAME as _r, DataLabelColorsContextProvider as vr, DataLabelThemeContextProvider as yr, DefaultZIndexes as br, EvilBarChart as xr, FillObjectDefinition as Sr, LabelList as Cr, LabelListFromLabelProp as wr, Layer as Tr, LoadingIndicator as Er, PolarChart as Dr, PolarLabelContextProvider as Or, PolarLabelListContextProvider as kr, RegisterGraphicalItemId as Ar, Sector as jr, SetPolarGraphicalItem as Mr, SetPolarLegendPayload as Nr, SetTooltipEntrySettings as Pr, Shape as Fr, TIP_SWATCH as Ir, Text as Lr, ZIndexLayer as Rr, adaptEventsOfChild as zr, applyLabelTheme as Br, arrayTooltipSearcher as Vr, clsx as Hr, createSelector as Ur, defaultPolarChartProps as Wr, filledShapeLabelColors as Gr, findAllByType as Kr, get as qr, getActiveStyleOverrides as Jr, getClassNameFromUnknown as Yr, getColorGraphicalItems as Xr, getColorsCount as Zr, getEntryFillId as Qr, getFillUrl as $r, getIndexedEntryFillObject as ei, getMaxRadius as ti, getOwnStyles as ni, getPercentValue as ri, getTooltipNameProp as ii, getValueByDataKey as ai, hasOwnColors as oi, interpolate as si, isDataAttribute as ci, isNumber as li, isSvgElementPropKey as ui, matchAppend as di, mathSign as fi, polarToCartesian as pi, readEntryFill as mi, resolveDefaultProps as hi, selectActiveTooltipDataKey as gi, selectActiveTooltipGraphicalItemId as _i, selectActiveTooltipIndex as vi, selectChartDataAndAlwaysIgnoreIndexes as yi, selectChartOffsetInternal as bi, selectUnfilteredPolarItems as xi, splitFill as Si, svgPropertiesNoEvents as Ci, svgPropertiesNoEventsFromUnknown as wi, tone as Ti, useAnimationCallbacks as Ei, useAppSelector as Di, useBackwardsCompatibleTheme as Oi, useDataLabelThemeResolver as ki, useIndexedLabelThemeResolver as Ai, useMouseClickItemDispatch as ji, useMouseEnterItemDispatch as Mi, useMouseLeaveItemDispatch as Ni, usePolarChartLayout as Pi, useThemeFillObjects as Fi, withoutColors as Ii } from "./peach-app.chart-tip-7zRK2EFM.js";
-import { ConnectionStatus as Li } from "./peach-app.connection-status-BrXhLGSm.js";
-import { FolderField as Ri, FolderFieldLine as zi, FolderRow as Bi, MEDIA_SOURCES as Vi, MediaReadPolicy as Hi, SourceSelect as Ui, sourceMark as Wi, useFolderRows as Gi } from "./peach-app.folder-rows-Bi1XC3Wn.js";
+import { $03e8ab2d84d7657a$export$4338b53315abf666 as e, $0c4a58759813079a$export$4e328f61c538687f as t, $121970af65029459$export$f8aeda7b10753fa1 as n, $12a3c853105e5a70$export$ad991b66133851cf as r, $191c9b6d48a0a4e2$export$294aa081a6c6f55d as i, $1dfb119a85e764e5$export$cc77c4ff7e8673c5 as a, $1f3c3b1a70cec653$export$ff05c3ac10437e03 as o, $23f2114a1b82827e$export$4282f70798064fe0 as s, $23f2114a1b82827e$export$cd4e5573fbe2b576 as c, $23f2114a1b82827e$export$e58f029f0fbfdb29 as l, $2aaf608024c21ca1$export$680ea196effce5f as u, $2aaf608024c21ca1$export$99faa760c7908e4f as d, $2add3ce32c6007eb$export$fedb369cb70207f1 as f, $2c9edc598a03d523$export$420e68273165f4ec as p, $2eb8e6d23f3d0cb0$export$43bb16f9c6d9e3f7 as m, $2ec61d1d4f780267$export$a8a3e93435678ff9 as h, $3274bf1495747a7b$export$5add1d006293d136 as g, $3578607fe3d4b096$export$cfa2225e87938781 as _, $390e54f620492c70$export$f680877a34711e37 as v, $3a442827418ebe87$export$eb2fcfdbd7ba97d4 as y, $3a442827418ebe87$export$f9c6924e160136d1 as b, $3e6197669829fe11$export$40bfa8c7b0832715 as x, $41fb335299a4a39e$export$37fb8590cf2c088c as S, $41fb335299a4a39e$export$f5b8910cec6cf069 as C, $43a3b93638fe5db9$export$75b6ee27786ba447 as w, $48a7d519b337145d$export$4eaf04e54aa8eed6 as T, $51a3e22a5186a962$export$c826860796309d1b as ee, $535772f9d2c1f38d$export$2d6ec8fc375ceafa as E, $535772f9d2c1f38d$export$c5251b9e124bf29 as D, $542a13ca2fa5b484$export$5b6b19405a83ff9d as O, $58246871e4652552$export$c9698ec7f05a07e1 as k, $600b3cf69ae46262$export$90fc3a17d93f704c as te, $60f33508b4cd9d3b$export$85fd5fdf27bacc79 as ne, $673d46fce3e5717d$export$a16aca283550c30d as re, $7230ffa83bc0c2cf$export$2881499e37b75b9a as ie, $7230ffa83bc0c2cf$export$29f1550f4b0d4415 as A, $7230ffa83bc0c2cf$export$4d86445c2cf5e3 as ae, $7230ffa83bc0c2cf$export$9d4c57ee4c6ffdd8 as oe, $7230ffa83bc0c2cf$export$df3a06d6289f983e as se, $7230ffa83bc0c2cf$export$ef03459518577ad4 as ce, $7230ffa83bc0c2cf$export$fabf2dc03a41866e as le, $72abaeab4d80592f$export$78efe591171d7d45 as ue, $8296dad1a4c5e0dc$export$8f71654801c2f7cd as de, $84102b64e5ca022f$export$dd0bbc9b26defe37 as fe, $860f7da480e22816$export$b8473d3665f3a75a as pe, $8e9d2fae0ecb9001$export$457c3d6518dd4c6f as me, $93635573935797de$export$80ee6245ec4f29ec as he, $a46cf152bb926da5$export$a9b970dcc4ae71a9 as ge, $a46cf152bb926da5$export$d10ae4f68404609a as _e, $a747a10fe70a57da$export$c17fa47878dc55b6 as ve, $ad063034c8620db8$export$461939dd4422153 as ye, $ad063034c8620db8$export$aa8b41735afcabd2 as be, $ad063034c8620db8$export$d0bdf45af03a6ea3 as xe, $ad063034c8620db8$export$dbc69fd56b53d5e as Se, $b27c684a33948c64$export$2f817fcdc4b89ae0 as Ce, $bbaa08b3cd72f041$export$9d1611c77c2fe928 as we, $c4867b2f328c2698$export$e5c5a5f917a5871c as Te, $cdaed739b1139372$export$c24727297075ec6a as Ee, $cf2482eff2eeeec2$export$87b761675e8eaa10 as De, $cf2482eff2eeeec2$export$f12b703ca79dfbb1 as Oe, $d07e34cce18680fd$export$84c95a83c799e074 as ke, $d07e34cce18680fd$export$93522d1a439f3617 as Ae, $d07e34cce18680fd$export$b21e0b124e224484 as je, $d07e34cce18680fd$export$b4a036af3fc0b032 as Me, $d07e34cce18680fd$export$d33f79e3ffc3dc83 as Ne, $d27d541f9569d26d$export$45712eceda6fad21 as Pe, $e8ac3c3f5d4bae7f$export$d6875122194c7b44 as Fe, $e969f22b6713ca4a$export$ae780daf29e6d456 as Ie, $ea3928288112382f$export$439d29a4e110a164 as Le, $efe09c6d1c304b50$export$9afb8bc826b033ea as Re, $f2ff30fde7b014be$export$3ddf2d174ce01153 as ze, $fd2148440a13ec26$export$fc1a364ae1f3ff10 as Be, $fe16bffc7a557bf0$export$7f54fc3180508a52 as Ve, $fe21c36db05242bb$export$a98f0dcb43a68a25 as He, $fe21c36db05242bb$export$d7b12c4107be0d61 as Ue, ACCENTS as We, ActivityStatus as Ge, AnimatedNumber as Ke, ApiError as qe, Button as j, ButtonLink as Je, CONFIGURATION_KEY as Ye, CONFIGURATION_SECTIONS as Xe, CONFIGURATION_URL as Ze, Checkbox as Qe, Chip as $e, Disclosure as et, E3 as tt, ENTRY_LINKS_HELP as nt, ENTRY_LINKS_HINT as rt, ErrorText as M, Eu as it, ExternalLink as at, Fact as N, FactList as ot, Footer as P, Help as F, HintText as st, Input as I, L1 as ct, LIBRARY_FOLDER_HELP as lt, LIBRARY_PROCESSING_KEY as ut, Label as dt, LinkButton as ft, MEDIA_PROCESSING_KEY as pt, MEDIA_PROCESSING_URL as mt, MEDIA_SOURCE_ICONS as ht, MENU_POPOVER_SURFACE as gt, Note as L, PICK_FOLDER_URL as _t, POLICY_COLUMNS as vt, POLICY_COVER_NOTE as yt, POLICY_MATRIX as bt, POLICY_SUMMARY as xt, PathLine as St, ProcessingMode as Ct, Progress as wt, QueryErrorNote as Tt, REPAIR_CENTER_PATH as Et, Rows as R, SCRAPING_KEY as Dt, SCRAPING_SETTINGS_URL as Ot, SEGMENT as kt, SEGMENTED_TRACK as At, SETTINGS_KEY as jt, SETTINGS_URL as Mt, Section as z, SectionSkeleton as Nt, SegmentedControl as Pt, SegmentedControlItem as Ft, SegmentedRadioGroup as It, Select as Lt, Select$1 as Rt, SelectItem as zt, SelectItem$1 as Bt, SettingsRow as B, SiteLabel as Vt, SortableBoardTabs as Ht, SourceMark as Ut, Stack as V, StatusLabel as Wt, Switch as Gt, THUMBNAIL_JOBS_KEY as Kt, TaskCenterLink as qt, TaskProgress as Jt, Textarea as Yt, Uz as Xt, __toESM as Zt, _p as Qt, activityKind as $t, apiGet as en, apiSend as H, bodyFieldErrors as tn, busyProps as U, cardClass as nn, checkClientUpdates as rn, codedText as W, configurationDescriptionKey as an, confirmModal as on, cx as sn, d6 as cn, devicesSkeleton as ln, errorMessage as G, fetchConfiguration as un, fetchLibraryProcessing as dn, fetchMediaProcessing as fn, fetchSettings as pn, fetchSources as mn, fetchThumbnailJobs as hn, fmtSize as gn, gB as _n, h8 as vn, i2 as yn, inputFieldClassName as bn, interfaceLanguage as xn, jobText as Sn, joinList as Cn, l1 as wn, ledgerBackupsSkeleton as Tn, localizedFact as En, motion as Dn, overlayHost as On, peachHistory$1 as kn, pickServerFolder as An, pollUntil as jn, previewLibraryColor as Mn, processingActive as Nn, queryClient as K, randomId as Pn, rememberShape as Fn, require_jsx_runtime as In, require_react as Ln, restartEffectText as Rn, sectionTitle as zn, serverLabel as q, serverLabelList as Bn, serverText as Vn, settingsPath as Hn, shellNavigate as Un, sourceDefaultCost as Wn, stageText as Gn, t as J, t3 as Kn, translateWithNodes as qn, useAction as Y, useClientUpdates as Jn, useLibraryTints as Yn, useMutation as Xn, useOrderedLibraries as Zn, useQuery as X, useQueryClient as Qn, useSaveSettings as $n, useSaveThumbnailMode as er, we as tr, z3 as nr } from "./peach-app.js";
+import { SectionToc as rr } from "./peach-app.section-toc-fA1XeL5W.js";
+import { useCheckReceipt as ir } from "./peach-app.use-check-receipt-CVw_ZYdx.js";
+import { AnimatedItems as ar, Cell as or, ChartBackground as sr, ChartContainer as cr, ChartLegend as lr, ChartLegendContent as ur, ChartTip as dr, ChartTooltip as fr, ChartTooltipContent as pr, Curve as mr, DATA_ITEM_GRAPHICAL_ITEM_ID_ATTRIBUTE_NAME as hr, DATA_ITEM_INDEX_ATTRIBUTE_NAME as gr, DataLabelColorsContextProvider as _r, DataLabelThemeContextProvider as vr, DefaultZIndexes as yr, EvilBarChart as br, FillObjectDefinition as xr, LabelList as Sr, LabelListFromLabelProp as Cr, Layer as wr, LoadingIndicator as Tr, PolarChart as Er, PolarLabelContextProvider as Dr, PolarLabelListContextProvider as Or, RegisterGraphicalItemId as kr, Sector as Ar, SetPolarGraphicalItem as jr, SetPolarLegendPayload as Mr, SetTooltipEntrySettings as Nr, Shape as Pr, TIP_SWATCH as Fr, Text as Ir, ZIndexLayer as Lr, adaptEventsOfChild as Rr, applyLabelTheme as zr, arrayTooltipSearcher as Br, clsx as Vr, createSelector as Hr, defaultPolarChartProps as Ur, filledShapeLabelColors as Wr, findAllByType as Gr, get as Kr, getActiveStyleOverrides as qr, getClassNameFromUnknown as Jr, getColorGraphicalItems as Yr, getColorsCount as Xr, getEntryFillId as Zr, getFillUrl as Qr, getIndexedEntryFillObject as $r, getMaxRadius as ei, getOwnStyles as ti, getPercentValue as ni, getTooltipNameProp as ri, getValueByDataKey as ii, hasOwnColors as ai, interpolate as oi, isDataAttribute as si, isNumber as ci, isSvgElementPropKey as li, matchAppend as ui, mathSign as di, polarToCartesian as fi, readEntryFill as pi, resolveDefaultProps as mi, selectActiveTooltipDataKey as hi, selectActiveTooltipGraphicalItemId as gi, selectActiveTooltipIndex as _i, selectChartDataAndAlwaysIgnoreIndexes as vi, selectChartOffsetInternal as yi, selectUnfilteredPolarItems as bi, splitFill as xi, svgPropertiesNoEvents as Si, svgPropertiesNoEventsFromUnknown as Ci, tone as wi, useAnimationCallbacks as Ti, useAppSelector as Ei, useBackwardsCompatibleTheme as Di, useDataLabelThemeResolver as Oi, useIndexedLabelThemeResolver as ki, useMouseClickItemDispatch as Ai, useMouseEnterItemDispatch as ji, useMouseLeaveItemDispatch as Mi, usePolarChartLayout as Ni, useThemeFillObjects as Pi, withoutColors as Fi } from "./peach-app.chart-tip-7zRK2EFM.js";
+import { ConnectionStatus as Ii } from "./peach-app.connection-status-BrXhLGSm.js";
+import { FolderField as Li, FolderFieldLine as Ri, FolderRow as zi, MEDIA_SOURCES as Bi, MediaReadPolicy as Vi, SourceSelect as Hi, sourceMark as Ui, useFolderRows as Wi } from "./peach-app.folder-rows-Bi1XC3Wn.js";
 // node_modules/@internationalized/number/dist/private/NumberParser.mjs
-var Ki = /* @__PURE__ */ RegExp("^.*\\(.*\\).*$"), qi = [
+var Gi = /* @__PURE__ */ RegExp("^.*\\(.*\\).*$"), Ki = [
 	"latn",
 	"arab",
 	"hanidec",
 	"deva",
 	"beng",
 	"fullwide"
-], Ji = class {
+], qi = class {
 	constructor(e, t = {}) {
 		this.locale = e, this.options = t;
 	}
 	parse(e) {
-		return Xi(this.locale, this.options, e).parse(e);
+		return Yi(this.locale, this.options, e).parse(e);
 	}
 	isValidPartialNumber(e, t, n) {
-		return Xi(this.locale, this.options, e).isValidPartialNumber(e, t, n);
+		return Yi(this.locale, this.options, e).isValidPartialNumber(e, t, n);
 	}
 	getNumberingSystem(e) {
-		return Xi(this.locale, this.options, e).options.numberingSystem;
+		return Yi(this.locale, this.options, e).options.numberingSystem;
 	}
-}, Yi = /* @__PURE__ */ new Map();
-function Xi(e, t, n) {
-	let r = Zi(e, t);
+}, Ji = /* @__PURE__ */ new Map();
+function Yi(e, t, n) {
+	let r = Xi(e, t);
 	if (!e.includes("-nu-") && !r.isValidPartialNumber(n)) {
-		for (let i of qi) if (i !== r.options.numberingSystem) {
-			let r = Zi(e + (e.includes("-u-") ? "-nu-" : "-u-nu-") + i, t);
+		for (let i of Ki) if (i !== r.options.numberingSystem) {
+			let r = Xi(e + (e.includes("-u-") ? "-nu-" : "-u-nu-") + i, t);
 			if (r.isValidPartialNumber(n)) return r;
 		}
 	}
 	return r;
 }
-function Zi(e, t) {
-	let n = e + (t ? Object.entries(t).sort((e, t) => e[0] < t[0] ? -1 : 1).join() : ""), r = Yi.get(n);
-	return r || (r = new Qi(e, t), Yi.set(n, r)), r;
+function Xi(e, t) {
+	let n = e + (t ? Object.entries(t).sort((e, t) => e[0] < t[0] ? -1 : 1).join() : ""), r = Ji.get(n);
+	return r || (r = new Zi(e, t), Ji.set(n, r)), r;
 }
-var Qi = class {
+var Zi = class {
 	constructor(e, t = {}) {
-		this.locale = e, t.roundingIncrement !== 1 && t.roundingIncrement != null && (t.maximumFractionDigits == null && t.minimumFractionDigits == null ? (t.maximumFractionDigits = 0, t.minimumFractionDigits = 0) : t.maximumFractionDigits == null ? t.maximumFractionDigits = t.minimumFractionDigits : t.minimumFractionDigits ??= t.maximumFractionDigits), this.formatter = new Intl.NumberFormat(e, t), this.options = this.formatter.resolvedOptions(), this.symbols = ta(e, this.formatter, this.options, t), this.options.style === "percent" && ((this.options.minimumFractionDigits ?? 0) > 18 || (this.options.maximumFractionDigits ?? 0) > 18) && console.warn("NumberParser cannot handle percentages with greater than 18 decimal places, please reduce the number in your options.");
+		this.locale = e, t.roundingIncrement !== 1 && t.roundingIncrement != null && (t.maximumFractionDigits == null && t.minimumFractionDigits == null ? (t.maximumFractionDigits = 0, t.minimumFractionDigits = 0) : t.maximumFractionDigits == null ? t.maximumFractionDigits = t.minimumFractionDigits : t.minimumFractionDigits ??= t.maximumFractionDigits), this.formatter = new Intl.NumberFormat(e, t), this.options = this.formatter.resolvedOptions(), this.symbols = ea(e, this.formatter, this.options, t), this.options.style === "percent" && ((this.options.minimumFractionDigits ?? 0) > 18 || (this.options.maximumFractionDigits ?? 0) > 18) && console.warn("NumberParser cannot handle percentages with greater than 18 decimal places, please reduce the number in your options.");
 	}
 	parse(e) {
 		let t = this.formatter.resolvedOptions().useGrouping, n = this.sanitize(e);
@@ -68,26 +68,26 @@ var Qi = class {
 				minimumFractionDigits: Math.min((this.options.minimumFractionDigits ?? 0) + 2, 20),
 				maximumFractionDigits: Math.min((this.options.maximumFractionDigits ?? 0) + 2, 20)
 			};
-			return new Ji(this.locale, e).parse(new a(this.locale, e).format(r));
+			return new qi(this.locale, e).parse(new a(this.locale, e).format(r));
 		}
-		return this.options.currencySign === "accounting" && Ki.test(e) && (r = -1 * r), r;
+		return this.options.currencySign === "accounting" && Gi.test(e) && (r = -1 * r), r;
 	}
 	sanitize(e) {
 		let t = this.formatter.resolvedOptions().useGrouping;
-		return this.symbols.noNumeralUnits.length > 0 && this.symbols.noNumeralUnits.find((t) => t.unit === e) ? this.symbols.noNumeralUnits.find((t) => t.unit === e).value.toString() : (e = e.replace(this.symbols.literals, ""), this.symbols.minusSign && (e = e.replace("-", this.symbols.minusSign)), this.options.numberingSystem === "arab" && (this.symbols.decimal && (e = na(e, ",", this.symbols.decimal), e = na(e, "،", this.symbols.decimal)), this.symbols.group && t && (e = na(e, ".", this.symbols.group))), this.symbols.group === "’" && e.includes("'") && t && (e = na(e, "'", this.symbols.group)), this.symbols.group === "'" && e.includes("’") && t && (e = na(e, "’", this.symbols.group)), this.options.locale === "fr-FR" && this.symbols.group && t && (e = na(e, " ", this.symbols.group), e = na(e, /\u00A0/g, this.symbols.group)), e);
+		return this.symbols.noNumeralUnits.length > 0 && this.symbols.noNumeralUnits.find((t) => t.unit === e) ? this.symbols.noNumeralUnits.find((t) => t.unit === e).value.toString() : (e = e.replace(this.symbols.literals, ""), this.symbols.minusSign && (e = e.replace("-", this.symbols.minusSign)), this.options.numberingSystem === "arab" && (this.symbols.decimal && (e = ta(e, ",", this.symbols.decimal), e = ta(e, "،", this.symbols.decimal)), this.symbols.group && t && (e = ta(e, ".", this.symbols.group))), this.symbols.group === "’" && e.includes("'") && t && (e = ta(e, "'", this.symbols.group)), this.symbols.group === "'" && e.includes("’") && t && (e = ta(e, "’", this.symbols.group)), this.options.locale === "fr-FR" && this.symbols.group && t && (e = ta(e, " ", this.symbols.group), e = ta(e, /\u00A0/g, this.symbols.group)), e);
 	}
 	isValidPartialNumber(e, t = -1e400, n = 1e400) {
 		let r = this.formatter.resolvedOptions().useGrouping;
-		return e = this.sanitize(e), this.symbols.minusSign && e.startsWith(this.symbols.minusSign) && t < 0 ? e = e.slice(this.symbols.minusSign.length) : this.symbols.plusSign && e.startsWith(this.symbols.plusSign) && n > 0 && (e = e.slice(this.symbols.plusSign.length)), this.symbols.decimal && e.indexOf(this.symbols.decimal) > -1 && this.options.maximumFractionDigits === 0 ? !1 : (this.symbols.group && r && (e = na(e, this.symbols.group, "")), e = e.replace(this.symbols.numeral, ""), this.symbols.decimal && (e = e.replace(this.symbols.decimal, "")), e.length === 0);
+		return e = this.sanitize(e), this.symbols.minusSign && e.startsWith(this.symbols.minusSign) && t < 0 ? e = e.slice(this.symbols.minusSign.length) : this.symbols.plusSign && e.startsWith(this.symbols.plusSign) && n > 0 && (e = e.slice(this.symbols.plusSign.length)), this.symbols.decimal && e.indexOf(this.symbols.decimal) > -1 && this.options.maximumFractionDigits === 0 ? !1 : (this.symbols.group && r && (e = ta(e, this.symbols.group, "")), e = e.replace(this.symbols.numeral, ""), this.symbols.decimal && (e = e.replace(this.symbols.decimal, "")), e.length === 0);
 	}
-}, $i = /* @__PURE__ */ new Set([
+}, Qi = /* @__PURE__ */ new Set([
 	"decimal",
 	"fraction",
 	"integer",
 	"minusSign",
 	"plusSign",
 	"group"
-]), ea = [
+]), $i = [
 	0,
 	4,
 	2,
@@ -101,7 +101,7 @@ var Qi = class {
 	.1,
 	1.1
 ];
-function ta(e, t, n, r) {
+function ea(e, t, n, r) {
 	let i = new Intl.NumberFormat(e, {
 		...n,
 		minimumSignificantDigits: 1,
@@ -110,11 +110,11 @@ function ta(e, t, n, r) {
 		roundingPriority: "auto",
 		roundingMode: "halfExpand",
 		useGrouping: !0
-	}), a = i.formatToParts(-10000.111), o = i.formatToParts(10000.111), s = ea.map((e) => i.formatToParts(e)), c = s.map((e, t) => {
+	}), a = i.formatToParts(-10000.111), o = i.formatToParts(10000.111), s = $i.map((e) => i.formatToParts(e)), c = s.map((e, t) => {
 		let n = e.find((e) => e.type === "unit");
 		return n && !e.some((e) => e.type === "integer" || e.type === "fraction") ? {
 			unit: n.value,
-			value: ea[t]
+			value: $i[t]
 		} : null;
 	}).filter((e) => !!e), l = a.find((e) => e.type === "minusSign")?.value ?? "-", u = o.find((e) => e.type === "plusSign")?.value;
 	u || r?.signDisplay !== "exceptZero" && r?.signDisplay !== "always" || (u = "+");
@@ -122,7 +122,7 @@ function ta(e, t, n, r) {
 		...n,
 		minimumFractionDigits: 2,
 		maximumFractionDigits: 2
-	}).formatToParts(.001).find((e) => e.type === "decimal")?.value, f = a.find((e) => e.type === "group")?.value, p = a.filter((e) => !$i.has(e.type)).map((e) => ra(e.value)), m = s.flatMap((e) => e.filter((e) => !$i.has(e.type)).map((e) => ra(e.value))), h = [.../* @__PURE__ */ new Set([...p, ...m])].sort((e, t) => t.length - e.length), g = h.length === 0 ? /* @__PURE__ */ RegExp("\\p{White_Space}|\\p{Cf}", "gu") : RegExp(`${h.join("|")}|\\p{White_Space}|\\p{Cf}`, "gu"), _ = [...new Intl.NumberFormat(n.locale, { useGrouping: !1 }).format(9876543210)].reverse(), v = new Map(_.map((e, t) => [e, t])), y = RegExp(`[${_.join("")}]`, "g");
+	}).formatToParts(.001).find((e) => e.type === "decimal")?.value, f = a.find((e) => e.type === "group")?.value, p = a.filter((e) => !Qi.has(e.type)).map((e) => na(e.value)), m = s.flatMap((e) => e.filter((e) => !Qi.has(e.type)).map((e) => na(e.value))), h = [.../* @__PURE__ */ new Set([...p, ...m])].sort((e, t) => t.length - e.length), g = h.length === 0 ? /* @__PURE__ */ RegExp("\\p{White_Space}|\\p{Cf}", "gu") : RegExp(`${h.join("|")}|\\p{White_Space}|\\p{Cf}`, "gu"), _ = [...new Intl.NumberFormat(n.locale, { useGrouping: !1 }).format(9876543210)].reverse(), v = new Map(_.map((e, t) => [e, t])), y = RegExp(`[${_.join("")}]`, "g");
 	return {
 		minusSign: l,
 		plusSign: u,
@@ -135,160 +135,160 @@ function ta(e, t, n, r) {
 		noNumeralUnits: c
 	};
 }
-function na(e, t, n) {
+function ta(e, t, n) {
 	return e.replaceAll ? e.replaceAll(t, n) : e.split(t).join(n);
 }
-function ra(e) {
+function na(e) {
 	return e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 // node_modules/react-aria/dist/private/intl/spinbutton/ar-AE.mjs
-var ia = {};
-ia = { Empty: "فارغ" };
+var ra = {};
+ra = { Empty: "فارغ" };
 // node_modules/react-aria/dist/private/intl/spinbutton/bg-BG.mjs
-var aa = {};
-aa = { Empty: "Изпразни" };
+var ia = {};
+ia = { Empty: "Изпразни" };
 // node_modules/react-aria/dist/private/intl/spinbutton/cs-CZ.mjs
-var oa = {};
-oa = { Empty: "Prázdné" };
+var aa = {};
+aa = { Empty: "Prázdné" };
 // node_modules/react-aria/dist/private/intl/spinbutton/da-DK.mjs
-var sa = {};
-sa = { Empty: "Tom" };
+var oa = {};
+oa = { Empty: "Tom" };
 // node_modules/react-aria/dist/private/intl/spinbutton/de-DE.mjs
-var ca = {};
-ca = { Empty: "Leer" };
+var sa = {};
+sa = { Empty: "Leer" };
 // node_modules/react-aria/dist/private/intl/spinbutton/el-GR.mjs
-var la = {};
-la = { Empty: "Άδειο" };
+var ca = {};
+ca = { Empty: "Άδειο" };
 // node_modules/react-aria/dist/private/intl/spinbutton/en-US.mjs
-var ua = {};
-ua = { Empty: "Empty" };
+var la = {};
+la = { Empty: "Empty" };
 // node_modules/react-aria/dist/private/intl/spinbutton/es-ES.mjs
-var da = {};
-da = { Empty: "Vacío" };
+var ua = {};
+ua = { Empty: "Vacío" };
 // node_modules/react-aria/dist/private/intl/spinbutton/et-EE.mjs
-var fa = {};
-fa = { Empty: "Tühjenda" };
+var da = {};
+da = { Empty: "Tühjenda" };
 // node_modules/react-aria/dist/private/intl/spinbutton/fi-FI.mjs
-var pa = {};
-pa = { Empty: "Tyhjä" };
+var fa = {};
+fa = { Empty: "Tyhjä" };
 // node_modules/react-aria/dist/private/intl/spinbutton/fr-FR.mjs
-var ma = {};
-ma = { Empty: "Vide" };
+var pa = {};
+pa = { Empty: "Vide" };
 // node_modules/react-aria/dist/private/intl/spinbutton/he-IL.mjs
-var ha = {};
-ha = { Empty: "ריק" };
+var ma = {};
+ma = { Empty: "ריק" };
 // node_modules/react-aria/dist/private/intl/spinbutton/hr-HR.mjs
-var ga = {};
-ga = { Empty: "Prazno" };
+var ha = {};
+ha = { Empty: "Prazno" };
 // node_modules/react-aria/dist/private/intl/spinbutton/hu-HU.mjs
-var _a = {};
-_a = { Empty: "Üres" };
+var ga = {};
+ga = { Empty: "Üres" };
 // node_modules/react-aria/dist/private/intl/spinbutton/it-IT.mjs
-var va = {};
-va = { Empty: "Vuoto" };
+var _a = {};
+_a = { Empty: "Vuoto" };
 // node_modules/react-aria/dist/private/intl/spinbutton/ja-JP.mjs
-var ya = {};
-ya = { Empty: "空" };
+var va = {};
+va = { Empty: "空" };
 // node_modules/react-aria/dist/private/intl/spinbutton/ko-KR.mjs
-var ba = {};
-ba = { Empty: "비어 있음" };
+var ya = {};
+ya = { Empty: "비어 있음" };
 // node_modules/react-aria/dist/private/intl/spinbutton/lt-LT.mjs
-var xa = {};
-xa = { Empty: "Tuščias" };
+var ba = {};
+ba = { Empty: "Tuščias" };
 // node_modules/react-aria/dist/private/intl/spinbutton/lv-LV.mjs
-var Sa = {};
-Sa = { Empty: "Tukšs" };
+var xa = {};
+xa = { Empty: "Tukšs" };
 // node_modules/react-aria/dist/private/intl/spinbutton/nb-NO.mjs
-var Ca = {};
-Ca = { Empty: "Tom" };
+var Sa = {};
+Sa = { Empty: "Tom" };
 // node_modules/react-aria/dist/private/intl/spinbutton/nl-NL.mjs
-var wa = {};
-wa = { Empty: "Leeg" };
+var Ca = {};
+Ca = { Empty: "Leeg" };
 // node_modules/react-aria/dist/private/intl/spinbutton/pl-PL.mjs
-var Ta = {};
-Ta = { Empty: "Pusty" };
+var wa = {};
+wa = { Empty: "Pusty" };
 // node_modules/react-aria/dist/private/intl/spinbutton/pt-BR.mjs
+var Ta = {};
+Ta = { Empty: "Vazio" };
+// node_modules/react-aria/dist/private/intl/spinbutton/pt-PT.mjs
 var Ea = {};
 Ea = { Empty: "Vazio" };
-// node_modules/react-aria/dist/private/intl/spinbutton/pt-PT.mjs
-var Da = {};
-Da = { Empty: "Vazio" };
 // node_modules/react-aria/dist/private/intl/spinbutton/ro-RO.mjs
-var Oa = {};
-Oa = { Empty: "Gol" };
+var Da = {};
+Da = { Empty: "Gol" };
 // node_modules/react-aria/dist/private/intl/spinbutton/ru-RU.mjs
-var ka = {};
-ka = { Empty: "Не заполнено" };
+var Oa = {};
+Oa = { Empty: "Не заполнено" };
 // node_modules/react-aria/dist/private/intl/spinbutton/sk-SK.mjs
-var Aa = {};
-Aa = { Empty: "Prázdne" };
+var ka = {};
+ka = { Empty: "Prázdne" };
 // node_modules/react-aria/dist/private/intl/spinbutton/sl-SI.mjs
-var ja = {};
-ja = { Empty: "Prazen" };
+var Aa = {};
+Aa = { Empty: "Prazen" };
 // node_modules/react-aria/dist/private/intl/spinbutton/sr-SP.mjs
-var Ma = {};
-Ma = { Empty: "Prazno" };
+var ja = {};
+ja = { Empty: "Prazno" };
 // node_modules/react-aria/dist/private/intl/spinbutton/sv-SE.mjs
-var Na = {};
-Na = { Empty: "Tomt" };
+var Ma = {};
+Ma = { Empty: "Tomt" };
 // node_modules/react-aria/dist/private/intl/spinbutton/tr-TR.mjs
-var Pa = {};
-Pa = { Empty: "Boş" };
+var Na = {};
+Na = { Empty: "Boş" };
 // node_modules/react-aria/dist/private/intl/spinbutton/uk-UA.mjs
-var Fa = {};
-Fa = { Empty: "Пусто" };
+var Pa = {};
+Pa = { Empty: "Пусто" };
 // node_modules/react-aria/dist/private/intl/spinbutton/zh-CN.mjs
-var Ia = {};
-Ia = { Empty: "空" };
+var Fa = {};
+Fa = { Empty: "空" };
 // node_modules/react-aria/dist/private/intl/spinbutton/zh-TW.mjs
-var La = {};
-La = { Empty: "空白" };
+var Ia = {};
+Ia = { Empty: "空白" };
 // node_modules/react-aria/dist/private/spinbutton/intlStrings.mjs
-var Ra = {};
-Ra = {
-	"ar-AE": ia,
-	"bg-BG": aa,
-	"cs-CZ": oa,
-	"da-DK": sa,
-	"de-DE": ca,
-	"el-GR": la,
-	"en-US": ua,
-	"es-ES": da,
-	"et-EE": fa,
-	"fi-FI": pa,
-	"fr-FR": ma,
-	"he-IL": ha,
-	"hr-HR": ga,
-	"hu-HU": _a,
-	"it-IT": va,
-	"ja-JP": ya,
-	"ko-KR": ba,
-	"lt-LT": xa,
-	"lv-LV": Sa,
-	"nb-NO": Ca,
-	"nl-NL": wa,
-	"pl-PL": Ta,
-	"pt-BR": Ea,
-	"pt-PT": Da,
-	"ro-RO": Oa,
-	"ru-RU": ka,
-	"sk-SK": Aa,
-	"sl-SI": ja,
-	"sr-SP": Ma,
-	"sv-SE": Na,
-	"tr-TR": Pa,
-	"uk-UA": Fa,
-	"zh-CN": Ia,
-	"zh-TW": La
+var La = {};
+La = {
+	"ar-AE": ra,
+	"bg-BG": ia,
+	"cs-CZ": aa,
+	"da-DK": oa,
+	"de-DE": sa,
+	"el-GR": ca,
+	"en-US": la,
+	"es-ES": ua,
+	"et-EE": da,
+	"fi-FI": fa,
+	"fr-FR": pa,
+	"he-IL": ma,
+	"hr-HR": ha,
+	"hu-HU": ga,
+	"it-IT": _a,
+	"ja-JP": va,
+	"ko-KR": ya,
+	"lt-LT": ba,
+	"lv-LV": xa,
+	"nb-NO": Sa,
+	"nl-NL": Ca,
+	"pl-PL": wa,
+	"pt-BR": Ta,
+	"pt-PT": Ea,
+	"ro-RO": Da,
+	"ru-RU": Oa,
+	"sk-SK": ka,
+	"sl-SI": Aa,
+	"sr-SP": ja,
+	"sv-SE": Ma,
+	"tr-TR": Na,
+	"uk-UA": Pa,
+	"zh-CN": Fa,
+	"zh-TW": Ia
 };
 // node_modules/react-aria/dist/private/spinbutton/useSpinButton.mjs
-var Z = /* @__PURE__ */ Qt(Rn(), 1);
-function za(e) {
+var Z = /* @__PURE__ */ Zt(Ln(), 1);
+function Ra(e) {
 	return e && e.__esModule ? e.default : e;
 }
-var Ba = () => {};
-function Va(e) {
-	let t = (0, Z.useRef)(void 0), { value: n, textValue: r, minValue: i, maxValue: a, isDisabled: o, isReadOnly: s, isRequired: c, onIncrement: l, onIncrementPage: u, onDecrement: d, onDecrementPage: f, onDecrementToMin: p, onIncrementToMax: m } = e, h = Oe(za(Ra), "@react-aria/spinbutton"), g = (0, Z.useRef)(!1), _ = (0, Z.useCallback)(() => {
+var za = () => {};
+function Ba(e) {
+	let t = (0, Z.useRef)(void 0), { value: n, textValue: r, minValue: i, maxValue: a, isDisabled: o, isReadOnly: s, isRequired: c, onIncrement: l, onIncrementPage: u, onDecrement: d, onDecrementPage: f, onDecrementToMin: p, onIncrementToMax: m } = e, h = Oe(Ra(La), "@react-aria/spinbutton"), g = (0, Z.useRef)(!1), _ = (0, Z.useCallback)(() => {
 		clearTimeout(t.current), g.current = !1;
 	}, []), v = Ve(() => {
 		_();
@@ -335,23 +335,23 @@ function Va(e) {
 	}, [C]);
 	let w = (0, Z.useCallback)(() => {
 		_();
-	}, [_]), E = Ve(l ?? Ba), D = Ve(d ?? Ba), O = Ve(() => {
-		(a === void 0 || isNaN(a) || n === void 0 || isNaN(n) || n < a) && (E(), k(60));
-	}), k = Ve((e) => {
-		v(), g.current = !0, t.current = window.setTimeout(O, e);
-	}), A = Ve(() => {
-		(i === void 0 || isNaN(i) || n === void 0 || isNaN(n) || n > i) && (D(), ee(60));
-	}), ee = Ve((e) => {
-		v(), g.current = !0, t.current = window.setTimeout(A, e);
-	}), te = (e) => {
+	}, [_]), ee = Ve(l ?? za), E = Ve(d ?? za), D = Ve(() => {
+		(a === void 0 || isNaN(a) || n === void 0 || isNaN(n) || n < a) && (ee(), O(60));
+	}), O = Ve((e) => {
+		v(), g.current = !0, t.current = window.setTimeout(D, e);
+	}), k = Ve(() => {
+		(i === void 0 || isNaN(i) || n === void 0 || isNaN(n) || n > i) && (E(), te(60));
+	}), te = Ve((e) => {
+		v(), g.current = !0, t.current = window.setTimeout(k, e);
+	}), ne = (e) => {
 		e.preventDefault();
-	}, { addGlobalListener: ne, removeAllGlobalListeners: re } = T(), ie = (0, Z.useRef)(!1), [ae, oe] = (0, Z.useState)(null);
+	}, { addGlobalListener: re, removeAllGlobalListeners: ie } = T(), A = (0, Z.useRef)(!1), [ae, oe] = (0, Z.useState)(null);
 	(0, Z.useEffect)(() => {
-		ae === "touch" ? k(600) : ae ? k(400) : ae || v();
+		ae === "touch" ? O(600) : ae ? O(400) : ae || v();
 	}, [ae]);
 	let [se, ce] = (0, Z.useState)(null);
 	return (0, Z.useEffect)(() => {
-		se === "touch" ? ee(600) : se ? ee(400) : se || v();
+		se === "touch" ? te(600) : se ? te(400) : se || v();
 	}, [se]), {
 		spinButtonProps: {
 			role: "spinbutton",
@@ -368,26 +368,26 @@ function Va(e) {
 		},
 		incrementButtonProps: {
 			onPressStart: (e) => {
-				_(), e.pointerType === "touch" ? (ne(window, "pointercancel", w, { capture: !0 }), ie.current = !1, oe("touch")) : (l?.(), oe("mouse")), ne(window, "contextmenu", te);
+				_(), e.pointerType === "touch" ? (re(window, "pointercancel", w, { capture: !0 }), A.current = !1, oe("touch")) : (l?.(), oe("mouse")), re(window, "contextmenu", ne);
 			},
 			onPressUp: (e) => {
-				_(), e.pointerType === "touch" && (ie.current = !0), re(), oe(null);
+				_(), e.pointerType === "touch" && (A.current = !0), ie(), oe(null);
 			},
 			onPressEnd: (e) => {
-				_(), e.pointerType === "touch" && !g.current && ie.current && l?.(), ie.current = !1, oe(null);
+				_(), e.pointerType === "touch" && !g.current && A.current && l?.(), A.current = !1, oe(null);
 			},
 			onFocus: x,
 			onBlur: S
 		},
 		decrementButtonProps: {
 			onPressStart: (e) => {
-				_(), e.pointerType === "touch" ? (ne(window, "pointercancel", w, { capture: !0 }), ie.current = !1, ce("touch")) : (d?.(), ce("mouse"));
+				_(), e.pointerType === "touch" ? (re(window, "pointercancel", w, { capture: !0 }), A.current = !1, ce("touch")) : (d?.(), ce("mouse"));
 			},
 			onPressUp: (e) => {
-				_(), e.pointerType === "touch" && (ie.current = !0), re(), ce(null);
+				_(), e.pointerType === "touch" && (A.current = !0), ie(), ce(null);
 			},
 			onPressEnd: (e) => {
-				_(), e.pointerType === "touch" && !g.current && ie.current && d?.(), ie.current = !1, ce(null);
+				_(), e.pointerType === "touch" && !g.current && A.current && d?.(), A.current = !1, ce(null);
 			},
 			onFocus: x,
 			onBlur: S
@@ -395,8 +395,8 @@ function Va(e) {
 	};
 }
 // node_modules/react-aria/dist/private/i18n/useFilter.mjs
-function Ha(e) {
-	let t = ne({
+function Va(e) {
+	let t = re({
 		usage: "search",
 		...e
 	}), n = (0, Z.useCallback)((e, n) => n.length === 0 || (e = e.normalize("NFC"), n = n.normalize("NFC"), t.compare(e.slice(0, n.length), n) === 0), [t]), r = (0, Z.useCallback)((e, n) => n.length === 0 || (e = e.normalize("NFC"), n = n.normalize("NFC"), t.compare(e.slice(-n.length), n) === 0), [t]), i = (0, Z.useCallback)((e, n) => {
@@ -420,8 +420,8 @@ function Ha(e) {
 	]);
 }
 // node_modules/react-aria/dist/private/intl/datepicker/ar-AE.mjs
-var Ua = {};
-Ua = {
+var Ha = {};
+Ha = {
 	calendar: "التقويم",
 	day: "يوم",
 	dayPeriod: "ص/م",
@@ -440,8 +440,8 @@ Ua = {
 	year: "السنة"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/bg-BG.mjs
-var Wa = {};
-Wa = {
+var Ua = {};
+Ua = {
 	calendar: "Календар",
 	day: "ден",
 	dayPeriod: "пр.об./сл.об.",
@@ -460,8 +460,8 @@ Wa = {
 	year: "година"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/cs-CZ.mjs
-var Ga = {};
-Ga = {
+var Wa = {};
+Wa = {
 	calendar: "Kalendář",
 	day: "den",
 	dayPeriod: "část dne",
@@ -480,8 +480,8 @@ Ga = {
 	year: "rok"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/da-DK.mjs
-var Ka = {};
-Ka = {
+var Ga = {};
+Ga = {
 	calendar: "Kalender",
 	day: "dag",
 	dayPeriod: "AM/PM",
@@ -500,8 +500,8 @@ Ka = {
 	year: "år"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/de-DE.mjs
-var qa = {};
-qa = {
+var Ka = {};
+Ka = {
 	calendar: "Kalender",
 	day: "Tag",
 	dayPeriod: "Tageshälfte",
@@ -520,8 +520,8 @@ qa = {
 	year: "Jahr"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/el-GR.mjs
-var Ja = {};
-Ja = {
+var qa = {};
+qa = {
 	calendar: "Ημερολόγιο",
 	day: "ημέρα",
 	dayPeriod: "π.μ./μ.μ.",
@@ -540,8 +540,8 @@ Ja = {
 	year: "έτος"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/en-US.mjs
-var Ya = {};
-Ya = {
+var Ja = {};
+Ja = {
 	era: "era",
 	year: "year",
 	month: "month",
@@ -560,8 +560,8 @@ Ya = {
 	selectedTimeDescription: (e) => `Selected Time: ${e.time}`
 };
 // node_modules/react-aria/dist/private/intl/datepicker/es-ES.mjs
-var Xa = {};
-Xa = {
+var Ya = {};
+Ya = {
 	calendar: "Calendario",
 	day: "día",
 	dayPeriod: "a.\xA0m./p.\xA0m.",
@@ -580,8 +580,8 @@ Xa = {
 	year: "año"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/et-EE.mjs
-var Za = {};
-Za = {
+var Xa = {};
+Xa = {
 	calendar: "Kalender",
 	day: "päev",
 	dayPeriod: "enne/pärast lõunat",
@@ -600,8 +600,8 @@ Za = {
 	year: "aasta"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/fi-FI.mjs
-var Qa = {};
-Qa = {
+var Za = {};
+Za = {
 	calendar: "Kalenteri",
 	day: "päivä",
 	dayPeriod: "vuorokaudenaika",
@@ -620,8 +620,8 @@ Qa = {
 	year: "vuosi"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/fr-FR.mjs
-var $a = {};
-$a = {
+var Qa = {};
+Qa = {
 	calendar: "Calendrier",
 	day: "jour",
 	dayPeriod: "cadran",
@@ -640,8 +640,8 @@ $a = {
 	year: "année"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/he-IL.mjs
-var eo = {};
-eo = {
+var $a = {};
+$a = {
 	calendar: "לוח שנה",
 	day: "יום",
 	dayPeriod: "לפנה״צ/אחה״צ",
@@ -660,8 +660,8 @@ eo = {
 	year: "שנה"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/hr-HR.mjs
-var to = {};
-to = {
+var eo = {};
+eo = {
 	calendar: "Kalendar",
 	day: "dan",
 	dayPeriod: "AM/PM",
@@ -680,8 +680,8 @@ to = {
 	year: "godina"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/hu-HU.mjs
-var no = {};
-no = {
+var to = {};
+to = {
 	calendar: "Naptár",
 	day: "nap",
 	dayPeriod: "napszak",
@@ -700,8 +700,8 @@ no = {
 	year: "év"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/it-IT.mjs
-var ro = {};
-ro = {
+var no = {};
+no = {
 	calendar: "Calendario",
 	day: "giorno",
 	dayPeriod: "AM/PM",
@@ -720,8 +720,8 @@ ro = {
 	year: "anno"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/ja-JP.mjs
-var io = {};
-io = {
+var ro = {};
+ro = {
 	calendar: "カレンダー",
 	day: "日",
 	dayPeriod: "午前/午後",
@@ -740,8 +740,8 @@ io = {
 	year: "年"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/ko-KR.mjs
-var ao = {};
-ao = {
+var io = {};
+io = {
 	calendar: "달력",
 	day: "일",
 	dayPeriod: "오전/오후",
@@ -760,8 +760,8 @@ ao = {
 	year: "년"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/lt-LT.mjs
-var oo = {};
-oo = {
+var ao = {};
+ao = {
 	calendar: "Kalendorius",
 	day: "diena",
 	dayPeriod: "iki pietų / po pietų",
@@ -780,8 +780,8 @@ oo = {
 	year: "metai"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/lv-LV.mjs
-var so = {};
-so = {
+var oo = {};
+oo = {
 	calendar: "Kalendārs",
 	day: "diena",
 	dayPeriod: "priekšpusdienā/pēcpusdienā",
@@ -800,8 +800,8 @@ so = {
 	year: "gads"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/nb-NO.mjs
-var co = {};
-co = {
+var so = {};
+so = {
 	calendar: "Kalender",
 	day: "dag",
 	dayPeriod: "a.m./p.m.",
@@ -820,8 +820,8 @@ co = {
 	year: "år"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/nl-NL.mjs
-var lo = {};
-lo = {
+var co = {};
+co = {
 	calendar: "Kalender",
 	day: "dag",
 	dayPeriod: "a.m./p.m.",
@@ -840,8 +840,8 @@ lo = {
 	year: "jaar"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/pl-PL.mjs
-var uo = {};
-uo = {
+var lo = {};
+lo = {
 	calendar: "Kalendarz",
 	day: "dzień",
 	dayPeriod: "rano / po południu / wieczorem",
@@ -860,8 +860,8 @@ uo = {
 	year: "rok"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/pt-BR.mjs
-var fo = {};
-fo = {
+var uo = {};
+uo = {
 	calendar: "Calendário",
 	day: "dia",
 	dayPeriod: "AM/PM",
@@ -880,8 +880,8 @@ fo = {
 	year: "ano"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/pt-PT.mjs
-var po = {};
-po = {
+var fo = {};
+fo = {
 	calendar: "Calendário",
 	day: "dia",
 	dayPeriod: "am/pm",
@@ -900,8 +900,8 @@ po = {
 	year: "ano"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/ro-RO.mjs
-var mo = {};
-mo = {
+var po = {};
+po = {
 	calendar: "Calendar",
 	day: "zi",
 	dayPeriod: "a.m/p.m.",
@@ -920,8 +920,8 @@ mo = {
 	year: "an"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/ru-RU.mjs
-var ho = {};
-ho = {
+var mo = {};
+mo = {
 	calendar: "Календарь",
 	day: "день",
 	dayPeriod: "AM/PM",
@@ -940,8 +940,8 @@ ho = {
 	year: "год"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/sk-SK.mjs
-var go = {};
-go = {
+var ho = {};
+ho = {
 	calendar: "Kalendár",
 	day: "deň",
 	dayPeriod: "AM/PM",
@@ -960,8 +960,8 @@ go = {
 	year: "rok"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/sl-SI.mjs
-var _o = {};
-_o = {
+var go = {};
+go = {
 	calendar: "Koledar",
 	day: "dan",
 	dayPeriod: "dop/pop",
@@ -980,8 +980,8 @@ _o = {
 	year: "leto"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/sr-SP.mjs
-var vo = {};
-vo = {
+var _o = {};
+_o = {
 	calendar: "Kalendar",
 	day: "дан",
 	dayPeriod: "пре подне/по подне",
@@ -1000,8 +1000,8 @@ vo = {
 	year: "година"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/sv-SE.mjs
-var yo = {};
-yo = {
+var vo = {};
+vo = {
 	calendar: "Kalender",
 	day: "dag",
 	dayPeriod: "fm/em",
@@ -1020,8 +1020,8 @@ yo = {
 	year: "år"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/tr-TR.mjs
-var bo = {};
-bo = {
+var yo = {};
+yo = {
 	calendar: "Takvim",
 	day: "gün",
 	dayPeriod: "ÖÖ/ÖS",
@@ -1040,8 +1040,8 @@ bo = {
 	year: "yıl"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/uk-UA.mjs
-var xo = {};
-xo = {
+var bo = {};
+bo = {
 	calendar: "Календар",
 	day: "день",
 	dayPeriod: "дп/пп",
@@ -1060,8 +1060,8 @@ xo = {
 	year: "рік"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/zh-CN.mjs
-var So = {};
-So = {
+var xo = {};
+xo = {
 	calendar: "日历",
 	day: "日",
 	dayPeriod: "上午/下午",
@@ -1080,8 +1080,8 @@ So = {
 	year: "年"
 };
 // node_modules/react-aria/dist/private/intl/datepicker/zh-TW.mjs
-var Co = {};
-Co = {
+var So = {};
+So = {
 	calendar: "日曆",
 	day: "日",
 	dayPeriod: "上午/下午",
@@ -1100,46 +1100,46 @@ Co = {
 	year: "年"
 };
 // node_modules/react-aria/dist/private/datepicker/intlStrings.mjs
-var wo = {};
-wo = {
-	"ar-AE": Ua,
-	"bg-BG": Wa,
-	"cs-CZ": Ga,
-	"da-DK": Ka,
-	"de-DE": qa,
-	"el-GR": Ja,
-	"en-US": Ya,
-	"es-ES": Xa,
-	"et-EE": Za,
-	"fi-FI": Qa,
-	"fr-FR": $a,
-	"he-IL": eo,
-	"hr-HR": to,
-	"hu-HU": no,
-	"it-IT": ro,
-	"ja-JP": io,
-	"ko-KR": ao,
-	"lt-LT": oo,
-	"lv-LV": so,
-	"nb-NO": co,
-	"nl-NL": lo,
-	"pl-PL": uo,
-	"pt-BR": fo,
-	"pt-PT": po,
-	"ro-RO": mo,
-	"ru-RU": ho,
-	"sk-SK": go,
-	"sl-SI": _o,
-	"sr-SP": vo,
-	"sv-SE": yo,
-	"tr-TR": bo,
-	"uk-UA": xo,
-	"zh-CN": So,
-	"zh-TW": Co
+var Co = {};
+Co = {
+	"ar-AE": Ha,
+	"bg-BG": Ua,
+	"cs-CZ": Wa,
+	"da-DK": Ga,
+	"de-DE": Ka,
+	"el-GR": qa,
+	"en-US": Ja,
+	"es-ES": Ya,
+	"et-EE": Xa,
+	"fi-FI": Za,
+	"fr-FR": Qa,
+	"he-IL": $a,
+	"hr-HR": eo,
+	"hu-HU": to,
+	"it-IT": no,
+	"ja-JP": ro,
+	"ko-KR": io,
+	"lt-LT": ao,
+	"lv-LV": oo,
+	"nb-NO": so,
+	"nl-NL": co,
+	"pl-PL": lo,
+	"pt-BR": uo,
+	"pt-PT": fo,
+	"ro-RO": po,
+	"ru-RU": mo,
+	"sk-SK": ho,
+	"sl-SI": go,
+	"sr-SP": _o,
+	"sv-SE": vo,
+	"tr-TR": yo,
+	"uk-UA": bo,
+	"zh-CN": xo,
+	"zh-TW": So
 };
 // node_modules/react-aria/dist/private/datepicker/useDatePickerGroup.mjs
-function To(e, t, n) {
-	let { direction: r } = m(), i = (0, Z.useMemo)(() => O(t), [t]), { keyboardProps: a } = de({
+function wo(e, t, n) {
+	let { direction: r } = m(), i = (0, Z.useMemo)(() => D(t), [t]), { keyboardProps: a } = de({
 		shortcuts: {
 			"Alt+ArrowDown": () => {
 				if ("setOpen" in e) e.setOpen(!0);
@@ -1153,7 +1153,7 @@ function To(e, t, n) {
 				if (n) return !1;
 				if (r === "rtl") {
 					if (t.current) {
-						let n = l(e), r = Eo(t.current, n.getBoundingClientRect().left, -1);
+						let n = l(e), r = To(t.current, n.getBoundingClientRect().left, -1);
 						if (r) {
 							r.focus();
 							return;
@@ -1169,7 +1169,7 @@ function To(e, t, n) {
 				if (n) return !1;
 				if (r === "rtl") {
 					if (t.current) {
-						let n = l(e), r = Eo(t.current, n.getBoundingClientRect().left, 1);
+						let n = l(e), r = To(t.current, n.getBoundingClientRect().left, 1);
 						if (r) {
 							r.focus();
 							return;
@@ -1185,7 +1185,7 @@ function To(e, t, n) {
 		allowRepeats: !0
 	}), o = () => {
 		if (!t.current) return;
-		let e = window.event ? l(window.event) : null, n = D(t.current, { tabbable: !0 });
+		let e = window.event ? l(window.event) : null, n = E(t.current, { tabbable: !0 });
 		if (e &&= (n.currentNode = e, n.previousNode()), !e) {
 			let t;
 			do
@@ -1210,8 +1210,8 @@ function To(e, t, n) {
 	});
 	return we(s, a);
 }
-function Eo(e, t, n) {
-	let r = D(e, { tabbable: !0 }), i = r.nextNode(), a = null, o = 1e400;
+function To(e, t, n) {
+	let r = E(e, { tabbable: !0 }), i = r.nextNode(), a = null, o = 1e400;
 	for (; i;) {
 		let e = i.getBoundingClientRect().left - t, s = Math.abs(e);
 		Math.sign(e) === n && s < o && (a = i, o = s), i = r.nextNode();
@@ -1219,11 +1219,11 @@ function Eo(e, t, n) {
 	return a;
 }
 // node_modules/react-aria/dist/private/datepicker/useDateField.mjs
-function Do(e) {
+function Eo(e) {
 	return e && e.__esModule ? e.default : e;
 }
-var Oo = /* @__PURE__ */ new WeakMap(), ko = "__reactAriaDateFieldRole", Ao = "__reactAriaDateFieldFocusManager";
-function jo(e, t, r) {
+var Do = /* @__PURE__ */ new WeakMap(), Oo = "__reactAriaDateFieldRole", ko = "__reactAriaDateFieldFocusManager";
+function Ao(e, t, r) {
 	let { isInvalid: a, validationErrors: o, validationDetails: s } = t.displayValidation, { labelProps: c, fieldProps: l, descriptionProps: u, errorMessageProps: d } = i({
 		...e,
 		labelElementType: "span",
@@ -1238,15 +1238,15 @@ function jo(e, t, r) {
 			t.confirmPlaceholder(), t.value !== f.current && t.commitValidation(), e.onBlur?.(n);
 		},
 		onFocusWithinChange: e.onFocusChange
-	}), h = Oe(Do(wo), "@react-aria/datepicker"), _ = t.maxGranularity === "hour" ? "selectedTimeDescription" : "selectedDateDescription", v = t.maxGranularity === "hour" ? "time" : "date", y = t.value ? h.format(_, { [v]: t.formatValue({ month: "long" }) }) : "", b = n(y), x = e.__reactAriaDateFieldRole === "presentation" ? l["aria-describedby"] : [b["aria-describedby"], l["aria-describedby"]].filter(Boolean).join(" ") || void 0, S = e[Ao], C = (0, Z.useMemo)(() => S || O(r), [S, r]), w = To(t, r, e[ko] === "presentation");
-	Oo.set(t, {
+	}), h = Oe(Eo(Co), "@react-aria/datepicker"), _ = t.maxGranularity === "hour" ? "selectedTimeDescription" : "selectedDateDescription", v = t.maxGranularity === "hour" ? "time" : "date", y = t.value ? h.format(_, { [v]: t.formatValue({ month: "long" }) }) : "", b = n(y), x = e.__reactAriaDateFieldRole === "presentation" ? l["aria-describedby"] : [b["aria-describedby"], l["aria-describedby"]].filter(Boolean).join(" ") || void 0, S = e[ko], C = (0, Z.useMemo)(() => S || D(r), [S, r]), w = wo(t, r, e[Oo] === "presentation");
+	Do.set(t, {
 		ariaLabel: e["aria-label"],
 		ariaLabelledBy: [c.id, e["aria-labelledby"]].filter(Boolean).join(" ") || void 0,
 		ariaDescribedBy: x,
 		focusManager: C
 	});
-	let T = (0, Z.useRef)(e.autoFocus), E;
-	E = e.__reactAriaDateFieldRole === "presentation" ? { role: "presentation" } : we(l, {
+	let T = (0, Z.useRef)(e.autoFocus), ee;
+	ee = e.__reactAriaDateFieldRole === "presentation" ? { role: "presentation" } : we(l, {
 		role: "group",
 		"aria-disabled": e.isDisabled || void 0,
 		"aria-describedby": x
@@ -1258,15 +1258,15 @@ function jo(e, t, r) {
 			C.focusFirst();
 		}
 	}, t, e.inputRef);
-	let D = {
+	let E = {
 		type: "hidden",
 		name: e.name,
 		form: e.form,
 		value: t.value?.toString() || "",
 		disabled: e.isDisabled
 	};
-	e.validationBehavior === "native" && (D.type = "text", D.hidden = !0, D.required = e.isRequired, D.onChange = () => {});
-	let k = me(e);
+	e.validationBehavior === "native" && (E.type = "text", E.hidden = !0, E.required = e.isRequired, E.onChange = () => {});
+	let O = me(e);
 	return {
 		labelProps: {
 			...c,
@@ -1274,12 +1274,12 @@ function jo(e, t, r) {
 				C.focusFirst();
 			}
 		},
-		fieldProps: we(k, E, w, m, {
+		fieldProps: we(O, ee, w, m, {
 			onKeyDown: e.onKeyDown,
 			onKeyUp: e.onKeyUp,
 			style: { unicodeBidi: "isolate" }
 		}),
-		inputProps: D,
+		inputProps: E,
 		descriptionProps: u,
 		errorMessageProps: d,
 		isInvalid: a,
@@ -1287,25 +1287,25 @@ function jo(e, t, r) {
 		validationDetails: s
 	};
 }
-function Mo(e, t, n) {
-	let r = jo(e, t, n);
+function jo(e, t, n) {
+	let r = Ao(e, t, n);
 	return r.inputProps.value = t.timeValue?.toString() || "", r;
 }
 // node_modules/react-aria/dist/private/datepicker/useDisplayNames.mjs
-function No(e) {
+function Mo(e) {
 	return e && e.__esModule ? e.default : e;
 }
-function Po() {
-	let { locale: e } = m(), t = De(No(wo), "@react-aria/datepicker");
+function No() {
+	let { locale: e } = m(), t = De(Mo(Co), "@react-aria/datepicker");
 	return (0, Z.useMemo)(() => {
 		try {
 			return new Intl.DisplayNames(e, { type: "dateTimeField" });
 		} catch {
-			return new Fo(e, t);
+			return new Po(e, t);
 		}
 	}, [e, t]);
 }
-var Fo = class {
+var Po = class {
 	constructor(e, t) {
 		this.locale = e, this.dictionary = t;
 	}
@@ -1314,11 +1314,11 @@ var Fo = class {
 	}
 };
 // node_modules/react-aria/dist/private/datepicker/useDateSegment.mjs
-function Io(e, t, n) {
-	let r = (0, Z.useRef)(""), { locale: i, direction: a } = m(), o = Po(), { ariaLabel: l, ariaLabelledBy: u, ariaDescribedBy: p, focusManager: h } = Oo.get(t), g = e.isPlaceholder ? "" : e.text, y = (0, Z.useMemo)(() => t.dateFormatter.resolvedOptions(), [t.dateFormatter]), b = te({
+function Fo(e, t, n) {
+	let r = (0, Z.useRef)(""), { locale: i, direction: a } = m(), o = No(), { ariaLabel: l, ariaLabelledBy: u, ariaDescribedBy: p, focusManager: h } = Do.get(t), g = e.isPlaceholder ? "" : e.text, y = (0, Z.useMemo)(() => t.dateFormatter.resolvedOptions(), [t.dateFormatter]), b = ne({
 		month: "long",
 		timeZone: y.timeZone
-	}), x = te({
+	}), x = ne({
 		hour: "numeric",
 		hour12: y.hour12,
 		timeZone: y.timeZone
@@ -1327,7 +1327,7 @@ function Io(e, t, n) {
 		let e = b.format(t.dateValue);
 		g = e === g ? e : `${g} \u{2013} ${e}`;
 	} else e.type === "hour" && !e.isPlaceholder && (g = x.format(t.dateValue));
-	let { spinButtonProps: S } = Va({
+	let { spinButtonProps: S } = Ba({
 		value: e.value ?? void 0,
 		textValue: g,
 		minValue: e.minValue,
@@ -1353,7 +1353,7 @@ function Io(e, t, n) {
 		onDecrementToMin: () => {
 			r.current = "", t.decrementToMin(e.type);
 		}
-	}), C = (0, Z.useMemo)(() => new Ji(i, { maximumFractionDigits: 0 }), [i]), w = () => {
+	}), C = (0, Z.useMemo)(() => new qi(i, { maximumFractionDigits: 0 }), [i]), w = () => {
 		if (e.text === e.placeholder && h.focusPrevious(), C.isValidPartialNumber(e.text) && !t.isReadOnly && !e.isPlaceholder) {
 			let n = e.text.slice(0, -1), i = C.parse(n);
 			n = i === 0 ? "" : n, n.length === 0 || i === 0 ? t.clearSegment(e.type) : t.setSegment(e.type, i), r.current = n;
@@ -1369,20 +1369,20 @@ function Io(e, t, n) {
 			"Mod+a": () => {}
 		},
 		allowRepeats: !0
-	}), { startsWith: D } = Ha({ sensitivity: "base" }), O = te({
+	}), { startsWith: E } = Va({ sensitivity: "base" }), D = ne({
 		hour: "numeric",
 		hour12: !0
-	}), k = (0, Z.useMemo)(() => {
+	}), O = (0, Z.useMemo)(() => {
 		let e = /* @__PURE__ */ new Date();
-		return e.setHours(0), O.formatToParts(e).find((e) => e.type === "dayPeriod").value;
-	}, [O]), A = (0, Z.useMemo)(() => {
+		return e.setHours(0), D.formatToParts(e).find((e) => e.type === "dayPeriod").value;
+	}, [D]), k = (0, Z.useMemo)(() => {
 		let e = /* @__PURE__ */ new Date();
-		return e.setHours(12), O.formatToParts(e).find((e) => e.type === "dayPeriod").value;
-	}, [O]), ne = te({
+		return e.setHours(12), D.formatToParts(e).find((e) => e.type === "dayPeriod").value;
+	}, [D]), re = ne({
 		year: "numeric",
 		era: "narrow",
 		timeZone: "UTC"
-	}), re = (0, Z.useMemo)(() => {
+	}), ie = (0, Z.useMemo)(() => {
 		if (e.type !== "era") return [];
 		let n = Me(new d(1, 1, 1), t.calendar), r = t.calendar.getEras().map((e) => {
 			let t = n.set({
@@ -1393,27 +1393,27 @@ function Io(e, t, n) {
 			}).toDate("UTC");
 			return {
 				era: e,
-				formatted: ne.formatToParts(t).find((e) => e.type === "era")?.value ?? e
+				formatted: re.formatToParts(t).find((e) => e.type === "era")?.value ?? e
 			};
-		}), i = Lo(r.map((e) => e.formatted));
+		}), i = Io(r.map((e) => e.formatted));
 		if (i) for (let e of r) e.formatted = e.formatted.slice(i);
 		return r;
 	}, [
-		ne,
+		re,
 		t.calendar,
 		e.type
-	]), ie = (n) => {
+	]), A = (n) => {
 		if (t.isDisabled || t.isReadOnly) return;
 		let i = r.current + n;
 		switch (e.type) {
 			case "dayPeriod":
-				if (D(k, n)) t.setSegment("dayPeriod", 0);
-				else if (D(A, n)) t.setSegment("dayPeriod", 1);
+				if (E(O, n)) t.setSegment("dayPeriod", 0);
+				else if (E(k, n)) t.setSegment("dayPeriod", 1);
 				else break;
 				h.focusNext();
 				break;
 			case "era": {
-				let e = re.find((e) => D(e.formatted, n));
+				let e = ie.find((e) => E(e.formatted, n));
 				e && (t.setSegment("era", e.era), h.focusNext());
 				break;
 			}
@@ -1431,14 +1431,14 @@ function Io(e, t, n) {
 			}
 		}
 	}, ae = () => {
-		r.current = "", n.current && E(n.current, { containingElement: _(n.current) }), window.getSelection()?.collapse(n.current);
+		r.current = "", n.current && ee(n.current, { containingElement: _(n.current) }), window.getSelection()?.collapse(n.current);
 	}, oe = (0, Z.useRef)(typeof document < "u" ? document : null);
-	ee(oe, "selectionchange", () => {
+	te(oe, "selectionchange", () => {
 		let e = window.getSelection();
 		e?.anchorNode && s(n.current, e?.anchorNode) && c() === n.current && e.collapse(n.current);
 	});
 	let se = (0, Z.useRef)("");
-	ee(n, "beforeinput", (r) => {
+	te(n, "beforeinput", (r) => {
 		if (n.current) switch (r.preventDefault(), r.inputType) {
 			case "deleteContentBackward":
 			case "deleteContentForward":
@@ -1447,11 +1447,11 @@ function Io(e, t, n) {
 			case "insertCompositionText":
 				se.current = n.current.textContent, n.current.textContent = n.current.textContent;
 				break;
-			default: r.data != null && ie(r.data);
+			default: r.data != null && A(r.data);
 		}
-	}), ee(n, "input", (e) => {
+	}), te(n, "input", (e) => {
 		let { inputType: t, data: r } = e;
-		t === "insertCompositionText" && (n.current && (n.current.textContent = se.current), r != null && (D(k, r) || D(A, r)) && ie(r));
+		t === "insertCompositionText" && (n.current && (n.current.textContent = se.current), r != null && (E(O, r) || E(k, r)) && A(r));
 	}), Te(() => {
 		let e = n.current;
 		return () => {
@@ -1502,328 +1502,328 @@ function Io(e, t, n) {
 		}
 	}) };
 }
-function Lo(e) {
+function Io(e) {
 	e.sort();
 	let t = e[0], n = e[e.length - 1];
 	for (let e = 0; e < t.length; e++) if (t[e] !== n[e]) return e;
 	return 0;
 }
 // node_modules/react-stately/dist/private/intl/datepicker/ar-AE.mjs
-var Ro = {};
-Ro = {
+var Lo = {};
+Lo = {
 	rangeOverflow: (e) => `\u{64A}\u{62C}\u{628} \u{623}\u{646} \u{62A}\u{643}\u{648}\u{646} \u{627}\u{644}\u{642}\u{64A}\u{645}\u{629} ${e.maxValue} \u{623}\u{648} \u{642}\u{628}\u{644} \u{630}\u{644}\u{643}.`,
 	rangeReversed: "تاريخ البدء يجب أن يكون قبل تاريخ الانتهاء.",
 	rangeUnderflow: (e) => `\u{64A}\u{62C}\u{628} \u{623}\u{646} \u{62A}\u{643}\u{648}\u{646} \u{627}\u{644}\u{642}\u{64A}\u{645}\u{629} ${e.minValue} \u{623}\u{648} \u{628}\u{639}\u{62F} \u{630}\u{644}\u{643}.`,
 	unavailableDate: "البيانات المحددة غير متاحة."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/bg-BG.mjs
-var zo = {};
-zo = {
+var Ro = {};
+Ro = {
 	rangeOverflow: (e) => `\u{421}\u{442}\u{43E}\u{439}\u{43D}\u{43E}\u{441}\u{442}\u{442}\u{430} \u{442}\u{440}\u{44F}\u{431}\u{432}\u{430} \u{434}\u{430} \u{435} ${e.maxValue} \u{438}\u{43B}\u{438} \u{43F}\u{43E}-\u{440}\u{430}\u{43D}\u{43D}\u{430}.`,
 	rangeReversed: "Началната дата трябва да е преди крайната.",
 	rangeUnderflow: (e) => `\u{421}\u{442}\u{43E}\u{439}\u{43D}\u{43E}\u{441}\u{442}\u{442}\u{430} \u{442}\u{440}\u{44F}\u{431}\u{432}\u{430} \u{434}\u{430} \u{435} ${e.minValue} \u{438}\u{43B}\u{438} \u{43F}\u{43E}-\u{43A}\u{44A}\u{441}\u{43D}\u{43E}.`,
 	unavailableDate: "Избраната дата не е налична."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/cs-CZ.mjs
-var Bo = {};
-Bo = {
+var zo = {};
+zo = {
 	rangeOverflow: (e) => `Hodnota mus\xed b\xfdt ${e.maxValue} nebo d\u{159}\xedv\u{11B}j\u{161}\xed.`,
 	rangeReversed: "Datum zahájení musí předcházet datu ukončení.",
 	rangeUnderflow: (e) => `Hodnota mus\xed b\xfdt ${e.minValue} nebo pozd\u{11B}j\u{161}\xed.`,
 	unavailableDate: "Vybrané datum není k dispozici."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/da-DK.mjs
-var Vo = {};
-Vo = {
+var Bo = {};
+Bo = {
 	rangeOverflow: (e) => `V\xe6rdien skal v\xe6re ${e.maxValue} eller tidligere.`,
 	rangeReversed: "Startdatoen skal være før slutdatoen.",
 	rangeUnderflow: (e) => `V\xe6rdien skal v\xe6re ${e.minValue} eller nyere.`,
 	unavailableDate: "Den valgte dato er ikke tilgængelig."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/de-DE.mjs
-var Ho = {};
-Ho = {
+var Vo = {};
+Vo = {
 	rangeOverflow: (e) => `Der Wert muss ${e.maxValue} oder fr\xfcher sein.`,
 	rangeReversed: "Das Startdatum muss vor dem Enddatum liegen.",
 	rangeUnderflow: (e) => `Der Wert muss ${e.minValue} oder sp\xe4ter sein.`,
 	unavailableDate: "Das ausgewählte Datum ist nicht verfügbar."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/el-GR.mjs
-var Uo = {};
-Uo = {
+var Ho = {};
+Ho = {
 	rangeOverflow: (e) => `\u{397} \u{3C4}\u{3B9}\u{3BC}\u{3AE} \u{3C0}\u{3C1}\u{3AD}\u{3C0}\u{3B5}\u{3B9} \u{3BD}\u{3B1} \u{3B5}\u{3AF}\u{3BD}\u{3B1}\u{3B9} ${e.maxValue} \u{3AE} \u{3C0}\u{3B1}\u{3BB}\u{3B1}\u{3B9}\u{3CC}\u{3C4}\u{3B5}\u{3C1}\u{3B7}.`,
 	rangeReversed: "Η ημερομηνία έναρξης πρέπει να είναι πριν από την ημερομηνία λήξης.",
 	rangeUnderflow: (e) => `\u{397} \u{3C4}\u{3B9}\u{3BC}\u{3AE} \u{3C0}\u{3C1}\u{3AD}\u{3C0}\u{3B5}\u{3B9} \u{3BD}\u{3B1} \u{3B5}\u{3AF}\u{3BD}\u{3B1}\u{3B9} ${e.minValue} \u{3AE} \u{3BC}\u{3B5}\u{3C4}\u{3B1}\u{3B3}\u{3B5}\u{3BD}\u{3AD}\u{3C3}\u{3C4}\u{3B5}\u{3C1}\u{3B7}.`,
 	unavailableDate: "Η επιλεγμένη ημερομηνία δεν είναι διαθέσιμη."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/en-US.mjs
-var Wo = {};
-Wo = {
+var Uo = {};
+Uo = {
 	rangeUnderflow: (e) => `Value must be ${e.minValue} or later.`,
 	rangeOverflow: (e) => `Value must be ${e.maxValue} or earlier.`,
 	rangeReversed: "Start date must be before end date.",
 	unavailableDate: "Selected date unavailable."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/es-ES.mjs
-var Go = {};
-Go = {
+var Wo = {};
+Wo = {
 	rangeOverflow: (e) => `El valor debe ser ${e.maxValue} o anterior.`,
 	rangeReversed: "La fecha de inicio debe ser anterior a la fecha de finalización.",
 	rangeUnderflow: (e) => `El valor debe ser ${e.minValue} o posterior.`,
 	unavailableDate: "Fecha seleccionada no disponible."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/et-EE.mjs
-var Ko = {};
-Ko = {
+var Go = {};
+Go = {
 	rangeOverflow: (e) => `V\xe4\xe4rtus peab olema ${e.maxValue} v\xf5i varasem.`,
 	rangeReversed: "Alguskuupäev peab olema enne lõppkuupäeva.",
 	rangeUnderflow: (e) => `V\xe4\xe4rtus peab olema ${e.minValue} v\xf5i hilisem.`,
 	unavailableDate: "Valitud kuupäev pole saadaval."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/fi-FI.mjs
-var qo = {};
-qo = {
+var Ko = {};
+Ko = {
 	rangeOverflow: (e) => `Arvon on oltava ${e.maxValue} tai sit\xe4 aikaisempi.`,
 	rangeReversed: "Aloituspäivän on oltava ennen lopetuspäivää.",
 	rangeUnderflow: (e) => `Arvon on oltava ${e.minValue} tai sit\xe4 my\xf6h\xe4isempi.`,
 	unavailableDate: "Valittu päivämäärä ei ole käytettävissä."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/fr-FR.mjs
-var Jo = {};
-Jo = {
+var qo = {};
+qo = {
 	rangeOverflow: (e) => `La valeur doit \xeatre ${e.maxValue} ou ant\xe9rieure.`,
 	rangeReversed: "La date de début doit être antérieure à la date de fin.",
 	rangeUnderflow: (e) => `La valeur doit \xeatre ${e.minValue} ou ult\xe9rieure.`,
 	unavailableDate: "La date sélectionnée n’est pas disponible."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/he-IL.mjs
-var Yo = {};
-Yo = {
+var Jo = {};
+Jo = {
 	rangeOverflow: (e) => `\u{5D4}\u{5E2}\u{5E8}\u{5DA} \u{5D7}\u{5D9}\u{5D9}\u{5D1} \u{5DC}\u{5D4}\u{5D9}\u{5D5}\u{5EA} ${e.maxValue} \u{5D0}\u{5D5} \u{5DE}\u{5D5}\u{5E7}\u{5D3}\u{5DD} \u{5D9}\u{5D5}\u{5EA}\u{5E8}.`,
 	rangeReversed: "תאריך ההתחלה חייב להיות לפני תאריך הסיום.",
 	rangeUnderflow: (e) => `\u{5D4}\u{5E2}\u{5E8}\u{5DA} \u{5D7}\u{5D9}\u{5D9}\u{5D1} \u{5DC}\u{5D4}\u{5D9}\u{5D5}\u{5EA} ${e.minValue} \u{5D0}\u{5D5} \u{5DE}\u{5D0}\u{5D5}\u{5D7}\u{5E8} \u{5D9}\u{5D5}\u{5EA}\u{5E8}.`,
 	unavailableDate: "התאריך הנבחר אינו זמין."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/hr-HR.mjs
-var Xo = {};
-Xo = {
+var Yo = {};
+Yo = {
 	rangeOverflow: (e) => `Vrijednost mora biti ${e.maxValue} ili ranije.`,
 	rangeReversed: "Datum početka mora biti prije datuma završetka.",
 	rangeUnderflow: (e) => `Vrijednost mora biti ${e.minValue} ili kasnije.`,
 	unavailableDate: "Odabrani datum nije dostupan."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/hu-HU.mjs
-var Zo = {};
-Zo = {
+var Xo = {};
+Xo = {
 	rangeOverflow: (e) => `Az \xe9rt\xe9knek ${e.maxValue} vagy kor\xe1bbinak kell lennie.`,
 	rangeReversed: "A kezdő dátumnak a befejező dátumnál korábbinak kell lennie.",
 	rangeUnderflow: (e) => `Az \xe9rt\xe9knek ${e.minValue} vagy k\xe9s\u{151}bbinek kell lennie.`,
 	unavailableDate: "A kiválasztott dátum nem érhető el."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/it-IT.mjs
-var Qo = {};
-Qo = {
+var Zo = {};
+Zo = {
 	rangeOverflow: (e) => `Il valore deve essere ${e.maxValue} o precedente.`,
 	rangeReversed: "La data di inizio deve essere antecedente alla data di fine.",
 	rangeUnderflow: (e) => `Il valore deve essere ${e.minValue} o successivo.`,
 	unavailableDate: "Data selezionata non disponibile."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/ja-JP.mjs
-var $o = {};
-$o = {
+var Qo = {};
+Qo = {
 	rangeOverflow: (e) => `\u{5024}\u{306F} ${e.maxValue} \u{4EE5}\u{4E0B}\u{306B}\u{3059}\u{308B}\u{5FC5}\u{8981}\u{304C}\u{3042}\u{308A}\u{307E}\u{3059}\u{3002}`,
 	rangeReversed: "開始日は終了日より前にする必要があります。",
 	rangeUnderflow: (e) => `\u{5024}\u{306F} ${e.minValue} \u{4EE5}\u{4E0A}\u{306B}\u{3059}\u{308B}\u{5FC5}\u{8981}\u{304C}\u{3042}\u{308A}\u{307E}\u{3059}\u{3002}`,
 	unavailableDate: "選択した日付は使用できません。"
 };
 // node_modules/react-stately/dist/private/intl/datepicker/ko-KR.mjs
-var es = {};
-es = {
+var $o = {};
+$o = {
 	rangeOverflow: (e) => `\u{AC12}\u{C740} ${e.maxValue} \u{C774}\u{C804}\u{C774}\u{C5B4}\u{C57C} \u{D569}\u{B2C8}\u{B2E4}.`,
 	rangeReversed: "시작일은 종료일 이전이어야 합니다.",
 	rangeUnderflow: (e) => `\u{AC12}\u{C740} ${e.minValue} \u{C774}\u{D6C4}\u{C5EC}\u{C57C} \u{D569}\u{B2C8}\u{B2E4}.`,
 	unavailableDate: "선택한 날짜를 사용할 수 없습니다."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/lt-LT.mjs
-var ts = {};
-ts = {
+var es = {};
+es = {
 	rangeOverflow: (e) => `Reik\u{161}m\u{117} turi b\u{16B}ti ${e.maxValue} arba ankstesn\u{117}.`,
 	rangeReversed: "Pradžios data turi būti ankstesnė nei pabaigos data.",
 	rangeUnderflow: (e) => `Reik\u{161}m\u{117} turi b\u{16B}ti ${e.minValue} arba naujesn\u{117}.`,
 	unavailableDate: "Pasirinkta data nepasiekiama."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/lv-LV.mjs
-var ns = {};
-ns = {
+var ts = {};
+ts = {
 	rangeOverflow: (e) => `V\u{113}rt\u{12B}bai ir j\u{101}b\u{16B}t ${e.maxValue} vai agr\u{101}kai.`,
 	rangeReversed: "Sākuma datumam ir jābūt pirms beigu datuma.",
 	rangeUnderflow: (e) => `V\u{113}rt\u{12B}bai ir j\u{101}b\u{16B}t ${e.minValue} vai v\u{113}l\u{101}kai.`,
 	unavailableDate: "Atlasītais datums nav pieejams."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/nb-NO.mjs
-var rs = {};
-rs = {
+var ns = {};
+ns = {
 	rangeOverflow: (e) => `Verdien m\xe5 v\xe6re ${e.maxValue} eller tidligere.`,
 	rangeReversed: "Startdatoen må være før sluttdatoen.",
 	rangeUnderflow: (e) => `Verdien m\xe5 v\xe6re ${e.minValue} eller senere.`,
 	unavailableDate: "Valgt dato utilgjengelig."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/nl-NL.mjs
-var is = {};
-is = {
+var rs = {};
+rs = {
 	rangeOverflow: (e) => `Waarde moet ${e.maxValue} of eerder zijn.`,
 	rangeReversed: "De startdatum moet voor de einddatum liggen.",
 	rangeUnderflow: (e) => `Waarde moet ${e.minValue} of later zijn.`,
 	unavailableDate: "Geselecteerde datum niet beschikbaar."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/pl-PL.mjs
-var as = {};
-as = {
+var is = {};
+is = {
 	rangeOverflow: (e) => `Warto\u{15B}\u{107} musi mie\u{107} warto\u{15B}\u{107} ${e.maxValue} lub wcze\u{15B}niejsz\u{105}.`,
 	rangeReversed: "Data rozpoczęcia musi być wcześniejsza niż data zakończenia.",
 	rangeUnderflow: (e) => `Warto\u{15B}\u{107} musi mie\u{107} warto\u{15B}\u{107} ${e.minValue} lub p\xf3\u{17A}niejsz\u{105}.`,
 	unavailableDate: "Wybrana data jest niedostępna."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/pt-BR.mjs
-var os = {};
-os = {
+var as = {};
+as = {
 	rangeOverflow: (e) => `O valor deve ser ${e.maxValue} ou anterior.`,
 	rangeReversed: "A data inicial deve ser anterior à data final.",
 	rangeUnderflow: (e) => `O valor deve ser ${e.minValue} ou posterior.`,
 	unavailableDate: "Data selecionada indisponível."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/pt-PT.mjs
-var ss = {};
-ss = {
+var os = {};
+os = {
 	rangeOverflow: (e) => `O valor tem de ser ${e.maxValue} ou anterior.`,
 	rangeReversed: "A data de início deve ser anterior à data de fim.",
 	rangeUnderflow: (e) => `O valor tem de ser ${e.minValue} ou posterior.`,
 	unavailableDate: "Data selecionada indisponível."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/ro-RO.mjs
-var cs = {};
-cs = {
+var ss = {};
+ss = {
 	rangeOverflow: (e) => `Valoarea trebuie s\u{103} fie ${e.maxValue} sau anterioar\u{103}.`,
 	rangeReversed: "Data de început trebuie să fie anterioară datei de sfârșit.",
 	rangeUnderflow: (e) => `Valoarea trebuie s\u{103} fie ${e.minValue} sau ulterioar\u{103}.`,
 	unavailableDate: "Data selectată nu este disponibilă."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/ru-RU.mjs
-var ls = {};
-ls = {
+var cs = {};
+cs = {
 	rangeOverflow: (e) => `\u{417}\u{43D}\u{430}\u{447}\u{435}\u{43D}\u{438}\u{435} \u{434}\u{43E}\u{43B}\u{436}\u{43D}\u{43E} \u{431}\u{44B}\u{442}\u{44C} \u{43D}\u{435} \u{43F}\u{43E}\u{437}\u{436}\u{435} ${e.maxValue}.`,
 	rangeReversed: "Дата начала должна предшествовать дате окончания.",
 	rangeUnderflow: (e) => `\u{417}\u{43D}\u{430}\u{447}\u{435}\u{43D}\u{438}\u{435} \u{434}\u{43E}\u{43B}\u{436}\u{43D}\u{43E} \u{431}\u{44B}\u{442}\u{44C} \u{43D}\u{435} \u{440}\u{430}\u{43D}\u{44C}\u{448}\u{435} ${e.minValue}.`,
 	unavailableDate: "Выбранная дата недоступна."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/sk-SK.mjs
-var us = {};
-us = {
+var ls = {};
+ls = {
 	rangeOverflow: (e) => `Hodnota mus\xed by\u{165} ${e.maxValue} alebo skor\u{161}ia.`,
 	rangeReversed: "Dátum začiatku musí byť skorší ako dátum konca.",
 	rangeUnderflow: (e) => `Hodnota mus\xed by\u{165} ${e.minValue} alebo neskor\u{161}ia.`,
 	unavailableDate: "Vybratý dátum je nedostupný."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/sl-SI.mjs
-var ds = {};
-ds = {
+var us = {};
+us = {
 	rangeOverflow: (e) => `Vrednost mora biti ${e.maxValue} ali starej\u{161}a.`,
 	rangeReversed: "Začetni datum mora biti pred končnim datumom.",
 	rangeUnderflow: (e) => `Vrednost mora biti ${e.minValue} ali novej\u{161}a.`,
 	unavailableDate: "Izbrani datum ni na voljo."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/sr-SP.mjs
-var fs = {};
-fs = {
+var ds = {};
+ds = {
 	rangeOverflow: (e) => `Vrednost mora da bude ${e.maxValue} ili starija.`,
 	rangeReversed: "Datum početka mora biti pre datuma završetka.",
 	rangeUnderflow: (e) => `Vrednost mora da bude ${e.minValue} ili novija.`,
 	unavailableDate: "Izabrani datum nije dostupan."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/sv-SE.mjs
-var ps = {};
-ps = {
+var fs = {};
+fs = {
 	rangeOverflow: (e) => `V\xe4rdet m\xe5ste vara ${e.maxValue} eller tidigare.`,
 	rangeReversed: "Startdatumet måste vara före slutdatumet.",
 	rangeUnderflow: (e) => `V\xe4rdet m\xe5ste vara ${e.minValue} eller senare.`,
 	unavailableDate: "Det valda datumet är inte tillgängligt."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/tr-TR.mjs
-var ms = {};
-ms = {
+var ps = {};
+ps = {
 	rangeOverflow: (e) => `De\u{11F}er, ${e.maxValue} veya \xf6ncesi olmal\u{131}d\u{131}r.`,
 	rangeReversed: "Başlangıç tarihi bitiş tarihinden önce olmalıdır.",
 	rangeUnderflow: (e) => `De\u{11F}er, ${e.minValue} veya sonras\u{131} olmal\u{131}d\u{131}r.`,
 	unavailableDate: "Seçilen tarih kullanılamıyor."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/uk-UA.mjs
-var hs = {};
-hs = {
+var ms = {};
+ms = {
 	rangeOverflow: (e) => `\u{417}\u{43D}\u{430}\u{447}\u{435}\u{43D}\u{43D}\u{44F} \u{43C}\u{430}\u{454} \u{431}\u{443}\u{442}\u{438} \u{43D}\u{435} \u{43F}\u{456}\u{437}\u{43D}\u{456}\u{448}\u{435} ${e.maxValue}.`,
 	rangeReversed: "Дата початку має передувати даті завершення.",
 	rangeUnderflow: (e) => `\u{417}\u{43D}\u{430}\u{447}\u{435}\u{43D}\u{43D}\u{44F} \u{43C}\u{430}\u{454} \u{431}\u{443}\u{442}\u{438} \u{43D}\u{435} \u{440}\u{430}\u{43D}\u{456}\u{448}\u{435} ${e.minValue}.`,
 	unavailableDate: "Вибрана дата недоступна."
 };
 // node_modules/react-stately/dist/private/intl/datepicker/zh-CN.mjs
-var gs = {};
-gs = {
+var hs = {};
+hs = {
 	rangeOverflow: (e) => `\u{503C}\u{5FC5}\u{987B}\u{662F} ${e.maxValue} \u{6216}\u{66F4}\u{65E9}\u{65E5}\u{671F}\u{3002}`,
 	rangeReversed: "开始日期必须早于结束日期。",
 	rangeUnderflow: (e) => `\u{503C}\u{5FC5}\u{987B}\u{662F} ${e.minValue} \u{6216}\u{66F4}\u{665A}\u{65E5}\u{671F}\u{3002}`,
 	unavailableDate: "所选日期不可用。"
 };
 // node_modules/react-stately/dist/private/intl/datepicker/zh-TW.mjs
-var _s = {};
-_s = {
+var gs = {};
+gs = {
 	rangeOverflow: (e) => `\u{503C}\u{5FC5}\u{9808}\u{662F} ${e.maxValue} \u{6216}\u{66F4}\u{65E9}\u{3002}`,
 	rangeReversed: "開始日期必須在結束日期之前。",
 	rangeUnderflow: (e) => `\u{503C}\u{5FC5}\u{9808}\u{662F} ${e.minValue} \u{6216}\u{66F4}\u{665A}\u{3002}`,
 	unavailableDate: "所選日期無法使用。"
 };
 // node_modules/react-stately/dist/private/datepicker/intlStrings.mjs
-var vs = {};
-vs = {
-	"ar-AE": Ro,
-	"bg-BG": zo,
-	"cs-CZ": Bo,
-	"da-DK": Vo,
-	"de-DE": Ho,
-	"el-GR": Uo,
-	"en-US": Wo,
-	"es-ES": Go,
-	"et-EE": Ko,
-	"fi-FI": qo,
-	"fr-FR": Jo,
-	"he-IL": Yo,
-	"hr-HR": Xo,
-	"hu-HU": Zo,
-	"it-IT": Qo,
-	"ja-JP": $o,
-	"ko-KR": es,
-	"lt-LT": ts,
-	"lv-LV": ns,
-	"nb-NO": rs,
-	"nl-NL": is,
-	"pl-PL": as,
-	"pt-BR": os,
-	"pt-PT": ss,
-	"ro-RO": cs,
-	"ru-RU": ls,
-	"sk-SK": us,
-	"sl-SI": ds,
-	"sr-SP": fs,
-	"sv-SE": ps,
-	"tr-TR": ms,
-	"uk-UA": hs,
-	"zh-CN": gs,
-	"zh-TW": _s
+var _s = {};
+_s = {
+	"ar-AE": Lo,
+	"bg-BG": Ro,
+	"cs-CZ": zo,
+	"da-DK": Bo,
+	"de-DE": Vo,
+	"el-GR": Ho,
+	"en-US": Uo,
+	"es-ES": Wo,
+	"et-EE": Go,
+	"fi-FI": Ko,
+	"fr-FR": qo,
+	"he-IL": Jo,
+	"hr-HR": Yo,
+	"hu-HU": Xo,
+	"it-IT": Zo,
+	"ja-JP": Qo,
+	"ko-KR": $o,
+	"lt-LT": es,
+	"lv-LV": ts,
+	"nb-NO": ns,
+	"nl-NL": rs,
+	"pl-PL": is,
+	"pt-BR": as,
+	"pt-PT": os,
+	"ro-RO": ss,
+	"ru-RU": cs,
+	"sk-SK": ls,
+	"sl-SI": us,
+	"sr-SP": ds,
+	"sv-SE": fs,
+	"tr-TR": ps,
+	"uk-UA": ms,
+	"zh-CN": hs,
+	"zh-TW": gs
 };
 // node_modules/react-stately/dist/private/datepicker/utils.mjs
-function ys(e) {
+function vs(e) {
 	return e && e.__esModule ? e.default : e;
 }
-var bs = new ve(ys(vs));
-function xs() {
+var ys = new ve(vs(_s));
+function bs() {
 	let e = typeof navigator < "u" && (navigator.language || navigator.userLanguage) || "en-US";
 	try {
 		Intl.DateTimeFormat.supportedLocalesOf([e]);
@@ -1832,10 +1832,10 @@ function xs() {
 	}
 	return e;
 }
-function Ss(e, t, n, i, a) {
+function xs(e, t, n, i, a) {
 	let o = e != null && n != null && e.compare(n) > 0, s = e != null && t != null && e.compare(t) < 0, c = e != null && i?.(e) || !1, l = o || s || c, u = [];
 	if (l) {
-		let e = xs(), i = ve.getGlobalDictionaryForPackage("@react-stately/datepicker") || bs, l = new Ce(e, i), d = new r(e, Ts({}, a)), f = d.resolvedOptions().timeZone;
+		let e = bs(), i = ve.getGlobalDictionaryForPackage("@react-stately/datepicker") || ys, l = new Ce(e, i), d = new r(e, ws({}, a)), f = d.resolvedOptions().timeZone;
 		s && t != null && u.push(l.format("rangeUnderflow", { minValue: d.format(t.toDate(f)) })), o && n != null && u.push(l.format("rangeOverflow", { maxValue: d.format(n.toDate(f)) })), c && u.push(l.format("unavailableDate"));
 	}
 	return {
@@ -1856,14 +1856,14 @@ function Ss(e, t, n, i, a) {
 		}
 	};
 }
-var Cs = {
+var Ss = {
 	year: "numeric",
 	month: "numeric",
 	day: "numeric",
 	hour: "numeric",
 	minute: "2-digit",
 	second: "2-digit"
-}, ws = {
+}, Cs = {
 	year: "numeric",
 	month: "2-digit",
 	day: "2-digit",
@@ -1871,9 +1871,9 @@ var Cs = {
 	minute: "2-digit",
 	second: "2-digit"
 };
-function Ts(e, t) {
+function ws(e, t) {
 	e = {
-		...t.shouldForceLeadingZeros ? ws : Cs,
+		...t.shouldForceLeadingZeros ? Cs : Ss,
 		...e
 	};
 	let n = t.granularity || "minute", r = Object.keys(e), i = r.indexOf(t.maxGranularity ?? "year");
@@ -1883,12 +1883,12 @@ function Ts(e, t) {
 	let o = r.slice(i, a + 1).reduce((t, n) => (t[n] = e[n], t), {});
 	return t.hourCycle != null && (o.hour12 = t.hourCycle === 12), o.timeZone = t.timeZone || "UTC", (n === "hour" || n === "minute" || n === "second") && t.timeZone && !t.hideTimeZone && (o.timeZoneName = "short"), t.showEra && i === 0 && (o.era = "short"), o;
 }
-function Es(e, t) {
+function Ts(e, t) {
 	if (e === null) return null;
 	if (e) return Me(e, t);
 }
-function Ds(e, t, n, r) {
-	if (e) return Es(e, n);
+function Es(e, t, n, r) {
+	if (e) return Ts(e, n);
 	let i = Me(ye(r ?? be()).set({
 		hour: 0,
 		minute: 0,
@@ -1897,7 +1897,7 @@ function Ds(e, t, n, r) {
 	}), n);
 	return t === "year" || t === "month" || t === "day" ? Ae(i) : r ? i : je(i);
 }
-function Os(e, t) {
+function Ds(e, t) {
 	let n = e && "timeZone" in e ? e.timeZone : void 0, r = e && "minute" in e ? "minute" : "day";
 	if (e && t && !(t in e)) throw Error("Invalid granularity " + t + " for value " + e.toString());
 	let [i, a] = (0, Z.useState)([r, n]);
@@ -1906,7 +1906,7 @@ function Os(e, t) {
 	return [t, o];
 }
 // node_modules/react-stately/dist/private/datepicker/placeholders.mjs
-var ks = new ve({
+var Os = new ve({
 	ach: {
 		year: "mwaka",
 		month: "dwe",
@@ -2298,14 +2298,14 @@ var ks = new ve({
 		day: "日"
 	}
 }, "en");
-function As(e, t, n) {
-	return e === "era" || e === "dayPeriod" ? t : e === "year" || e === "month" || e === "day" ? ks.getStringForLocale(e, n) : "––";
+function ks(e, t, n) {
+	return e === "era" || e === "dayPeriod" ? t : e === "year" || e === "month" || e === "day" ? Os.getStringForLocale(e, n) : "––";
 }
 // node_modules/react-stately/dist/private/datepicker/IncompleteDate.mjs
-var js = class e {
+var As = class e {
 	constructor(e, t, n) {
 		if (this.era = n?.era ?? null, this.calendar = e, this.year = n?.year ?? null, this.month = n?.month ?? null, this.day = n?.day ?? null, this.hour = n?.hour ?? null, this.hourCycle = t, this.dayPeriod = null, this.minute = n?.minute ?? null, this.second = n?.second ?? null, this.millisecond = n?.millisecond ?? null, this.offset = "offset" in (n ?? {}) ? n.offset : null, this.hour != null) {
-			let [e, n] = Ns(this.hour, t);
+			let [e, n] = Ms(this.hour, t);
 			this.dayPeriod = e, this.hour = n;
 		}
 	}
@@ -2319,7 +2319,7 @@ var js = class e {
 	validate(e, t) {
 		return t.every((t) => {
 			if ((t === "hour" || t === "dayPeriod") && "hour" in e) {
-				let [t, n] = Ns(e.hour, this.hourCycle);
+				let [t, n] = Ms(e.hour, this.hourCycle);
 				return this.dayPeriod === t && this.hour === n;
 			}
 			return this[t] === e[t];
@@ -2330,7 +2330,7 @@ var js = class e {
 	}
 	set(e, t, n) {
 		let r = this.copy();
-		return r[e] = t, e === "hour" && r.dayPeriod == null && "hour" in n && (r.dayPeriod = Ns(n.hour, this.hourCycle)[0]), e === "year" && r.era == null && (r.era = n.era), e !== "second" && e !== "literal" && e !== "timeZoneName" && (r.offset = null), r;
+		return r[e] = t, e === "hour" && r.dayPeriod == null && "hour" in n && (r.dayPeriod = Ms(n.hour, this.hourCycle)[0]), e === "year" && r.era == null && (r.era = n.era), e !== "second" && e !== "literal" && e !== "timeZoneName" && (r.offset = null), r;
 	}
 	clear(e) {
 		let t = this.copy();
@@ -2340,7 +2340,7 @@ var js = class e {
 		let i = this.copy();
 		if (i[e] == null && e !== "dayPeriod" && e !== "era") {
 			if (e === "hour" && "hour" in n) {
-				let [e, t] = Ns(n.hour, this.hourCycle);
+				let [e, t] = Ms(n.hour, this.hourCycle);
 				i.dayPeriod = e, i.hour = t;
 			} else i[e] = n[e];
 			return e === "year" && i.era == null && (i.era = n.era), i;
@@ -2348,7 +2348,7 @@ var js = class e {
 		switch (e) {
 			case "era": {
 				let e = this.calendar.getEras(), n = e.indexOf(i.era);
-				n = Ms(n, t, 0, e.length - 1), i.era = e[n];
+				n = js(n, t, 0, e.length - 1), i.era = e[n];
 				break;
 			}
 			case "year": {
@@ -2357,10 +2357,10 @@ var js = class e {
 				break;
 			}
 			case "month":
-				i.month = Ms(i.month ?? 1, t, 1, this.calendar.getMaximumMonthsInYear());
+				i.month = js(i.month ?? 1, t, 1, this.calendar.getMaximumMonthsInYear());
 				break;
 			case "day":
-				i.day = Ms(i.day ?? 1, t, 1, this.calendar.getMaximumDaysInMonth());
+				i.day = js(i.day ?? 1, t, 1, this.calendar.getMaximumDaysInMonth());
 				break;
 			case "hour": {
 				let e = r.some((e) => [
@@ -2374,28 +2374,28 @@ var js = class e {
 						hourCycle: this.hourCycle === "h12" ? 12 : 24,
 						round: !1
 					});
-					let [r, a] = Ns(e.hour, this.hourCycle);
+					let [r, a] = Ms(e.hour, this.hourCycle);
 					i.hour = a, i.dayPeriod = r, i.offset = e.offset;
 				} else {
 					let e = i.hour ?? 0, r = this.getSegmentLimits("hour");
-					i.hour = Ms(e, t, r.minValue, r.maxValue), i.dayPeriod == null && "hour" in n && (i.dayPeriod = Ns(n.hour, this.hourCycle)[0]);
+					i.hour = js(e, t, r.minValue, r.maxValue), i.dayPeriod == null && "hour" in n && (i.dayPeriod = Ms(n.hour, this.hourCycle)[0]);
 				}
 				break;
 			}
 			case "dayPeriod":
-				i.dayPeriod = Ms(i.dayPeriod ?? 0, t, 0, 1);
+				i.dayPeriod = js(i.dayPeriod ?? 0, t, 0, 1);
 				break;
 			case "minute":
-				i.minute = Ms(i.minute ?? 0, t, 0, 59, !0);
+				i.minute = js(i.minute ?? 0, t, 0, 59, !0);
 				break;
-			case "second": i.second = Ms(i.second ?? 0, t, 0, 59, !0);
+			case "second": i.second = js(i.second ?? 0, t, 0, 59, !0);
 		}
 		return i;
 	}
 	toValue(e) {
 		if ("hour" in e) {
 			let t = this.hour;
-			t == null ? (this.hourCycle === "h12" || this.hourCycle === "h11") && (t = this.dayPeriod === 1 ? 12 : 0) : t = Ps(t, this.dayPeriod ?? 0, this.hourCycle);
+			t == null ? (this.hourCycle === "h12" || this.hourCycle === "h11") && (t = this.dayPeriod === 1 ? 12 : 0) : t = Ns(t, this.dayPeriod ?? 0, this.hourCycle);
 			let n = e.set({
 				era: this.era ?? e.era,
 				year: this.year ?? e.year,
@@ -2466,7 +2466,7 @@ var js = class e {
 		}
 	}
 };
-function Ms(e, t, n, r, i = !1) {
+function js(e, t, n, r, i = !1) {
 	if (i) {
 		e += Math.sign(t), e < n && (e = r);
 		let i = Math.abs(t);
@@ -2474,7 +2474,7 @@ function Ms(e, t, n, r, i = !1) {
 	} else e += t, e < n ? e = r - (n - e - 1) : e > r && (e = n + (e - r - 1));
 	return e;
 }
-function Ns(e, t) {
+function Ms(e, t) {
 	let n = +(e >= 12);
 	switch (t) {
 		case "h11":
@@ -2490,7 +2490,7 @@ function Ns(e, t) {
 	}
 	return [n, e];
 }
-function Ps(e, t, n) {
+function Ns(e, t, n) {
 	switch (n) {
 		case "h11":
 			t === 1 && (e += 12);
@@ -2503,7 +2503,7 @@ function Ps(e, t, n) {
 	return e;
 }
 // node_modules/react-stately/dist/private/datepicker/useDateFieldState.mjs
-var Fs = {
+var Ps = {
 	year: !0,
 	month: !0,
 	day: !0,
@@ -2512,21 +2512,21 @@ var Fs = {
 	second: !0,
 	dayPeriod: !0,
 	era: !0
-}, Is = {
+}, Fs = {
 	year: 5,
 	month: 2,
 	day: 7,
 	hour: 2,
 	minute: 15,
 	second: 15
-}, Ls = {
+}, Is = {
 	dayperiod: "dayPeriod",
 	relatedYear: "year",
 	yearName: "literal",
 	unknown: "literal"
 };
-function Rs(e) {
-	let { locale: t, createCalendar: n, hideTimeZone: i, isDisabled: a = !1, isReadOnly: o = !1, isRequired: s = !1, minValue: c, maxValue: l, isDateUnavailable: u } = e, d = e.value || e.defaultValue || e.placeholderValue || null, [f, p] = Os(d, e.granularity), m = p || "UTC";
+function Ls(e) {
+	let { locale: t, createCalendar: n, hideTimeZone: i, isDisabled: a = !1, isReadOnly: o = !1, isRequired: s = !1, minValue: c, maxValue: l, isDateUnavailable: u } = e, d = e.value || e.defaultValue || e.placeholderValue || null, [f, p] = Ds(d, e.granularity), m = p || "UTC";
 	if (d && !(f in d)) throw Error("Invalid granularity " + f + " for value " + d.toString());
 	let [h, g] = (0, Z.useMemo)(() => {
 		let i = new r(t, {
@@ -2539,7 +2539,7 @@ function Rs(e) {
 		t,
 		e.hourCycle,
 		n
-	]), [_, v] = x(e.value, e.defaultValue ?? null, e.onChange), [y] = (0, Z.useState)(_), b = (0, Z.useMemo)(() => Es(_, h) ?? null, [_, h]), [S, C] = (0, Z.useState)(() => new js(h, g, b)), w = h.identifier === "gregory" && S.era === "BC", T = (0, Z.useMemo)(() => ({
+	]), [_, v] = x(e.value, e.defaultValue ?? null, e.onChange), [y] = (0, Z.useState)(_), b = (0, Z.useMemo)(() => Ts(_, h) ?? null, [_, h]), [S, C] = (0, Z.useState)(() => new As(h, g, b)), w = h.identifier === "gregory" && S.era === "BC", T = (0, Z.useMemo)(() => ({
 		granularity: f,
 		maxGranularity: e.maxGranularity ?? "year",
 		timeZone: p,
@@ -2555,12 +2555,12 @@ function Rs(e) {
 		p,
 		i,
 		w
-	]), E = (0, Z.useMemo)(() => Ts({}, T), [T]), D = (0, Z.useMemo)(() => new r(t, E), [t, E]), O = (0, Z.useMemo)(() => D.resolvedOptions(), [D]), k = (0, Z.useMemo)(() => Ds(e.placeholderValue, f, h, p), [
+	]), ee = (0, Z.useMemo)(() => ws({}, T), [T]), E = (0, Z.useMemo)(() => new r(t, ee), [t, ee]), D = (0, Z.useMemo)(() => E.resolvedOptions(), [E]), O = (0, Z.useMemo)(() => Es(e.placeholderValue, f, h, p), [
 		e.placeholderValue,
 		f,
 		h,
 		p
-	]), A = (0, Z.useMemo)(() => {
+	]), k = (0, Z.useMemo)(() => {
 		let t = g === "h11" || g === "h12", n = [
 			"era",
 			"year",
@@ -2576,19 +2576,19 @@ function Rs(e) {
 		e.maxGranularity,
 		f,
 		g
-	]), [ee, te] = (0, Z.useState)(b), [ne, re] = (0, Z.useState)(h), [ie, ae] = (0, Z.useState)(g);
-	b === ee && g === ie && Se(h, ne) || (S = new js(h, g, b), te(b), re(h), ae(g), C(S));
+	]), [te, ne] = (0, Z.useState)(b), [re, ie] = (0, Z.useState)(h), [A, ae] = (0, Z.useState)(g);
+	b === te && g === A && Se(h, re) || (S = new As(h, g, b), ne(b), ie(h), ae(g), C(S));
 	let oe = (t) => {
 		if (!(e.isDisabled || e.isReadOnly)) {
-			if (t == null || t instanceof js && t.isCleared(A)) C(new js(h, g, b)), v(null);
-			else if (!(t instanceof js)) t = Me(t, d?.calendar || new he()), C(new js(h, g, b)), v(t);
+			if (t == null || t instanceof As && t.isCleared(k)) C(new As(h, g, b)), v(null);
+			else if (!(t instanceof As)) t = Me(t, d?.calendar || new he()), C(new As(h, g, b)), v(t);
 			else {
-				if (t.isComplete(A)) {
-					let e = t.toValue(b ?? k);
-					if (t.validate(e, A)) {
+				if (t.isComplete(k)) {
+					let e = t.toValue(b ?? O);
+					if (t.validate(e, k)) {
 						let t = Me(e, d?.calendar || new he());
 						if (!_ || t.compare(_) !== 0) {
-							C(new js(h, g, b)), v(t);
+							C(new As(h, g, b)), v(t);
 							return;
 						}
 					}
@@ -2596,22 +2596,22 @@ function Rs(e) {
 				C(t);
 			}
 		}
-	}, se = (0, Z.useMemo)(() => S.toValue(b ?? k).toDate(m), [
+	}, se = (0, Z.useMemo)(() => S.toValue(b ?? O).toDate(m), [
 		S,
 		m,
 		b,
-		k
-	]), ce = (0, Z.useMemo)(() => zs(se, S, D, O, h, t, f), [
+		O
+	]), ce = (0, Z.useMemo)(() => Rs(se, S, E, D, h, t, f), [
 		se,
+		E,
 		D,
-		O,
 		S,
 		h,
 		t,
 		f
 	]), le = (e, t) => {
-		oe(S.cycle(e, t, k, A));
-	}, ue = (0, Z.useMemo)(() => Ss(_, c, l, u, T), [
+		oe(S.cycle(e, t, O, k));
+	}, ue = (0, Z.useMemo)(() => xs(_, c, l, u, T), [
 		_,
 		c,
 		l,
@@ -2630,7 +2630,7 @@ function Rs(e) {
 		calendar: h,
 		setValue: oe,
 		segments: ce,
-		dateFormatter: D,
+		dateFormatter: E,
 		validationState: pe,
 		isInvalid: fe,
 		granularity: f,
@@ -2645,26 +2645,26 @@ function Rs(e) {
 			le(e, -1);
 		},
 		incrementPage(e) {
-			le(e, Is[e] || 1);
+			le(e, Fs[e] || 1);
 		},
 		decrementPage(e) {
-			le(e, -(Is[e] || 1));
+			le(e, -(Fs[e] || 1));
 		},
 		incrementToMax(e) {
 			let t = e === "hour" && g === "h12" ? 11 : S.getSegmentLimits(e).maxValue;
-			oe(S.set(e, t, k));
+			oe(S.set(e, t, O));
 		},
 		decrementToMin(e) {
 			let t = e === "hour" && g === "h12" ? 12 : S.getSegmentLimits(e).minValue;
-			oe(S.set(e, t, k));
+			oe(S.set(e, t, O));
 		},
 		setSegment(e, t) {
-			oe(S.set(e, t, k));
+			oe(S.set(e, t, O));
 		},
 		confirmPlaceholder() {
-			if (!(e.isDisabled || e.isReadOnly) && S.isComplete(A)) {
-				let e = S.toValue(b ?? k), t = Me(e, d?.calendar || new he());
-				_ && t.compare(_) === 0 || v(t), C(new js(h, g, b));
+			if (!(e.isDisabled || e.isReadOnly) && S.isComplete(k)) {
+				let e = S.toValue(b ?? O), t = Me(e, d?.calendar || new he());
+				_ && t.compare(_) === 0 || v(t), C(new As(h, g, b));
 			}
 		},
 		clearSegment(e) {
@@ -2673,11 +2673,11 @@ function Rs(e) {
 		},
 		formatValue(e) {
 			if (!b) return "";
-			let n = Ts(e, T);
+			let n = ws(e, T);
 			return new r(t, n).format(se);
 		},
 		getDateFormatter(e, t) {
-			let n = Ts({}, {
+			let n = ws({}, {
 				...T,
 				...t
 			});
@@ -2685,7 +2685,7 @@ function Rs(e) {
 		}
 	};
 }
-function zs(e, t, n, r, i, o, s) {
+function Rs(e, t, n, r, i, o, s) {
 	let c = [
 		"hour",
 		"minute",
@@ -2700,9 +2700,9 @@ function zs(e, t, n, r, i, o, s) {
 	}
 	let f = [];
 	for (let e of l) {
-		let n = Ls[e.type] || e.type, r = Fs[n];
+		let n = Is[e.type] || e.type, r = Ps[n];
 		n === "era" && i.getEras().length === 1 && (r = !1);
-		let a = Fs[n] && t[e.type] == null, l = Fs[n] ? As(n, e.value, o) : null, u = {
+		let a = Ps[n] && t[e.type] == null, l = Ps[n] ? ks(n, e.value, o) : null, u = {
 			type: n,
 			text: a ? l : e.value,
 			...t.getSegmentLimits(n),
@@ -2733,19 +2733,19 @@ function zs(e, t, n, r, i, o, s) {
 	return f;
 }
 // node_modules/react-stately/dist/private/datepicker/useTimeFieldState.mjs
-function Bs(e) {
+function zs(e) {
 	let { placeholderValue: t = new u(), minValue: n, maxValue: r, defaultValue: i, granularity: a, validate: o } = e, [s, c] = x(e.value, i ?? null, e.onChange), l = s || t, d = l && "day" in l ? l : void 0, f = i && "timeZone" in i ? i.timeZone : void 0, p = (0, Z.useMemo)(() => {
 		let e = l && "timeZone" in l ? l.timeZone : void 0;
-		return (e || f) && t ? ke(Vs(t), e || f) : Vs(t);
+		return (e || f) && t ? ke(Bs(t), e || f) : Bs(t);
 	}, [
 		t,
 		l,
 		f
-	]), m = (0, Z.useMemo)(() => Vs(n, d), [n, d]), h = (0, Z.useMemo)(() => Vs(r, d), [r, d]), g = (0, Z.useMemo)(() => s && "day" in s ? Ne(s) : s, [s]), _ = (0, Z.useMemo)(() => s == null ? null : Vs(s), [s]), v = (0, Z.useMemo)(() => i == null ? null : Vs(i), [i]), y = (e) => {
+	]), m = (0, Z.useMemo)(() => Bs(n, d), [n, d]), h = (0, Z.useMemo)(() => Bs(r, d), [r, d]), g = (0, Z.useMemo)(() => s && "day" in s ? Ne(s) : s, [s]), _ = (0, Z.useMemo)(() => s == null ? null : Bs(s), [s]), v = (0, Z.useMemo)(() => i == null ? null : Bs(i), [i]), y = (e) => {
 		c(d || f ? e : e && Ne(e));
 	};
 	return {
-		...Rs({
+		...Ls({
 			...e,
 			value: _,
 			defaultValue: v,
@@ -2761,17 +2761,17 @@ function Bs(e) {
 		timeValue: g
 	};
 }
-function Vs(e, t = xe(be())) {
+function Bs(e, t = xe(be())) {
 	return e ? "day" in e ? e : je(t, e) : null;
 }
 // node_modules/react-aria-components/dist/private/DateField.mjs
-var Hs = /*#__PURE__*/ (0, Z.createContext)(null), Us = /*#__PURE__*/ (0, Z.createContext)(null), Ws = /*#__PURE__*/ (0, Z.createContext)(null), Gs = /*#__PURE__*/ (0, Z.createContext)(null), Ks = /*#__PURE__*/ (0, Z.forwardRef)(function(e, t) {
-	[e, t] = ie(e, t, Us);
-	let { validationBehavior: n } = le(Ee) || {}, r = e.validationBehavior ?? n ?? "native", { locale: i } = m(), a = Bs({
+var Vs = /*#__PURE__*/ (0, Z.createContext)(null), Hs = /*#__PURE__*/ (0, Z.createContext)(null), Us = /*#__PURE__*/ (0, Z.createContext)(null), Ws = /*#__PURE__*/ (0, Z.createContext)(null), Gs = /*#__PURE__*/ (0, Z.forwardRef)(function(e, t) {
+	[e, t] = A(e, t, Hs);
+	let { validationBehavior: n } = le(Ee) || {}, r = e.validationBehavior ?? n ?? "native", { locale: i } = m(), a = zs({
 		...e,
 		locale: i,
 		validationBehavior: r
-	}), s = (0, Z.useRef)(null), [c, l] = oe(!e["aria-label"] && !e["aria-labelledby"]), u = (0, Z.useRef)(null), { labelProps: d, fieldProps: f, inputProps: p, descriptionProps: h, errorMessageProps: g, ..._ } = Mo({
+	}), s = (0, Z.useRef)(null), [c, l] = oe(!e["aria-label"] && !e["aria-labelledby"]), u = (0, Z.useRef)(null), { labelProps: d, fieldProps: f, inputProps: p, descriptionProps: h, errorMessageProps: g, ..._ } = jo({
 		...ce(e),
 		label: l,
 		inputRef: u,
@@ -2787,8 +2787,8 @@ var Hs = /*#__PURE__*/ (0, Z.createContext)(null), Us = /*#__PURE__*/ (0, Z.crea
 		},
 		defaultClassName: "react-aria-TimeField"
 	}), y = me(e, { global: !0 });
-	return delete y.id, /*#__PURE__*/ Z.createElement(re, { values: [
-		[Gs, a],
+	return delete y.id, /*#__PURE__*/ Z.createElement(ie, { values: [
+		[Ws, a],
 		[b, {
 			...f,
 			ref: s,
@@ -2819,26 +2819,26 @@ var Hs = /*#__PURE__*/ (0, Z.createContext)(null), Us = /*#__PURE__*/ (0, Z.crea
 		"data-readonly": a.isReadOnly || void 0,
 		"data-required": e.isRequired || void 0
 	}));
-}), qs = /*#__PURE__*/ (0, Z.forwardRef)(function(e, t) {
-	let n = (0, Z.useContext)(Ws), r = (0, Z.useContext)(Gs);
-	return n || r ? /*#__PURE__*/ Z.createElement(Ys, {
+}), Ks = /*#__PURE__*/ (0, Z.forwardRef)(function(e, t) {
+	let n = (0, Z.useContext)(Us), r = (0, Z.useContext)(Ws);
+	return n || r ? /*#__PURE__*/ Z.createElement(Js, {
 		...e,
 		ref: t
-	}) : /*#__PURE__*/ Z.createElement(Js, {
+	}) : /*#__PURE__*/ Z.createElement(qs, {
 		...e,
 		ref: t
 	});
-}), Js = /*#__PURE__*/ (0, Z.forwardRef)((e, t) => {
-	let [n, r] = ie({ slot: e.slot }, t, Hs), { locale: i } = m(), a = Rs({
+}), qs = /*#__PURE__*/ (0, Z.forwardRef)((e, t) => {
+	let [n, r] = A({ slot: e.slot }, t, Vs), { locale: i } = m(), a = Ls({
 		...n,
 		locale: i,
 		createCalendar: fe
-	}), o = (0, Z.useRef)(null), { fieldProps: s, inputProps: c } = jo({
+	}), o = (0, Z.useRef)(null), { fieldProps: s, inputProps: c } = Ao({
 		...n,
 		inputRef: o
 	}, a, r);
-	return /*#__PURE__*/ Z.createElement(re, { values: [
-		[Ws, a],
+	return /*#__PURE__*/ Z.createElement(ie, { values: [
+		[Us, a],
 		[S, {
 			...c,
 			ref: o
@@ -2849,9 +2849,9 @@ var Hs = /*#__PURE__*/ (0, Z.createContext)(null), Us = /*#__PURE__*/ (0, Z.crea
 			isInvalid: a.isInvalid,
 			isDisabled: a.isDisabled
 		}]
-	] }, /*#__PURE__*/ Z.createElement(Ys, e));
-}), Ys = /*#__PURE__*/ (0, Z.forwardRef)((e, t) => {
-	let { className: n, children: r } = e, i = (0, Z.useContext)(Ws), a = (0, Z.useContext)(Gs), o = i ?? a;
+	] }, /*#__PURE__*/ Z.createElement(Js, e));
+}), Js = /*#__PURE__*/ (0, Z.forwardRef)((e, t) => {
+	let { className: n, children: r } = e, i = (0, Z.useContext)(Us), a = (0, Z.useContext)(Ws), o = i ?? a;
 	return /*#__PURE__*/ Z.createElement(Z.Fragment, null, /*#__PURE__*/ Z.createElement(y, {
 		...e,
 		ref: t,
@@ -2861,8 +2861,8 @@ var Hs = /*#__PURE__*/ (0, Z.createContext)(null), Us = /*#__PURE__*/ (0, Z.crea
 		isInvalid: o.isInvalid,
 		isDisabled: o.isDisabled
 	}, o.segments.map((e, t) => /*#__PURE__*/ (0, Z.cloneElement)(r(e), { key: t }))), /*#__PURE__*/ Z.createElement(C, { className: "" }));
-}), Xs = /*#__PURE__*/ (0, Z.forwardRef)(function({ segment: n, ...r }, i) {
-	let a = (0, Z.useContext)(Ws), o = (0, Z.useContext)(Gs), s = a ?? o, c = e(i), { segmentProps: l } = Io(n, s, c), { focusProps: u, isFocused: d, isFocusVisible: f } = t(), { hoverProps: p, isHovered: m } = Ie({
+}), Ys = /*#__PURE__*/ (0, Z.forwardRef)(function({ segment: n, ...r }, i) {
+	let a = (0, Z.useContext)(Us), o = (0, Z.useContext)(Ws), s = a ?? o, c = e(i), { segmentProps: l } = Fo(n, s, c), { focusProps: u, isFocused: d, isFocusVisible: f } = t(), { hoverProps: p, isHovered: m } = Ie({
 		...r,
 		isDisabled: s.isDisabled || n.type === "literal"
 	}), h = ae({
@@ -2893,15 +2893,15 @@ var Hs = /*#__PURE__*/ (0, Z.createContext)(null), Us = /*#__PURE__*/ (0, Z.crea
 		"data-focused": d || void 0,
 		"data-focus-visible": f || void 0
 	});
-}), Q = Ln(), Zs = "/api/configuration/startup";
-function Qs({ active: e, initial: t, receipt: n }) {
+}), Q = In(), Xs = "/api/configuration/startup";
+function Zs({ active: e, initial: t, receipt: n }) {
 	let r = X({
 		queryKey: ["configuration", "startup"],
-		queryFn: ({ signal: e }) => tn(Zs, e),
+		queryFn: ({ signal: e }) => en(Xs, e),
 		enabled: e,
 		initialData: t
 	});
-	return r.data ? /* @__PURE__ */ (0, Q.jsx)($s, {
+	return r.data ? /* @__PURE__ */ (0, Q.jsx)(Qs, {
 		startup: r.data,
 		receipt: n
 	}) : e ? /* @__PURE__ */ (0, Q.jsx)(z, {
@@ -2924,12 +2924,12 @@ function Qs({ active: e, initial: t, receipt: n }) {
 		})
 	}) : null;
 }
-function $s({ startup: e, receipt: t }) {
+function Qs({ startup: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e.enabled), [i, a] = (0, Z.useState)(e.silent), [o, s] = (0, Z.useState)(e.desktop), c = Y(), l = e.available && !e.desktop_message, u = W(e, "desktop_message"), d = W(e, "message");
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:startup.title"),
 		onSubmit: (r) => {
-			r.preventDefault(), e.available && c.run("save", (e) => H(Zs, {
+			r.preventDefault(), e.available && c.run("save", (e) => H(Xs, {
 				enabled: n,
 				silent: i,
 				desktop: o
@@ -2940,7 +2940,7 @@ function $s({ startup: e, receipt: t }) {
 				/* @__PURE__ */ (0, Q.jsx)(B, {
 					label: J("settings:startup.launchAtStartup"),
 					description: J("settings:startup.launchAtStartupHelp"),
-					children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+					children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 						"aria-label": J("settings:startup.launchAtStartup"),
 						isSelected: n,
 						isDisabled: !e.available,
@@ -2950,7 +2950,7 @@ function $s({ startup: e, receipt: t }) {
 				/* @__PURE__ */ (0, Q.jsx)(B, {
 					label: J("settings:startup.trayOnly"),
 					description: J("settings:startup.trayOnlyHelp"),
-					children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+					children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 						"aria-label": J("settings:startup.trayOnly"),
 						isSelected: i,
 						isDisabled: !e.available || !n,
@@ -2960,7 +2960,7 @@ function $s({ startup: e, receipt: t }) {
 				/* @__PURE__ */ (0, Q.jsx)(B, {
 					label: J("settings:startup.desktopShortcut"),
 					description: u || void 0,
-					children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+					children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 						"aria-label": J("settings:startup.desktopShortcut"),
 						isSelected: o,
 						isDisabled: !l,
@@ -2982,41 +2982,41 @@ function $s({ startup: e, receipt: t }) {
 	});
 }
 // src/react/settings/ledger-backup-settings.tsx
-var ec = "/api/configuration/ledger-backups", tc = 1500, nc = 36e5, rc = (e) => (/* @__PURE__ */ new Date(e.modified_at * 1e3)).toLocaleString(Sn);
-function ic(e) {
-	return [e.source === "manual" ? J("settings:databaseBackups.manual") : J("settings:databaseBackups.automatic", { purpose: q(`ledgerBackup.purpose.${e.purpose_code}`, e.purpose) }), _n(e.bytes)].join(" · ");
+var $s = "/api/configuration/ledger-backups", ec = 1500, tc = 36e5, nc = (e) => (/* @__PURE__ */ new Date(e.modified_at * 1e3)).toLocaleString(xn);
+function rc(e) {
+	return [e.source === "manual" ? J("settings:databaseBackups.manual") : J("settings:databaseBackups.automatic", { purpose: q(`ledgerBackup.purpose.${e.purpose_code}`, e.purpose) }), gn(e.bytes)].join(" · ");
 }
-function ac({ job: e, task: t, label: n }) {
+function ic({ job: e, task: t, label: n }) {
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
 		"aria-live": "polite",
 		className: "flex flex-col gap-2",
-		children: [/* @__PURE__ */ (0, Q.jsx)(Yt, {
+		children: [/* @__PURE__ */ (0, Q.jsx)(Jt, {
 			embedded: !0,
-			kind: en(t, e.stage_code),
-			label: [n, Kn(e)].filter(Boolean).join(" · "),
+			kind: $t(t, e.stage_code),
+			label: [n, Gn(e)].filter(Boolean).join(" · "),
 			value: e.done || 0,
 			total: e.total
-		}), /* @__PURE__ */ (0, Q.jsx)(Jt, {})]
+		}), /* @__PURE__ */ (0, Q.jsx)(qt, {})]
 	});
 }
-function oc({ receipt: e }) {
+function ac({ receipt: e }) {
 	let [t, n] = (0, Z.useState)(null), [r, i] = (0, Z.useState)(""), a = Y(), o = t?.backup.status === "running", s = t?.restore.status === "running", c = o || s, l = (0, Z.useRef)({
 		backup: !1,
 		restore: !1
 	});
 	if ((0, Z.useEffect)(() => {
 		let e = new AbortController();
-		return tn(ec, e.signal).then(n, (t) => {
+		return en($s, e.signal).then(n, (t) => {
 			e.signal.aborted || i(String(t?.message || t));
 		}), () => e.abort();
 	}, []), (0, Z.useEffect)(() => {
 		if (!c) return;
 		let e = new AbortController();
-		return Mn({
+		return jn({
 			signal: e.signal,
-			everyMs: tc,
-			limitMs: nc,
-			read: (e) => tn(ec, e),
+			everyMs: ec,
+			limitMs: tc,
+			read: (e) => en($s, e),
 			apply: n,
 			done: (e) => e.backup.status !== "running" && e.restore.status !== "running"
 		}), () => e.abort();
@@ -3025,25 +3025,25 @@ function oc({ receipt: e }) {
 			let r = t[n];
 			r.status === "running" ? l.current[n] = !0 : l.current[n] && (l.current[n] = !1, r.status === "complete" && e(n === "backup" ? J("settings:databaseBackups.backedUp", { name: r.name }) : J("settings:databaseBackups.restored", { name: r.saved })));
 		}
-	}, [t]), !t && !r) return /* @__PURE__ */ (0, Q.jsx)(Pt, {
+	}, [t]), !t && !r) return /* @__PURE__ */ (0, Q.jsx)(Nt, {
 		label: J("settings:databaseBackups.loading"),
-		html: En
+		html: Tn
 	});
 	if (!t) return /* @__PURE__ */ (0, Q.jsx)(z, {
 		id: "ledgerBackups",
 		title: J("settings:databaseBackups.title"),
 		children: /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsx)(M, { children: r }) })
 	});
-	let u = () => void a.run("backup", (e) => H(`${ec}/backup`, {}, "POST", e), n), d = (e) => void sn({
+	let u = () => void a.run("backup", (e) => H(`${$s}/backup`, {}, "POST", e), n), d = (e) => void on({
 		title: J("settings:databaseBackups.restoreTitle"),
 		danger: !0,
 		body: J("settings:databaseBackups.restoreBody", {
-			time: rc(e),
-			details: ic(e)
+			time: nc(e),
+			details: rc(e)
 		}),
 		confirmLabel: J("settings:databaseBackups.replaceCurrent"),
 		onConfirm: async () => {
-			l.current.restore = !0, n(await H(`${ec}/restore`, {
+			l.current.restore = !0, n(await H(`${$s}/restore`, {
 				id: e.id,
 				confirm: !0
 			}));
@@ -3056,17 +3056,17 @@ function oc({ receipt: e }) {
 			/* @__PURE__ */ (0, Q.jsxs)(V, { children: [
 				/* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:databaseBackups.help") }),
 				t.writer ? null : /* @__PURE__ */ (0, Q.jsxs)(F, { children: [J("settings:databaseBackups.notPrimary"), W(t, "writer_reason")] }),
-				o ? /* @__PURE__ */ (0, Q.jsx)(ac, {
+				o ? /* @__PURE__ */ (0, Q.jsx)(ic, {
 					job: t.backup,
 					task: "ledger-backup",
 					label: J("settings:databaseBackups.backupProgress")
 				}) : null,
-				s ? /* @__PURE__ */ (0, Q.jsx)(ac, {
+				s ? /* @__PURE__ */ (0, Q.jsx)(ic, {
 					job: t.restore,
 					task: "ledger-restore",
 					label: J("settings:databaseBackups.restoreProgress")
 				}) : null,
-				f ? /* @__PURE__ */ (0, Q.jsx)(M, { children: Cn(f, "error") || J("settings:databaseBackups.jobIncomplete") }) : null,
+				f ? /* @__PURE__ */ (0, Q.jsx)(M, { children: Sn(f, "error") || J("settings:databaseBackups.jobIncomplete") }) : null,
 				p ? p.outcome === "kept" || p.outcome === "completed" ? /* @__PURE__ */ (0, Q.jsx)(F, { children: W(p, "message") }) : /* @__PURE__ */ (0, Q.jsx)(M, { children: W(p, "message") }) : null,
 				a.error ? /* @__PURE__ */ (0, Q.jsx)(M, { children: a.error }) : null
 			] }),
@@ -3074,8 +3074,8 @@ function oc({ receipt: e }) {
 				className: "border-t border-separator-border",
 				"data-ledger-backups": "",
 				children: /* @__PURE__ */ (0, Q.jsx)(R, { children: t.backups.map((e) => /* @__PURE__ */ (0, Q.jsx)(B, {
-					label: rc(e),
-					description: ic(e),
+					label: nc(e),
+					description: rc(e),
 					children: /* @__PURE__ */ (0, Q.jsx)(j, {
 						variant: "secondary",
 						disabled: !t.writer || c,
@@ -3097,13 +3097,13 @@ function oc({ receipt: e }) {
 	});
 }
 // src/react/boardui/components/base/time-field/time-field.tsx
-var sc = "rounded-md px-0.5 text-body-regular text-text-primary tabular-nums caret-transparent outline-none transition-colors duration-100 ease-out data-[placeholder]:text-text-tertiary data-[type=literal]:px-0 data-[type=literal]:text-text-tertiary data-[focused]:bg-accent-500 data-[focused]:text-white data-[disabled]:text-input-disabled-text";
-function cc({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = vn, className: a, fieldClassName: o, ...s }) {
-	return /* @__PURE__ */ (0, Q.jsx)(Ks, {
+var oc = "rounded-md px-0.5 text-body-regular text-text-primary tabular-nums caret-transparent outline-none transition-colors duration-100 ease-out data-[placeholder]:text-text-tertiary data-[type=literal]:px-0 data-[type=literal]:text-text-tertiary data-[focused]:bg-accent-500 data-[focused]:text-white data-[disabled]:text-input-disabled-text";
+function sc({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = _n, className: a, fieldClassName: o, ...s }) {
+	return /* @__PURE__ */ (0, Q.jsx)(Gs, {
 		...s,
-		className: cn("group flex w-full flex-col items-start gap-1", a),
+		className: sn("group flex w-full flex-col items-start gap-1", a),
 		children: ({ isInvalid: a }) => /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [
-			e ? /* @__PURE__ */ (0, Q.jsx)(ft, {
+			e ? /* @__PURE__ */ (0, Q.jsx)(dt, {
 				isRequired: s.isRequired,
 				isInvalid: a,
 				tooltip: n,
@@ -3111,18 +3111,18 @@ function cc({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = vn, c
 			}) : null,
 			/* @__PURE__ */ (0, Q.jsxs)("div", {
 				className: "relative w-full",
-				children: [/* @__PURE__ */ (0, Q.jsx)(qs, {
-					className: (e) => cn(xn(e, r), "peer block cursor-text whitespace-nowrap text-body-regular", i ? "ps-[34px]" : "ps-3", o),
-					children: (e) => /* @__PURE__ */ (0, Q.jsx)(Xs, {
+				children: [/* @__PURE__ */ (0, Q.jsx)(Ks, {
+					className: (e) => sn(bn(e, r), "peer block cursor-text whitespace-nowrap text-body-regular", i ? "ps-[34px]" : "ps-3", o),
+					children: (e) => /* @__PURE__ */ (0, Q.jsx)(Ys, {
 						segment: e,
-						className: sc
+						className: oc
 					})
 				}), i ? /* @__PURE__ */ (0, Q.jsx)(i, {
 					"aria-hidden": !0,
-					className: cn("pointer-events-none absolute start-2 top-1/2 size-5 -translate-y-1/2 text-foreground-icon-tertiary", "peer-data-[invalid]:text-foreground-icon-error peer-data-[disabled]:text-input-disabled-foreground")
+					className: sn("pointer-events-none absolute start-2 top-1/2 size-5 -translate-y-1/2 text-foreground-icon-tertiary", "peer-data-[invalid]:text-foreground-icon-error peer-data-[disabled]:text-input-disabled-foreground")
 				}) : null]
 			}),
-			t ? /* @__PURE__ */ (0, Q.jsx)(ct, {
+			t ? /* @__PURE__ */ (0, Q.jsx)(st, {
 				isInvalid: a,
 				children: t
 			}) : null
@@ -3130,29 +3130,22 @@ function cc({ label: e, hint: t, tooltip: n, size: r = "medium", icon: i = vn, c
 	});
 }
 // src/react/settings/background-work-settings.tsx
-var lc = "/api/configuration/background-work", uc = ["background-work-settings"], dc = {
-	loudness_idle: "loudness",
-	previews_idle: "previews",
-	timeline_idle: "timeline",
-	images_idle: "images",
-	precompute_idle: "idlePages",
-	precompute: "precompute"
-}, fc = (e) => J("settings:backgroundWork." + e);
-function pc({ name: e, control: t = !1 }) {
+var cc = "/api/configuration/background-work", lc = ["background-work-settings"], uc = (e) => J("settings:backgroundWork." + e);
+function dc({ name: e, control: t = !1 }) {
 	return /* @__PURE__ */ (0, Q.jsx)("span", {
 		"data-copy-key": "settings.backgroundWork." + e,
 		"data-copy-interact": t ? "" : void 0,
-		children: fc(e)
+		children: uc(e)
 	});
 }
-function mc({ saved: e, ready: t, disabled: n, save: r }) {
-	let [i, a] = (0, Z.useState)(!!e), [o, s] = (0, Z.useState)(() => A(e?.start ?? "01:00")), [c, l] = (0, Z.useState)(() => A(e?.end ?? "06:00"));
+function fc({ saved: e, ready: t, disabled: n, save: r }) {
+	let [i, a] = (0, Z.useState)(!!e), [o, s] = (0, Z.useState)(() => k(e?.start ?? "01:00")), [c, l] = (0, Z.useState)(() => k(e?.end ?? "06:00"));
 	(0, Z.useEffect)(() => {
-		a(!!e), s(A(e?.start ?? "01:00")), l(A(e?.end ?? "06:00"));
+		a(!!e), s(k(e?.start ?? "01:00")), l(k(e?.end ?? "06:00"));
 	}, [e?.start, e?.end]);
 	let u = o?.toString().slice(0, 5), d = c?.toString().slice(0, 5), f = i && (!u || !d || u === d), p = i ? u !== e?.start || d !== e?.end : e !== null;
 	return /* @__PURE__ */ (0, Q.jsxs)("form", {
-		"aria-label": fc("windowLabel"),
+		"aria-label": uc("windowLabel"),
 		noValidate: !0,
 		className: "border-b border-separator-border",
 		onSubmit: (e) => {
@@ -3168,24 +3161,24 @@ function mc({ saved: e, ready: t, disabled: n, save: r }) {
 					className: "min-w-40 flex-1",
 					children: [/* @__PURE__ */ (0, Q.jsx)("p", {
 						className: "text-body-regular text-text-primary",
-						children: /* @__PURE__ */ (0, Q.jsx)(pc, { name: "windowLabel" })
+						children: /* @__PURE__ */ (0, Q.jsx)(dc, { name: "windowLabel" })
 					}), /* @__PURE__ */ (0, Q.jsx)("p", {
 						className: "text-body-2-regular text-text-secondary",
-						children: /* @__PURE__ */ (0, Q.jsx)(pc, { name: "windowHelp" })
+						children: /* @__PURE__ */ (0, Q.jsx)(dc, { name: "windowHelp" })
 					})]
-				}), /* @__PURE__ */ (0, Q.jsxs)(Ft, {
-					"aria-label": fc("windowLabel"),
+				}), /* @__PURE__ */ (0, Q.jsxs)(Pt, {
+					"aria-label": uc("windowLabel"),
 					selectedKeys: [i ? "range" : "all"],
 					isDisabled: !t || n,
 					onSelectionChange: (e) => a(e.has("range")),
-					children: [/* @__PURE__ */ (0, Q.jsx)(It, {
+					children: [/* @__PURE__ */ (0, Q.jsx)(Ft, {
 						id: "all",
 						"data-copy-interact": "",
-						children: /* @__PURE__ */ (0, Q.jsx)(pc, { name: "allHours" })
-					}), /* @__PURE__ */ (0, Q.jsx)(It, {
+						children: /* @__PURE__ */ (0, Q.jsx)(dc, { name: "allHours" })
+					}), /* @__PURE__ */ (0, Q.jsx)(Ft, {
 						id: "range",
 						"data-copy-interact": "",
-						children: /* @__PURE__ */ (0, Q.jsx)(pc, { name: "setHours" })
+						children: /* @__PURE__ */ (0, Q.jsx)(dc, { name: "setHours" })
 					})]
 				})]
 			}) }),
@@ -3193,9 +3186,9 @@ function mc({ saved: e, ready: t, disabled: n, save: r }) {
 				divided: !0,
 				children: [/* @__PURE__ */ (0, Q.jsxs)("div", {
 					className: "flex max-w-xs gap-3",
-					children: [/* @__PURE__ */ (0, Q.jsx)(cc, {
+					children: [/* @__PURE__ */ (0, Q.jsx)(sc, {
 						className: "min-w-0 flex-1",
-						label: /* @__PURE__ */ (0, Q.jsx)(pc, {
+						label: /* @__PURE__ */ (0, Q.jsx)(dc, {
 							name: "startTime",
 							control: !0
 						}),
@@ -3203,9 +3196,9 @@ function mc({ saved: e, ready: t, disabled: n, save: r }) {
 						value: o,
 						onChange: s,
 						isDisabled: n
-					}), /* @__PURE__ */ (0, Q.jsx)(cc, {
+					}), /* @__PURE__ */ (0, Q.jsx)(sc, {
 						className: "min-w-0 flex-1",
-						label: /* @__PURE__ */ (0, Q.jsx)(pc, {
+						label: /* @__PURE__ */ (0, Q.jsx)(dc, {
 							name: "endTime",
 							control: !0
 						}),
@@ -3214,7 +3207,7 @@ function mc({ saved: e, ready: t, disabled: n, save: r }) {
 						onChange: l,
 						isDisabled: n
 					})]
-				}), u && u === d ? /* @__PURE__ */ (0, Q.jsx)(M, { children: fc("differentTimes") }) : null]
+				}), u && u === d ? /* @__PURE__ */ (0, Q.jsx)(M, { children: uc("differentTimes") }) : null]
 			}) : null,
 			p ? /* @__PURE__ */ (0, Q.jsx)(P, {
 				className: "rounded-b-none",
@@ -3222,7 +3215,7 @@ function mc({ saved: e, ready: t, disabled: n, save: r }) {
 					type: "submit",
 					size: "small",
 					disabled: !t || n || f,
-					children: /* @__PURE__ */ (0, Q.jsx)(pc, {
+					children: /* @__PURE__ */ (0, Q.jsx)(dc, {
 						name: "saveWindow",
 						control: !0
 					})
@@ -3231,47 +3224,47 @@ function mc({ saved: e, ready: t, disabled: n, save: r }) {
 		]
 	});
 }
-function hc({ receipt: e }) {
+function pc({ receipt: e }) {
 	let t = X({
-		queryKey: uc,
-		queryFn: ({ signal: e }) => tn(lc, e)
-	}), n = Y(), r = (t) => void n.run("save", (e) => H(lc, t, "POST", e), (t) => {
-		K.setQueryData(uc, t), e(J("settings:shared.settingsSaved"));
+		queryKey: lc,
+		queryFn: ({ signal: e }) => en(cc, e)
+	}), n = Y(), r = (t) => void n.run("save", (e) => H(cc, t, "POST", e), (t) => {
+		K.setQueryData(lc, t), e(J("settings:shared.settingsSaved"));
 	});
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		id: "backgroundWork",
-		title: fc("title"),
+		title: uc("title"),
 		children: [
-			/* @__PURE__ */ (0, Q.jsx)(mc, {
+			/* @__PURE__ */ (0, Q.jsx)(fc, {
 				saved: t.data?.window ?? null,
 				ready: !!t.data,
 				disabled: !!n.busy,
 				save: (e) => r({ window: e })
 			}),
-			/* @__PURE__ */ (0, Q.jsx)(R, { children: Object.keys(dc).map((e) => /* @__PURE__ */ (0, Q.jsxs)("div", {
+			/* @__PURE__ */ (0, Q.jsx)(R, { children: /* @__PURE__ */ (0, Q.jsxs)("div", {
 				className: "flex min-h-13 w-full items-center justify-between gap-4 border-b border-separator-border py-2.5 pr-2.5 last:border-b-0",
 				children: [/* @__PURE__ */ (0, Q.jsxs)("div", {
 					className: "flex min-w-0 flex-col",
 					children: [/* @__PURE__ */ (0, Q.jsx)("p", {
 						className: "text-body-regular text-text-primary",
-						children: /* @__PURE__ */ (0, Q.jsx)(pc, {
-							name: dc[e],
+						children: /* @__PURE__ */ (0, Q.jsx)(dc, {
+							name: "loudness",
 							control: !0
 						})
 					}), /* @__PURE__ */ (0, Q.jsx)("p", {
 						className: "text-body-2-regular text-text-secondary",
-						children: /* @__PURE__ */ (0, Q.jsx)(pc, { name: dc[e] + "Help" })
+						children: /* @__PURE__ */ (0, Q.jsx)(dc, { name: "loudnessHelp" })
 					})]
-				}), /* @__PURE__ */ (0, Q.jsx)(Kt, {
-					"aria-label": fc(dc[e]),
-					isSelected: t.data?.[e] ?? !1,
+				}), /* @__PURE__ */ (0, Q.jsx)(Gt, {
+					"aria-label": uc("loudness"),
+					isSelected: t.data?.loudness_idle ?? !1,
 					isDisabled: !t.data || !!n.busy,
-					onChange: (t) => r({ [e]: t })
+					onChange: (e) => r({ loudness_idle: e })
 				})]
-			}, e)) }),
+			}) }),
 			t.error ? /* @__PURE__ */ (0, Q.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, Q.jsx)(Et, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Tt, {
 					titleKey: "settings:backgroundWork.loadFailed",
 					query: t
 				})
@@ -3283,92 +3276,36 @@ function hc({ receipt: e }) {
 		]
 	});
 }
-// src/react/settings/docker-update.tsx
-var gc = 3e3, _c = 9e5;
-async function vc(e, t, n) {
-	let r = "";
-	return await Mn({
-		read: n.read || ((e) => tn("/api/client-updates", e)),
-		apply: (t) => {
-			let n = t.runtime?.version;
-			n && n !== e && (r = n);
-		},
-		done: () => !!r,
-		signal: t,
-		everyMs: gc,
-		limitMs: Math.max(1, n.limitMs),
-		pause: n.pause
-	}), t.aborted ? null : r ? {
-		state: "done",
-		version: r
-	} : { state: "timeout" };
-}
-function yc(e) {
-	let [t, n] = (0, Z.useState)({ state: "idle" }), r = Y(), i = (0, Z.useRef)(0);
-	return (0, Z.useEffect)(() => {
-		if (t.state !== "updating") return;
-		let r = new AbortController();
-		return vc(e, r.signal, { limitMs: _c - (Date.now() - i.current) }).then((e) => {
-			e && n(e);
-		}), () => r.abort();
-	}, [t.state, e]), {
-		job: t,
-		run: () => r.run("docker-update", (e) => H("/api/configuration/docker-update", {}, "POST", e), () => {
-			i.current = Date.now(), n({ state: "updating" });
-		}),
-		busy: r.busy === "docker-update",
-		error: r.error
-	};
-}
-function bc({ job: e }) {
-	return e.state === "updating" ? /* @__PURE__ */ (0, Q.jsx)(Yt, {
-		embedded: !0,
-		kind: "clock",
-		label: J("settings:dockerUpdate.updating")
-	}) : e.state === "done" ? /* @__PURE__ */ (0, Q.jsx)(F, {
-		role: "status",
-		children: J("settings:dockerUpdate.done", { version: e.version })
-	}) : e.state === "timeout" ? /* @__PURE__ */ (0, Q.jsxs)(V, { children: [/* @__PURE__ */ (0, Q.jsx)(M, { children: J("settings:dockerUpdate.timeout") }), /* @__PURE__ */ (0, Q.jsx)(et, {
-		label: J("settings:dockerUpdate.logsLabel"),
-		steps: [{
-			text: J("settings:dockerUpdate.watchtowerLog"),
-			command: "docker compose logs watchtower"
-		}, {
-			text: J("settings:dockerUpdate.peachLog"),
-			command: "docker compose logs peach"
-		}]
-	})] }) : null;
-}
 // src/react/settings/release-updates.tsx
-var xc = /* @__PURE__ */ new Set([
+var mc = /* @__PURE__ */ new Set([
 	"downloading",
 	"verifying",
 	"extracting",
 	"preparing",
 	"restarting",
 	"installing"
-]), Sc = [
+]), hc = [
 	65,
 	75,
 	90
-], Cc = 7, wc = "https://github.com/peach-mitao/peach/releases", Tc = /((?:[\w.-]+\/[\w.-]+)?#\d+)/;
-function Ec(e) {
+], gc = 7, _c = "https://github.com/peach-mitao/peach/releases", vc = /((?:[\w.-]+\/[\w.-]+)?#\d+)/;
+function yc(e) {
 	let [t, n] = e.split("#");
 	return `https://github.com/${t || "peach-mitao/peach"}/issues/${n}`;
 }
-function Dc({ text: e }) {
-	return /* @__PURE__ */ (0, Q.jsx)(Q.Fragment, { children: e.split("`").map((e, t) => t % 2 ? /* @__PURE__ */ (0, Q.jsx)("code", { children: e }, t) : e.split(Tc).map((e, n) => n % 2 ? /* @__PURE__ */ (0, Q.jsx)("a", {
-		href: Ec(e),
+function bc({ text: e }) {
+	return /* @__PURE__ */ (0, Q.jsx)(Q.Fragment, { children: e.split("`").map((e, t) => t % 2 ? /* @__PURE__ */ (0, Q.jsx)("code", { children: e }, t) : e.split(vc).map((e, n) => n % 2 ? /* @__PURE__ */ (0, Q.jsx)("a", {
+		href: yc(e),
 		target: "_blank",
 		rel: "noopener noreferrer",
 		className: "text-accent-600 hover:underline",
 		children: e
 	}, `${t}-${n}`) : e)) });
 }
-function Oc({ notes: e }) {
-	let t = Sn === "zh-CN" ? "zh-CN" : "en";
-	return /* @__PURE__ */ (0, Q.jsx)(tt, {
-		summary: J("settings:releaseUpdates.changelogTitle", { versions: wn(e.map((e) => e.version)) }),
+function xc({ notes: e }) {
+	let t = xn === "zh-CN" ? "zh-CN" : "en";
+	return /* @__PURE__ */ (0, Q.jsx)(et, {
+		summary: J("settings:releaseUpdates.changelogTitle", { versions: Cn(e.map((e) => e.version)) }),
 		children: /* @__PURE__ */ (0, Q.jsx)("div", {
 			className: "flex flex-col gap-5 pt-3",
 			children: e.map((e) => /* @__PURE__ */ (0, Q.jsxs)("section", {
@@ -3378,7 +3315,7 @@ function Oc({ notes: e }) {
 					children: [/* @__PURE__ */ (0, Q.jsx)("h3", {
 						className: "text-body-2-medium text-text-primary",
 						children: e.version
-					}), /* @__PURE__ */ (0, Q.jsx)(ot, {
+					}), /* @__PURE__ */ (0, Q.jsx)(at, {
 						href: e.url,
 						children: J("settings:releaseUpdates.releasePage")
 					})]
@@ -3387,38 +3324,32 @@ function Oc({ notes: e }) {
 					children: e[t].map((e, t) => /* @__PURE__ */ (0, Q.jsxs)("li", { children: [e.title ? /* @__PURE__ */ (0, Q.jsx)("span", {
 						className: "text-body-2-medium",
 						children: J("settings:releaseUpdates.highlightTitle", { title: e.title })
-					}) : null, /* @__PURE__ */ (0, Q.jsx)(Dc, { text: e.text })] }, t))
+					}) : null, /* @__PURE__ */ (0, Q.jsx)(bc, { text: e.text })] }, t))
 				})]
 			}, e.version))
 		})
 	});
 }
-function kc({ initial: e, initialJob: t }) {
+function Sc({ initial: e, initialJob: t }) {
 	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(t || {
 		state: "idle",
 		progress: 0
-	}), { snapshot: o, failures: s } = Yn(), c = (0, Z.useRef)(o), l = Y(), { checked: u, checkFailed: d } = ar(), f = (0, Z.useRef)(!1), p = (0, Z.useRef)(!0), m = xc.has(i.state), h = yc(e.current_version), g = n.state === "available" && !!n.one_click?.available, _ = h.job.state === "updating", v = n.installation_code === "standalone", y = () => void sn({
-		title: J("settings:releaseUpdates.oneClickUpdate"),
-		body: J("settings:releaseUpdates.dockerUpdateBody", { version: n.latest_version || "" }),
-		confirmLabel: J("settings:releaseUpdates.startUpdate"),
-		cancelLabel: J("settings:shared.cancel"),
-		onConfirm: h.run
-	});
+	}), { snapshot: o, failures: s } = Jn(), c = (0, Z.useRef)(o), l = Y(), { checked: u, checkFailed: d } = ir(), f = (0, Z.useRef)(!1), p = (0, Z.useRef)(!0), m = mc.has(i.state), h = n.installation_code === "standalone";
 	(0, Z.useEffect)(() => (p.current = !0, () => {
 		p.current = !1;
 	}), []);
-	let b = async () => {
+	let g = async () => {
 		let e = await H("/api/configuration/update-restart", {});
-		p.current && a(e), an();
-	}, x = () => void sn({
+		p.current && a(e), rn();
+	}, _ = () => void on({
 		title: J("settings:releaseUpdates.updateReady"),
 		body: J("settings:releaseUpdates.installAfterRestart", { version: i.version || "" }),
 		confirmLabel: J("settings:releaseUpdates.restartNow"),
 		cancelLabel: J("settings:shared.later"),
-		onConfirm: b
+		onConfirm: g
 	});
 	(0, Z.useEffect)(() => {
-		i.state !== "ready" || f.current || (f.current = !0, x());
+		i.state !== "ready" || f.current || (f.current = !0, _());
 	}, [i.state]), (0, Z.useEffect)(() => {
 		if (!o || o === c.current) return;
 		let e = o.update_job;
@@ -3429,13 +3360,13 @@ function kc({ initial: e, initialJob: t }) {
 			message: J("settings:releaseUpdates.latestTestBuild")
 		}));
 	}, [o]);
-	let S = () => {
+	let v = () => {
 		m || (f.current = !1, l.run("download", (e) => H("/api/configuration/update", {}, "POST", e), (e) => {
-			a(e), an();
+			a(e), rn();
 		}));
-	}, C = () => void l.run("check", (e) => tn("/api/configuration/updates", e), (e) => {
+	}, y = () => void l.run("check", (e) => en("/api/configuration/updates", e), (e) => {
 		r(e);
-		let t = Hn(e);
+		let t = Vn(e);
 		e.state === "error" ? d(J("settings:releaseUpdates.check"), t) : u(t || J("settings:releaseUpdates.checkDone"));
 	}, (t) => {
 		let n = G(t);
@@ -3443,19 +3374,19 @@ function kc({ initial: e, initialJob: t }) {
 			...e,
 			state: "error"
 		}), l.setError(n), d(J("settings:releaseUpdates.check"), n);
-	}), w = s >= Cc ? J("settings:releaseUpdates.connectionLost") : "", T = l.error || w || h.error, E = Hn(n), D = n.installation_code === "standalone" && (n.state === "available" || i.state !== "idle") ? n.package_kind : void 0, O = D === "update" ? J("settings:releaseUpdates.updatePackageHelp") : D === "full" ? J("settings:releaseUpdates.includesMediaTools") : D === "installer" ? J("settings:releaseUpdates.installerHelp") : "", k = i.state === "downloading" && i.total ? `${((i.downloaded || 0) / 1048576).toFixed(1)} / ${(i.total / 1048576).toFixed(1)} MB` : `${i.progress}%`;
+	}), b = s >= gc ? J("settings:releaseUpdates.connectionLost") : "", x = l.error || b, S = Vn(n), C = n.installation_code === "standalone" && (n.state === "available" || i.state !== "idle") ? n.package_kind : void 0, w = C === "update" ? J("settings:releaseUpdates.updatePackageHelp") : C === "full" ? J("settings:releaseUpdates.includesMediaTools") : C === "installer" ? J("settings:releaseUpdates.installerHelp") : "", T = i.state === "downloading" && i.total ? `${((i.downloaded || 0) / 1048576).toFixed(1)} / ${(i.total / 1048576).toFixed(1)} MB` : `${i.progress}%`;
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		id: "releaseUpdates",
 		title: J("settings:releaseUpdates.check"),
-		aside: /* @__PURE__ */ (0, Q.jsx)(Gt, {
-			tone: T || n.state === "error" || i.state === "error" || h.job.state === "timeout" ? "error" : m || _ ? "progress" : h.job.state === "done" ? "success" : n.state === "available" ? "warning" : n.state === "unchecked" ? "neutral" : "success",
-			children: T || n.state === "error" || i.state === "error" ? J("settings:releaseUpdates.checkIncomplete") : h.job.state === "timeout" ? J("settings:releaseUpdates.updateIncomplete") : m ? J("settings:releaseUpdates.preparing") : _ ? J("settings:releaseUpdates.updating") : h.job.state === "done" ? J("settings:releaseUpdates.updated") : i.state === "ready" ? J("settings:releaseUpdates.readyToInstall") : n.state === "available" ? J("settings:releaseUpdates.updateAvailable") : n.state === "unchecked" ? J("settings:releaseUpdates.notChecked") : J("settings:releaseUpdates.checkDone")
+		aside: /* @__PURE__ */ (0, Q.jsx)(Wt, {
+			tone: x || n.state === "error" || i.state === "error" ? "error" : m ? "progress" : n.state === "available" ? "warning" : n.state === "unchecked" ? "neutral" : "success",
+			children: x || n.state === "error" || i.state === "error" ? J("settings:releaseUpdates.checkIncomplete") : m ? J("settings:releaseUpdates.preparing") : i.state === "ready" ? J("settings:releaseUpdates.readyToInstall") : n.state === "available" ? J("settings:releaseUpdates.updateAvailable") : n.state === "unchecked" ? J("settings:releaseUpdates.notChecked") : J("settings:releaseUpdates.checkDone")
 		}),
 		children: [
-			/* @__PURE__ */ (0, Q.jsxs)(st, { children: [
+			/* @__PURE__ */ (0, Q.jsxs)(ot, { children: [
 				/* @__PURE__ */ (0, Q.jsx)(N, {
 					term: J("settings:releaseUpdates.currentVersion"),
-					children: h.job.state === "done" ? h.job.version : n.current_version
+					children: n.current_version
 				}),
 				/* @__PURE__ */ (0, Q.jsx)(N, {
 					term: J("settings:releaseUpdates.installation"),
@@ -3469,48 +3400,40 @@ function kc({ initial: e, initialJob: t }) {
 					term: J("settings:releaseUpdates.latestVersion"),
 					children: n.latest_version || J("settings:shared.notFound")
 				}),
-				D ? /* @__PURE__ */ (0, Q.jsxs)(N, {
+				C ? /* @__PURE__ */ (0, Q.jsxs)(N, {
 					term: J("settings:releaseUpdates.package"),
-					children: [J(D === "update" ? "settings:releaseUpdates.appUpdatePackage" : D === "installer" ? "settings:releaseUpdates.macosDiskImage" : "settings:releaseUpdates.appAndTools"), n.asset_size ? ` · ${(n.asset_size / 1048576).toFixed(1)} MB` : ""]
+					children: [J(C === "update" ? "settings:releaseUpdates.appUpdatePackage" : C === "installer" ? "settings:releaseUpdates.macosDiskImage" : "settings:releaseUpdates.appAndTools"), n.asset_size ? ` · ${(n.asset_size / 1048576).toFixed(1)} MB` : ""]
 				}) : null
 			] }),
-			O ? /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsx)(F, { children: O }) }) : null,
-			n.state === "unchecked" && !n.checked_at && !T && i.state === "idle" ? null : /* @__PURE__ */ (0, Q.jsxs)(V, {
+			w ? /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsx)(F, { children: w }) }) : null,
+			n.state === "unchecked" && !n.checked_at && !x && i.state === "idle" ? null : /* @__PURE__ */ (0, Q.jsxs)(V, {
 				divided: !0,
 				children: [
-					n.checked_at ? /* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:releaseUpdates.checkedAt", { time: (/* @__PURE__ */ new Date(n.checked_at * 1e3)).toLocaleString(Sn) }) }) : null,
-					h.job.state === "done" ? null : n.state === "available" && !T ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(L, {
+					n.checked_at ? /* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:releaseUpdates.checkedAt", { time: (/* @__PURE__ */ new Date(n.checked_at * 1e3)).toLocaleString(xn) }) }) : null,
+					n.state === "available" && !x ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(L, {
 						tone: "info",
 						title: J("settings:releaseUpdates.updateAvailable"),
-						children: E
-					}), n.notes?.length ? /* @__PURE__ */ (0, Q.jsx)(Oc, { notes: n.notes }) : null] }) : T || n.state === "error" ? /* @__PURE__ */ (0, Q.jsx)(M, { children: T || E }) : n.state === "unchecked" ? null : /* @__PURE__ */ (0, Q.jsx)(F, {
+						children: S
+					}), n.notes?.length ? /* @__PURE__ */ (0, Q.jsx)(xc, { notes: n.notes }) : null] }) : x || n.state === "error" ? /* @__PURE__ */ (0, Q.jsx)(M, { children: x || S }) : n.state === "unchecked" ? null : /* @__PURE__ */ (0, Q.jsx)(F, {
 						role: "status",
-						children: E
+						children: S
 					}),
-					n.state === "available" && !T && !g && h.job.state === "idle" && n.steps?.length ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(et, {
-						label: J("settings:releaseUpdates.updateOnHost"),
-						steps: n.steps.map((e) => ({
-							...e,
-							text: q(`release.dockerStep.${e.id}`, e.text)
-						}))
-					}), /* @__PURE__ */ (0, Q.jsx)(F, { children: (n.one_click?.reason ? W(n.one_click, "reason") : "") || J("settings:releaseUpdates.watchtowerHint") })] }) : null,
-					/* @__PURE__ */ (0, Q.jsx)(bc, { job: h.job }),
-					i.state === "error" ? /* @__PURE__ */ (0, Q.jsx)(M, { children: Cn(i) }) : null,
+					i.state === "error" ? /* @__PURE__ */ (0, Q.jsx)(M, { children: Sn(i) }) : null,
 					i.state !== "idle" && i.state !== "error" ? /* @__PURE__ */ (0, Q.jsxs)("div", {
 						"aria-live": "polite",
 						className: "flex flex-col gap-2",
 						children: [
-							/* @__PURE__ */ (0, Q.jsx)(Tt, {
+							/* @__PURE__ */ (0, Q.jsx)(wt, {
 								label: J("settings:releaseUpdates.progressLabel"),
 								value: i.progress,
-								stops: Sc
+								stops: hc
 							}),
 							/* @__PURE__ */ (0, Q.jsxs)(F, { children: [
 								J("settings:releaseUpdates.progressSteps"),
 								" ",
-								Cn(i)
+								Sn(i)
 							] }),
-							/* @__PURE__ */ (0, Q.jsx)(F, { children: /* @__PURE__ */ (0, Q.jsx)(Ke, { value: k }) })
+							/* @__PURE__ */ (0, Q.jsx)(F, { children: /* @__PURE__ */ (0, Q.jsx)(Ke, { value: T }) })
 						]
 					}) : null
 				]
@@ -3519,51 +3442,41 @@ function kc({ initial: e, initialJob: t }) {
 				status: /* @__PURE__ */ (0, Q.jsxs)("div", {
 					className: "flex flex-wrap items-center gap-3",
 					children: [
-						/* @__PURE__ */ (0, Q.jsx)(ot, {
+						/* @__PURE__ */ (0, Q.jsx)(at, {
 							href: "https://peach.video/#download",
 							children: J("settings:shared.officialSite")
 						}),
-						/* @__PURE__ */ (0, Q.jsx)(ot, {
+						/* @__PURE__ */ (0, Q.jsx)(at, {
 							href: "https://github.com/peach-mitao/peach",
 							children: "GitHub"
 						}),
-						/* @__PURE__ */ (0, Q.jsx)(ot, {
-							href: n.release_url || wc,
+						/* @__PURE__ */ (0, Q.jsx)(at, {
+							href: n.release_url || _c,
 							children: J("settings:releaseUpdates.releasePage")
 						})
 					]
 				}),
 				children: [
 					/* @__PURE__ */ (0, Q.jsx)(j, {
-						variant: i.state === "ready" || g || n.state === "available" && v ? "secondary" : "primary",
-						disabled: m || _,
-						onClick: C,
+						variant: i.state === "ready" || n.state === "available" && h ? "secondary" : "primary",
+						disabled: m,
+						onClick: y,
 						...U(l.busy === "check"),
 						children: J("settings:releaseUpdates.check")
 					}),
-					h.job.state === "done" ? /* @__PURE__ */ (0, Q.jsx)(j, {
-						variant: "primary",
-						onClick: () => window.location.reload(),
-						children: J("settings:releaseUpdates.refreshPage")
-					}) : g ? /* @__PURE__ */ (0, Q.jsx)(j, {
-						variant: "primary",
-						onClick: y,
-						...U(_ || h.busy),
-						children: J("settings:releaseUpdates.oneClickUpdate")
-					}) : null,
 					n.state === "available" && n.in_app_update && i.state !== "ready" ? /* @__PURE__ */ (0, Q.jsx)(j, {
 						variant: "primary",
-						onClick: S,
+						onClick: v,
 						...U(m || l.busy === "download"),
 						children: J("settings:releaseUpdates.downloadAndInstall")
-					}) : n.state === "available" && v && n.asset_url ? /* @__PURE__ */ (0, Q.jsx)(Je, {
+					}) : n.state === "available" && h && n.asset_url ? /* @__PURE__ */ (0, Q.jsx)(Je, {
 						variant: "primary",
 						href: n.asset_url,
 						children: J("settings:releaseUpdates.downloadNewVersion")
 					}) : null,
 					i.state === "ready" ? /* @__PURE__ */ (0, Q.jsx)(j, {
 						variant: "primary",
-						onClick: x,
+						onClick: _,
 						children: J("settings:releaseUpdates.restartToInstall")
 					}) : null
 				]
@@ -3572,23 +3485,23 @@ function kc({ initial: e, initialJob: t }) {
 	});
 }
 // src/react/settings/retention-settings.tsx
-var Ac = "/api/configuration/retention", jc = ["retention-settings"], Mc = [
+var Cc = "/api/configuration/retention", wc = ["retention-settings"], Tc = [
 	2,
 	5,
 	10,
 	20
-], Nc = [
+], Ec = [
 	30,
 	90,
 	183,
 	365
-], Pc = (e) => e === 183 ? J("settings:retention.halfYear") : e === 365 ? J("settings:retention.oneYear") : J("settings:retention.days", { count: e });
-function Fc({ receipt: e }) {
+], Dc = (e) => e === 183 ? J("settings:retention.halfYear") : e === 365 ? J("settings:retention.oneYear") : J("settings:retention.days", { count: e });
+function Oc({ receipt: e }) {
 	let t = X({
-		queryKey: jc,
-		queryFn: ({ signal: e }) => tn(Ac, e)
-	}), n = Y(), r = !t.data || !!n.busy, i = (t) => void n.run("save", (e) => H(Ac, t, "POST", e), (t) => {
-		K.setQueryData(jc, t), e(J("settings:shared.settingsSaved"));
+		queryKey: wc,
+		queryFn: ({ signal: e }) => en(Cc, e)
+	}), n = Y(), r = !t.data || !!n.busy, i = (t) => void n.run("save", (e) => H(Cc, t, "POST", e), (t) => {
+		K.setQueryData(wc, t), e(J("settings:shared.settingsSaved"));
 	});
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:retention.title"),
@@ -3599,14 +3512,14 @@ function Fc({ receipt: e }) {
 				children: /* @__PURE__ */ (0, Q.jsx)("div", {
 					id: "backupKeepSetting",
 					className: "shrink-0",
-					children: /* @__PURE__ */ (0, Q.jsx)(zt, {
+					children: /* @__PURE__ */ (0, Q.jsx)(Rt, {
 						"aria-label": J("settings:retention.backups"),
 						selectedKey: String(t.data?.backup_keep ?? 5),
 						isDisabled: r,
 						onSelectionChange: (e) => {
 							e !== null && i({ backup_keep: Number(e) });
 						},
-						children: Mc.map((e) => /* @__PURE__ */ (0, Q.jsx)(Vt, {
+						children: Tc.map((e) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
 							id: String(e),
 							children: J("settings:retention.copies", { count: e })
 						}, e))
@@ -3618,23 +3531,23 @@ function Fc({ receipt: e }) {
 				children: /* @__PURE__ */ (0, Q.jsx)("div", {
 					id: "logDaysSetting",
 					className: "shrink-0",
-					children: /* @__PURE__ */ (0, Q.jsx)(zt, {
+					children: /* @__PURE__ */ (0, Q.jsx)(Rt, {
 						"aria-label": J("settings:retention.logs"),
 						selectedKey: String(t.data?.log_days ?? 183),
 						isDisabled: r,
 						onSelectionChange: (e) => {
 							e !== null && i({ log_days: Number(e) });
 						},
-						children: Nc.map((e) => /* @__PURE__ */ (0, Q.jsx)(Vt, {
+						children: Ec.map((e) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
 							id: String(e),
-							children: Pc(e)
+							children: Dc(e)
 						}, e))
 					})
 				})
 			})] }),
 			t.error ? /* @__PURE__ */ (0, Q.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, Q.jsx)(Et, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Tt, {
 					titleKey: "settings:retention.loadFailed",
 					query: t
 				})
@@ -3647,11 +3560,11 @@ function Fc({ receipt: e }) {
 	});
 }
 // src/react/settings/sharing-choice.tsx
-function Ic({ label: e, description: t, selected: n, available: r, disabled: i, busy: a = !1, onChange: o }) {
+function kc({ label: e, description: t, selected: n, available: r, disabled: i, busy: a = !1, onChange: o }) {
 	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(R, { children: /* @__PURE__ */ (0, Q.jsx)(B, {
 		label: e,
 		description: t,
-		children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+		children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 			"aria-label": e,
 			isSelected: n,
 			isDisabled: i,
@@ -3660,15 +3573,15 @@ function Ic({ label: e, description: t, selected: n, available: r, disabled: i, 
 		})
 	}) }), r === !1 ? /* @__PURE__ */ (0, Q.jsx)(V, {
 		divided: !0,
-		children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
+		children: /* @__PURE__ */ (0, Q.jsx)(Wt, {
 			className: "self-start",
 			children: J("settings:diagnosticsReporting.unavailable")
 		})
 	}) : null] });
 }
 // src/react/settings/remote-reporting-settings.tsx
-function Lc({ value: e, onChange: t, busy: n = !1 }) {
-	return /* @__PURE__ */ (0, Q.jsx)(Ic, {
+function Ac({ value: e, onChange: t, busy: n = !1 }) {
+	return /* @__PURE__ */ (0, Q.jsx)(kc, {
 		label: J("settings:dataSharing.reportErrors"),
 		description: J("settings:dataSharing.reportErrorsHelp"),
 		selected: e.usage && e.errors,
@@ -3681,10 +3594,10 @@ function Lc({ value: e, onChange: t, busy: n = !1 }) {
 		})
 	});
 }
-function Rc({ initial: e, receipt: t }) {
+function jc({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e), i = Y(), a = Object.values(n.delivery ?? {}).flatMap((e) => e.last_sent_at ? [Date.parse(e.last_sent_at)] : []).filter(Number.isFinite), o = a.length ? Math.max(...a) : null;
 	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [
-		/* @__PURE__ */ (0, Q.jsx)(Lc, {
+		/* @__PURE__ */ (0, Q.jsx)(Ac, {
 			value: n,
 			busy: i.busy === "save",
 			onChange: (e) => {
@@ -3698,14 +3611,14 @@ function Rc({ initial: e, receipt: t }) {
 		}),
 		/* @__PURE__ */ (0, Q.jsxs)(V, {
 			divided: !0,
-			children: [/* @__PURE__ */ (0, Q.jsxs)(tt, {
+			children: [/* @__PURE__ */ (0, Q.jsxs)(et, {
 				summary: J("settings:diagnosticsReporting.fieldsAndRules"),
 				children: [
 					/* @__PURE__ */ (0, Q.jsx)(F, { children: q(n.field_codes?.usage ?? "", n.fields.usage) }),
 					/* @__PURE__ */ (0, Q.jsx)(F, { children: q(n.field_codes?.errors ?? "", n.fields.errors) }),
 					/* @__PURE__ */ (0, Q.jsx)(F, { children: W(n, "notice") })
 				]
-			}), o === null ? null : /* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:diagnosticsReporting.lastSentAt", { date: new Date(o).toLocaleDateString(Sn) }) })]
+			}), o === null ? null : /* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:diagnosticsReporting.lastSentAt", { date: new Date(o).toLocaleDateString(xn) }) })]
 		}),
 		i.error ? /* @__PURE__ */ (0, Q.jsx)(V, {
 			divided: !0,
@@ -3714,7 +3627,7 @@ function Rc({ initial: e, receipt: t }) {
 	] });
 }
 // node_modules/recharts/es6/state/selectors/pieSelectors.js
-function zc(e, t) {
+function Mc(e, t) {
 	var n = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var r = Object.getOwnPropertySymbols(e);
@@ -3724,30 +3637,30 @@ function zc(e, t) {
 	}
 	return n;
 }
-function Bc(e) {
+function Nc(e) {
 	for (var t = 1; t < arguments.length; t++) {
 		var n = arguments[t] == null ? {} : arguments[t];
-		t % 2 ? zc(Object(n), !0).forEach(function(t) {
-			Vc(e, t, n[t]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : zc(Object(n)).forEach(function(t) {
+		t % 2 ? Mc(Object(n), !0).forEach(function(t) {
+			Pc(e, t, n[t]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : Mc(Object(n)).forEach(function(t) {
 			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
 		});
 	}
 	return e;
 }
-function Vc(e, t, n) {
-	return (t = Hc(t)) in e ? Object.defineProperty(e, t, {
+function Pc(e, t, n) {
+	return (t = Fc(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function Hc(e) {
-	var t = Uc(e, "string");
+function Fc(e) {
+	var t = Ic(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function Uc(e, t) {
+function Ic(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n = e[Symbol.toPrimitive];
 	if (n !== void 0) {
@@ -3757,72 +3670,72 @@ function Uc(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-var Wc = Ur([xi, (e, t) => t], (e, t) => e.filter((e) => e.type === "pie").find((e) => e.id === t)), Gc = [], Kc = (e, t, n) => n?.length === 0 ? Gc : n, qc = Ur([
-	yi,
-	Wc,
-	Kc
+var Lc = Hr([bi, (e, t) => t], (e, t) => e.filter((e) => e.type === "pie").find((e) => e.id === t)), Rc = [], zc = (e, t, n) => n?.length === 0 ? Rc : n, Bc = Hr([
+	vi,
+	Lc,
+	zc
 ], (e, t, n) => {
 	var r = e.chartData;
 	if (t != null) {
 		var i = t?.data != null && t.data.length > 0 ? t.data : r;
-		if (i && i.length || n == null || (i = n.map((e) => Bc(Bc({}, t.presentationProps), e.props))), i != null) return i;
+		if (i && i.length || n == null || (i = n.map((e) => Nc(Nc({}, t.presentationProps), e.props))), i != null) return i;
 	}
-}), Jc = Ur([
-	qc,
-	Wc,
-	Kc
+}), Vc = Hr([
+	Bc,
+	Lc,
+	zc
 ], (e, t, n) => {
 	if (e != null && t != null) return e.map((e, r) => {
-		var i, a = ai(e, t.nameKey, t.name), o = mi(n == null || (i = n[r]) == null ? void 0 : i.props).color ?? mi(e).color ?? t.fill;
+		var i, a = ii(e, t.nameKey, t.name), o = pi(n == null || (i = n[r]) == null ? void 0 : i.props).color ?? pi(e).color ?? t.fill;
 		return {
-			value: ii(a, t.dataKey),
+			value: ri(a, t.dataKey),
 			dataKey: t.dataKey,
 			color: o,
 			payload: e,
 			type: t.legendType
 		};
 	});
-}), Yc = Ur([
-	qc,
-	Wc,
-	Kc,
-	bi
+}), Hc = Hr([
+	Bc,
+	Lc,
+	zc,
+	yi
 ], (e, t, n, r) => {
-	if (t != null && e != null) return Dl({
+	if (t != null && e != null) return bl({
 		offset: r,
 		pieSettings: t,
 		displayedData: e,
 		cells: n
 	});
-}), Xc = ["key"], Zc = [
+}), Uc = ["key"], Wc = [
 	"onMouseEnter",
 	"onClick",
 	"onMouseLeave"
-], Qc = [
+], Gc = [
 	"id",
 	"graphicalItems",
 	"explicitStyleProps",
 	"pieFillObject"
-], $c = ["id"];
-function el() {
-	return el = Object.assign ? Object.assign.bind() : function(e) {
+], Kc = ["id"];
+function qc() {
+	return qc = Object.assign ? Object.assign.bind() : function(e) {
 		for (var t = 1; t < arguments.length; t++) {
 			var n = arguments[t];
 			for (var r in n) ({}).hasOwnProperty.call(n, r) && (e[r] = n[r]);
 		}
 		return e;
-	}, el.apply(null, arguments);
+	}, qc.apply(null, arguments);
 }
-function tl(e, t) {
+function Jc(e, t) {
 	if (e == null) return {};
-	var n, r, i = nl(e, t);
+	var n, r, i = Yc(e, t);
 	if (Object.getOwnPropertySymbols) {
 		var a = Object.getOwnPropertySymbols(e);
 		for (r = 0; r < a.length; r++) n = a[r], t.indexOf(n) === -1 && {}.propertyIsEnumerable.call(e, n) && (i[n] = e[n]);
 	}
 	return i;
 }
-function nl(e, t) {
+function Yc(e, t) {
 	if (e == null) return {};
 	var n = {};
 	for (var r in e) if ({}.hasOwnProperty.call(e, r)) {
@@ -3831,7 +3744,7 @@ function nl(e, t) {
 	}
 	return n;
 }
-function rl(e, t) {
+function Xc(e, t) {
 	var n = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var r = Object.getOwnPropertySymbols(e);
@@ -3844,27 +3757,27 @@ function rl(e, t) {
 function $(e) {
 	for (var t = 1; t < arguments.length; t++) {
 		var n = arguments[t] == null ? {} : arguments[t];
-		t % 2 ? rl(Object(n), !0).forEach(function(t) {
-			il(e, t, n[t]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : rl(Object(n)).forEach(function(t) {
+		t % 2 ? Xc(Object(n), !0).forEach(function(t) {
+			Zc(e, t, n[t]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : Xc(Object(n)).forEach(function(t) {
 			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
 		});
 	}
 	return e;
 }
-function il(e, t, n) {
-	return (t = al(t)) in e ? Object.defineProperty(e, t, {
+function Zc(e, t, n) {
+	return (t = Qc(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function al(e) {
-	var t = ol(e, "string");
+function Qc(e) {
+	var t = $c(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function ol(e, t) {
+function $c(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n = e[Symbol.toPrimitive];
 	if (n !== void 0) {
@@ -3874,22 +3787,22 @@ function ol(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-var sl = /* @__PURE__ */ new Set([
+var el = /* @__PURE__ */ new Set([
 	"cx",
 	"cy",
 	"r",
 	"name"
 ]);
-function cl(e) {
+function tl(e) {
 	var t = {};
-	for (var n in e) Object.prototype.hasOwnProperty.call(e, n) && (n === "id" || ci(n) || (!ui(n) || sl.has(n)) && (t[n] = e[n]));
+	for (var n in e) Object.prototype.hasOwnProperty.call(e, n) && (n === "id" || si(n) || (!li(n) || el.has(n)) && (t[n] = e[n]));
 	return t;
 }
-var ll = jr;
-function ul(e, t, n, r) {
+var nl = Ar;
+function rl(e, t, n, r) {
 	var i = n[t % n.length];
 	if (i != null) {
-		var a = typeof e == "object" && e ? $($({}, e), {}, { fill: mi(e).color }) : {}, o = $($({}, ni(r)), ni(a)), s = oi(a) || oi(r);
+		var a = typeof e == "object" && e ? $($({}, e), {}, { fill: pi(e).color }) : {}, o = $($({}, ti(r)), ti(a)), s = ai(a) || ai(r);
 		return {
 			fill: s ? o.fill : i.fill,
 			fillOpacity: o.fillOpacity ?? i.fillOpacity,
@@ -3900,29 +3813,29 @@ function ul(e, t, n, r) {
 		};
 	}
 }
-function dl(e) {
+function il(e) {
 	return e.fill && e.fill !== "none" ? e.fill : e.stroke;
 }
-function fl(e, t, n, r) {
-	var i = ul(e.payload, t, n, r);
+function al(e, t, n, r) {
+	var i = rl(e.payload, t, n, r);
 	return i == null ? e : $($($({}, e), i), {}, { tooltipPayload: e.tooltipPayload?.map((e) => $($({}, e), {}, {
-		color: dl(i),
+		color: il(i),
 		fill: i.fill
 	})) });
 }
-function pl(e) {
-	var t = (0, Z.useMemo)(() => Kr(e.children, sr), [e.children]), n = Fi(), r = Di((n) => Jc(n, e.id, t));
+function ol(e) {
+	var t = (0, Z.useMemo)(() => Gr(e.children, or), [e.children]), n = Pi(), r = Ei((n) => Vc(n, e.id, t));
 	if (r == null) return null;
 	var i = r.map((r, i) => {
-		var a, o = $($({}, r.payload), t == null || (a = t[i]) == null ? void 0 : a.props), s = ei(o, i, e.pieFillObject, n, oi(e.explicitStyleProps)), c = ul(o, i, e.graphicalItems, e.explicitStyleProps);
+		var a, o = $($({}, r.payload), t == null || (a = t[i]) == null ? void 0 : a.props), s = $r(o, i, e.pieFillObject, n, ai(e.explicitStyleProps)), c = rl(o, i, e.graphicalItems, e.explicitStyleProps);
 		return c == null ? s == null ? r : $($({}, r), {}, { fill: s }) : $($({}, r), {}, {
-			color: dl(c),
+			color: il(c),
 			fill: s
 		});
 	});
-	return /*#__PURE__*/ Z.createElement(Nr, { legendPayload: i });
+	return /*#__PURE__*/ Z.createElement(Mr, { legendPayload: i });
 }
-function ml(e) {
+function sl(e) {
 	if (e != null && typeof e != "boolean" && typeof e != "function") {
 		if (/*#__PURE__*/ Z.isValidElement(e)) {
 			var t = e.props?.fill;
@@ -3932,8 +3845,8 @@ function ml(e) {
 		return typeof n == "string" ? n : void 0;
 	}
 }
-var hl = /*#__PURE__*/ Z.memo((e) => {
-	var t = e.dataKey, n = e.nameKey, r = e.sectors, i = e.stroke, a = e.strokeWidth, o = e.fill, s = e.name, c = e.hide, l = e.tooltipType, u = e.formatter, d = e.id, f = ml(e.activeShape), p = {
+var cl = /*#__PURE__*/ Z.memo((e) => {
+	var t = e.dataKey, n = e.nameKey, r = e.sectors, i = e.stroke, a = e.strokeWidth, o = e.fill, s = e.name, c = e.hide, l = e.tooltipType, u = e.formatter, d = e.id, f = sl(e.activeShape), p = {
 		dataDefinedOnItem: r.map((e) => {
 			var t = e.tooltipPayload;
 			return f == null || t == null ? t : t.map((e) => $($({}, e), {}, {
@@ -3948,7 +3861,7 @@ var hl = /*#__PURE__*/ Z.memo((e) => {
 			fill: o,
 			dataKey: t,
 			nameKey: n,
-			name: ii(s, t),
+			name: ri(s, t),
 			hide: c,
 			type: l,
 			color: o,
@@ -3957,51 +3870,51 @@ var hl = /*#__PURE__*/ Z.memo((e) => {
 			graphicalItemId: d
 		}
 	};
-	return /*#__PURE__*/ Z.createElement(Pr, { tooltipEntrySettings: p });
-}), gl = (e, t) => e > t ? "start" : e < t ? "end" : "middle", _l = (e, t, n) => ri(typeof t == "function" ? t(e) : t, n, n * .8), vl = (e, t, n) => {
-	var r = t.top, i = t.left, a = t.width, o = t.height, s = e.maxRadius ?? ti(a, o);
+	return /*#__PURE__*/ Z.createElement(Nr, { tooltipEntrySettings: p });
+}), ll = (e, t) => e > t ? "start" : e < t ? "end" : "middle", ul = (e, t, n) => ni(typeof t == "function" ? t(e) : t, n, n * .8), dl = (e, t, n) => {
+	var r = t.top, i = t.left, a = t.width, o = t.height, s = e.maxRadius ?? ei(a, o);
 	return {
-		cx: i + ri(e.cx, a, a / 2),
-		cy: r + ri(e.cy, o, o / 2),
-		innerRadius: ri(e.innerRadius, s, 0),
-		outerRadius: _l(n, e.outerRadius, s),
+		cx: i + ni(e.cx, a, a / 2),
+		cy: r + ni(e.cy, o, o / 2),
+		innerRadius: ni(e.innerRadius, s, 0),
+		outerRadius: ul(n, e.outerRadius, s),
 		maxRadius: e.maxRadius ?? Math.sqrt(a * a + o * o) / 2
 	};
-}, yl = (e, t) => fi(t - e) * Math.min(Math.abs(t - e), 360), bl = (e, t) => {
+}, fl = (e, t) => di(t - e) * Math.min(Math.abs(t - e), 360), pl = (e, t) => {
 	if (/*#__PURE__*/ Z.isValidElement(e)) return /*#__PURE__*/ Z.cloneElement(e, t);
 	if (typeof e == "function") return e(t);
-	var n = Hr("recharts-pie-label-line", typeof e == "boolean" ? "" : e.className);
+	var n = Vr("recharts-pie-label-line", typeof e == "boolean" ? "" : e.className);
 	t.key;
-	var r = tl(t, Xc);
-	return /*#__PURE__*/ Z.createElement(hr, el({}, r, {
+	var r = Jc(t, Uc);
+	return /*#__PURE__*/ Z.createElement(mr, qc({}, r, {
 		type: "linear",
 		className: n
 	}));
-}, xl = (e, t, n, r) => {
+}, ml = (e, t, n, r) => {
 	if (/*#__PURE__*/ Z.isValidElement(e)) return /*#__PURE__*/ Z.cloneElement(e, t);
 	var i = n;
 	if (typeof e == "function" && (i = e(t), /*#__PURE__*/ Z.isValidElement(i))) return i;
-	var a = Hr("recharts-pie-label-text", Yr(e));
-	return /*#__PURE__*/ Z.createElement(Lr, el({}, t, {
+	var a = Vr("recharts-pie-label-text", Jr(e));
+	return /*#__PURE__*/ Z.createElement(Ir, qc({}, t, {
 		alignmentBaseline: "middle",
 		className: a,
 		background: r
 	}), i);
 };
-function Sl(e) {
+function hl(e) {
 	if (!(typeof e != "object" || !e || /*#__PURE__*/ Z.isValidElement(e) || "position" in e)) return e;
 }
-function Cl(e) {
-	var t = e.sectors, n = e.props, r = e.showLabels, i = ki(), a = n.label, o = n.labelLine, s = n.dataKey;
+function gl(e) {
+	var t = e.sectors, n = e.props, r = e.showLabels, i = Oi(), a = n.label, o = n.labelLine, s = n.dataKey;
 	if (!r || !a || !t) return null;
-	var c = Ci(n), l = wi(a), u = Sl(a), d = wi(o), f = typeof a == "object" && "offsetRadius" in a && typeof a.offsetRadius == "number" && a.offsetRadius || 20, p = t.map((e, t) => {
-		var n = (e.startAngle + e.endAngle) / 2, r = pi(e.cx, e.cy, e.outerRadius + f, n), p = cl(e), m = $($($($({}, c), p), {}, {
+	var c = Si(n), l = Ci(a), u = hl(a), d = Ci(o), f = typeof a == "object" && "offsetRadius" in a && typeof a.offsetRadius == "number" && a.offsetRadius || 20, p = t.map((e, t) => {
+		var n = (e.startAngle + e.endAngle) / 2, r = fi(e.cx, e.cy, e.outerRadius + f, n), p = tl(e), m = $($($($({}, c), p), {}, {
 			fill: e.fill,
 			stroke: "none"
 		}, l), {}, {
 			index: t,
-			textAnchor: gl(r.x, e.cx)
-		}, r), h = Br(i?.(t), {
+			textAnchor: ll(r.x, e.cx)
+		}, r), h = zr(i?.(t), {
 			fill: u?.fill,
 			style: u?.style ?? m.style,
 			background: u?.background
@@ -4010,26 +3923,26 @@ function Cl(e) {
 			stroke: e.fill
 		}, d), {}, {
 			index: t,
-			points: [pi(e.cx, e.cy, e.outerRadius, n), r],
+			points: [fi(e.cx, e.cy, e.outerRadius, n), r],
 			key: "line"
 		});
-		return /*#__PURE__*/ Z.createElement(Rr, {
-			zIndex: br.label,
+		return /*#__PURE__*/ Z.createElement(Lr, {
+			zIndex: yr.label,
 			key: `label-${e.startAngle}-${e.endAngle}-${e.midAngle}-${t}`
-		}, /*#__PURE__*/ Z.createElement(Tr, null, o && bl(o, _), xl(a, g, ai(e.payload, s, e.value), h.background)));
+		}, /*#__PURE__*/ Z.createElement(wr, null, o && pl(o, _), ml(a, g, ii(e.payload, s, e.value), h.background)));
 	});
-	return /*#__PURE__*/ Z.createElement(Tr, { className: "recharts-pie-labels" }, p);
+	return /*#__PURE__*/ Z.createElement(wr, { className: "recharts-pie-labels" }, p);
 }
-function wl(e) {
+function _l(e) {
 	var t = e.sectors, n = e.props, r = e.showLabels, i = n.label;
-	return typeof i == "object" && i && "position" in i ? /*#__PURE__*/ Z.createElement(wr, { label: i }) : /*#__PURE__*/ Z.createElement(Cl, {
+	return typeof i == "object" && i && "position" in i ? /*#__PURE__*/ Z.createElement(Cr, { label: i }) : /*#__PURE__*/ Z.createElement(gl, {
 		sectors: t,
 		props: n,
 		showLabels: r
 	});
 }
-function Tl(e) {
-	var t = e.sectors, n = e.activeShape, r = e.inactiveShape, i = e.allOtherPieProps, a = e.shape, o = e.id, s = e.animationElapsedTime, c = e.isAnimating, l = e.isEntrance, u = e.indexedActiveStyles, d = Di(vi), f = Di(gi), p = Di(_i), m = i.onMouseEnter, h = i.onClick, g = i.onMouseLeave, _ = tl(i, Zc), v = Mi(m, i.dataKey, o), y = Ni(g), b = ji(h, i.dataKey, o);
+function vl(e) {
+	var t = e.sectors, n = e.activeShape, r = e.inactiveShape, i = e.allOtherPieProps, a = e.shape, o = e.id, s = e.animationElapsedTime, c = e.isAnimating, l = e.isEntrance, u = e.indexedActiveStyles, d = Ei(_i), f = Ei(hi), p = Ei(gi), m = i.onMouseEnter, h = i.onClick, g = i.onMouseLeave, _ = Jc(i, Wc), v = ji(m, i.dataKey, o), y = Mi(g), b = Ai(h, i.dataKey, o);
 	return t == null || t.length === 0 ? null : /*#__PURE__*/ Z.createElement(Z.Fragment, null, t.map((e, m) => {
 		if (e?.startAngle === 0 && e?.endAngle === 0 && t.length !== 1) return null;
 		var h = p == null || p === o, g = String(m) === d && (f == null || i.dataKey === f) && h, x = d ? r : null, S, C = !1;
@@ -4043,43 +3956,43 @@ function Tl(e) {
 			animationElapsedTime: s,
 			isAnimating: c,
 			isEntrance: l,
-			[_r]: m,
-			[gr]: o
-		}), T = g && !C ? Jr(S === ll || S, u[m % u.length], e.payload) : void 0, E = T == null ? w : $($({}, w), T);
-		return /*#__PURE__*/ Z.createElement(Tr, el({
+			[gr]: m,
+			[hr]: o
+		}), T = g && !C ? qr(S === nl || S, u[m % u.length], e.payload) : void 0, ee = T == null ? w : $($({}, w), T);
+		return /*#__PURE__*/ Z.createElement(wr, qc({
 			key: `sector-${e?.startAngle}-${e?.endAngle}-${e.midAngle}-${m}`,
 			tabIndex: -1,
 			className: "recharts-pie-sector"
-		}, zr(_, e, m), {
+		}, Rr(_, e, m), {
 			onMouseEnter: v(e, m),
 			onMouseLeave: y(e, m),
 			onClick: b(e, m)
-		}), /*#__PURE__*/ Z.createElement(Fr, {
+		}), /*#__PURE__*/ Z.createElement(Pr, {
 			option: S,
-			DefaultShape: ll,
-			shapeProps: E
+			DefaultShape: nl,
+			shapeProps: ee
 		}));
 	}));
 }
-function El(e) {
-	return li(e) && e !== 0;
+function yl(e) {
+	return ci(e) && e !== 0;
 }
-function Dl(e) {
-	var t = e.pieSettings, n = e.displayedData, r = e.cells, i = e.offset, a = t.cornerRadius, o = t.startAngle, s = t.endAngle, c = t.dataKey, l = t.nameKey, u = t.tooltipType, d = Math.abs(t.minAngle), f = yl(o, s), p = Math.abs(f), m = n.filter((e) => El(ai(e, c, 0))).length, h = m <= 1 ? 0 : t.paddingAngle ?? 0, g = n.findIndex((e) => El(ai(e, c, 0))), _ = (p >= 360 ? m : m - 1) * h, v = n.reduce((e, t) => {
-		var n = ai(t, c, 0);
-		return e + (li(n) ? n : 0);
+function bl(e) {
+	var t = e.pieSettings, n = e.displayedData, r = e.cells, i = e.offset, a = t.cornerRadius, o = t.startAngle, s = t.endAngle, c = t.dataKey, l = t.nameKey, u = t.tooltipType, d = Math.abs(t.minAngle), f = fl(o, s), p = Math.abs(f), m = n.filter((e) => yl(ii(e, c, 0))).length, h = m <= 1 ? 0 : t.paddingAngle ?? 0, g = n.findIndex((e) => yl(ii(e, c, 0))), _ = (p >= 360 ? m : m - 1) * h, v = n.reduce((e, t) => {
+		var n = ii(t, c, 0);
+		return e + (ci(n) ? n : 0);
 	}, 0), y = d > 0 && v > 0 && n.some((e) => {
-		var t = ai(e, c, 0), n = (li(t) ? t : 0) / v;
-		return El(t) && n * p < d;
+		var t = ii(e, c, 0), n = (ci(t) ? t : 0) / v;
+		return yl(t) && n * p < d;
 	}) ? d : 0, b = p - m * y - _, x;
 	if (v > 0) {
 		var S;
 		x = n.map((e, n) => {
-			var s = ai(e, c, 0), d = ai(e, l, n), p = vl(t, i, e), m = (li(s) ? s : 0) / v, _, x = $($({}, e), r && r[n] && r[n].props), C = $({}, x);
+			var s = ii(e, c, 0), d = ii(e, l, n), p = dl(t, i, e), m = (ci(s) ? s : 0) / v, _, x = $($({}, e), r && r[n] && r[n].props), C = $({}, x);
 			delete C.id;
-			var w = mi(x), T = w.color ?? t.fill, E = n > 0 && n === g, D = El(s) && !E;
-			_ = n ? S.endAngle + fi(f) * h * +!!D : o;
-			var O = _ + fi(f) * ((El(s) ? y : 0) + m * b), k = (_ + O) / 2, A = (p.innerRadius + p.outerRadius) / 2, ee = [{
+			var w = pi(x), T = w.color ?? t.fill, ee = n > 0 && n === g, E = yl(s) && !ee;
+			_ = n ? S.endAngle + di(f) * h * +!!E : o;
+			var D = _ + di(f) * ((yl(s) ? y : 0) + m * b), O = (_ + D) / 2, k = (p.innerRadius + p.outerRadius) / 2, te = [{
 				name: d,
 				value: s,
 				payload: x,
@@ -4088,28 +4001,28 @@ function Dl(e) {
 				color: T,
 				fill: T,
 				graphicalItemId: t.id
-			}], te = pi(p.cx, p.cy, A, k);
+			}], ne = fi(p.cx, p.cy, k, O);
 			return S = $($($($($({}, t.presentationProps), {}, {
 				percent: m,
 				cornerRadius: typeof a == "string" ? parseFloat(a) : a,
 				name: d,
-				tooltipPayload: ee,
-				midAngle: k,
-				middleRadius: A,
-				tooltipPosition: te
+				tooltipPayload: te,
+				midAngle: O,
+				middleRadius: k,
+				tooltipPosition: ne
 			}, C), w.fillObject == null ? void 0 : { fill: T }), p), {}, {
 				value: s,
 				dataKey: c,
 				startAngle: _,
-				endAngle: O,
+				endAngle: D,
 				payload: x,
-				paddingAngle: D ? fi(f) * h : 0
+				paddingAngle: E ? di(f) * h : 0
 			}), S;
 		});
 	}
 	return x;
 }
-function Ol(e) {
+function xl(e) {
 	var t = e.showLabels, n = e.sectors, r = e.children, i = (0, Z.useMemo)(() => !t || !n ? [] : n.map((e) => ({
 		value: e.value,
 		payload: e.payload,
@@ -4126,21 +4039,21 @@ function Ol(e) {
 		},
 		fill: e.fill
 	})), [n, t]);
-	return /*#__PURE__*/ Z.createElement(kr, { value: t ? i : void 0 }, r);
+	return /*#__PURE__*/ Z.createElement(Or, { value: t ? i : void 0 }, r);
 }
-var kl = (e, t) => {
+var Sl = (e, t) => {
 	if (e == null) return [];
 	var n = [], r = e.find((e) => e.status !== "removed"), i = r ? r.next.startAngle : 0;
 	return e.forEach((e, r) => {
 		if (e.status !== "removed") {
 			if (e.status === "matched") {
-				var a = r > 0 ? si(qr(e.prev, "paddingAngle", 0), qr(e.next, "paddingAngle", 0), t) : 0, o = si(e.prev.endAngle - e.prev.startAngle, e.next.endAngle - e.next.startAngle, t), s = $($({}, e.next), {}, {
+				var a = r > 0 ? oi(Kr(e.prev, "paddingAngle", 0), Kr(e.next, "paddingAngle", 0), t) : 0, o = oi(e.prev.endAngle - e.prev.startAngle, e.next.endAngle - e.next.startAngle, t), s = $($({}, e.next), {}, {
 					startAngle: i + a,
 					endAngle: i + o + a
 				});
 				n.push(s), i = s.endAngle;
 			} else {
-				var c = r > 0 ? qr(e.next, "paddingAngle", 0) : 0, l = si(0, e.next.endAngle - e.next.startAngle, t), u = $($({}, e.next), {}, {
+				var c = r > 0 ? Kr(e.next, "paddingAngle", 0) : 0, l = oi(0, e.next.endAngle - e.next.startAngle, t), u = $($({}, e.next), {}, {
 					startAngle: i + c,
 					endAngle: i + l + c
 				});
@@ -4149,14 +4062,14 @@ var kl = (e, t) => {
 		}
 	}), n;
 };
-function Al(e) {
-	var t = e.props, n = e.previousSectorsRef, r = e.id, i = e.graphicalItems, a = e.indexedActiveStyles, o = t.sectors, s = t.activeShape, c = t.inactiveShape, l = t.animationInterpolateFn, u = Ai(i), d = Ei(t.onAnimationStart, t.onAnimationEnd), f = d.isAnimating, p = d.handleAnimationStart, m = d.handleAnimationEnd, h = Pi();
+function Cl(e) {
+	var t = e.props, n = e.previousSectorsRef, r = e.id, i = e.graphicalItems, a = e.indexedActiveStyles, o = t.sectors, s = t.activeShape, c = t.inactiveShape, l = t.animationInterpolateFn, u = ki(i), d = Ti(t.onAnimationStart, t.onAnimationEnd), f = d.isAnimating, p = d.handleAnimationStart, m = d.handleAnimationEnd, h = Ni();
 	if (h == null) return null;
 	var g = o[0];
-	return /*#__PURE__*/ Z.createElement(yr, { value: u }, /*#__PURE__*/ Z.createElement(vr, { value: Gr }, /*#__PURE__*/ Z.createElement(Ol, {
+	return /*#__PURE__*/ Z.createElement(vr, { value: u }, /*#__PURE__*/ Z.createElement(_r, { value: Wr }, /*#__PURE__*/ Z.createElement(xl, {
 		showLabels: !f,
 		sectors: o
-	}, /*#__PURE__*/ Z.createElement(or, {
+	}, /*#__PURE__*/ Z.createElement(ar, {
 		animationInput: t,
 		animationIdPrefix: "recharts-pie-",
 		items: o,
@@ -4170,7 +4083,7 @@ function Al(e) {
 		animationInterpolateFn: l,
 		animationMatchBy: t.animationMatchBy,
 		layout: h
-	}, (e, n, i) => /*#__PURE__*/ Z.createElement(Tr, null, /*#__PURE__*/ Z.createElement(Tl, {
+	}, (e, n, i) => /*#__PURE__*/ Z.createElement(wr, null, /*#__PURE__*/ Z.createElement(vl, {
 		sectors: e,
 		activeShape: s,
 		inactiveShape: c,
@@ -4181,11 +4094,11 @@ function Al(e) {
 		animationElapsedTime: n,
 		isAnimating: f || n < 1,
 		isEntrance: i
-	}))), /*#__PURE__*/ Z.createElement(wl, {
+	}))), /*#__PURE__*/ Z.createElement(_l, {
 		showLabels: !f,
 		sectors: o,
 		props: t
-	}), /*#__PURE__*/ Z.createElement(Or, {
+	}), /*#__PURE__*/ Z.createElement(Dr, {
 		cx: g?.cx ?? 0,
 		cy: g?.cy ?? 0,
 		innerRadius: g?.innerRadius ?? 0,
@@ -4195,12 +4108,12 @@ function Al(e) {
 		clockWise: !1
 	}, t.children))));
 }
-var jl = {
+var wl = {
 	animationBegin: 400,
 	animationDuration: 1500,
 	animationEasing: "ease",
-	animationInterpolateFn: kl,
-	animationMatchBy: di,
+	animationInterpolateFn: Sl,
+	animationMatchBy: ui,
 	cx: "50%",
 	cy: "50%",
 	dataKey: "value",
@@ -4217,19 +4130,19 @@ var jl = {
 	outerRadius: "80%",
 	paddingAngle: 0,
 	rootTabIndex: 0,
-	shape: ll,
+	shape: nl,
 	startAngle: 0,
 	stroke: "#fff",
-	zIndex: br.area
+	zIndex: yr.area
 };
-function Ml(e) {
-	var t = e.id, n = e.graphicalItems, r = e.explicitStyleProps, i = e.pieFillObject, a = tl(e, Qc), o = e.hide, s = e.className, c = e.rootTabIndex, l = Fi(), u = (0, Z.useMemo)(() => Kr(e.children, sr), [e.children]), d = oi(r), f = (0, Z.useMemo)(() => n.map((e) => d ? Ii(e.active) : e.active), [n, d]), p = Di((e) => Yc(e, t, u)), m = (0, Z.useRef)(null), h = Hr("recharts-pie", s);
-	if (o || p == null) return m.current = null, /*#__PURE__*/ Z.createElement(Tr, {
+function Tl(e) {
+	var t = e.id, n = e.graphicalItems, r = e.explicitStyleProps, i = e.pieFillObject, a = Jc(e, Gc), o = e.hide, s = e.className, c = e.rootTabIndex, l = Pi(), u = (0, Z.useMemo)(() => Gr(e.children, or), [e.children]), d = ai(r), f = (0, Z.useMemo)(() => n.map((e) => d ? Fi(e.active) : e.active), [n, d]), p = Ei((e) => Hc(e, t, u)), m = (0, Z.useRef)(null), h = Vr("recharts-pie", s);
+	if (o || p == null) return m.current = null, /*#__PURE__*/ Z.createElement(wr, {
 		tabIndex: c,
 		className: h
 	});
-	var g = p.map((e, t) => fl(e, t, n, r)), _ = g.map((e, t) => ei(e.payload, t, i, l, d)), v = _.map((e, n) => e == null ? void 0 : $r(Qr(t, n))), y = n.length > 0;
-	return /*#__PURE__*/ Z.createElement(Rr, { zIndex: e.zIndex }, /*#__PURE__*/ Z.createElement(hl, {
+	var g = p.map((e, t) => al(e, t, n, r)), _ = g.map((e, t) => $r(e.payload, t, i, l, d)), v = _.map((e, n) => e == null ? void 0 : Qr(Zr(t, n))), y = n.length > 0;
+	return /*#__PURE__*/ Z.createElement(Lr, { zIndex: e.zIndex }, /*#__PURE__*/ Z.createElement(cl, {
 		dataKey: e.dataKey,
 		nameKey: e.nameKey,
 		sectors: g,
@@ -4242,15 +4155,15 @@ function Ml(e) {
 		formatter: e.formatter,
 		id: t,
 		activeShape: e.activeShape
-	}), /*#__PURE__*/ Z.createElement(Tr, {
+	}), /*#__PURE__*/ Z.createElement(wr, {
 		tabIndex: c,
 		className: h
-	}, _.some((e) => e != null) && /*#__PURE__*/ Z.createElement("defs", null, _.map((e, n) => e == null ? null : /*#__PURE__*/ Z.createElement(Sr, {
+	}, _.some((e) => e != null) && /*#__PURE__*/ Z.createElement("defs", null, _.map((e, n) => e == null ? null : /*#__PURE__*/ Z.createElement(xr, {
 		key: n,
-		id: Qr(t, n),
+		id: Zr(t, n),
 		fillObject: e,
 		color: g[n]?.fill
-	}))), /*#__PURE__*/ Z.createElement(Al, {
+	}))), /*#__PURE__*/ Z.createElement(Cl, {
 		props: $($({}, a), {}, {
 			sectors: g,
 			sectorPaintFills: v
@@ -4261,19 +4174,19 @@ function Ml(e) {
 		indexedActiveStyles: f
 	})));
 }
-function Nl(e) {
-	var t = Si(e.fill), n = t.color, r = t.fillObject, i = $($({}, e), {}, { fill: n }), a = hi(i, jl), o = Oi((e) => ({ graphicalItems: e.graphicalItems }), {}, void 0), s = {
+function El(e) {
+	var t = xi(e.fill), n = t.color, r = t.fillObject, i = $($({}, e), {}, { fill: n }), a = mi(i, wl), o = Di((e) => ({ graphicalItems: e.graphicalItems }), {}, void 0), s = {
 		fill: i.fill,
 		fillOpacity: i.fillOpacity,
 		stroke: i.stroke,
 		strokeOpacity: i.strokeOpacity,
 		strokeWidth: i.strokeWidth,
 		strokeDasharray: i.strokeDasharray
-	}, c = a.id, l = tl(a, $c), u = Ci(l);
-	return /*#__PURE__*/ Z.createElement(Ar, {
+	}, c = a.id, l = Jc(a, Kc), u = Si(l);
+	return /*#__PURE__*/ Z.createElement(kr, {
 		id: c,
 		type: "pie"
-	}, (e) => /*#__PURE__*/ Z.createElement(Z.Fragment, null, /*#__PURE__*/ Z.createElement(Mr, {
+	}, (e) => /*#__PURE__*/ Z.createElement(Z.Fragment, null, /*#__PURE__*/ Z.createElement(jr, {
 		type: "pie",
 		id: e,
 		data: l.data,
@@ -4297,22 +4210,22 @@ function Nl(e) {
 		cornerRadius: l.cornerRadius,
 		presentationProps: u,
 		maxRadius: a.maxRadius
-	}), /*#__PURE__*/ Z.createElement(pl, el({}, l, {
+	}), /*#__PURE__*/ Z.createElement(ol, qc({}, l, {
 		id: e,
-		graphicalItems: Xr(o?.graphicalItems) ?? [],
+		graphicalItems: Yr(o?.graphicalItems) ?? [],
 		explicitStyleProps: s,
 		pieFillObject: r
-	})), /*#__PURE__*/ Z.createElement(Ml, el({}, l, {
+	})), /*#__PURE__*/ Z.createElement(Tl, qc({}, l, {
 		id: e,
-		graphicalItems: Xr(o?.graphicalItems) ?? [],
+		graphicalItems: Yr(o?.graphicalItems) ?? [],
 		explicitStyleProps: s,
 		pieFillObject: r
 	}))));
 }
-var Pl = Nl;
-Pl.displayName = "Pie";
+var Dl = El;
+Dl.displayName = "Pie";
 // node_modules/recharts/es6/chart/PieChart.js
-function Fl(e, t) {
+function Ol(e, t) {
 	var n = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
 		var r = Object.getOwnPropertySymbols(e);
@@ -4322,30 +4235,30 @@ function Fl(e, t) {
 	}
 	return n;
 }
-function Il(e) {
+function kl(e) {
 	for (var t = 1; t < arguments.length; t++) {
 		var n = arguments[t] == null ? {} : arguments[t];
-		t % 2 ? Fl(Object(n), !0).forEach(function(t) {
-			Ll(e, t, n[t]);
-		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : Fl(Object(n)).forEach(function(t) {
+		t % 2 ? Ol(Object(n), !0).forEach(function(t) {
+			Al(e, t, n[t]);
+		}) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : Ol(Object(n)).forEach(function(t) {
 			Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(n, t));
 		});
 	}
 	return e;
 }
-function Ll(e, t, n) {
-	return (t = Rl(t)) in e ? Object.defineProperty(e, t, {
+function Al(e, t, n) {
+	return (t = jl(t)) in e ? Object.defineProperty(e, t, {
 		value: n,
 		enumerable: !0,
 		configurable: !0,
 		writable: !0
 	}) : e[t] = n, e;
 }
-function Rl(e) {
-	var t = zl(e, "string");
+function jl(e) {
+	var t = Ml(e, "string");
 	return typeof t == "symbol" ? t : t + "";
 }
-function zl(e, t) {
+function Ml(e, t) {
 	if (typeof e != "object" || !e) return e;
 	var n = e[Symbol.toPrimitive];
 	if (n !== void 0) {
@@ -4355,27 +4268,27 @@ function zl(e, t) {
 	}
 	return (t === "string" ? String : Number)(e);
 }
-var Bl = ["item"], Vl = Il(Il({}, Wr), {}, {
+var Nl = ["item"], Pl = kl(kl({}, Ur), {}, {
 	layout: "centric",
 	startAngle: 0,
 	endAngle: 360
-}), Hl = /*#__PURE__*/ (0, Z.forwardRef)((e, t) => {
-	var n = hi(e, Vl);
-	return /*#__PURE__*/ Z.createElement(Dr, {
+}), Fl = /*#__PURE__*/ (0, Z.forwardRef)((e, t) => {
+	var n = mi(e, Pl);
+	return /*#__PURE__*/ Z.createElement(Er, {
 		chartName: "PieChart",
 		defaultTooltipEventType: "item",
-		validateTooltipEventTypes: Bl,
-		tooltipPayloadSearcher: Vr,
+		validateTooltipEventTypes: Nl,
+		tooltipPayloadSearcher: Br,
 		categoricalChartProps: n,
 		ref: t
 	});
-}), Ul = 5, Wl = 2e3, Gl = 0, Kl = "80%", ql = 0, Jl = 0, Yl = 0, Xl = 360, Zl = [], Ql = (0, Z.createContext)(null);
-function $l() {
-	let e = (0, Z.use)(Ql);
+}), Il = 5, Ll = 2e3, Rl = 0, zl = "80%", Bl = 0, Vl = 0, Hl = 0, Ul = 360, Wl = [], Gl = (0, Z.createContext)(null);
+function Kl() {
+	let e = (0, Z.use)(Gl);
 	if (!e) throw Error("Pie chart parts (<Pie />, <Tooltip />, …) must be used within <EvilPieChart />");
 	return e;
 }
-function eu({ config: e, data: t, dataKey: n, nameKey: r, children: i, className: a, chartProps: o, defaultSelectedSector: s = null, onSelectionChange: c, isLoading: l = !1 }) {
+function ql({ config: e, data: t, dataKey: n, nameKey: r, children: i, className: a, chartProps: o, defaultSelectedSector: s = null, onSelectionChange: c, isLoading: l = !1 }) {
 	let [u, d] = (0, Z.useState)(s), f = (0, Z.useCallback)((e) => {
 		if (d(e), e === null) {
 			c?.(null);
@@ -4408,12 +4321,12 @@ function eu({ config: e, data: t, dataKey: n, nameKey: r, children: i, className
 		u,
 		f
 	]);
-	return /* @__PURE__ */ (0, Q.jsx)(Ql, {
+	return /* @__PURE__ */ (0, Q.jsx)(Gl, {
 		value: p,
-		children: /* @__PURE__ */ (0, Q.jsxs)(lr, {
+		children: /* @__PURE__ */ (0, Q.jsxs)(cr, {
 			className: a,
 			config: e,
-			children: [/* @__PURE__ */ (0, Q.jsx)(Er, { isLoading: l }), /* @__PURE__ */ (0, Q.jsx)(Hl, {
+			children: [/* @__PURE__ */ (0, Q.jsx)(Tr, { isLoading: l }), /* @__PURE__ */ (0, Q.jsx)(Fl, {
 				id: "evil-charts-pie-chart",
 				accessibilityLayer: !0,
 				...o,
@@ -4422,12 +4335,12 @@ function eu({ config: e, data: t, dataKey: n, nameKey: r, children: i, className
 		})
 	});
 }
-var tu = () => null, nu = (e, t) => {
+var Jl = () => null, Yl = (e, t) => {
 	let n = null;
 	return Z.Children.forEach(e, (e) => {
-		if (!(0, Z.isValidElement)(e) || e.type !== tu) return;
+		if (!(0, Z.isValidElement)(e) || e.type !== Jl) return;
 		let { dataKey: r, labelListProps: i } = e.props;
-		n = /* @__PURE__ */ (0, Q.jsx)(Cr, {
+		n = /* @__PURE__ */ (0, Q.jsx)(Sr, {
 			dataKey: r ?? t,
 			stroke: "none",
 			fontSize: 12,
@@ -4437,8 +4350,8 @@ var tu = () => null, nu = (e, t) => {
 			...i
 		});
 	}), n;
-}, ru = ({ id: e, config: t }) => /* @__PURE__ */ (0, Q.jsx)(Q.Fragment, { children: Object.entries(t).map(([t, n]) => {
-	let r = Zr(n);
+}, Xl = ({ id: e, config: t }) => /* @__PURE__ */ (0, Q.jsx)(Q.Fragment, { children: Object.entries(t).map(([t, n]) => {
+	let r = Xr(n);
 	return /* @__PURE__ */ (0, Q.jsx)("linearGradient", {
 		id: `${e}-colors-${t}`,
 		x1: "0",
@@ -4459,7 +4372,7 @@ var tu = () => null, nu = (e, t) => {
 			}, i);
 		})
 	}, `${e}-colors-${t}`);
-}) }), iu = ({ id: e, glowingSectors: t }) => /* @__PURE__ */ (0, Q.jsx)(Q.Fragment, { children: t.map((t) => /* @__PURE__ */ (0, Q.jsxs)("filter", {
+}) }), Zl = ({ id: e, glowingSectors: t }) => /* @__PURE__ */ (0, Q.jsx)(Q.Fragment, { children: t.map((t) => /* @__PURE__ */ (0, Q.jsxs)("filter", {
 	id: `${e}-glow-${t}`,
 	x: "-100%",
 	y: "-100%",
@@ -4479,12 +4392,12 @@ var tu = () => null, nu = (e, t) => {
 		}),
 		/* @__PURE__ */ (0, Q.jsxs)("feMerge", { children: [/* @__PURE__ */ (0, Q.jsx)("feMergeNode", { in: "glow" }), /* @__PURE__ */ (0, Q.jsx)("feMergeNode", { in: "SourceGraphic" })] })
 	]
-}, `${e}-glow-${t}`)) }), au = Array.from({ length: Ul }, (e, t) => ({
+}, `${e}-glow-${t}`)) }), Ql = Array.from({ length: Il }, (e, t) => ({
 	name: `loading${t}`,
-	value: 100 / Ul
-})), ou = (e) => {
-	let { index: t = 0, ...n } = e, r = t / Ul * (Wl / 1e3);
-	return /* @__PURE__ */ (0, Q.jsx)(On.g, {
+	value: 100 / Il
+})), $l = (e) => {
+	let { index: t = 0, ...n } = e, r = t / Il * (Ll / 1e3);
+	return /* @__PURE__ */ (0, Q.jsx)(Dn.g, {
 		initial: { opacity: .15 },
 		animate: { opacity: [
 			.15,
@@ -4492,21 +4405,21 @@ var tu = () => null, nu = (e, t) => {
 			.15
 		] },
 		transition: {
-			duration: Wl / 1e3,
+			duration: Ll / 1e3,
 			delay: r,
 			repeat: 1e400,
 			ease: "easeInOut"
 		},
-		children: /* @__PURE__ */ (0, Q.jsx)(jr, {
+		children: /* @__PURE__ */ (0, Q.jsx)(Ar, {
 			...n,
 			fill: "currentColor"
 		})
 	});
 };
-eu.Pie = function({ variant: e = "gradient", innerRadius: t = Gl, outerRadius: n = Kl, cornerRadius: r = ql, paddingAngle: i = Jl, startAngle: a = Yl, endAngle: o = Xl, isClickable: s = !1, glowingSectors: c = Zl, children: l, pieProps: u }) {
-	let { config: d, data: f, dataKey: p, nameKey: m, isLoading: h, selectedSector: g, selectSector: _ } = $l(), v = (0, Z.useId)().replace(/:/g, "");
-	if (h) return /* @__PURE__ */ (0, Q.jsx)(Pl, {
-		data: au,
+ql.Pie = function({ variant: e = "gradient", innerRadius: t = Rl, outerRadius: n = zl, cornerRadius: r = Bl, paddingAngle: i = Vl, startAngle: a = Hl, endAngle: o = Ul, isClickable: s = !1, glowingSectors: c = Wl, children: l, pieProps: u }) {
+	let { config: d, data: f, dataKey: p, nameKey: m, isLoading: h, selectedSector: g, selectSector: _ } = Kl(), v = (0, Z.useId)().replace(/:/g, "");
+	if (h) return /* @__PURE__ */ (0, Q.jsx)(Dl, {
+		data: Ql,
 		dataKey: "value",
 		nameKey: "name",
 		innerRadius: t,
@@ -4517,13 +4430,13 @@ eu.Pie = function({ variant: e = "gradient", innerRadius: t = Gl, outerRadius: n
 		endAngle: o,
 		strokeWidth: 0,
 		isAnimationActive: !1,
-		shape: (e) => /* @__PURE__ */ (0, Q.jsx)(ou, { ...e })
+		shape: (e) => /* @__PURE__ */ (0, Q.jsx)($l, { ...e })
 	});
-	let y = nu(l, p), b = f.map((e) => ({
+	let y = Yl(l, p), b = f.map((e) => ({
 		...e,
 		fill: `url(#${v}-colors-${e[m]})`
 	}));
-	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(Pl, {
+	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(Dl, {
 		data: b,
 		dataKey: p,
 		nameKey: m,
@@ -4543,7 +4456,7 @@ eu.Pie = function({ variant: e = "gradient", innerRadius: t = Gl, outerRadius: n
 		},
 		shape: (e) => {
 			let t = f[e.index ?? 0]?.[m], n = c.includes(t), r = s && g !== null && g !== t;
-			return /* @__PURE__ */ (0, Q.jsx)(jr, {
+			return /* @__PURE__ */ (0, Q.jsx)(Ar, {
 				...e,
 				fill: `url(#${v}-colors-${t})`,
 				filter: n ? `url(#${v}-glow-${t})` : void 0,
@@ -4555,31 +4468,31 @@ eu.Pie = function({ variant: e = "gradient", innerRadius: t = Gl, outerRadius: n
 		},
 		...u,
 		children: y
-	}), /* @__PURE__ */ (0, Q.jsxs)("defs", { children: [/* @__PURE__ */ (0, Q.jsx)(ru, {
+	}), /* @__PURE__ */ (0, Q.jsxs)("defs", { children: [/* @__PURE__ */ (0, Q.jsx)(Xl, {
 		id: v,
 		config: d,
 		variant: e
-	}), c.length > 0 && /* @__PURE__ */ (0, Q.jsx)(iu, {
+	}), c.length > 0 && /* @__PURE__ */ (0, Q.jsx)(Zl, {
 		id: v,
 		glowingSectors: c
 	})] })] });
-}, eu.Label = tu, eu.Tooltip = function({ variant: e, roundness: t, defaultIndex: n }) {
-	let { isLoading: r, nameKey: i } = $l();
-	return r ? null : /* @__PURE__ */ (0, Q.jsx)(pr, {
+}, ql.Label = Jl, ql.Tooltip = function({ variant: e, roundness: t, defaultIndex: n }) {
+	let { isLoading: r, nameKey: i } = Kl();
+	return r ? null : /* @__PURE__ */ (0, Q.jsx)(fr, {
 		defaultIndex: n,
-		content: /* @__PURE__ */ (0, Q.jsx)(mr, {
+		content: /* @__PURE__ */ (0, Q.jsx)(pr, {
 			nameKey: i,
 			hideLabel: !0,
 			roundness: t,
 			variant: e
 		})
 	});
-}, eu.Legend = function({ variant: e, align: t = "center", verticalAlign: n = "bottom", isClickable: r = !1 }) {
-	let { nameKey: i, selectedSector: a, selectSector: o } = $l();
-	return /* @__PURE__ */ (0, Q.jsx)(ur, {
+}, ql.Legend = function({ variant: e, align: t = "center", verticalAlign: n = "bottom", isClickable: r = !1 }) {
+	let { nameKey: i, selectedSector: a, selectSector: o } = Kl();
+	return /* @__PURE__ */ (0, Q.jsx)(lr, {
 		verticalAlign: n,
 		align: t,
-		content: /* @__PURE__ */ (0, Q.jsx)(dr, {
+		content: /* @__PURE__ */ (0, Q.jsx)(ur, {
 			selected: a,
 			onSelectChange: o,
 			isClickable: r,
@@ -4587,11 +4500,11 @@ eu.Pie = function({ variant: e = "gradient", innerRadius: t = Gl, outerRadius: n
 			variant: e
 		})
 	});
-}, eu.Background = function({ variant: e = "dots" }) {
-	return /* @__PURE__ */ (0, Q.jsx)(cr, { variant: e });
+}, ql.Background = function({ variant: e = "dots" }) {
+	return /* @__PURE__ */ (0, Q.jsx)(sr, { variant: e });
 };
 // src/react/settings/storage-charts.tsx
-var su = {
+var eu = {
 	database: "var(--color-chart-1)",
 	backups: "var(--color-chart-2)",
 	playback: "var(--color-chart-3)",
@@ -4601,7 +4514,7 @@ var su = {
 	follow_snapshots: "var(--color-chart-7)",
 	records: "var(--color-chart-8)",
 	project_archives: "var(--color-chart-9)"
-}, cu = "var(--color-text-tertiary)", lu = {
+}, tu = "var(--color-text-tertiary)", nu = {
 	database: "bg-chart-1",
 	backups: "bg-chart-2",
 	playback: "bg-chart-3",
@@ -4611,25 +4524,25 @@ var su = {
 	follow_snapshots: "bg-chart-7",
 	records: "bg-chart-8",
 	project_archives: "bg-chart-9"
-}, uu = (e) => _n(e);
-function du(e) {
-	let t = e.filter((e) => su[e.key] && e.bytes > 0).map((e) => ({
+}, ru = (e) => gn(e);
+function iu(e) {
+	let t = e.filter((e) => eu[e.key] && e.bytes > 0).map((e) => ({
 		key: e.key,
 		label: e.label,
 		bytes: e.bytes,
-		color: su[e.key]
-	})), n = e.filter((e) => !su[e.key]).reduce((e, t) => e + t.bytes, 0);
+		color: eu[e.key]
+	})), n = e.filter((e) => !eu[e.key]).reduce((e, t) => e + t.bytes, 0);
 	return n > 0 ? [...t, {
 		key: "rest",
 		label: J("settings:storageCharts.rest"),
 		bytes: n,
-		color: cu
+		color: tu
 	}] : t;
 }
-function fu({ storage: e }) {
-	let t = e.usage, n = du(t.categories), r = Object.fromEntries(n.map((e) => [e.key, {
+function au({ storage: e }) {
+	let t = e.usage, n = iu(t.categories), r = Object.fromEntries(n.map((e) => [e.key, {
 		label: e.label,
-		colors: Ti(e.color)
+		colors: wi(e.color)
 	}])), i = n.map((e) => ({
 		slice: e.key,
 		value: e.bytes
@@ -4639,28 +4552,28 @@ function fu({ storage: e }) {
 		children: [/* @__PURE__ */ (0, Q.jsxs)("div", {
 			className: "relative mx-auto size-48 flex-none",
 			role: "img",
-			"aria-label": J("settings:storageCharts.categoryShare", { size: uu(t.total_bytes) }),
-			children: [/* @__PURE__ */ (0, Q.jsxs)(eu, {
+			"aria-label": J("settings:storageCharts.categoryShare", { size: ru(t.total_bytes) }),
+			children: [/* @__PURE__ */ (0, Q.jsxs)(ql, {
 				data: i,
 				dataKey: "value",
 				nameKey: "slice",
 				config: r,
 				className: "aspect-square size-48 flex-none",
-				children: [/* @__PURE__ */ (0, Q.jsx)(eu.Pie, {
+				children: [/* @__PURE__ */ (0, Q.jsx)(ql.Pie, {
 					innerRadius: "68%",
 					outerRadius: "100%",
 					paddingAngle: 1,
 					cornerRadius: 3
-				}), /* @__PURE__ */ (0, Q.jsx)(fr, {
+				}), /* @__PURE__ */ (0, Q.jsx)(dr, {
 					nameKey: "slice",
 					hideLabel: !0,
-					format: uu
+					format: ru
 				})]
 			}), /* @__PURE__ */ (0, Q.jsxs)("div", {
 				className: "pointer-events-none absolute inset-0 flex flex-col items-center justify-center",
 				children: [/* @__PURE__ */ (0, Q.jsx)("b", {
 					className: "text-title-2-medium tabular-nums text-text-primary",
-					children: uu(t.total_bytes)
+					children: ru(t.total_bytes)
 				}), /* @__PURE__ */ (0, Q.jsx)("small", {
 					className: "text-caption-1-regular tabular-nums text-text-secondary",
 					children: J("settings:storageCharts.fileCount", { count: t.total_files })
@@ -4676,33 +4589,33 @@ function fu({ storage: e }) {
 					children: [
 						/* @__PURE__ */ (0, Q.jsx)("i", {
 							"aria-hidden": !0,
-							className: `${Ir} ${lu[e.key] || "bg-text-tertiary"}`
+							className: `${Fr} ${nu[e.key] || "bg-text-tertiary"}`
 						}),
 						e.label,
 						/* @__PURE__ */ (0, Q.jsx)("span", {
 							className: "tabular-nums text-text-primary",
-							children: uu(e.bytes)
+							children: ru(e.bytes)
 						})
 					]
 				}, e.key))
-			}), /* @__PURE__ */ (0, Q.jsx)(pu, { storage: e })]
+			}), /* @__PURE__ */ (0, Q.jsx)(ou, { storage: e })]
 		})]
 	});
 }
-function pu({ storage: e }) {
+function ou({ storage: e }) {
 	if (e.total_bytes === null || e.free_bytes === null || !e.usage) return null;
 	let t = Math.min(e.usage.total_bytes, e.total_bytes), n = e.free_bytes, r = Math.max(0, e.total_bytes - n - t), i = {
 		peach: {
 			label: J("settings:storageCharts.peachData"),
-			colors: Ti("var(--color-border-focus-ring)")
+			colors: wi("var(--color-border-focus-ring)")
 		},
 		others: {
 			label: J("settings:storageCharts.otherFiles"),
-			colors: Ti(cu)
+			colors: wi(tu)
 		},
 		free: {
 			label: J("settings:storageCharts.free"),
-			colors: Ti("var(--color-background-tertiary-default)")
+			colors: wi("var(--color-background-tertiary-default)")
 		}
 	};
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
@@ -4710,15 +4623,15 @@ function pu({ storage: e }) {
 		children: [/* @__PURE__ */ (0, Q.jsx)("p", {
 			className: "text-caption-1-regular text-text-secondary",
 			children: J("settings:storageCharts.diskSummary", {
-				total: uu(e.total_bytes),
+				total: ru(e.total_bytes),
 				systemDrive: e.system_drive ? J("settings:storageCharts.systemDrive") : "",
 				share: ((t) => {
 					let n = t / e.total_bytes * 100;
 					return n < .1 ? J("settings:storageCharts.underTenthPercent") : `${n.toFixed(+(n < 10))}%`;
 				})(t),
-				free: uu(n)
+				free: ru(n)
 			})
-		}), /* @__PURE__ */ (0, Q.jsxs)(xr, {
+		}), /* @__PURE__ */ (0, Q.jsxs)(br, {
 			data: [{
 				disk: J("settings:libraryIcons.hardDrive"),
 				peach: t,
@@ -4737,45 +4650,45 @@ function pu({ storage: e }) {
 			} },
 			className: "aspect-auto h-6 flex-none",
 			children: [
-				/* @__PURE__ */ (0, Q.jsx)(xr.YAxis, {
+				/* @__PURE__ */ (0, Q.jsx)(br.YAxis, {
 					dataKey: "disk",
 					hide: !0
 				}),
-				/* @__PURE__ */ (0, Q.jsx)(xr.XAxis, { hide: !0 }),
-				/* @__PURE__ */ (0, Q.jsx)(xr.Bar, { dataKey: "peach" }),
-				/* @__PURE__ */ (0, Q.jsx)(xr.Bar, { dataKey: "others" }),
-				/* @__PURE__ */ (0, Q.jsx)(xr.Bar, { dataKey: "free" }),
-				/* @__PURE__ */ (0, Q.jsx)(fr, {
+				/* @__PURE__ */ (0, Q.jsx)(br.XAxis, { hide: !0 }),
+				/* @__PURE__ */ (0, Q.jsx)(br.Bar, { dataKey: "peach" }),
+				/* @__PURE__ */ (0, Q.jsx)(br.Bar, { dataKey: "others" }),
+				/* @__PURE__ */ (0, Q.jsx)(br.Bar, { dataKey: "free" }),
+				/* @__PURE__ */ (0, Q.jsx)(dr, {
 					hideLabel: !0,
-					format: uu
+					format: ru
 				})
 			]
 		})]
 	});
 }
 // src/react/components/configuration-fields.tsx
-function mu({ id: e, label: t, value: n, onChange: r, options: i, isDisabled: a, isInvalid: o, children: s }) {
+function su({ id: e, label: t, value: n, onChange: r, options: i, isDisabled: a, isInvalid: o, children: s }) {
 	let c = `${e}-label`;
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
 		className: "flex flex-col gap-1.5",
 		children: [
-			/* @__PURE__ */ (0, Q.jsx)(ft, {
+			/* @__PURE__ */ (0, Q.jsx)(dt, {
 				id: c,
 				elementType: "span",
 				children: t
 			}),
-			/* @__PURE__ */ (0, Q.jsx)(Lt, {
+			/* @__PURE__ */ (0, Q.jsx)(It, {
 				id: e,
 				"aria-labelledby": c,
 				orientation: "horizontal",
-				className: jt,
+				className: At,
 				value: n,
 				onChange: r,
 				isDisabled: a,
 				isInvalid: o,
 				children: i.map((e) => /* @__PURE__ */ (0, Q.jsx)(Ue, {
 					value: e.value,
-					className: At,
+					className: kt,
 					children: e.label
 				}, e.value))
 			}),
@@ -4783,10 +4696,10 @@ function mu({ id: e, label: t, value: n, onChange: r, options: i, isDisabled: a,
 		]
 	});
 }
-function hu({ prefix: e, suffix: t, unit: n, fieldClassName: r, ...i }) {
+function cu({ prefix: e, suffix: t, unit: n, fieldClassName: r, ...i }) {
 	let a = () => /* @__PURE__ */ (0, Q.jsx)("span", {
 		"aria-hidden": n ? !0 : void 0,
-		className: cn("shrink-0 text-body-regular text-text-secondary", n ? "w-10" : "pr-1"),
+		className: sn("shrink-0 text-body-regular text-text-secondary", n ? "w-10" : "pr-1"),
 		children: n ? /* @__PURE__ */ (0, Q.jsx)("span", {
 			className: "absolute inset-y-0 right-0 flex items-center border-l border-border-button-default px-2",
 			children: n
@@ -4803,8 +4716,8 @@ function hu({ prefix: e, suffix: t, unit: n, fieldClassName: r, ...i }) {
 	});
 }
 // src/react/settings/field-validation.ts
-var gu = "input:not([type=\"hidden\"]), textarea, button[aria-haspopup=\"listbox\"]";
-function _u() {
+var lu = "input:not([type=\"hidden\"]), textarea, button[aria-haspopup=\"listbox\"]";
+function uu() {
 	let [e, t] = (0, Z.useState)({});
 	return {
 		errors: e,
@@ -4821,7 +4734,7 @@ function _u() {
 			t(n);
 			let r = Object.keys(n).filter((e) => n[e]);
 			return !r.length || (requestAnimationFrame(() => {
-				let t = [...e?.querySelectorAll("[data-settings-field]") ?? []].filter((e) => r.includes(e.dataset.settingsField ?? "")).map((e) => e.querySelector(gu)).filter((e) => !(!e || e.matches(":disabled")));
+				let t = [...e?.querySelectorAll("[data-settings-field]") ?? []].filter((e) => r.includes(e.dataset.settingsField ?? "")).map((e) => e.querySelector(lu)).filter((e) => !(!e || e.matches(":disabled")));
 				t[0]?.focus();
 				let n = t.map((e) => e.closest("[data-input-size]>div") ?? e).filter((e) => getComputedStyle(e).animationName === "field-shake");
 				for (let e of n) e.style.animationName = "none";
@@ -4832,7 +4745,7 @@ function _u() {
 	};
 }
 // src/react/settings/storage-budget-settings.tsx
-var vu = [
+var du = [
 	[
 		"minimum_free_gib",
 		J("settings:storageLimits.reservedSpace"),
@@ -4848,9 +4761,9 @@ var vu = [
 		J("settings:storageLimits.cacheLimit"),
 		J("settings:storageLimits.cacheLimitHelp")
 	]
-], yu = (e) => !e.trim() || /^\d+$/.test(e.trim()) && Number(e) <= 1048576 ? "" : J("settings:storageLimits.invalidLimit"), bu = (e) => Vn(e.reasons, e.reason_codes?.map((e) => e?.code ?? null), e.reason_codes?.map((e) => e?.params ?? null));
-function xu({ initial: e, after: t, receipt: n }) {
-	let [r, i] = (0, Z.useState)(e.policy), a = Y(W(e, "error")), [o, s] = (0, Z.useState)({}), c = _u(), l = (e, t) => i((n) => n && {
+], fu = (e) => !e.trim() || /^\d+$/.test(e.trim()) && Number(e) <= 1048576 ? "" : J("settings:storageLimits.invalidLimit"), pu = (e) => Bn(e.reasons, e.reason_codes?.map((e) => e?.code ?? null), e.reason_codes?.map((e) => e?.params ?? null));
+function mu({ initial: e, after: t, receipt: n }) {
+	let [r, i] = (0, Z.useState)(e.policy), a = Y(W(e, "error")), [o, s] = (0, Z.useState)({}), c = uu(), l = (e, t) => i((n) => n && {
 		...n,
 		[e]: t
 	}), u = e.last_check;
@@ -4866,7 +4779,7 @@ function xu({ initial: e, after: t, receipt: n }) {
 			validationBehavior: "aria",
 			isInvalid: !!c.errors[e],
 			hint: c.errors[e],
-			onBlur: () => c.update(e, yu(t)),
+			onBlur: () => c.update(e, fu(t)),
 			onChange: (t) => {
 				s((n) => ({
 					...n,
@@ -4880,9 +4793,9 @@ function xu({ initial: e, after: t, receipt: n }) {
 		title: J("settings:storageLimits.title"),
 		onSubmit: (e) => {
 			e.preventDefault();
-			let o = r.enabled ? vu.map(([e]) => e) : [];
+			let o = r.enabled ? du.map(([e]) => e) : [];
 			r.enabled && r.external_cache_path && o.push("external_cache_max_gib");
-			let l = Object.fromEntries(o.map((e) => [e, yu(d(e).value)]));
+			let l = Object.fromEntries(o.map((e) => [e, fu(d(e).value)]));
 			if (!c.check(e.currentTarget, l)) return;
 			let u = {
 				...r,
@@ -4896,16 +4809,16 @@ function xu({ initial: e, after: t, receipt: n }) {
 			/* @__PURE__ */ (0, Q.jsxs)(R, { children: [/* @__PURE__ */ (0, Q.jsx)(B, {
 				label: J("settings:storageLimits.enable"),
 				description: J("settings:storageLimits.enableHelp"),
-				children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 					"aria-label": J("settings:storageLimits.enable"),
 					isSelected: r.enabled,
 					isDisabled: !!a.busy,
 					onChange: (e) => l("enabled", e)
 				})
-			}), r.enabled ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [vu.map(([e, t, n]) => /* @__PURE__ */ (0, Q.jsx)(B, {
+			}), r.enabled ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [du.map(([e, t, n]) => /* @__PURE__ */ (0, Q.jsx)(B, {
 				label: t,
 				description: n,
-				children: /* @__PURE__ */ (0, Q.jsx)(hu, {
+				children: /* @__PURE__ */ (0, Q.jsx)(cu, {
 					"aria-label": J("settings:storageLimits.limitGib", { label: t }),
 					unit: "GiB",
 					inputMode: "numeric",
@@ -4919,7 +4832,7 @@ function xu({ initial: e, after: t, receipt: n }) {
 			}, e)), /* @__PURE__ */ (0, Q.jsx)(B, {
 				label: J("settings:storageLimits.autoClean"),
 				description: J("settings:storageLimits.autoCleanHelp"),
-				children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 					"aria-label": J("settings:storageLimits.autoClean"),
 					isSelected: r.auto_clean,
 					isDisabled: !!a.busy,
@@ -4942,7 +4855,7 @@ function xu({ initial: e, after: t, receipt: n }) {
 					r.external_cache_path ? /* @__PURE__ */ (0, Q.jsx)(R, { children: /* @__PURE__ */ (0, Q.jsx)(B, {
 						label: J("settings:storageLimits.externalCacheLimit"),
 						description: J("settings:storageLimits.externalCacheLimitHelp"),
-						children: /* @__PURE__ */ (0, Q.jsx)(hu, {
+						children: /* @__PURE__ */ (0, Q.jsx)(cu, {
 							"aria-label": J("settings:storageLimits.externalCacheLimitGib"),
 							unit: "GiB",
 							size: "small",
@@ -4955,7 +4868,7 @@ function xu({ initial: e, after: t, receipt: n }) {
 						})
 					}) }) : null,
 					/* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:storageLimits.limitsHelp") }),
-					u?.paused ? /* @__PURE__ */ (0, Q.jsx)(M, { children: J("settings:storageLimits.pausedWithReasons", { reasons: bu(u).join(J("shell:format.semicolonSeparator")) }) }) : null,
+					u?.paused ? /* @__PURE__ */ (0, Q.jsx)(M, { children: J("settings:storageLimits.pausedWithReasons", { reasons: pu(u).join(J("shell:format.semicolonSeparator")) }) }) : null,
 					a.error ? /* @__PURE__ */ (0, Q.jsx)(M, { children: a.error }) : null
 				]
 			}) : a.error ? /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsx)(M, { children: a.error }) }) : null,
@@ -4968,55 +4881,52 @@ function xu({ initial: e, after: t, receipt: n }) {
 	});
 }
 // src/react/settings/storage-settings.tsx
-var Su = "/api/configuration/storage", Cu = 1500, wu = 36e5, Tu = 864e5, Eu = (e) => e instanceof qe && nn(e.body)?.target || G(e);
-function Du(e) {
+var hu = "/api/configuration/storage", gu = 1500, _u = 36e5, vu = 864e5, yu = (e) => e instanceof qe && tn(e.body)?.target || G(e);
+function bu(e) {
 	if (e.free_bytes === null || e.total_bytes === null) return J("settings:shared.notFound");
 	let t = J("settings:storageSpace.diskFreeOfTotal", {
-		free: _n(e.free_bytes),
-		total: _n(e.total_bytes)
+		free: gn(e.free_bytes),
+		total: gn(e.total_bytes)
 	});
 	return e.system_drive ? J("settings:storageSpace.systemDriveSuffix", { summary: t }) : t;
 }
-var Ou = (e) => e.cleanable && e.reclaimable > 0, ku = (e) => ({
+var xu = (e) => e.cleanable && e.reclaimable > 0, Su = (e) => ({
 	...e,
 	label: q(`storage.category.${e.key}.label`, e.label),
 	description: q(`storage.category.${e.key}.description`, e.description),
 	note: q(`storage.category.${e.key}.note`, e.note)
-}), Au = (e) => [W(e, "message"), ...(e.notes ?? []).map((t, n) => q(e.note_codes?.[n]?.code ?? "", t, e.note_codes?.[n]?.params))], ju = (e) => ({
-	text: W(e, "text"),
-	command: W(e, "command")
-});
-function Mu({ job: e }) {
+}), Cu = (e) => [W(e, "message"), ...(e.notes ?? []).map((t, n) => q(e.note_codes?.[n]?.code ?? "", t, e.note_codes?.[n]?.params))];
+function wu({ job: e }) {
 	let t = e.files || 0, n = e.expected_files || 0, r = {
 		files: /* @__PURE__ */ (0, Q.jsx)(Ke, { value: t }),
 		size: /* @__PURE__ */ (0, Q.jsx)(Ke, {
 			value: e.bytes || 0,
-			format: _n
+			format: gn
 		})
 	};
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
 		"aria-live": "polite",
 		className: "flex flex-col gap-2",
-		children: [n ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(Tt, {
+		children: [n ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(wt, {
 			label: J("settings:storageSpace.measureProgress"),
 			value: Math.min(t, n * .99),
 			max: n
-		}), /* @__PURE__ */ (0, Q.jsx)(F, { children: Jn("settings:storageSpace.measuringOfLast", {
+		}), /* @__PURE__ */ (0, Q.jsx)(F, { children: qn("settings:storageSpace.measuringOfLast", {
 			count: t,
 			expected: n
 		}, r) })] }) : /* @__PURE__ */ (0, Q.jsx)(Ge, {
 			kind: "radar",
 			label: J("settings:storageSpace.measuringLabel")
-		}), n ? null : /* @__PURE__ */ (0, Q.jsx)(F, { children: Jn("settings:storageSpace.measuring", { count: t }, r) })]
+		}), n ? null : /* @__PURE__ */ (0, Q.jsx)(F, { children: qn("settings:storageSpace.measuring", { count: t }, r) })]
 	});
 }
-var Nu = /* @__PURE__ */ new Set([
+var Tu = /* @__PURE__ */ new Set([
 	"follow_snapshots",
 	"source_snapshots",
 	"project_archives"
 ]);
-function Pu({ category: e, selected: t, disabled: n, onToggle: r }) {
-	let i = Ou(e), a = e.key === "follow_snapshots", o = a || e.key === "project_archives", s = e.cleanable ? e.reclaimable > 0 ? J("settings:storageSpace.afterCleanup", { effect: e.note }) : J("settings:storageSpace.nothingToClean") : o ? e.note : J("settings:storageSpace.cannotClean", { reason: e.note });
+function Eu({ category: e, selected: t, disabled: n, onToggle: r }) {
+	let i = xu(e), a = e.key === "follow_snapshots", o = a || e.key === "project_archives", s = e.cleanable ? e.reclaimable > 0 ? J("settings:storageSpace.afterCleanup", { effect: e.note }) : J("settings:storageSpace.nothingToClean") : o ? e.note : J("settings:storageSpace.cannotClean", { reason: e.note });
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
 		"data-category": e.key,
 		className: "flex min-h-13 w-full items-start gap-3 border-b border-separator-border py-2.5 pr-3 last:border-b-0",
@@ -5038,7 +4948,7 @@ function Pu({ category: e, selected: t, disabled: n, onToggle: r }) {
 						className: "flex items-center gap-2 text-body-regular text-text-primary",
 						children: [/* @__PURE__ */ (0, Q.jsx)("i", {
 							"aria-hidden": !0,
-							className: `size-2.5 shrink-0 rounded-xs ${lu[e.key] || "bg-text-tertiary"}`
+							className: `size-2.5 shrink-0 rounded-xs ${nu[e.key] || "bg-text-tertiary"}`
 						}), /* @__PURE__ */ (0, Q.jsx)("span", {
 							"data-copy-key": `storage.category.${e.key}.label`,
 							children: e.label
@@ -5054,10 +4964,10 @@ function Pu({ category: e, selected: t, disabled: n, onToggle: r }) {
 						className: "text-caption-1-regular text-text-tertiary",
 						children: s
 					}),
-					a ? /* @__PURE__ */ (0, Q.jsx)(pt, {
-						href: `${Dt}#repair-item-follow-evidence`,
+					a ? /* @__PURE__ */ (0, Q.jsx)(ft, {
+						href: `${Et}#repair-item-follow-evidence`,
 						size: "xs",
-						trailingIcon: bn,
+						trailingIcon: yn,
 						className: "mt-1 self-start whitespace-normal",
 						children: /* @__PURE__ */ (0, Q.jsx)("span", {
 							"data-copy-key": "storageSpace.reviewFollowSnapshots",
@@ -5070,24 +4980,24 @@ function Pu({ category: e, selected: t, disabled: n, onToggle: r }) {
 				className: "flex shrink-0 flex-col items-end gap-0.5 text-right",
 				children: [/* @__PURE__ */ (0, Q.jsx)(Ke, {
 					value: e.bytes,
-					format: _n,
+					format: gn,
 					className: "text-body-regular text-text-primary"
 				}), i ? /* @__PURE__ */ (0, Q.jsxs)("span", {
 					className: "text-caption-1-regular text-text-secondary",
 					children: [
 						J("settings:storageSpace.canFree"),
 						" ",
-						_n(e.reclaimable)
+						gn(e.reclaimable)
 					]
 				}) : null]
 			})
 		]
 	});
 }
-function Fu({ initial: e, receipt: t, active: n = !0 }) {
+function Du({ initial: e, receipt: t, active: n = !0 }) {
 	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)(""), [s, c] = (0, Z.useState)(/* @__PURE__ */ new Set()), l = Y(), u = r.job.state !== "idle", d = (0, Z.useRef)(u), f = (0, Z.useRef)(!1);
 	(0, Z.useEffect)(() => {
-		n && !f.current && (f.current = !0, e.usage || e.job.state !== "idle" || document.body.classList.contains("peach-guiding") || l.run("measure", (e) => H(`${Su}/measure`, {}, "POST", e), i));
+		n && !f.current && (f.current = !0, e.usage || e.job.state !== "idle" || document.body.classList.contains("peach-guiding") || l.run("measure", (e) => H(`${hu}/measure`, {}, "POST", e), i));
 	}, [
 		n,
 		e,
@@ -5095,43 +5005,43 @@ function Fu({ initial: e, receipt: t, active: n = !0 }) {
 	]), (0, Z.useEffect)(() => {
 		if (!u) return;
 		let e = new AbortController();
-		return Mn({
+		return jn({
 			signal: e.signal,
-			everyMs: Cu,
-			limitMs: wu,
-			read: (e) => tn(Su, e),
+			everyMs: gu,
+			limitMs: _u,
+			read: (e) => en(hu, e),
 			apply: i,
 			done: (e) => e.job.state === "idle"
 		}), () => e.abort();
 	}, [u]), (0, Z.useEffect)(() => {
 		u ? d.current = !0 : d.current && (d.current = !1, c(/* @__PURE__ */ new Set()), r.job.error || t(W(r.job, "message") || J("settings:storageSpace.measured")));
 	}, [u]);
-	let p = () => void l.run("measure", (e) => H(`${Su}/measure`, {}, "POST", e), i), m = r.usage && {
+	let p = () => void l.run("measure", (e) => H(`${hu}/measure`, {}, "POST", e), i), m = r.usage && {
 		...r.usage,
-		categories: r.usage.categories.map(ku)
-	}, h = m?.categories.filter(Ou) ?? [], g = h.filter((e) => s.has(e.key)), _ = (e, t) => {
+		categories: r.usage.categories.map(Su)
+	}, h = m?.categories.filter(xu) ?? [], g = h.filter((e) => s.has(e.key)), _ = (e, t) => {
 		if (!e.length) return;
 		let n = e.reduce((e, t) => e + t.reclaimable, 0);
-		sn({
+		on({
 			title: t,
 			body: J("settings:storageSpace.cleanBody", {
-				size: _n(n),
-				items: wn(e.map((e) => J("settings:storageSpace.cleanItem", {
+				size: gn(n),
+				items: Cn(e.map((e) => J("settings:storageSpace.cleanItem", {
 					label: e.label,
-					size: _n(e.reclaimable),
+					size: gn(e.reclaimable),
 					effect: e.note
 				})))
 			}),
-			confirmLabel: J("settings:storageSpace.cleanSize", { size: _n(n) }),
+			confirmLabel: J("settings:storageSpace.cleanSize", { size: gn(n) }),
 			holdToConfirm: !0,
 			danger: e.some((e) => e.key === "backups"),
-			onConfirm: async () => i(await H(`${Su}/clean`, { categories: e.map((e) => e.key) }))
+			onConfirm: async () => i(await H(`${hu}/clean`, { categories: e.map((e) => e.key) }))
 		});
 	}, v = () => void l.run("relocate", async (e) => {
-		let t = await jn(r.data_root, (t) => H(vt, t, "POST", e), "data");
+		let t = await An(r.data_root, (t) => H(_t, t, "POST", e), "data");
 		if (!t) return;
-		let n = r.usage ? _n(r.usage.total_bytes) : "";
-		await sn({
+		let n = r.usage ? gn(r.usage.total_bytes) : "";
+		await on({
 			title: J("settings:storageSpace.moveDataDirectory"),
 			body: J("settings:storageSpace.moveConfirm", {
 				size: n,
@@ -5141,16 +5051,16 @@ function Fu({ initial: e, receipt: t, active: n = !0 }) {
 			confirmLabel: J("settings:storageSpace.moveDataDirectory"),
 			onConfirm: async () => {
 				try {
-					o(Hn(await H(`${Su}/relocate`, { target: t })));
+					o(Vn(await H(`${hu}/relocate`, { target: t })));
 				} catch (e) {
-					throw Error(Eu(e));
+					throw Error(yu(e));
 				}
 			}
 		});
-	}, () => void 0), y = r.relocation.last, b = y && (y.state === "error" || (y.notes?.length ?? 0) > 0 || Date.now() - y.finished_at * 1e3 < Tu), x = m?.categories.find((e) => e.key === r.job.category)?.label, S = a || (r.job.state === "cleaning" ? J("settings:storageSpace.cleaningCategory", { category: x || "" }) : r.job.state === "measuring" ? J("settings:storageSpace.measuringStatus") : g.length ? J("settings:storageSpace.selectedSummary", {
+	}, () => void 0), y = r.relocation.last, b = y && (y.state === "error" || (y.notes?.length ?? 0) > 0 || Date.now() - y.finished_at * 1e3 < vu), x = m?.categories.find((e) => e.key === r.job.category)?.label, S = a || (r.job.state === "cleaning" ? J("settings:storageSpace.cleaningCategory", { category: x || "" }) : r.job.state === "measuring" ? J("settings:storageSpace.measuringStatus") : g.length ? J("settings:storageSpace.selectedSummary", {
 		count: g.length,
-		size: _n(g.reduce((e, t) => e + t.reclaimable, 0))
-	}) : m ? J("settings:storageSpace.measuredAt", { time: (/* @__PURE__ */ new Date(m.measured_at * 1e3)).toLocaleString(Sn) }) : ""), C = u || !!a, w = (e) => (t) => c((n) => {
+		size: gn(g.reduce((e, t) => e + t.reclaimable, 0))
+	}) : m ? J("settings:storageSpace.measuredAt", { time: (/* @__PURE__ */ new Date(m.measured_at * 1e3)).toLocaleString(xn) }) : ""), C = u || !!a, w = (e) => (t) => c((n) => {
 		let r = new Set(n);
 		return t ? r.add(e) : r.delete(e), r;
 	});
@@ -5158,43 +5068,43 @@ function Fu({ initial: e, receipt: t, active: n = !0 }) {
 		id: "storageSettings",
 		title: J("settings:diskUsage.title"),
 		children: [
-			/* @__PURE__ */ (0, Q.jsxs)(st, { children: [/* @__PURE__ */ (0, Q.jsx)(N, {
+			/* @__PURE__ */ (0, Q.jsxs)(ot, { children: [/* @__PURE__ */ (0, Q.jsx)(N, {
 				term: J("settings:shared.dataDirectory"),
-				children: /* @__PURE__ */ (0, Q.jsx)(Ct, {
+				children: /* @__PURE__ */ (0, Q.jsx)(St, {
 					path: r.data_root,
 					className: "text-body-regular text-text-primary",
 					onRevealed: t
 				})
 			}), /* @__PURE__ */ (0, Q.jsx)(N, {
 				term: J("settings:diskUsage.disk"),
-				children: Du(r)
+				children: bu(r)
 			})] }),
 			/* @__PURE__ */ (0, Q.jsxs)(V, {
 				divided: !0,
 				children: [
-					r.job.state === "measuring" ? /* @__PURE__ */ (0, Q.jsx)(Mu, { job: r.job }) : null,
+					r.job.state === "measuring" ? /* @__PURE__ */ (0, Q.jsx)(wu, { job: r.job }) : null,
 					m?.capacity_error ? /* @__PURE__ */ (0, Q.jsxs)(M, { children: [J("settings:storageSpace.capacityIncomplete"), m.capacity_error] }) : null,
 					m?.allocated_bytes == null ? null : /* @__PURE__ */ (0, Q.jsxs)(F, { children: [
 						J("settings:storageSpace.allocatedOnDisk"),
 						" ",
-						_n(m.allocated_bytes)
+						gn(m.allocated_bytes)
 					] }),
 					m ? /* @__PURE__ */ (0, Q.jsxs)("div", {
 						"data-storage-result": "",
-						className: rn({
+						className: nn({
 							variant: "outlined",
 							padding: "none",
 							className: "flex flex-col"
 						}),
 						children: [/* @__PURE__ */ (0, Q.jsx)("div", {
 							className: "border-b border-separator-border p-4",
-							children: /* @__PURE__ */ (0, Q.jsx)(fu, { storage: m ? {
+							children: /* @__PURE__ */ (0, Q.jsx)(au, { storage: m ? {
 								...r,
 								usage: m
 							} : r })
 						}), /* @__PURE__ */ (0, Q.jsx)("div", {
 							className: "flex flex-col pl-4",
-							children: m.categories.filter((e) => e.files > 0 || !Nu.has(e.key)).map((e) => /* @__PURE__ */ (0, Q.jsx)(Pu, {
+							children: m.categories.filter((e) => e.files > 0 || !Tu.has(e.key)).map((e) => /* @__PURE__ */ (0, Q.jsx)(Eu, {
 								category: e,
 								selected: s.has(e.key),
 								disabled: C,
@@ -5203,13 +5113,9 @@ function Fu({ initial: e, receipt: t, active: n = !0 }) {
 						})]
 					}) : r.job.state === "measuring" ? null : /* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:diskUsage.emptyHelp") }),
 					r.relocation.available ? null : /* @__PURE__ */ (0, Q.jsx)(F, { children: W(r.relocation, "message") }),
-					!r.relocation.available && r.relocation.steps?.length ? /* @__PURE__ */ (0, Q.jsx)(et, {
-						label: J("settings:storageSpace.moveOnHost"),
-						steps: r.relocation.steps.map(ju)
-					}) : null,
 					r.job.error ? /* @__PURE__ */ (0, Q.jsx)(M, { children: W(r.job, "message") }) : null,
 					l.error ? /* @__PURE__ */ (0, Q.jsx)(M, { children: l.error }) : null,
-					b && y ? y.state === "error" ? /* @__PURE__ */ (0, Q.jsx)(M, { children: Au(y).join(J("shell:format.semicolonSeparator")) }) : /* @__PURE__ */ (0, Q.jsx)(F, { children: Au(y).join(J("shell:format.semicolonSeparator")) }) : null
+					b && y ? y.state === "error" ? /* @__PURE__ */ (0, Q.jsx)(M, { children: Cu(y).join(J("shell:format.semicolonSeparator")) }) : /* @__PURE__ */ (0, Q.jsx)(F, { children: Cu(y).join(J("shell:format.semicolonSeparator")) }) : null
 				]
 			}),
 			/* @__PURE__ */ (0, Q.jsxs)(P, {
@@ -5246,14 +5152,14 @@ function Fu({ initial: e, receipt: t, active: n = !0 }) {
 				]
 			})
 		]
-	}), r.budget ? /* @__PURE__ */ (0, Q.jsx)(xu, {
+	}), r.budget ? /* @__PURE__ */ (0, Q.jsx)(mu, {
 		initial: r.budget,
 		after: i,
 		receipt: t
 	}) : null] });
 }
 // src/react/settings/upgrade-repairs.tsx
-var Iu = {
+var Ou = {
 	pending: J("settings:upgradeRepairs.pending"),
 	running: J("settings:upgradeRepairs.repairing"),
 	failed: J("settings:repairCenter.needsRetry"),
@@ -5261,59 +5167,59 @@ var Iu = {
 	review: J("settings:upgradeRepairs.needsReview"),
 	complete: J("settings:shared.completed"),
 	unavailable: J("settings:upgradeRepairs.unavailable")
-}, Lu = (e) => Jn("settings:upgradeRepairs.itemCount", { count: e }, { value: /* @__PURE__ */ (0, Q.jsx)(Ke, { value: e }) });
-function Ru({ lastCapacityCheckPassed: e = !1 } = {}) {
-	let { snapshot: t } = Yn(), [n, r] = (0, Z.useState)(null), i = Y();
+}, ku = (e) => qn("settings:upgradeRepairs.itemCount", { count: e }, { value: /* @__PURE__ */ (0, Q.jsx)(Ke, { value: e }) });
+function Au({ lastCapacityCheckPassed: e = !1 } = {}) {
+	let { snapshot: t } = Jn(), [n, r] = (0, Z.useState)(null), i = Y();
 	(0, Z.useEffect)(() => r(null), [t]);
 	let a = n ?? t?.repairs, o = a?.state || "pending", s = a?.message_code === "labels.upgradeRepairs.mediaPaused" && e, c = a?.items.reduce((e, t) => e + (t.pending || 0), 0) || 0, l = a?.items.reduce((e, t) => e + (t.failed || 0), 0) || 0, u = a?.items.reduce((e, t) => e + (t.deferred || 0), 0) || 0, d = a?.items.reduce((e, t) => e + (t.review_count || 0), 0) || 0;
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		id: "upgradeRepairs",
 		title: J("settings:upgradeRepairs.title"),
-		aside: /* @__PURE__ */ (0, Q.jsx)(Gt, {
+		aside: /* @__PURE__ */ (0, Q.jsx)(Wt, {
 			tone: o === "failed" ? "error" : o === "running" ? "progress" : o === "review" ? "warning" : o === "complete" ? "success" : "neutral",
 			children: /* @__PURE__ */ (0, Q.jsx)("span", {
 				"data-copy-key": `upgradeRepairs.${o}.status`,
-				children: Iu[o] || J("settings:shared.notFound")
+				children: Ou[o] || J("settings:shared.notFound")
 			}, o)
 		}),
 		children: [
-			/* @__PURE__ */ (0, Q.jsxs)(st, { children: [
+			/* @__PURE__ */ (0, Q.jsxs)(ot, { children: [
 				/* @__PURE__ */ (0, Q.jsx)(N, {
 					term: J("settings:upgradeRepairs.toDo"),
-					children: /* @__PURE__ */ (0, Q.jsx)("span", { children: Lu(c) })
+					children: /* @__PURE__ */ (0, Q.jsx)("span", { children: ku(c) })
 				}),
 				/* @__PURE__ */ (0, Q.jsx)(N, {
 					term: J("settings:shared.failed"),
-					children: /* @__PURE__ */ (0, Q.jsx)("span", { children: Lu(l) })
+					children: /* @__PURE__ */ (0, Q.jsx)("span", { children: ku(l) })
 				}),
 				u ? /* @__PURE__ */ (0, Q.jsx)(N, {
 					term: J("settings:upgradeRepairs.deferred"),
-					children: /* @__PURE__ */ (0, Q.jsx)("span", { children: Lu(u) })
+					children: /* @__PURE__ */ (0, Q.jsx)("span", { children: ku(u) })
 				}) : null,
 				/* @__PURE__ */ (0, Q.jsx)(N, {
 					term: J("settings:upgradeRepairs.toReview"),
-					children: /* @__PURE__ */ (0, Q.jsx)("span", { children: Lu(d) })
+					children: /* @__PURE__ */ (0, Q.jsx)("span", { children: ku(d) })
 				})
 			] }),
 			s && !i.error ? /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:upgradeRepairs.capacityReady") }) }) : a?.message || i.error ? /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsx)(M, { children: i.error || W(a, "message") }) }) : null,
-			o === "running" ? /* @__PURE__ */ (0, Q.jsxs)(V, { children: [/* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:upgradeRepairs.runningHelp") }), /* @__PURE__ */ (0, Q.jsx)(Jt, {})] }) : null,
+			o === "running" ? /* @__PURE__ */ (0, Q.jsxs)(V, { children: [/* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:upgradeRepairs.runningHelp") }), /* @__PURE__ */ (0, Q.jsx)(qt, {})] }) : null,
 			o === "deferred" ? /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:upgradeRepairs.deferredHelp") }) }) : null,
 			/* @__PURE__ */ (0, Q.jsxs)(P, {
-				status: d ? /* @__PURE__ */ (0, Q.jsx)(ot, {
+				status: d ? /* @__PURE__ */ (0, Q.jsx)(at, {
 					href: "/api/configuration/upgrade-repairs/review",
 					children: J("settings:upgradeRepairs.downloadReviewLog")
 				}) : null,
-				children: [/* @__PURE__ */ (0, Q.jsx)(pt, {
-					href: Dt,
+				children: [/* @__PURE__ */ (0, Q.jsx)(ft, {
+					href: Et,
 					size: "small",
-					trailingIcon: bn,
+					trailingIcon: yn,
 					children: J("settings:upgradeRepairs.repairCenterLink")
 				}), /* @__PURE__ */ (0, Q.jsx)(j, {
 					size: "small",
 					variant: "secondary",
 					disabled: !a?.available || o === "running" || !!i.busy || !l && o !== "failed",
 					onClick: () => void i.run("retry", (e) => H("/api/configuration/upgrade-repairs/retry", {}, "POST", e), (e) => {
-						r(e), an();
+						r(e), rn();
 					}),
 					children: J("settings:upgradeRepairs.retryFailed")
 				})]
@@ -5322,12 +5228,12 @@ function Ru({ lastCapacityCheckPassed: e = !1 } = {}) {
 	});
 }
 // src/react/settings/maintenance-settings.tsx
-var zu = [
+var ju = [
 	["6", J("settings:automaticUpdates.every6Hours")],
 	["24", J("settings:automaticUpdates.daily")],
 	["168", J("settings:automaticUpdates.weekly")]
 ];
-function Bu({ entry: e, children: t }) {
+function Mu({ entry: e, children: t }) {
 	return /* @__PURE__ */ (0, Q.jsxs)("section", {
 		id: e.id,
 		"aria-labelledby": `${e.id}-title`,
@@ -5342,7 +5248,7 @@ function Bu({ entry: e, children: t }) {
 		})]
 	});
 }
-function Vu({ data: e, receipt: t, active: n }) {
+function Nu({ data: e, receipt: t, active: n }) {
 	let r = {
 		id: "maintenance-updates",
 		label: J("settings:maintenanceGroups.updates")
@@ -5365,67 +5271,67 @@ function Vu({ data: e, receipt: t, active: n }) {
 			label: J("settings:uninstall.title")
 		}] : []
 	];
-	return /* @__PURE__ */ (0, Q.jsxs)(ir, {
+	return /* @__PURE__ */ (0, Q.jsxs)(rr, {
 		inline: !0,
 		label: J("settings:configurationPage.contents"),
 		entries: s,
 		children: [
-			/* @__PURE__ */ (0, Q.jsxs)(Bu, {
+			/* @__PURE__ */ (0, Q.jsxs)(Mu, {
 				entry: r,
 				children: [
-					e.updates ? /* @__PURE__ */ (0, Q.jsx)(kc, {
+					e.updates ? /* @__PURE__ */ (0, Q.jsx)(Sc, {
 						initial: e.updates,
 						initialJob: e.update_job
 					}) : null,
-					e.automatic_updates ? /* @__PURE__ */ (0, Q.jsx)(Hu, {
+					e.automatic_updates ? /* @__PURE__ */ (0, Q.jsx)(Pu, {
 						initial: e.automatic_updates,
 						receipt: t
 					}) : null,
-					/* @__PURE__ */ (0, Q.jsx)(Ru, { lastCapacityCheckPassed: e.storage?.budget?.last_check?.paused === !1 })
+					/* @__PURE__ */ (0, Q.jsx)(Au, { lastCapacityCheckPassed: e.storage?.budget?.last_check?.paused === !1 })
 				]
 			}),
-			/* @__PURE__ */ (0, Q.jsxs)(Bu, {
+			/* @__PURE__ */ (0, Q.jsxs)(Mu, {
 				entry: i,
 				children: [
-					/* @__PURE__ */ (0, Q.jsx)(Qs, {
+					/* @__PURE__ */ (0, Q.jsx)(Zs, {
 						active: n,
 						initial: e.startup,
 						receipt: t
 					}),
-					e.storage ? /* @__PURE__ */ (0, Q.jsx)(hc, { receipt: t }) : null,
-					e.storage ? /* @__PURE__ */ (0, Q.jsx)(Fu, {
+					e.storage ? /* @__PURE__ */ (0, Q.jsx)(pc, { receipt: t }) : null,
+					e.storage ? /* @__PURE__ */ (0, Q.jsx)(Du, {
 						initial: e.storage,
 						receipt: t,
 						active: n
 					}) : null,
-					/* @__PURE__ */ (0, Q.jsx)(Uu, {
+					/* @__PURE__ */ (0, Q.jsx)(Fu, {
 						facts: e.facts,
 						receipt: t
 					})
 				]
 			}),
-			e.storage ? /* @__PURE__ */ (0, Q.jsxs)(Bu, {
+			e.storage ? /* @__PURE__ */ (0, Q.jsxs)(Mu, {
 				entry: a,
-				children: [/* @__PURE__ */ (0, Q.jsx)(oc, { receipt: t }), /* @__PURE__ */ (0, Q.jsx)(Fc, { receipt: t })]
+				children: [/* @__PURE__ */ (0, Q.jsx)(ac, { receipt: t }), /* @__PURE__ */ (0, Q.jsx)(Oc, { receipt: t })]
 			}) : null,
-			e.remote_reporting ? /* @__PURE__ */ (0, Q.jsx)(Bu, {
+			e.remote_reporting ? /* @__PURE__ */ (0, Q.jsx)(Mu, {
 				entry: o,
 				children: /* @__PURE__ */ (0, Q.jsx)(z, {
 					title: J("settings:dataSharing.diagnosticsTitle"),
-					children: /* @__PURE__ */ (0, Q.jsx)(Rc, {
+					children: /* @__PURE__ */ (0, Q.jsx)(jc, {
 						initial: e.remote_reporting,
 						receipt: t
 					})
 				})
 			}) : null,
-			e.uninstall ? /* @__PURE__ */ (0, Q.jsx)(Wu, {
+			e.uninstall ? /* @__PURE__ */ (0, Q.jsx)(Iu, {
 				uninstall: e.uninstall,
 				receipt: t
 			}) : null
 		]
 	});
 }
-function Hu({ initial: e, receipt: t }) {
+function Pu({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e.mode), [i, a] = (0, Z.useState)(e.interval_hours), o = Y(e.error ? W(e, "error") : e.error), s = (r) => {
 		r.preventDefault(), e.available && o.run("save", (e) => H("/api/configuration/automatic-updates", {
 			mode: n,
@@ -5441,7 +5347,7 @@ function Hu({ initial: e, receipt: t }) {
 				/* @__PURE__ */ (0, Q.jsx)(B, {
 					label: J("settings:autoUpdate.autoCheck"),
 					description: c,
-					children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+					children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 						"aria-label": J("settings:autoUpdate.autoCheck"),
 						isSelected: n !== "off",
 						isDisabled: !e.available,
@@ -5450,14 +5356,14 @@ function Hu({ initial: e, receipt: t }) {
 				}),
 				/* @__PURE__ */ (0, Q.jsx)(B, {
 					label: J("settings:autoUpdate.frequency"),
-					children: /* @__PURE__ */ (0, Q.jsx)(zt, {
+					children: /* @__PURE__ */ (0, Q.jsx)(Rt, {
 						"aria-label": J("settings:autoUpdate.frequency"),
 						selectedKey: String(i),
 						isDisabled: !e.available || n === "off",
 						onSelectionChange: (e) => {
 							e !== null && a(Number(e));
 						},
-						children: zu.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(Vt, {
+						children: ju.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
 							id: e,
 							children: t
 						}, e))
@@ -5466,7 +5372,7 @@ function Hu({ initial: e, receipt: t }) {
 				/* @__PURE__ */ (0, Q.jsx)(B, {
 					label: J("settings:autoUpdate.autoDownload"),
 					description: J("settings:autoUpdate.autoDownloadHelp"),
-					children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+					children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 						"aria-label": J("settings:autoUpdate.autoDownload"),
 						isSelected: n === "download",
 						isDisabled: !e.available || !e.download_available || n === "off",
@@ -5487,13 +5393,13 @@ function Hu({ initial: e, receipt: t }) {
 		]
 	});
 }
-function Uu({ facts: e, receipt: t }) {
+function Fu({ facts: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(null), i = n ?? e, a = Y(), o = (e) => void a.run(e, (t) => H("/api/configuration/media-tools", { tool: e }, "POST", t), (e) => {
-		r(e.facts.map(Dn)), t(Hn(e) || e.message);
+		r(e.facts.map(En)), t(Vn(e) || e.message);
 	});
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:runtimeInfo.title"),
-		children: [/* @__PURE__ */ (0, Q.jsx)(st, { children: i.map(({ term: e, value: t, install_tool: n, download_url: r, download_label: i }) => /* @__PURE__ */ (0, Q.jsx)(N, {
+		children: [/* @__PURE__ */ (0, Q.jsx)(ot, { children: i.map(({ term: e, value: t, install_tool: n, download_url: r, download_label: i }) => /* @__PURE__ */ (0, Q.jsx)(N, {
 			term: e,
 			children: n ? /* @__PURE__ */ (0, Q.jsxs)("span", {
 				className: "flex min-w-0 items-center gap-3",
@@ -5507,15 +5413,15 @@ function Uu({ facts: e, receipt: t }) {
 					...U(a.busy === n),
 					children: J("settings:shared.install")
 				})]
-			}) : /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [t, r ? /* @__PURE__ */ (0, Q.jsx)(ot, {
+			}) : /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [t, r ? /* @__PURE__ */ (0, Q.jsx)(at, {
 				href: r,
 				children: i
 			}) : null] })
 		}, e)) }), a.error ? /* @__PURE__ */ (0, Q.jsx)(M, { children: a.error }) : null]
 	});
 }
-function Wu({ uninstall: e, receipt: t }) {
-	let [n, r] = (0, Z.useState)(!1), [i, a] = (0, Z.useState)(""), o = () => void sn({
+function Iu({ uninstall: e, receipt: t }) {
+	let [n, r] = (0, Z.useState)(!1), [i, a] = (0, Z.useState)(""), o = () => void on({
 		title: J("settings:uninstall.title"),
 		holdToConfirm: !0,
 		danger: !0,
@@ -5526,7 +5432,7 @@ function Wu({ uninstall: e, receipt: t }) {
 				delete_data: n,
 				confirmation: "uninstall-peach"
 			});
-			a(Hn(e) || e.message);
+			a(Vn(e) || e.message);
 		}
 	}), s = i || W(e, "message"), c = [.../* @__PURE__ */ new Set([e.data_root, ...e.directories])];
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
@@ -5537,7 +5443,7 @@ function Wu({ uninstall: e, receipt: t }) {
 			/* @__PURE__ */ (0, Q.jsx)(R, { children: /* @__PURE__ */ (0, Q.jsx)(B, {
 				label: J("settings:uninstall.full"),
 				description: J("settings:uninstall.fullHelp"),
-				children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 					"aria-label": J("settings:uninstall.full"),
 					isSelected: n,
 					isDisabled: !e.full_available || !!i,
@@ -5546,9 +5452,9 @@ function Wu({ uninstall: e, receipt: t }) {
 			}) }),
 			/* @__PURE__ */ (0, Q.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, Q.jsx)(tt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(et, {
 					summary: J("settings:shared.dataDirectory"),
-					children: c.map((e) => /* @__PURE__ */ (0, Q.jsx)(Ct, {
+					children: c.map((e) => /* @__PURE__ */ (0, Q.jsx)(St, {
 						path: e,
 						className: "text-body-2-regular text-text-secondary",
 						onRevealed: t
@@ -5571,11 +5477,11 @@ function Wu({ uninstall: e, receipt: t }) {
 	});
 }
 // src/react/restart-redirect.ts
-var Gu = 8e3;
+var Lu = 8e3;
 // src/react/settings/configuration-contents.tsx
-function Ku({ entries: e }) {
+function Ru({ entries: e }) {
 	let t = e.filter((e) => !!e);
-	return t.length ? /* @__PURE__ */ (0, Q.jsx)(ir, {
+	return t.length ? /* @__PURE__ */ (0, Q.jsx)(rr, {
 		inline: !0,
 		label: J("settings:configurationPage.contents"),
 		entries: t,
@@ -5587,22 +5493,22 @@ function Ku({ entries: e }) {
 	}) : null;
 }
 // src/react/settings/code-pattern-settings.tsx
-var qu = "^\\+{3}\\s*(?<code>FC2-PPV-\\d+)\n\\[(?<code>[A-Z]+-\\d+)\\]";
-function Ju({ receipt: e }) {
+var zu = "^\\+{3}\\s*(?<code>FC2-PPV-\\d+)\n\\[(?<code>[A-Z]+-\\d+)\\]";
+function Bu({ receipt: e }) {
 	let t = X({
-		queryKey: Mt,
-		queryFn: ({ signal: e }) => mn(e)
+		queryKey: jt,
+		queryFn: ({ signal: e }) => pn(e)
 	}), [n, r] = (0, Z.useState)(null), i = Y(), a = n ?? (t.data?.codePatterns ?? []).join("\n"), o = i.error || (t.error ? G(t.error) : "");
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:codePatterns.title"),
 		onSubmit: (t) => {
 			t.preventDefault();
 			let n = a.split("\n").map((e) => e.trim()).filter(Boolean);
-			i.run("save", (e) => H(Nt, { codePatterns: n }, "POST", e), (t) => {
-				K.setQueryData(Mt, t), r(null), e(J("settings:shared.settingsSaved"));
+			i.run("save", (e) => H(Mt, { codePatterns: n }, "POST", e), (t) => {
+				K.setQueryData(jt, t), r(null), e(J("settings:shared.settingsSaved"));
 			});
 		},
-		children: [/* @__PURE__ */ (0, Q.jsxs)(V, { children: [/* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:codePatterns.help") }), /* @__PURE__ */ (0, Q.jsx)(Xt, {
+		children: [/* @__PURE__ */ (0, Q.jsxs)(V, { children: [/* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:codePatterns.help") }), /* @__PURE__ */ (0, Q.jsx)(Yt, {
 			id: "codePatternSetting",
 			"aria-label": J("settings:codePatterns.title"),
 			rows: 3,
@@ -5610,7 +5516,7 @@ function Ju({ receipt: e }) {
 			maxRows: 12,
 			spellCheck: "false",
 			autoComplete: "off",
-			placeholder: qu,
+			placeholder: zu,
 			value: a,
 			isDisabled: !t.data,
 			isInvalid: !!o,
@@ -5624,11 +5530,11 @@ function Ju({ receipt: e }) {
 	});
 }
 // src/react/settings/service-preferences.tsx
-var Yu = [
+var Vu = [
 	["off", J("settings:timelineThumbnails.off")],
 	["precise", J("settings:timelineThumbnails.precise")],
 	["coarse", J("settings:timelineThumbnails.coarse")]
-], Xu = [
+], Hu = [
 	{
 		key: "sourceBudgetRequests",
 		fallback: 6e3,
@@ -5674,35 +5580,35 @@ var Yu = [
 		option: (e) => J("settings:sourceBudget.gigabyteCount", { count: e })
 	}
 ];
-function Zu({ receipt: e }) {
+function Uu({ receipt: e }) {
 	let t = X({
-		queryKey: Mt,
-		queryFn: ({ signal: e }) => mn(e)
-	}), n = er(), r = n.error || t.error, i = !t.data || n.isPending;
+		queryKey: jt,
+		queryFn: ({ signal: e }) => pn(e)
+	}), n = $n(), r = n.error || t.error, i = !t.data || n.isPending;
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:taskSpeed.title"),
 		children: [/* @__PURE__ */ (0, Q.jsxs)(R, { children: [/* @__PURE__ */ (0, Q.jsx)(B, {
 			label: J("settings:taskSpeed.defaultSpeed"),
 			description: J("settings:taskSpeed.defaultSpeedHelp"),
-			children: /* @__PURE__ */ (0, Q.jsx)(wt, {
+			children: /* @__PURE__ */ (0, Q.jsx)(Ct, {
 				value: t.data?.taskSpeedMode || "standard",
 				busy: i,
 				onChange: (t) => n.mutate({ taskSpeedMode: t }, { onSuccess: () => e(J("settings:taskSpeed.saved")) })
 			})
-		}), Xu.map((r) => /* @__PURE__ */ (0, Q.jsx)(B, {
+		}), Hu.map((r) => /* @__PURE__ */ (0, Q.jsx)(B, {
 			label: r.label(),
 			description: r.help(),
 			children: /* @__PURE__ */ (0, Q.jsx)("div", {
 				id: `${r.key}Setting`,
 				className: "shrink-0",
-				children: /* @__PURE__ */ (0, Q.jsx)(zt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Rt, {
 					"aria-label": r.label(),
 					selectedKey: String(t.data?.[r.key] ?? r.fallback),
 					isDisabled: i,
 					onSelectionChange: (t) => {
 						t !== null && n.mutate({ [r.key]: Number(t) }, { onSuccess: () => e(J("settings:sourceBudget.saved")) });
 					},
-					children: r.choices.map((e) => /* @__PURE__ */ (0, Q.jsx)(Vt, {
+					children: r.choices.map((e) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
 						id: String(e),
 						children: r.option(e)
 					}, e))
@@ -5714,12 +5620,12 @@ function Zu({ receipt: e }) {
 		}) : null]
 	});
 }
-function Qu({ epoch: e = 0, disabled: t = !1 }) {
+function Wu({ epoch: e = 0, disabled: t = !1 }) {
 	let n = X({
-		queryKey: qt,
-		queryFn: ({ signal: e }) => gn(e),
+		queryKey: Kt,
+		queryFn: ({ signal: e }) => hn(e),
 		refetchOnMount: "always"
-	}), r = tr(), i = r.reset;
+	}), r = er(), i = r.reset;
 	(0, Z.useEffect)(() => {
 		i();
 	}, [e, i]);
@@ -5730,14 +5636,14 @@ function Qu({ epoch: e = 0, disabled: t = !1 }) {
 			description: J("settings:videoPreviews.timelineHelp"),
 			children: /* @__PURE__ */ (0, Q.jsx)("div", {
 				id: "videoThumbnailSetting",
-				children: /* @__PURE__ */ (0, Q.jsx)(zt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Rt, {
 					"aria-label": J("settings:timelineThumbnails.interval"),
 					selectedKey: a?.mode || "off",
 					isDisabled: t || !a || n.isFetching || r.isPending,
 					onSelectionChange: (e) => {
 						e !== null && r.mutate(String(e));
 					},
-					children: Yu.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(Vt, {
+					children: Vu.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
 						id: e,
 						children: t
 					}, e))
@@ -5746,15 +5652,15 @@ function Qu({ epoch: e = 0, disabled: t = !1 }) {
 		}) }),
 		r.isPending || a?.status === "running" ? /* @__PURE__ */ (0, Q.jsxs)(V, {
 			divided: !0,
-			children: [r.isPending ? /* @__PURE__ */ (0, Q.jsx)(Yt, {
+			children: [r.isPending ? /* @__PURE__ */ (0, Q.jsx)(Jt, {
 				embedded: !0,
 				kind: "gather",
 				label: J("settings:shared.saving")
-			}) : /* @__PURE__ */ (0, Q.jsx)(Yt, {
+			}) : /* @__PURE__ */ (0, Q.jsx)(Jt, {
 				embedded: !0,
-				kind: en("timeline-thumbnails"),
+				kind: $t("timeline-thumbnails"),
 				label: J("settings:timelineThumbnails.generating")
-			}), r.isPending ? null : /* @__PURE__ */ (0, Q.jsx)(Jt, {})]
+			}), r.isPending ? null : /* @__PURE__ */ (0, Q.jsx)(qt, {})]
 		}) : null,
 		o ? /* @__PURE__ */ (0, Q.jsx)(V, {
 			divided: !0,
@@ -5763,10 +5669,10 @@ function Qu({ epoch: e = 0, disabled: t = !1 }) {
 	] });
 }
 // src/react/settings/media-processing-settings.tsx
-function $u({ receipt: e }) {
+function Gu({ receipt: e }) {
 	let t = X({
-		queryKey: mt,
-		queryFn: ({ signal: e }) => pn(e)
+		queryKey: pt,
+		queryFn: ({ signal: e }) => fn(e)
 	}), n = Y(), r = n.error || (t.error ? G(t.error) : ""), i = !t.data || t.isFetching || !!n.busy;
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:videoPreviews.title"),
@@ -5774,37 +5680,37 @@ function $u({ receipt: e }) {
 			/* @__PURE__ */ (0, Q.jsx)(R, { children: /* @__PURE__ */ (0, Q.jsx)(B, {
 				label: J("settings:videoPreviews.generate"),
 				description: J("settings:videoPreviews.generateHelp"),
-				children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 					"aria-label": J("settings:videoPreviews.generate"),
 					isSelected: !!t.data && !t.data.metadata_only,
 					isDisabled: i,
-					onChange: (t) => void n.run("save", (e) => H(ht, { metadata_only: !t }, "POST", e), (t) => {
-						K.setQueryData(mt, t), K.invalidateQueries({ queryKey: qt }), K.invalidateQueries({ queryKey: dt }), e(t.metadata_only ? J("settings:videoPreview.turnedOff") : J("settings:videoPreview.turnedOn"));
+					onChange: (t) => void n.run("save", (e) => H(mt, { metadata_only: !t }, "POST", e), (t) => {
+						K.setQueryData(pt, t), K.invalidateQueries({ queryKey: Kt }), K.invalidateQueries({ queryKey: ut }), e(t.metadata_only ? J("settings:videoPreview.turnedOff") : J("settings:videoPreview.turnedOn"));
 					})
 				})
 			}) }),
-			/* @__PURE__ */ (0, Q.jsx)(Qu, { disabled: !t.data || t.data.metadata_only || !!n.busy }),
+			/* @__PURE__ */ (0, Q.jsx)(Wu, { disabled: !t.data || t.data.metadata_only || !!n.busy }),
 			/* @__PURE__ */ (0, Q.jsx)(R, { children: /* @__PURE__ */ (0, Q.jsx)(B, {
 				label: J("settings:videoPreviews.decoder"),
 				description: J("settings:videoPreviews.decoderHelp"),
 				children: /* @__PURE__ */ (0, Q.jsx)("div", {
 					id: "previewAccelerationSetting",
-					children: /* @__PURE__ */ (0, Q.jsxs)(Rt, {
+					children: /* @__PURE__ */ (0, Q.jsxs)(Lt, {
 						"aria-label": J("settings:videoPreviews.decoder"),
 						selectedKey: t.data?.preview_acceleration || "auto",
 						isDisabled: i || !!t.data?.metadata_only,
 						onSelectionChange: (t) => {
-							t !== null && n.run("preview_acceleration", (e) => H(ht, { preview_acceleration: String(t) }, "POST", e), (t) => {
-								K.setQueryData(mt, t), e(J("settings:videoPreview.decodingSaved"));
+							t !== null && n.run("preview_acceleration", (e) => H(mt, { preview_acceleration: String(t) }, "POST", e), (t) => {
+								K.setQueryData(pt, t), e(J("settings:videoPreview.decodingSaved"));
 							});
 						},
-						children: [/* @__PURE__ */ (0, Q.jsx)(Bt, {
+						children: [/* @__PURE__ */ (0, Q.jsx)(zt, {
 							id: "auto",
-							glyph: yn,
+							glyph: vn,
 							children: J("settings:videoProcessing.autoHardwareFirst")
-						}), /* @__PURE__ */ (0, Q.jsx)(Bt, {
+						}), /* @__PURE__ */ (0, Q.jsx)(zt, {
 							id: "software",
-							glyph: qn,
+							glyph: Kn,
 							children: J("settings:videoPreview.softwareDecoding")
 						})]
 					})
@@ -5812,7 +5718,7 @@ function $u({ receipt: e }) {
 			}) }),
 			n.busy ? /* @__PURE__ */ (0, Q.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, Q.jsx)(Yt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Jt, {
 					embedded: !0,
 					kind: "gather",
 					label: J("settings:shared.saving")
@@ -5825,16 +5731,16 @@ function $u({ receipt: e }) {
 		]
 	});
 }
-var ed = [
+var Ku = [
 	0,
 	1080,
 	720,
 	480
 ];
-function td({ receipt: e }) {
+function qu({ receipt: e }) {
 	let t = X({
-		queryKey: mt,
-		queryFn: ({ signal: e }) => pn(e)
+		queryKey: pt,
+		queryFn: ({ signal: e }) => fn(e)
 	}), n = Y(), r = n.error || (t.error ? G(t.error) : ""), i = !t.data || t.isFetching || !!n.busy;
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:transcoding.title"),
@@ -5843,22 +5749,22 @@ function td({ receipt: e }) {
 				label: J("settings:transcoding.mode"),
 				children: /* @__PURE__ */ (0, Q.jsx)("div", {
 					id: "playbackAccelerationSetting",
-					children: /* @__PURE__ */ (0, Q.jsxs)(Rt, {
+					children: /* @__PURE__ */ (0, Q.jsxs)(Lt, {
 						"aria-label": J("settings:transcoding.mode"),
 						selectedKey: t.data?.playback_acceleration || "auto",
 						isDisabled: i,
 						onSelectionChange: (t) => {
-							t !== null && n.run("playback_acceleration", (e) => H(ht, { playback_acceleration: String(t) }, "POST", e), (t) => {
-								K.setQueryData(mt, t), e(J("settings:playbackTranscode.saved"));
+							t !== null && n.run("playback_acceleration", (e) => H(mt, { playback_acceleration: String(t) }, "POST", e), (t) => {
+								K.setQueryData(pt, t), e(J("settings:playbackTranscode.saved"));
 							});
 						},
-						children: [/* @__PURE__ */ (0, Q.jsx)(Bt, {
+						children: [/* @__PURE__ */ (0, Q.jsx)(zt, {
 							id: "auto",
-							glyph: yn,
+							glyph: vn,
 							children: J("settings:videoProcessing.autoHardwareFirst")
-						}), /* @__PURE__ */ (0, Q.jsx)(Bt, {
+						}), /* @__PURE__ */ (0, Q.jsx)(zt, {
 							id: "software",
-							glyph: qn,
+							glyph: Kn,
 							children: J("settings:playbackTranscode.software")
 						})]
 					})
@@ -5868,16 +5774,16 @@ function td({ receipt: e }) {
 				description: J("settings:transcoding.qualityHelp"),
 				children: /* @__PURE__ */ (0, Q.jsx)("div", {
 					id: "playbackQualitySetting",
-					children: /* @__PURE__ */ (0, Q.jsx)(Rt, {
+					children: /* @__PURE__ */ (0, Q.jsx)(Lt, {
 						"aria-label": J("settings:transcoding.quality"),
 						selectedKey: String(t.data?.playback_max_height ?? 0),
 						isDisabled: i,
 						onSelectionChange: (t) => {
-							t !== null && n.run("playback_max_height", (e) => H(ht, { playback_max_height: Number(t) }, "POST", e), (t) => {
-								K.setQueryData(mt, t), e(J("settings:playbackTranscode.qualitySaved"));
+							t !== null && n.run("playback_max_height", (e) => H(mt, { playback_max_height: Number(t) }, "POST", e), (t) => {
+								K.setQueryData(pt, t), e(J("settings:playbackTranscode.qualitySaved"));
 							});
 						},
-						children: ed.map((e) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
+						children: Ku.map((e) => /* @__PURE__ */ (0, Q.jsx)(zt, {
 							id: String(e),
 							children: e ? J("settings:transcoding.qualityHeight", { height: e }) : J("settings:transcoding.original")
 						}, e))
@@ -5886,7 +5792,7 @@ function td({ receipt: e }) {
 			})] }),
 			n.busy ? /* @__PURE__ */ (0, Q.jsx)(V, {
 				divided: !0,
-				children: /* @__PURE__ */ (0, Q.jsx)(Yt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Jt, {
 					embedded: !0,
 					kind: "gather",
 					label: J("settings:shared.saving")
@@ -5900,7 +5806,7 @@ function td({ receipt: e }) {
 	});
 }
 // src/react/settings/library-icon-picker.tsx
-var nd = [
+var Ju = [
 	["", J("settings:libraryIcons.auto")],
 	["hard-drive", J("settings:libraryIcons.hardDrive")],
 	["database", J("settings:libraryIcons.database")],
@@ -5944,13 +5850,13 @@ var nd = [
 	["star", J("settings:libraryIcons.favorites")],
 	["tags", J("settings:libraryIcons.topics")]
 ];
-function rd(e) {
-	let t = e === "local" ? "" : gt[e];
+function Yu(e) {
+	let t = e === "local" ? "" : ht[e];
 	return t ? [t, J("settings:libraryIcons.auto")] : ["hard-drive", J("settings:libraryIcons.default")];
 }
-var id = "auto";
-function ad({ value: e, label: t, kind: n = "local", onChange: r }) {
-	let i = (0, Z.useRef)(null), [a, o] = (0, Z.useState)(!1), [s, c] = (0, Z.useState)(e), [l, u] = rd(n);
+var Xu = "auto";
+function Zu({ value: e, label: t, kind: n = "local", onChange: r }) {
+	let i = (0, Z.useRef)(null), [a, o] = (0, Z.useState)(!1), [s, c] = (0, Z.useState)(e), [l, u] = Yu(n);
 	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(j, {
 		ref: i,
 		variant: "secondary",
@@ -5964,15 +5870,15 @@ function ad({ value: e, label: t, kind: n = "local", onChange: r }) {
 		children: /* @__PURE__ */ (0, Q.jsxs)("span", {
 			"data-icon-choice": !0,
 			className: "flex items-center gap-2",
-			children: [/* @__PURE__ */ (0, Q.jsx)(Wt, { mark: e || l }), ((e) => e && nd.find(([t]) => t === e)?.[1] || u)(e)]
+			children: [/* @__PURE__ */ (0, Q.jsx)(Ut, { mark: e || l }), ((e) => e && Ju.find(([t]) => t === e)?.[1] || u)(e)]
 		})
-	}), /* @__PURE__ */ (0, Q.jsx)(k, {
+	}), /* @__PURE__ */ (0, Q.jsx)(O, {
 		triggerRef: i,
 		isOpen: a,
 		onOpenChange: o,
 		placement: "bottom start",
 		offset: 4,
-		className: _t,
+		className: gt,
 		children: /* @__PURE__ */ (0, Q.jsxs)(ze, {
 			"aria-label": J("settings:libraryIcons.dialogLabel", { label: t }),
 			className: "flex w-72 flex-col gap-3 outline-none",
@@ -5984,15 +5890,15 @@ function ad({ value: e, label: t, kind: n = "local", onChange: r }) {
 				}),
 				/* @__PURE__ */ (0, Q.jsx)(He, {
 					"aria-label": J("settings:libraryIcons.choices"),
-					value: s || id,
-					onChange: (e) => c(e === id ? "" : e),
+					value: s || Xu,
+					onChange: (e) => c(e === Xu ? "" : e),
 					className: "inline-grid grid-cols-7 gap-1",
-					children: nd.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(Ue, {
-						value: e || id,
+					children: Ju.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(Ue, {
+						value: e || Xu,
 						"aria-label": e ? t : u,
 						className: "flex h-10 cursor-pointer items-center justify-center rounded-lg text-foreground-icon-secondary outline-none hover:bg-dropdown-item-hover-background focus-visible:ring-2 focus-visible:ring-border-focus-ring data-selected:bg-dropdown-item-hover-background data-selected:text-text-primary",
-						children: /* @__PURE__ */ (0, Q.jsx)(Wt, { mark: e || l })
-					}, e || id))
+						children: /* @__PURE__ */ (0, Q.jsx)(Ut, { mark: e || l })
+					}, e || Xu))
 				}),
 				/* @__PURE__ */ (0, Q.jsxs)("div", {
 					className: "flex justify-end gap-2 border-t border-separator-border pt-2.5",
@@ -6013,19 +5919,19 @@ function ad({ value: e, label: t, kind: n = "local", onChange: r }) {
 	})] });
 }
 // src/react/settings/library-policy-settings.tsx
-var od = [
+var Qu = [
 	["probe", J("settings:libraryPolicy.stepProbe")],
 	["metadata", J("settings:libraryPolicy.stepMetadata")],
 	["cover", J("settings:libraryPolicy.stepCovers")],
 	["people", J("settings:libraryPolicy.stepAvatars")],
 	["preview", J("settings:libraryPolicy.stepContactSheet")]
-], sd = [
+], $u = [
 	"probe",
 	"metadata",
 	"cover",
 	"people",
 	"preview"
-], cd = [
+], ed = [
 	[
 		"auto",
 		J("settings:libraryPolicy.auto"),
@@ -6042,11 +5948,11 @@ var od = [
 		J("settings:libraryPolicy.customHint")
 	]
 ];
-function ld() {
+function td() {
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
 		"data-policy-legend": "",
 		className: "flex flex-col gap-1",
-		children: [/* @__PURE__ */ (0, Q.jsx)(F, { children: St }), /* @__PURE__ */ (0, Q.jsxs)(tt, {
+		children: [/* @__PURE__ */ (0, Q.jsx)(F, { children: xt }), /* @__PURE__ */ (0, Q.jsxs)(et, {
 			summary: J("settings:libraryPolicy.compare"),
 			children: [/* @__PURE__ */ (0, Q.jsxs)("table", {
 				"data-policy-matrix": "",
@@ -6054,10 +5960,10 @@ function ld() {
 				children: [/* @__PURE__ */ (0, Q.jsx)("thead", { children: /* @__PURE__ */ (0, Q.jsxs)("tr", { children: [/* @__PURE__ */ (0, Q.jsx)("th", {
 					scope: "col",
 					children: /* @__PURE__ */ (0, Q.jsx)(Le, { children: J("settings:libraryPolicy.step") })
-				}), yt.map((e) => /* @__PURE__ */ (0, Q.jsx)("th", {
+				}), vt.map((e) => /* @__PURE__ */ (0, Q.jsx)("th", {
 					scope: "col",
 					children: e
-				}, e))] }) }), /* @__PURE__ */ (0, Q.jsx)("tbody", { children: xt.map(([e, ...t]) => /* @__PURE__ */ (0, Q.jsxs)("tr", { children: [/* @__PURE__ */ (0, Q.jsx)("th", {
+				}, e))] }) }), /* @__PURE__ */ (0, Q.jsx)("tbody", { children: bt.map(([e, ...t]) => /* @__PURE__ */ (0, Q.jsxs)("tr", { children: [/* @__PURE__ */ (0, Q.jsx)("th", {
 					scope: "row",
 					children: e
 				}), t.map((e, t) => /* @__PURE__ */ (0, Q.jsx)("td", {
@@ -6069,23 +5975,23 @@ function ld() {
 						"aria-label": J("settings:libraryPolicy.notIncluded"),
 						children: "—"
 					}) : e
-				}, yt[t]))] }, e)) })]
-			}), /* @__PURE__ */ (0, Q.jsx)(F, { children: bt })]
+				}, vt[t]))] }, e)) })]
+			}), /* @__PURE__ */ (0, Q.jsx)(F, { children: yt })]
 		})]
 	});
 }
-function ud({ name: e, value: t, onChange: n }) {
-	return /* @__PURE__ */ (0, Q.jsx)(Rt, {
+function nd({ name: e, value: t, onChange: n }) {
+	return /* @__PURE__ */ (0, Q.jsx)(Lt, {
 		className: "w-full",
 		"aria-label": J("settings:libraryPolicy.modeLabel", { name: e }),
 		selectedKey: t,
 		prefix: J("settings:libraryPolicy.mode"),
 		renderValue: /* @__PURE__ */ (0, Q.jsx)("span", {
 			className: "truncate",
-			children: cd.find(([e]) => e === t)?.[1]
+			children: ed.find(([e]) => e === t)?.[1]
 		}),
 		onSelectionChange: (e) => n(String(e)),
-		children: cd.map(([e, t, n]) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
+		children: ed.map(([e, t, n]) => /* @__PURE__ */ (0, Q.jsx)(zt, {
 			id: e,
 			textValue: t,
 			children: /* @__PURE__ */ (0, Q.jsxs)("span", {
@@ -6098,19 +6004,19 @@ function ud({ name: e, value: t, onChange: n }) {
 		}, e))
 	});
 }
-function dd({ name: e, value: t, onChange: n, previewsOff: r = !1 }) {
-	return /* @__PURE__ */ (0, Q.jsxs)(tt, {
+function rd({ name: e, value: t, onChange: n, previewsOff: r = !1 }) {
+	return /* @__PURE__ */ (0, Q.jsxs)(et, {
 		defaultOpen: !0,
 		summary: J("settings:libraryPolicy.stepsSummary", {
 			name: e,
 			selected: t.length,
-			total: od.length
+			total: Qu.length
 		}),
 		children: [/* @__PURE__ */ (0, Q.jsx)("div", {
 			className: "flex flex-wrap gap-x-6 gap-y-2",
 			role: "group",
 			"aria-label": J("settings:libraryPolicy.stepsLabel", { name: e }),
-			children: od.map(([e, i]) => /* @__PURE__ */ (0, Q.jsx)(Qe, {
+			children: Qu.map(([e, i]) => /* @__PURE__ */ (0, Q.jsx)(Qe, {
 				isSelected: t.includes(e),
 				isDisabled: r && e === "preview",
 				onChange: (r) => n(r ? [...t, e] : t.filter((t) => t !== e)),
@@ -6119,9 +6025,9 @@ function dd({ name: e, value: t, onChange: n, previewsOff: r = !1 }) {
 		}), r ? /* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:libraryPolicy.previewsOff") }) : null]
 	});
 }
-function fd({ id: e, name: t, value: n, onChange: r }) {
+function id({ id: e, name: t, value: n, onChange: r }) {
 	let i = (0, Z.useRef)(null), [a, o] = (0, Z.useState)(!1), s = We.find(([e]) => e === n)?.[1] || J("settings:libraryColor.none"), c = (t) => {
-		r(t), Nn(e, t), o(!1);
+		r(t), Mn(e, t), o(!1);
 	};
 	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsxs)("button", {
 		ref: i,
@@ -6155,15 +6061,15 @@ function fd({ id: e, name: t, value: n, onChange: r }) {
 			/* @__PURE__ */ (0, Q.jsx)("span", { children: s })
 		]
 	}), /* @__PURE__ */ (0, Q.jsx)(ue, {
-		getContainer: () => kn(i.current),
-		children: /* @__PURE__ */ (0, Q.jsx)(k, {
+		getContainer: () => On(i.current),
+		children: /* @__PURE__ */ (0, Q.jsx)(O, {
 			triggerRef: i,
 			isOpen: a,
 			onOpenChange: o,
 			placement: "bottom start",
 			offset: 8,
 			containerPadding: 12,
-			className: _t,
+			className: gt,
 			children: /* @__PURE__ */ (0, Q.jsxs)(ze, {
 				"aria-label": J("settings:libraryColor.dialogLabel", { name: t || J("settings:mediaLibraries.untitled") }),
 				className: "outline-none",
@@ -6205,34 +6111,34 @@ function fd({ id: e, name: t, value: n, onChange: r }) {
 	})] });
 }
 // src/react/settings/media-settings.tsx
-async function pd(e) {
+async function ad(e) {
 	let t;
 	try {
-		t = await fn();
+		t = await dn();
 	} catch {
 		return !0;
 	}
-	if (!Pn(t)) return !0;
-	let { confirmed: n } = await sn({
+	if (!Nn(t)) return !0;
+	let { confirmed: n } = await on({
 		title: J("settings:mediaLibraries.processingRunning"),
-		body: zn(t, e),
+		body: Rn(t, e),
 		confirmLabel: J("settings:mediaLibraries.saveAnyway")
 	});
 	return n;
 }
-var md = (e) => Vi.find(([t]) => t === e)?.[1] ?? e, hd = [...Vi, ["smb", J("settings:mediaLibraries.smbShare")]], gd = (e) => e.library_icon || rd(e.transport === "smb" ? "smb" : e.location)[0], _d = async (e) => jn(e, (e) => H(vt, e)), vd = (e) => ({
+var od = (e) => Bi.find(([t]) => t === e)?.[1] ?? e, sd = [...Bi, ["smb", J("settings:mediaLibraries.smbShare")]], cd = (e) => e.library_icon || Yu(e.transport === "smb" ? "smb" : e.location)[0], ld = async (e) => An(e, (e) => H(_t, e)), ud = (e) => ({
 	library_id: e.library_id,
 	library: e.library,
 	library_icon: e.library_icon,
 	library_color: e.library_color,
 	library_policy: e.library_policy,
 	library_stages: e.library_stages
-}), yd = (e) => e.library_stages ? sd.filter((t) => e.library_stages.split(",").includes(t)) : [], bd = (e = "") => ({
+}), dd = (e) => e.library_stages ? $u.filter((t) => e.library_stages.split(",").includes(t)) : [], fd = (e = "") => ({
 	path: e,
 	transport: e.startsWith("smb://") ? "smb" : "filesystem",
 	location: "local",
 	root: "",
-	library_id: Fn(),
+	library_id: Pn(),
 	library: "",
 	library_icon: "",
 	library_color: "",
@@ -6240,8 +6146,8 @@ var md = (e) => Vi.find(([t]) => t === e)?.[1] ?? e, hd = [...Vi, ["smb", J("set
 	library_stages: "",
 	cost: "free"
 });
-function xd(e) {
-	let t = e.media_sources?.filter((e) => Vi.some(([t]) => t === e.location));
+function pd(e) {
+	let t = e.media_sources?.filter((e) => Bi.some(([t]) => t === e.location));
 	return t?.length ? t.map((e) => ({
 		transport: e.transport === "smb" || e.path.startsWith("smb://") ? "smb" : "filesystem",
 		smb_username: e.smb_username,
@@ -6256,24 +6162,24 @@ function xd(e) {
 		library_policy: e.library_policy || "auto",
 		library_stages: e.library_stages || "",
 		root_id: e.root_id,
-		library_id: e.library_id || Fn(),
-		cost: e.cost ?? Gn(e.location)
-	})) : (e.media_dirs.length ? e.media_dirs : [""]).map((e) => bd(e));
+		library_id: e.library_id || Pn(),
+		cost: e.cost ?? Wn(e.location)
+	})) : (e.media_dirs.length ? e.media_dirs : [""]).map((e) => fd(e));
 }
-var Sd = (e) => !(e instanceof qe) || e.status !== 400 ? null : nn(e.body) ?? null;
-function Cd({ data: e, receipt: t }) {
+var md = (e) => !(e instanceof qe) || e.status !== 400 ? null : tn(e.body) ?? null;
+function hd({ data: e, receipt: t }) {
 	let n = !e.section_errors?.media_sources && !e.section_errors?.library_count;
 	return (0, Z.useEffect)(() => {
 		if (n && e.editable) {
 			let t = /* @__PURE__ */ new Map();
-			for (let n of xd(e)) t.set(n.library_id, (t.get(n.library_id) ?? 0) + 1);
-			In("media", { folders: [...t.values()] });
+			for (let n of pd(e)) t.set(n.library_id, (t.get(n.library_id) ?? 0) + 1);
+			Fn("media", { folders: [...t.values()] });
 		}
-	}, [e, n]), /* @__PURE__ */ (0, Q.jsx)(Ku, { entries: [
+	}, [e, n]), /* @__PURE__ */ (0, Q.jsx)(Ru, { entries: [
 		n && {
 			id: "library-folders",
 			label: J("settings:libraryFolders.title"),
-			content: e.editable ? /* @__PURE__ */ (0, Q.jsx)(wd, {
+			content: e.editable ? /* @__PURE__ */ (0, Q.jsx)(gd, {
 				data: e,
 				receipt: t
 			}) : /* @__PURE__ */ (0, Q.jsx)(L, {
@@ -6285,58 +6191,58 @@ function Cd({ data: e, receipt: t }) {
 		n && !e.editable && !!e.media_sources && {
 			id: "library-mounts",
 			label: J("settings:mountStatus.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(Ed, { data: e })
+			content: /* @__PURE__ */ (0, Q.jsx)(vd, { data: e })
 		},
 		{
 			id: "library-code-patterns",
 			label: J("settings:codePatterns.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(Ju, { receipt: t })
+			content: /* @__PURE__ */ (0, Q.jsx)(Bu, { receipt: t })
 		},
 		{
 			id: "library-video-previews",
 			label: J("settings:videoPreviews.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)($u, { receipt: t })
+			content: /* @__PURE__ */ (0, Q.jsx)(Gu, { receipt: t })
 		},
 		{
 			id: "library-transcoding",
 			label: J("settings:transcoding.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(td, { receipt: t })
+			content: /* @__PURE__ */ (0, Q.jsx)(qu, { receipt: t })
 		},
 		{
 			id: "library-task-speed",
 			label: J("settings:taskSpeed.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(Zu, { receipt: t })
+			content: /* @__PURE__ */ (0, Q.jsx)(Uu, { receipt: t })
 		}
 	] });
 }
-function wd({ data: e, receipt: t }) {
-	let { checked: n, checkFailed: r } = ar(), { rows: i, edit: a, add: o, remove: s, errors: c, setErrors: l, picking: u, pick: d, inputRef: f } = Gi({
-		initial: () => xd(e),
-		blank: () => bd(),
-		pickFolder: _d,
+function gd({ data: e, receipt: t }) {
+	let { checked: n, checkFailed: r } = ir(), { rows: i, edit: a, add: o, remove: s, errors: c, setErrors: l, picking: u, pick: d, inputRef: f } = Wi({
+		initial: () => pd(e),
+		blank: () => fd(),
+		pickFolder: ld,
 		describe: G
 	}), [p, m] = (0, Z.useState)(!1), h = X({
-		queryKey: mt,
-		queryFn: ({ signal: e }) => pn(e)
-	}, K).data?.metadata_only === !0, [g, _] = (0, Z.useState)(!1), [v, y] = (0, Z.useState)(""), [b, x] = (0, Z.useState)({}), [S, C] = (0, Z.useState)(null), w = (0, Z.useRef)(e.revision), T = (0, Z.useRef)(!1), E = Y();
-	Xn();
-	let D = (e, t) => {
+		queryKey: pt,
+		queryFn: ({ signal: e }) => fn(e)
+	}, K).data?.metadata_only === !0, [g, _] = (0, Z.useState)(!1), [v, y] = (0, Z.useState)(""), [b, x] = (0, Z.useState)({}), [S, C] = (0, Z.useState)(null), w = (0, Z.useRef)(e.revision), T = (0, Z.useRef)(!1), ee = Y();
+	Yn();
+	let E = (e, t) => {
 		i.forEach((n, r) => {
 			n.library_id === i[e].library_id && a(r, t);
 		});
-	}, O = Qn([...i.reduce((e, t) => e.has(t.library_id) ? e : e.set(t.library_id, t), /* @__PURE__ */ new Map()).values()], (e) => e.library_id), [k, A] = (0, Z.useState)(null);
+	}, D = Zn([...i.reduce((e, t) => e.has(t.library_id) ? e : e.set(t.library_id, t), /* @__PURE__ */ new Map()).values()], (e) => e.library_id), [O, k] = (0, Z.useState)(null);
 	(0, Z.useEffect)(() => {
-		if (!k) return;
-		let e = document.querySelector(`[data-library-key="${CSS.escape(k)}"] [data-library-head] input`);
-		e?.scrollIntoView({ block: "center" }), e?.focus(), A(null);
-	}, [k]);
-	let ee = (e, t) => {
+		if (!O) return;
+		let e = document.querySelector(`[data-library-key="${CSS.escape(O)}"] [data-library-head] input`);
+		e?.scrollIntoView({ block: "center" }), e?.focus(), k(null);
+	}, [O]);
+	let te = (e, t) => {
 		let n = i.find((e) => e.library_id === t);
 		if (n) {
-			a(e, vd(n));
+			a(e, ud(n));
 			return;
 		}
-		let r = Fn();
+		let r = Pn();
 		a(e, {
 			library_id: r,
 			library: "",
@@ -6344,31 +6250,31 @@ function wd({ data: e, receipt: t }) {
 			library_color: "",
 			library_policy: "auto",
 			library_stages: ""
-		}), A(r);
+		}), k(r);
 	};
 	(0, Z.useEffect)(() => {
 		if (!S) return;
-		let e = setTimeout(() => location.assign(S.url), Gu);
+		let e = setTimeout(() => location.assign(S.url), Lu);
 		return () => clearTimeout(e);
 	}, [S]);
-	let te = (e) => {
+	let ne = (e) => {
 		e.preventDefault();
 		let t = i.findIndex((e) => !e.cost);
 		if (t >= 0) {
 			_(!0);
 			let n = e.currentTarget;
 			requestAnimationFrame(() => n.querySelector(`[data-media-read-policy="${t}"] button`)?.focus());
-		} else E.busy || T.current || (y(""), T.current = !0, pd(p).then((e) => {
-			T.current = !1, e && ie();
+		} else ee.busy || T.current || (y(""), T.current = !0, ad(p).then((e) => {
+			T.current = !1, e && A();
 		}));
-	}, ne = (t) => e.media_sources?.find((e) => e.root_id === t.root_id && e.path === t.path), re = (e) => {
-		let t = e.transport === "smb" ? ne(e) : void 0;
+	}, re = (t) => e.media_sources?.find((e) => e.root_id === t.root_id && e.path === t.path), ie = (e) => {
+		let t = e.transport === "smb" ? re(e) : void 0;
 		return t?.smb_username || t?.smb_password_saved ? t : void 0;
-	}, ie = () => {
-		E.run("save", (t) => H(Ze, {
+	}, A = () => {
+		ee.run("save", (t) => H(Ze, {
 			revision: w.current,
 			media_dirs: i.map((e) => e.path),
-			...e.media_sources ? { media_sources: i.map((e) => e.smb_clear && !re(e) ? {
+			...e.media_sources ? { media_sources: i.map((e) => e.smb_clear && !ie(e) ? {
 				...e,
 				smb_clear: !1
 			} : e) } : {},
@@ -6377,7 +6283,7 @@ function wd({ data: e, receipt: t }) {
 		}, "POST", t), (e) => {
 			w.current = e.revision, l([]), t(J("settings:shared.settingsSaved")), C(e);
 		}, (e) => {
-			let t = Sd(e);
+			let t = md(e);
 			l(t?.media_dirs ?? []), (!t || t.port) && y(t?.port || G(e));
 		});
 	};
@@ -6388,7 +6294,7 @@ function wd({ data: e, receipt: t }) {
 			title: J("settings:shared.configSaved"),
 			children: [
 				J("settings:mediaLibraries.restartingRedirect"),
-				/* @__PURE__ */ (0, Q.jsx)(pt, {
+				/* @__PURE__ */ (0, Q.jsx)(ft, {
 					href: S.url,
 					size: "small",
 					children: J("settings:mediaLibraries.goToCollection")
@@ -6398,14 +6304,14 @@ function wd({ data: e, receipt: t }) {
 		}) })
 	}) : /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:libraryFolders.title"),
-		onSubmit: te,
+		onSubmit: ne,
 		children: [/* @__PURE__ */ (0, Q.jsxs)(V, { children: [
-			/* @__PURE__ */ (0, Q.jsx)(ld, {}),
+			/* @__PURE__ */ (0, Q.jsx)(td, {}),
 			/* @__PURE__ */ (0, Q.jsx)("div", {
 				role: "group",
 				"aria-label": J("settings:libraryFolders.title"),
 				className: "flex flex-col gap-4",
-				children: O.map((e) => {
+				children: D.map((e) => {
 					let t = i.findIndex((t) => t.library_id === e.library_id), l = i.map((e, t) => ({
 						row: e,
 						index: t
@@ -6413,7 +6319,7 @@ function wd({ data: e, receipt: t }) {
 					return /* @__PURE__ */ (0, Q.jsxs)("div", {
 						"data-library-block": "",
 						"data-library-key": e.library_id,
-						className: rn({
+						className: nn({
 							variant: "raised",
 							padding: "none",
 							className: "flex flex-col p-2"
@@ -6423,11 +6329,11 @@ function wd({ data: e, receipt: t }) {
 							/* @__PURE__ */ (0, Q.jsxs)("div", {
 								"data-library-head": "",
 								children: [
-									/* @__PURE__ */ (0, Q.jsx)(ad, {
+									/* @__PURE__ */ (0, Q.jsx)(Zu, {
 										label: J("settings:mediaLibraries.iconLabel", { name: m }),
 										value: e.library_icon,
 										kind: e.transport === "smb" ? "smb" : e.location,
-										onChange: (e) => D(t, { library_icon: e })
+										onChange: (e) => E(t, { library_icon: e })
 									}),
 									/* @__PURE__ */ (0, Q.jsx)(I, {
 										className: "w-full",
@@ -6435,37 +6341,37 @@ function wd({ data: e, receipt: t }) {
 										maxLength: 80,
 										placeholder: J("settings:mediaLibraries.namePlaceholder"),
 										value: e.library,
-										onChange: (e) => D(t, { library: e })
+										onChange: (e) => E(t, { library: e })
 									}),
-									/* @__PURE__ */ (0, Q.jsx)(fd, {
+									/* @__PURE__ */ (0, Q.jsx)(id, {
 										id: e.library_id,
 										name: e.library,
 										value: e.library_color,
-										onChange: (e) => D(t, { library_color: e })
+										onChange: (e) => E(t, { library_color: e })
 									}),
-									/* @__PURE__ */ (0, Q.jsx)(ud, {
+									/* @__PURE__ */ (0, Q.jsx)(nd, {
 										name: m,
 										value: p,
-										onChange: (n) => D(t, {
+										onChange: (n) => E(t, {
 											library_policy: n,
-											library_stages: n === "custom" ? e.library_stages || sd.join(",") : ""
+											library_stages: n === "custom" ? e.library_stages || $u.join(",") : ""
 										})
 									})
 								]
 							}),
-							p === "custom" ? /* @__PURE__ */ (0, Q.jsx)(dd, {
+							p === "custom" ? /* @__PURE__ */ (0, Q.jsx)(rd, {
 								name: m,
-								value: yd(e),
+								value: dd(e),
 								previewsOff: h,
-								onChange: (e) => D(t, { library_stages: sd.filter((t) => e.includes(t)).join(",") })
+								onChange: (e) => E(t, { library_stages: $u.filter((t) => e.includes(t)).join(",") })
 							}) : null,
 							/* @__PURE__ */ (0, Q.jsxs)("div", {
 								"data-library-folders": "",
 								role: "group",
 								"aria-label": J("settings:mediaLibraries.directoriesLabel", { name: m }),
 								children: [l.map(({ row: t, index: o }) => {
-									let p = re(t), h = !!(p && t.smb_clear);
-									return /* @__PURE__ */ (0, Q.jsxs)(Bi, {
+									let p = ie(t), h = !!(p && t.smb_clear);
+									return /* @__PURE__ */ (0, Q.jsxs)(zi, {
 										label: J("settings:mediaLibraries.directoryLabel", { index: o + 1 }),
 										path: t.path,
 										onPath: (e) => a(o, {
@@ -6478,12 +6384,12 @@ function wd({ data: e, receipt: t }) {
 										picking: u === o,
 										onPick: () => void d(o),
 										onRemove: i.length > 1 ? () => s(o) : void 0,
-										status: ne(t) ? /* @__PURE__ */ (0, Q.jsx)(Td, { online: ne(t)?.online }) : null,
-										children: [/* @__PURE__ */ (0, Q.jsxs)(zi, { children: [
-											/* @__PURE__ */ (0, Q.jsx)(Ui, {
+										status: re(t) ? /* @__PURE__ */ (0, Q.jsx)(_d, { online: re(t)?.online }) : null,
+										children: [/* @__PURE__ */ (0, Q.jsxs)(Ri, { children: [
+											/* @__PURE__ */ (0, Q.jsx)(Hi, {
 												index: o,
 												value: t.transport === "smb" ? "smb" : t.location,
-												options: hd,
+												options: sd,
 												onChange: (e) => {
 													let n = e === "smb";
 													a(o, {
@@ -6498,16 +6404,16 @@ function wd({ data: e, receipt: t }) {
 													});
 												}
 											}),
-											/* @__PURE__ */ (0, Q.jsx)(Hi, {
+											/* @__PURE__ */ (0, Q.jsx)(Vi, {
 												index: o,
 												cost: t.cost,
 												onChange: (e) => a(o, { cost: e }),
 												error: g && !t.cost ? J("settings:mediaLibraries.readPolicyRequired") : void 0
 											}),
-											t.root_id && !ne(t) ? /* @__PURE__ */ (0, Q.jsx)(Ri, {
+											t.root_id && !re(t) ? /* @__PURE__ */ (0, Q.jsx)(Li, {
 												label: J("settings:mediaLibraries.changeType"),
 												className: "w-full @lg:w-auto @lg:flex-1",
-												children: /* @__PURE__ */ (0, Q.jsxs)(Rt, {
+												children: /* @__PURE__ */ (0, Q.jsxs)(Lt, {
 													className: "w-full",
 													"aria-label": J("settings:mediaLibraries.changeTypeLabel", { index: o + 1 }),
 													placeholder: J("settings:mediaLibraries.changeTypePlaceholder"),
@@ -6519,50 +6425,50 @@ function wd({ data: e, receipt: t }) {
 															change_mode: ""
 														}) : a(o, { change_mode: "relocate" });
 													},
-													children: [/* @__PURE__ */ (0, Q.jsx)(Bt, {
+													children: [/* @__PURE__ */ (0, Q.jsx)(zt, {
 														id: "relocate",
 														glyph: "folder-sync",
 														children: J("settings:mediaLibraries.relocate")
-													}), /* @__PURE__ */ (0, Q.jsx)(Bt, {
+													}), /* @__PURE__ */ (0, Q.jsx)(zt, {
 														id: "add",
 														glyph: "plus",
 														children: J("settings:mediaLibraries.addAnother")
 													})]
 												})
 											}) : null,
-											O.length > 1 ? /* @__PURE__ */ (0, Q.jsx)(Ri, {
+											D.length > 1 ? /* @__PURE__ */ (0, Q.jsx)(Li, {
 												label: J("settings:mediaLibraries.moveTo"),
 												className: "w-full @lg:w-48",
-												children: /* @__PURE__ */ (0, Q.jsxs)(Rt, {
+												children: /* @__PURE__ */ (0, Q.jsxs)(Lt, {
 													className: "w-full",
 													"aria-label": J("settings:mediaLibraries.moveToLabel", { index: o + 1 }),
 													selectedKey: t.library_id,
 													renderValue: /* @__PURE__ */ (0, Q.jsxs)("span", {
 														className: "flex min-w-0 items-center gap-2",
-														children: [/* @__PURE__ */ (0, Q.jsx)(Wt, { mark: gd(e) }), /* @__PURE__ */ (0, Q.jsx)("span", {
+														children: [/* @__PURE__ */ (0, Q.jsx)(Ut, { mark: cd(e) }), /* @__PURE__ */ (0, Q.jsx)("span", {
 															className: "truncate",
 															children: m
 														})]
 													}),
 													onSelectionChange: (e) => {
-														e && ee(o, String(e));
+														e && te(o, String(e));
 													},
-													children: [O.map((e) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
+													children: [D.map((e) => /* @__PURE__ */ (0, Q.jsx)(zt, {
 														id: e.library_id,
 														textValue: e.library || J("settings:mediaLibraries.untitled"),
 														children: /* @__PURE__ */ (0, Q.jsxs)("span", {
 															className: "flex min-w-0 items-center gap-2",
-															children: [/* @__PURE__ */ (0, Q.jsx)(Wt, { mark: gd(e) }), /* @__PURE__ */ (0, Q.jsx)("span", {
+															children: [/* @__PURE__ */ (0, Q.jsx)(Ut, { mark: cd(e) }), /* @__PURE__ */ (0, Q.jsx)("span", {
 																className: "truncate",
 																children: e.library || J("settings:mediaLibraries.untitled")
 															})]
 														})
-													}, e.library_id)), l.length > 1 ? /* @__PURE__ */ (0, Q.jsx)(Bt, {
+													}, e.library_id)), l.length > 1 ? /* @__PURE__ */ (0, Q.jsx)(zt, {
 														id: "new",
 														textValue: J("settings:mediaLibraries.newLibrary"),
 														children: /* @__PURE__ */ (0, Q.jsxs)("span", {
 															className: "flex min-w-0 items-center gap-2",
-															children: [/* @__PURE__ */ (0, Q.jsx)(Wt, { mark: "plus" }), /* @__PURE__ */ (0, Q.jsx)("span", { children: J("settings:mediaLibraries.newLibrary") })]
+															children: [/* @__PURE__ */ (0, Q.jsx)(Ut, { mark: "plus" }), /* @__PURE__ */ (0, Q.jsx)("span", { children: J("settings:mediaLibraries.newLibrary") })]
 														})
 													}) : null]
 												})
@@ -6570,7 +6476,7 @@ function wd({ data: e, receipt: t }) {
 										] }), t.transport === "smb" ? /* @__PURE__ */ (0, Q.jsxs)("div", {
 											className: "flex w-full flex-col gap-2",
 											children: [
-												/* @__PURE__ */ (0, Q.jsxs)(zi, { children: [/* @__PURE__ */ (0, Q.jsx)(Ri, {
+												/* @__PURE__ */ (0, Q.jsxs)(Ri, { children: [/* @__PURE__ */ (0, Q.jsx)(Li, {
 													label: J("settings:smbShare.account"),
 													className: "w-full @lg:flex-1",
 													children: /* @__PURE__ */ (0, Q.jsx)(I, {
@@ -6580,7 +6486,7 @@ function wd({ data: e, receipt: t }) {
 														isDisabled: h,
 														onChange: (e) => a(o, { smb_username: e })
 													})
-												}), /* @__PURE__ */ (0, Q.jsx)(Ri, {
+												}), /* @__PURE__ */ (0, Q.jsx)(Li, {
 													label: J("settings:smbShare.password"),
 													className: "w-full @lg:flex-1",
 													children: /* @__PURE__ */ (0, Q.jsx)(I, {
@@ -6600,7 +6506,7 @@ function wd({ data: e, receipt: t }) {
 												}) : null,
 												/* @__PURE__ */ (0, Q.jsxs)("div", {
 													className: "flex flex-wrap items-center justify-between gap-3",
-													children: [/* @__PURE__ */ (0, Q.jsx)(Kt, {
+													children: [/* @__PURE__ */ (0, Q.jsx)(Gt, {
 														"data-smb-encryption": "",
 														isSelected: t.smb_encrypt || !1,
 														isDisabled: h,
@@ -6609,8 +6515,8 @@ function wd({ data: e, receipt: t }) {
 													}), /* @__PURE__ */ (0, Q.jsx)(j, {
 														className: "ml-auto",
 														variant: "secondary",
-														...U(E.busy === `smb-${o}`),
-														onClick: () => void E.run(`smb-${o}`, (e) => H("/api/configuration/smb/test", t, "POST", e), (e) => {
+														...U(ee.busy === `smb-${o}`),
+														onClick: () => void ee.run(`smb-${o}`, (e) => H("/api/configuration/smb/test", t, "POST", e), (e) => {
 															let t = J("settings:smbShare.readable");
 															x((n) => ({
 																...n,
@@ -6633,7 +6539,7 @@ function wd({ data: e, receipt: t }) {
 													})]
 												}),
 												b[o] ? /* @__PURE__ */ (0, Q.jsx)(F, { children: b[o].message }) : null,
-												b[o]?.directories.length ? /* @__PURE__ */ (0, Q.jsx)(Rt, {
+												b[o]?.directories.length ? /* @__PURE__ */ (0, Q.jsx)(Lt, {
 													"aria-label": J("settings:smbShare.subdirectoryLabel", { index: o + 1 }),
 													placeholder: J("settings:smbShare.openSubdirectory"),
 													selectedKey: null,
@@ -6649,7 +6555,7 @@ function wd({ data: e, receipt: t }) {
 															}
 														})));
 													},
-													children: b[o].directories.map((e) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
+													children: b[o].directories.map((e) => /* @__PURE__ */ (0, Q.jsx)(zt, {
 														id: e,
 														glyph: "folder-open",
 														children: e
@@ -6666,7 +6572,7 @@ function wd({ data: e, receipt: t }) {
 										"aria-label": J("settings:mediaLibraries.addDirectoryLabel", { name: m }),
 										onClick: () => {
 											o(), a(i.length, {
-												...vd(e),
+												...ud(e),
 												location: e.location,
 												cost: e.cost
 											});
@@ -6685,7 +6591,7 @@ function wd({ data: e, receipt: t }) {
 				onClick: o,
 				children: J("settings:mediaLibraries.addLibrary")
 			}),
-			/* @__PURE__ */ (0, Q.jsx)(F, { children: ut }),
+			/* @__PURE__ */ (0, Q.jsx)(F, { children: lt }),
 			/* @__PURE__ */ (0, Q.jsx)(Qe, {
 				isSelected: p,
 				onChange: m,
@@ -6700,23 +6606,23 @@ function wd({ data: e, receipt: t }) {
 			status: J("settings:libraryFolders.restartNotice"),
 			children: /* @__PURE__ */ (0, Q.jsx)(j, {
 				type: "submit",
-				...U(E.busy === "save"),
+				...U(ee.busy === "save"),
 				children: J("settings:shared.saveSettings")
 			})
 		})]
 	});
 }
-function Td({ online: e }) {
-	return /* @__PURE__ */ (0, Q.jsx)(Li, { online: e });
+function _d({ online: e }) {
+	return /* @__PURE__ */ (0, Q.jsx)(Ii, { online: e });
 }
-function Ed({ data: e }) {
-	let t = e.media_sources, n = Y(), { checked: r, checkFailed: i } = ar();
+function vd({ data: e }) {
+	let t = e.media_sources, n = Y(), { checked: r, checkFailed: i } = ir();
 	return t ? /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:mountStatus.title"),
 		children: [
-			/* @__PURE__ */ (0, Q.jsx)(st, { children: t.map((e, t) => /* @__PURE__ */ (0, Q.jsxs)(N, {
-				term: /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(Wt, { mark: Wi(e.location) }), md(e.location)] }),
-				children: [e.path || J("settings:mountStatus.notConfigured"), /* @__PURE__ */ (0, Q.jsx)(Td, { online: e.online })]
+			/* @__PURE__ */ (0, Q.jsx)(ot, { children: t.map((e, t) => /* @__PURE__ */ (0, Q.jsxs)(N, {
+				term: /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(Ut, { mark: Ui(e.location) }), od(e.location)] }),
+				children: [e.path || J("settings:mountStatus.notConfigured"), /* @__PURE__ */ (0, Q.jsx)(_d, { online: e.online })]
 			}, t)) }),
 			n.error ? /* @__PURE__ */ (0, Q.jsx)(V, {
 				divided: !0,
@@ -6724,7 +6630,7 @@ function Ed({ data: e }) {
 			}) : null,
 			/* @__PURE__ */ (0, Q.jsx)(P, { children: /* @__PURE__ */ (0, Q.jsx)(j, {
 				variant: "secondary",
-				onClick: () => void n.run("refresh", (e) => dn(e), (e) => {
+				onClick: () => void n.run("refresh", (e) => un(e), (e) => {
 					K.setQueryData(Ye, e), !e.section_errors?.media_sources && e.media_sources ? r(J("settings:mountStatus.refreshed")) : i(J("settings:mountStatus.refresh"), e.section_errors?.media_sources?.message || J("settings:shared.notFound"));
 				}, (e) => {
 					let t = G(e);
@@ -6737,7 +6643,7 @@ function Ed({ data: e }) {
 	}) : null;
 }
 // src/react/settings/password-pair.tsx
-function Dd({ label: e, password: t, confirmation: n, onPassword: r, onConfirmation: i, disabled: a = !1, passwordError: o, passwordHint: s, confirmationError: c, confirmationInvalid: l = !1 }) {
+function yd({ label: e, password: t, confirmation: n, onPassword: r, onConfirmation: i, disabled: a = !1, passwordError: o, passwordHint: s, confirmationError: c, confirmationInvalid: l = !1 }) {
 	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(I, {
 		id: "access-password",
 		type: "password",
@@ -6767,12 +6673,12 @@ function Dd({ label: e, password: t, confirmation: n, onPassword: r, onConfirmat
 	})] });
 }
 // src/react/settings/access-settings.tsx
-var Od = {
+var bd = {
 	legacy: J("settings:accessPassword.legacyHelp"),
 	locked: J("settings:accessPassword.lockedHelp"),
 	password: J("settings:accessPassword.passwordHelp")
 };
-function kd({ initial: e, receipt: t, onSaved: n }) {
+function xd({ initial: e, receipt: t, onSaved: n }) {
 	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)(""), [s, c] = (0, Z.useState)(""), [l, u] = (0, Z.useState)(""), [d, f] = (0, Z.useState)(!1), [p, m] = (0, Z.useState)({}), h = (0, Z.useRef)(null), g = Y(), _ = (e) => {
 		e.preventDefault();
 		let p = {};
@@ -6786,10 +6692,10 @@ function kd({ initial: e, receipt: t, onSaved: n }) {
 		}, "POST", e), (e) => {
 			i(e), o(""), c(""), u(""), f(!1), m({}), n?.(e), t(e.mode === "open" ? J("settings:accessPassword.turnedOff") : J("settings:shared.settingsSaved"));
 		}, (e) => {
-			let t = e instanceof qe ? e.body : null, n = nn(t) || nn(t?.detail);
+			let t = e instanceof qe ? e.body : null, n = tn(t) || tn(t?.detail);
 			n ? m(n) : g.setError(G(e));
 		});
-	}, v = Od[r.mode], y = r.mode !== "locked";
+	}, v = bd[r.mode], y = r.mode !== "locked";
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:accessPassword.title"),
 		onSubmit: _,
@@ -6820,7 +6726,7 @@ function kd({ initial: e, receipt: t, onSaved: n }) {
 					isInvalid: !!p.current_password,
 					hint: p.current_password
 				}) : null,
-				y && !d ? /* @__PURE__ */ (0, Q.jsx)(Dd, {
+				y && !d ? /* @__PURE__ */ (0, Q.jsx)(yd, {
 					label: r.mode === "password" ? J("settings:accessPassword.new") : J("settings:accessPassword.set"),
 					password: s,
 					confirmation: l,
@@ -6845,13 +6751,13 @@ function kd({ initial: e, receipt: t, onSaved: n }) {
 	});
 }
 // src/react/settings/api-token-settings.tsx
-var Ad = "/api/configuration/access/token/rotate";
-function jd(e, t) {
+var Sd = "/api/configuration/access/token/rotate";
+function Cd(e, t) {
 	let n = J("settings:accessToken.scriptsInvalidated"), r = J(e === "legacy" ? "settings:accessToken.rotateEffectLegacy" : e === "open" ? "settings:accessToken.rotateEffectOpen" : "settings:accessToken.rotateEffectPassword", { scripts: n });
 	return t ? J("settings:accessToken.rotateEffectPaired", { sentence: r }) : r;
 }
-function Md({ initial: e, mode: t, receipt: n }) {
-	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)(null), s = Y(), c = $n();
+function wd({ initial: e, mode: t, receipt: n }) {
+	let [r, i] = (0, Z.useState)(e), [a, o] = (0, Z.useState)(null), s = Y(), c = Qn();
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:accessToken.title"),
 		children: [/* @__PURE__ */ (0, Q.jsxs)(V, { children: [
@@ -6895,12 +6801,12 @@ function Md({ initial: e, mode: t, receipt: n }) {
 			status: J("settings:accessToken.immediate"),
 			children: /* @__PURE__ */ (0, Q.jsx)(j, {
 				variant: "secondary",
-				onClick: () => void sn({
+				onClick: () => void on({
 					title: J("settings:accessToken.rotateTitle"),
-					body: jd(t, r.paired),
+					body: Cd(t, r.paired),
 					confirmLabel: J("settings:accessToken.rotate"),
 					onConfirm: async () => {
-						let e = await H(Ad, {});
+						let e = await H(Sd, {});
 						i(e), o(e), e.mode === "legacy" && c.invalidateQueries({ queryKey: ["access-sessions"] }), n(e.signed_out ? J("settings:accessToken.rotatedSignedOut", { count: e.signed_out }) : J("settings:accessToken.rotated"));
 					}
 				}),
@@ -6910,7 +6816,7 @@ function Md({ initial: e, mode: t, receipt: n }) {
 	});
 }
 // src/react/settings/certificate-trust.tsx
-function Nd({ rows: e, label: t }) {
+function Td({ rows: e, label: t }) {
 	let n = e.length + 8, r = e.flatMap((e, t) => [...e].flatMap((e, n) => e === "1" ? [`M${n + 4} ${t + 4}h1v1h-1z`] : [])).join("");
 	return /* @__PURE__ */ (0, Q.jsx)("svg", {
 		role: "img",
@@ -6924,16 +6830,16 @@ function Nd({ rows: e, label: t }) {
 		})
 	});
 }
-var Pd = [
+var Ed = [
 	[J("settings:certificateTrust.iosDevices"), J("settings:certificateTrust.iosSteps")],
 	["Android", J("settings:certificateTrust.androidSteps")],
 	[J("settings:certificateTrust.computer"), J("settings:certificateTrust.computerSteps")]
 ];
-function Fd({ initial: e }) {
+function Dd({ initial: e }) {
 	let t = Math.max(60, e.expires_in - 60) * 1e3, n = X({
 		queryKey: ["ca-certificate"],
 		initialData: e,
-		queryFn: ({ signal: e }) => tn("/api/configuration/certificate", e),
+		queryFn: ({ signal: e }) => en("/api/configuration/certificate", e),
 		staleTime: t,
 		refetchInterval: t,
 		refetchOnMount: !0,
@@ -6969,12 +6875,12 @@ function Fd({ initial: e }) {
 				}) : n.isStale ? /* @__PURE__ */ (0, Q.jsx)(F, {
 					role: "status",
 					children: J("settings:certificateTrust.qrRefreshing")
-				}) : /* @__PURE__ */ (0, Q.jsx)(Nd, {
+				}) : /* @__PURE__ */ (0, Q.jsx)(Td, {
 					rows: r.qr,
 					label: J("settings:certificateTrust.qrLabel")
 				}), /* @__PURE__ */ (0, Q.jsxs)("div", {
 					className: "flex min-w-0 flex-1 basis-64 flex-col gap-2",
-					children: [/* @__PURE__ */ (0, Q.jsxs)(st, { children: [/* @__PURE__ */ (0, Q.jsx)(N, {
+					children: [/* @__PURE__ */ (0, Q.jsxs)(ot, { children: [/* @__PURE__ */ (0, Q.jsx)(N, {
 						term: J("settings:certificateTrust.fingerprint"),
 						children: /* @__PURE__ */ (0, Q.jsx)("span", {
 							className: "flex max-w-sm flex-wrap justify-end gap-x-2 font-mono text-caption-1-regular",
@@ -6989,7 +6895,7 @@ function Fd({ initial: e }) {
 					})] }), !i && !n.isStale ? /* @__PURE__ */ (0, Q.jsx)(F, { children: J("settings:certificateTrust.qrHelp") }) : null]
 				})]
 			})] }),
-			/* @__PURE__ */ (0, Q.jsx)(R, { children: Pd.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(B, {
+			/* @__PURE__ */ (0, Q.jsx)(R, { children: Ed.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(B, {
 				label: e,
 				description: t
 			}, e)) }),
@@ -7000,13 +6906,13 @@ function Fd({ initial: e }) {
 			/* @__PURE__ */ (0, Q.jsx)(P, { children: /* @__PURE__ */ (0, Q.jsx)(Je, {
 				href: r.download,
 				download: "peach-local-ca.crt",
-				leadingIcon: nr,
+				leadingIcon: tr,
 				children: J("settings:certificateTrust.download")
 			}) })
 		]
 	});
 }
-var Id = {
+var Od = {
 	version: 1,
 	note: "浏览器品牌标识仅用于识别相应数据源；商标归各自所有者。",
 	icons: [
@@ -7815,12 +7721,12 @@ var Id = {
 			bytes: 29648
 		}
 	]
-}, Ld = (e) => e.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, ""), Rd = new Map(Id.icons.flatMap((e) => e.aliases.map((t) => [Ld(t), e.id])));
-function zd(e) {
-	return Rd.get(Ld(e));
+}, kd = (e) => e.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, ""), Ad = new Map(Od.icons.flatMap((e) => e.aliases.map((t) => [kd(t), e.id])));
+function jd(e) {
+	return Ad.get(kd(e));
 }
-function Bd({ name: e, className: t }) {
-	let [n, r] = (0, Z.useState)(""), i = zd(e);
+function Md({ name: e, className: t }) {
+	let [n, r] = (0, Z.useState)(""), i = jd(e);
 	return i && n !== i ? /* @__PURE__ */ (0, Q.jsx)("img", {
 		src: `/browser-icon/${i}`,
 		width: 24,
@@ -7830,149 +7736,149 @@ function Bd({ name: e, className: t }) {
 		loading: "lazy",
 		className: `${t ?? "size-6 shrink-0"} object-contain`,
 		onError: () => r(i)
-	}) : /* @__PURE__ */ (0, Q.jsx)(nt, {
+	}) : /* @__PURE__ */ (0, Q.jsx)(tt, {
 		"aria-hidden": !0,
 		className: `${t ?? "size-5 shrink-0"} text-foreground-icon-secondary`
 	});
 }
 // src/react/settings/device-sessions.tsx
-var Vd = "/api/configuration/access/sessions", Hd = (e) => e.device || J("settings:deviceSessions.unknownBrowser"), Ud = {
-	glyph: lt,
+var Nd = "/api/configuration/access/sessions", Pd = (e) => e.device || J("settings:deviceSessions.unknownBrowser"), Fd = {
+	glyph: ct,
 	brand: "apple"
-}, Wd = {
-	glyph: Tn,
+}, Id = {
+	glyph: wn,
 	brand: "android"
-}, Gd = {
+}, Ld = {
 	iPhone: {
-		platform: Ud,
-		terminal: $t
+		platform: Fd,
+		terminal: Qt
 	},
 	iPad: {
-		platform: Ud,
-		terminal: at
+		platform: Fd,
+		terminal: it
 	},
 	Android: {
-		platform: Wd,
-		terminal: $t
+		platform: Id,
+		terminal: Qt
 	},
 	"Android tablet": {
-		platform: Wd,
-		terminal: at,
+		platform: Id,
+		terminal: it,
 		label: () => J("settings:deviceSessions.androidTablet")
 	},
 	ChromeOS: {
 		platform: { browser: "chrome" },
-		terminal: rr
+		terminal: nr
 	},
 	Windows: {
 		platform: {
-			glyph: Zt,
+			glyph: Xt,
 			brand: "windows"
 		},
-		terminal: rr
+		terminal: nr
 	},
 	macOS: {
-		platform: Ud,
-		terminal: rr
+		platform: Fd,
+		terminal: nr
 	},
-	Linux: { terminal: rr }
-}, Kd = "inline size-4 -mt-0.5 mr-1 align-middle";
-function qd({ platform: e }) {
-	if ("browser" in e) return /* @__PURE__ */ (0, Q.jsx)(Bd, {
+	Linux: { terminal: nr }
+}, Rd = "inline size-4 -mt-0.5 mr-1 align-middle";
+function zd({ platform: e }) {
+	if ("browser" in e) return /* @__PURE__ */ (0, Q.jsx)(Md, {
 		name: e.browser,
-		className: Kd
+		className: Rd
 	});
 	let { glyph: t, brand: n } = e;
 	return /* @__PURE__ */ (0, Q.jsx)(t, {
 		"aria-hidden": !0,
 		"data-platform-mark": n,
-		className: Kd
+		className: Rd
 	});
 }
-function Jd({ row: e }) {
-	if (!e.device) return Hd(e);
-	let t = e.device.split(" · "), n = Gd[t.at(-1) ?? ""] ? t.pop() : "", r = t.join(" · "), i = n ? Gd[n].platform : void 0;
+function Bd({ row: e }) {
+	if (!e.device) return Pd(e);
+	let t = e.device.split(" · "), n = Ld[t.at(-1) ?? ""] ? t.pop() : "", r = t.join(" · "), i = n ? Ld[n].platform : void 0;
 	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [
-		r ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [zd(r) ? /* @__PURE__ */ (0, Q.jsx)(Bd, {
+		r ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [jd(r) ? /* @__PURE__ */ (0, Q.jsx)(Md, {
 			name: r,
-			className: Kd
+			className: Rd
 		}) : null, r] }) : null,
 		r && n ? " · " : null,
-		n ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [i ? /* @__PURE__ */ (0, Q.jsx)(qd, { platform: i }) : null, Gd[n].label?.() ?? n] }) : null
+		n ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [i ? /* @__PURE__ */ (0, Q.jsx)(zd, { platform: i }) : null, Ld[n].label?.() ?? n] }) : null
 	] });
 }
-function Yd({ row: e }) {
-	let t = Gd[e.device.split(" · ").at(-1) ?? ""]?.terminal ?? ln;
+function Vd({ row: e }) {
+	let t = Ld[e.device.split(" · ").at(-1) ?? ""]?.terminal ?? cn;
 	return /* @__PURE__ */ (0, Q.jsx)(t, {
 		"aria-hidden": !0,
 		className: "size-5 shrink-0 text-foreground-icon-secondary"
 	});
 }
-function Xd({ row: e, children: t }) {
+function Hd({ row: e, children: t }) {
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
 		className: "flex min-h-13 w-full items-center justify-between gap-4 border-b border-separator-border py-2.5 pr-2.5 last:border-b-0",
 		children: [/* @__PURE__ */ (0, Q.jsxs)("div", {
 			className: "flex min-w-0 items-center gap-3",
-			children: [/* @__PURE__ */ (0, Q.jsx)(Yd, { row: e }), /* @__PURE__ */ (0, Q.jsxs)("div", {
+			children: [/* @__PURE__ */ (0, Q.jsx)(Vd, { row: e }), /* @__PURE__ */ (0, Q.jsxs)("div", {
 				className: "flex min-w-0 flex-col",
 				children: [/* @__PURE__ */ (0, Q.jsx)("p", {
 					className: "text-body-regular text-text-primary",
-					children: /* @__PURE__ */ (0, Q.jsx)(Jd, { row: e })
+					children: /* @__PURE__ */ (0, Q.jsx)(Bd, { row: e })
 				}), /* @__PURE__ */ (0, Q.jsx)("p", {
 					className: "text-body-2-regular text-text-secondary",
-					children: $d(e)
+					children: Gd(e)
 				})]
 			})]
 		}), t]
 	});
 }
-function Zd(e, t = Date.now() / 1e3) {
+function Ud(e, t = Date.now() / 1e3) {
 	let n = Math.max(0, t - e);
-	return n < 60 ? J("settings:deviceSessions.justNow") : n < 3600 ? J("settings:deviceSessions.minutesAgo", { count: Math.floor(n / 60) }) : n < 86400 ? J("settings:deviceSessions.hoursAgo", { count: Math.floor(n / 3600) }) : n < 2592e3 ? J("settings:deviceSessions.daysAgo", { count: Math.floor(n / 86400) }) : (/* @__PURE__ */ new Date(e * 1e3)).toLocaleDateString(Sn);
+	return n < 60 ? J("settings:deviceSessions.justNow") : n < 3600 ? J("settings:deviceSessions.minutesAgo", { count: Math.floor(n / 60) }) : n < 86400 ? J("settings:deviceSessions.hoursAgo", { count: Math.floor(n / 3600) }) : n < 2592e3 ? J("settings:deviceSessions.daysAgo", { count: Math.floor(n / 86400) }) : (/* @__PURE__ */ new Date(e * 1e3)).toLocaleDateString(xn);
 }
-function Qd(e) {
+function Wd(e) {
 	return e.network === "loopback" ? J("settings:deviceSessions.loopback") : e.network ? e.remote ? J("settings:deviceSessions.viaRemoteAccess", { network: e.network }) : e.network : "";
 }
-var $d = (e) => [J("settings:deviceSessions.lastActive", { time: Zd(e.last_seen) }), Qd(e)].filter(Boolean).join(" · ");
-function ef({ revision: e, receipt: t }) {
+var Gd = (e) => [J("settings:deviceSessions.lastActive", { time: Ud(e.last_seen) }), Wd(e)].filter(Boolean).join(" · ");
+function Kd({ revision: e, receipt: t }) {
 	let n = X({
 		queryKey: ["access-sessions", e],
 		refetchOnMount: "always",
-		queryFn: ({ signal: e }) => tn(Vd, e)
+		queryFn: ({ signal: e }) => en(Nd, e)
 	});
 	return n.error ? /* @__PURE__ */ (0, Q.jsx)(z, {
 		title: J("settings:signedInDevices.title"),
-		children: /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsx)(Et, {
+		children: /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsx)(Tt, {
 			titleKey: "settings:deviceSessions.loadFailed",
 			query: n
 		}) })
-	}) : n.isFetching || !n.data ? /* @__PURE__ */ (0, Q.jsx)(Pt, {
+	}) : n.isFetching || !n.data ? /* @__PURE__ */ (0, Q.jsx)(Nt, {
 		label: J("settings:deviceSessions.loading"),
-		html: un
-	}) : /* @__PURE__ */ (0, Q.jsx)(tf, {
+		html: ln
+	}) : /* @__PURE__ */ (0, Q.jsx)(qd, {
 		initial: n.data,
 		receipt: t
 	});
 }
-function tf({ initial: e, receipt: t }) {
+function qd({ initial: e, receipt: t }) {
 	let [n, r] = (0, Z.useState)(e);
 	(0, Z.useEffect)(() => r(e), [e]);
 	let i = n.sessions.filter((e) => !e.current);
 	(0, Z.useEffect)(() => {
-		In("devices", {
+		Fn("devices", {
 			rows: Math.min(n.sessions.length, 8),
 			manageable: n.manageable && i.length > 0
 		});
 	}, [n, i.length]);
-	let a = (e) => void sn({
+	let a = (e) => void on({
 		title: J("settings:deviceSessions.revokeTitle"),
 		body: J("settings:deviceSessions.revokeBody", {
-			device: Hd(e),
-			details: $d(e)
+			device: Pd(e),
+			details: Gd(e)
 		}),
 		confirmLabel: J("settings:deviceSessions.revokeConfirm"),
 		onConfirm: async () => {
-			r(await H(`${Vd}/revoke`, {
+			r(await H(`${Nd}/revoke`, {
 				revision: n.revision,
 				id: e.id
 			})), t(J("settings:deviceSessions.revoked"));
@@ -7981,7 +7887,7 @@ function tf({ initial: e, receipt: t }) {
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:signedInDevices.title"),
 		children: [
-			n.sessions.length ? /* @__PURE__ */ (0, Q.jsx)(R, { children: n.sessions.map((e) => /* @__PURE__ */ (0, Q.jsx)(Xd, {
+			n.sessions.length ? /* @__PURE__ */ (0, Q.jsx)(R, { children: n.sessions.map((e) => /* @__PURE__ */ (0, Q.jsx)(Hd, {
 				row: e,
 				children: e.current ? /* @__PURE__ */ (0, Q.jsx)($e, {
 					color: "blue",
@@ -7990,7 +7896,7 @@ function tf({ initial: e, receipt: t }) {
 				}) : n.manageable ? /* @__PURE__ */ (0, Q.jsx)(j, {
 					size: "small",
 					variant: "secondary",
-					"aria-label": J("settings:deviceSessions.revokeDevice", { device: Hd(e) }),
+					"aria-label": J("settings:deviceSessions.revokeDevice", { device: Pd(e) }),
 					onClick: () => a(e),
 					children: J("settings:deviceSessions.revoke")
 				}) : null
@@ -8003,12 +7909,12 @@ function tf({ initial: e, receipt: t }) {
 				status: J("settings:signedInDevices.passwordChangeNotice"),
 				children: /* @__PURE__ */ (0, Q.jsx)(j, {
 					variant: "secondary",
-					onClick: () => void sn({
+					onClick: () => void on({
 						title: J("settings:deviceSessions.revokeOthersTitle"),
 						body: J("settings:deviceSessions.revokeOthersBody", { count: i.length }),
 						confirmLabel: J("settings:deviceSessions.revokeConfirm"),
 						onConfirm: async () => {
-							let e = await H(`${Vd}/revoke`, {
+							let e = await H(`${Nd}/revoke`, {
 								revision: n.revision,
 								scope: "others"
 							});
@@ -8022,25 +7928,25 @@ function tf({ initial: e, receipt: t }) {
 	});
 }
 // src/react/settings/port-settings.tsx
-var nf = [{
+var Jd = [{
 	value: "0.0.0.0",
 	label: J("settings:accessAddress.lanDevices")
 }, {
 	value: "127.0.0.1",
 	label: J("settings:accessAddress.thisComputerOnly")
-}], rf = (e) => /^\d+$/.test(e.trim()) && Number(e) >= 1 && Number(e) <= 65535 ? "" : q("errors.onboarding.portInvalid", ""), af = (e) => /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i.test(e.trim()) ? "" : q("errors.onboarding.mdnsNameInvalid", "");
-function of({ data: e, receipt: t }) {
-	let n = e.network, r = n ? n.editable : e.editable && e.port_editable !== !1, [i, a] = (0, Z.useState)(n?.host ?? "127.0.0.1"), [o, s] = (0, Z.useState)(n?.mdns_name ?? "peach"), [c, l] = (0, Z.useState)(String(e.port)), u = _u(), d = u.errors, [f, p] = (0, Z.useState)(null), m = Y();
+}], Yd = (e) => /^\d+$/.test(e.trim()) && Number(e) >= 1 && Number(e) <= 65535 ? "" : q("errors.onboarding.portInvalid", ""), Xd = (e) => /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i.test(e.trim()) ? "" : q("errors.onboarding.mdnsNameInvalid", "");
+function Zd({ data: e, receipt: t }) {
+	let n = e.network, r = n ? n.editable : e.editable && e.port_editable !== !1, [i, a] = (0, Z.useState)(n?.host ?? "127.0.0.1"), [o, s] = (0, Z.useState)(n?.mdns_name ?? "peach"), [c, l] = (0, Z.useState)(String(e.port)), u = uu(), d = u.errors, [f, p] = (0, Z.useState)(null), m = Y();
 	return (0, Z.useEffect)(() => {
 		if (!f) return;
-		let e = setTimeout(() => location.assign(f.url), Gu);
+		let e = setTimeout(() => location.assign(f.url), Lu);
 		return () => clearTimeout(e);
 	}, [f]), f ? /* @__PURE__ */ (0, Q.jsx)(z, {
 		title: J("settings:accessUrls.title"),
 		children: /* @__PURE__ */ (0, Q.jsx)(V, { children: /* @__PURE__ */ (0, Q.jsxs)(L, {
 			tone: "success",
 			title: J("settings:shared.configSaved"),
-			children: [J("settings:accessAddress.restarting"), /* @__PURE__ */ (0, Q.jsx)(pt, {
+			children: [J("settings:accessAddress.restarting"), /* @__PURE__ */ (0, Q.jsx)(ft, {
 				href: f.url,
 				size: "small",
 				children: J("settings:accessAddress.backToNetwork")
@@ -8052,8 +7958,8 @@ function of({ data: e, receipt: t }) {
 			r.preventDefault();
 			let a = r.currentTarget;
 			u.check(a, {
-				port: rf(c),
-				mdns_name: n?.editable && i === "0.0.0.0" ? af(o) : ""
+				port: Yd(c),
+				mdns_name: n?.editable && i === "0.0.0.0" ? Xd(o) : ""
 			}) && m.run("save", (t) => H(Ze, {
 				revision: e.revision,
 				media_dirs: e.media_dirs,
@@ -8067,38 +7973,38 @@ function of({ data: e, receipt: t }) {
 			}, "POST", t), (e) => {
 				p({ url: new URL("/settings/network", e.url).href }), t(J("settings:shared.settingsSaved"));
 			}, (e) => {
-				let t = e instanceof qe && e.status === 400 ? nn(e.body) : null;
+				let t = e instanceof qe && e.status === 400 ? tn(e.body) : null;
 				t && (t.port || t.host || t.mdns_name) ? u.check(a, t) : m.setError(G(e));
 			});
 		} : void 0,
 		children: [/* @__PURE__ */ (0, Q.jsxs)(V, { children: [
-			n ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(sf, {
+			n ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(Qd, {
 				label: J("settings:accessAddress.localUrl"),
 				value: n.local_url,
 				receipt: t
 			}), n.lan_url || n.ip_url ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [
-				/* @__PURE__ */ (0, Q.jsx)(sf, {
+				/* @__PURE__ */ (0, Q.jsx)(Qd, {
 					label: J("settings:accessAddress.phoneUrl"),
 					value: n.lan_url || n.ip_url,
 					receipt: t
 				}),
-				n.lan_url && n.ip_url ? /* @__PURE__ */ (0, Q.jsx)(sf, {
+				n.lan_url && n.ip_url ? /* @__PURE__ */ (0, Q.jsx)(Qd, {
 					label: J("settings:accessAddress.alternateIp"),
 					value: n.ip_url,
 					receipt: t
 				}) : null,
 				/* @__PURE__ */ (0, Q.jsxs)(F, { children: [J("settings:accessAddress.sameWifi"), n.ip_url && n.lan_url ? J("settings:accessAddress.tryIp") : ""] })
 			] }) : /* @__PURE__ */ (0, Q.jsx)(F, { children: n.scope === "local" ? J("settings:accessAddress.localOnly") : J("settings:accessAddress.lanUnavailable") })] }) : null,
-			r ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [n?.editable ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(mu, {
+			r ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [n?.editable ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(su, {
 				id: "configHost",
 				label: J("settings:accessAddress.whoCanConnect"),
 				value: i,
 				onChange: a,
-				options: nf,
+				options: Jd,
 				isDisabled: !!m.busy,
 				isInvalid: !!d.host,
 				children: d.host ? /* @__PURE__ */ (0, Q.jsx)(M, { children: d.host }) : null
-			}), i === "0.0.0.0" ? /* @__PURE__ */ (0, Q.jsx)(hu, {
+			}), i === "0.0.0.0" ? /* @__PURE__ */ (0, Q.jsx)(cu, {
 				id: "configMdnsName",
 				"data-settings-field": "mdns_name",
 				label: J("settings:accessUrls.lanUrl"),
@@ -8106,7 +8012,7 @@ function of({ data: e, receipt: t }) {
 				onChange: (e) => {
 					s(e), u.update("mdns_name");
 				},
-				onBlur: () => u.update("mdns_name", af(o)),
+				onBlur: () => u.update("mdns_name", Xd(o)),
 				prefix: n.local_url.startsWith("https:") ? "https://" : "http://",
 				suffix: ".local",
 				autoComplete: "off",
@@ -8116,7 +8022,7 @@ function of({ data: e, receipt: t }) {
 				validationBehavior: "aria",
 				isInvalid: !!d.mdns_name,
 				hint: d.mdns_name || void 0
-			}) : null] }) : null, /* @__PURE__ */ (0, Q.jsx)(hu, {
+			}) : null] }) : null, /* @__PURE__ */ (0, Q.jsx)(cu, {
 				id: "configPort",
 				"data-settings-field": "port",
 				label: J("settings:accessUrls.port"),
@@ -8126,7 +8032,7 @@ function of({ data: e, receipt: t }) {
 				onChange: (e) => {
 					l(e), u.update("port");
 				},
-				onBlur: () => u.update("port", rf(c)),
+				onBlur: () => u.update("port", Yd(c)),
 				isDisabled: !!m.busy,
 				validationBehavior: "aria",
 				isInvalid: !!d.port,
@@ -8148,7 +8054,7 @@ function of({ data: e, receipt: t }) {
 		}) : null]
 	});
 }
-function sf({ label: e, value: t, receipt: n }) {
+function Qd({ label: e, value: t, receipt: n }) {
 	let r = Y();
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
 		className: "flex min-w-0 flex-col gap-2",
@@ -8173,7 +8079,7 @@ function sf({ label: e, value: t, receipt: n }) {
 	});
 }
 // src/react/settings/peach-proxy-fields.tsx
-var cf = [
+var $d = [
 	[
 		"environment",
 		J("settings:peachProxy.environment"),
@@ -8189,31 +8095,31 @@ var cf = [
 		J("settings:shared.custom"),
 		"settings"
 	]
-], lf = [
-	cf[0],
-	cf[1],
+], ef = [
+	$d[0],
+	$d[1],
 	[
 		"peach",
 		J("settings:peachProxy.usePeachProxy"),
 		"settings"
 	]
 ];
-function uf({ mode: e, onChange: t, labelledBy: n, website: r = !1 }) {
-	return /* @__PURE__ */ (0, Q.jsx)(Rt, {
+function tf({ mode: e, onChange: t, labelledBy: n, website: r = !1 }) {
+	return /* @__PURE__ */ (0, Q.jsx)(Lt, {
 		"aria-label": n ? void 0 : J(r ? "settings:peachProxy.website" : "settings:peachProxy.mode"),
 		"aria-labelledby": n,
 		selectedKey: e,
 		onSelectionChange: (e) => {
 			e !== null && t(String(e));
 		},
-		children: (r ? lf : cf).map(([e, t, n]) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
+		children: (r ? ef : $d).map(([e, t, n]) => /* @__PURE__ */ (0, Q.jsx)(zt, {
 			id: e,
 			glyph: n,
 			children: t
 		}, e))
 	});
 }
-function df({ id: e, value: t, onChange: n, saved: r = !1, required: i, error: a, onBlur: o }) {
+function nf({ id: e, value: t, onChange: n, saved: r = !1, required: i, error: a, onBlur: o }) {
 	return /* @__PURE__ */ (0, Q.jsx)(I, {
 		id: e,
 		type: "password",
@@ -8232,16 +8138,16 @@ function df({ id: e, value: t, onChange: n, saved: r = !1, required: i, error: a
 	});
 }
 // src/react/settings/tunnel-settings.tsx
-var ff = 2e3, pf = 3e5, mf = [["quick", J("settings:cloudflareTunnel.quick")], ["named", J("settings:cloudflareTunnel.named")]], hf = {
+var rf = 2e3, af = 3e5, of = [["quick", J("settings:cloudflareTunnel.quick")], ["named", J("settings:cloudflareTunnel.named")]], sf = {
 	quick: J("settings:remoteAccess.quickHelp"),
 	named: J("settings:remoteAccess.namedHelp")
 };
-function gf(e, t = !1) {
+function cf(e, t = !1) {
 	if (!e.trim() && !t) return "";
 	let n = e.trim().replace(/\.+$/, "").replace(/^https?:\/\//i, "").replace(/\/+$/, "").replace(/\.+$/, "");
 	return n ? n.length > 253 || !/^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i.test(n) ? q("errors.tunnel.invalidHostname", "", { value: e }) : "" : q("errors.tunnel.hostnameRequired", "");
 }
-function _f({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
+function lf({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 	let [i, a] = (0, Z.useState)(t);
 	(0, Z.useEffect)(() => {
 		r && a((e) => e.state === "stopped" ? e : {
@@ -8251,15 +8157,15 @@ function _f({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 			url: ""
 		});
 	}, [r]);
-	let [o, s] = (0, Z.useState)(e), [c, l] = (0, Z.useState)(t.mode), [u, d] = (0, Z.useState)(t.hostname), [f, p] = (0, Z.useState)(""), m = _u(), h = m.errors, g = Y(), _ = i.state === "starting" || i.state === "running", v = i.named_available && c === "named";
+	let [o, s] = (0, Z.useState)(e), [c, l] = (0, Z.useState)(t.mode), [u, d] = (0, Z.useState)(t.hostname), [f, p] = (0, Z.useState)(""), m = uu(), h = m.errors, g = Y(), _ = i.state === "starting" || i.state === "running", v = i.named_available && c === "named";
 	(0, Z.useEffect)(() => {
 		if (i.state !== "starting") return;
 		let e = new AbortController();
-		return Mn({
+		return jn({
 			signal: e.signal,
-			everyMs: ff,
-			limitMs: pf,
-			read: (e) => dn(e),
+			everyMs: rf,
+			limitMs: af,
+			read: (e) => un(e),
 			apply: (e) => {
 				e.tunnel && (K.setQueryData(Ye, e), a(e.tunnel), s(e.revision));
 			},
@@ -8268,7 +8174,7 @@ function _f({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 	}, [i.state]);
 	let y = (e, t, n, r) => {
 		m.check(e, {
-			hostname: v && !_ ? gf(u, n && !i.hostname) : "",
+			hostname: v && !_ ? cf(u, n && !i.hostname) : "",
 			token: v && n && !_ && !i.token_set && !f.trim() ? q("errors.tunnel.tokenRequired", "") : ""
 		}) && g.run(t, (e) => H("/api/configuration/tunnel", {
 			revision: o,
@@ -8279,7 +8185,7 @@ function _f({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 		}, "POST", e), (e) => {
 			a(e), s(e.revision), l(e.mode), d(e.hostname), p(""), r(e);
 		}, (t) => {
-			let n = t instanceof qe ? t.body : null, r = nn(n) || nn(n?.detail);
+			let n = t instanceof qe ? t.body : null, r = tn(n) || tn(n?.detail);
 			r ? m.check(e, r) : g.setError(G(t));
 		});
 	};
@@ -8289,26 +8195,26 @@ function _f({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 		onSubmit: (e) => {
 			e.preventDefault(), y(e.currentTarget, "save", _, () => n(J("settings:shared.settingsSaved")));
 		},
-		aside: /* @__PURE__ */ (0, Q.jsx)(Gt, {
+		aside: /* @__PURE__ */ (0, Q.jsx)(Wt, {
 			tone: i.error ? "error" : _ ? "progress" : "neutral",
 			children: i.error ? J("settings:cloudflareTunnel.connectionFailed") : i.state === "running" ? J("settings:shared.running") : i.state === "starting" ? J("settings:cloudflareTunnel.connectingStatus") : J("settings:shared.stopped")
 		}),
 		children: [/* @__PURE__ */ (0, Q.jsxs)(V, { children: [
-			i.named_available ? /* @__PURE__ */ (0, Q.jsx)(Lt, {
+			i.named_available ? /* @__PURE__ */ (0, Q.jsx)(It, {
 				"aria-label": J("settings:cloudflareTunnel.modeLabel"),
 				value: c,
 				isDisabled: _ || r,
 				onChange: (e) => {
 					l(e), m.clear();
 				},
-				className: jt,
-				children: mf.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(Ue, {
+				className: At,
+				children: of.map(([e, t]) => /* @__PURE__ */ (0, Q.jsx)(Ue, {
 					value: e,
-					className: At,
+					className: kt,
 					children: t
 				}, e))
 			}) : null,
-			/* @__PURE__ */ (0, Q.jsx)(F, { children: hf[v ? "named" : "quick"] }),
+			/* @__PURE__ */ (0, Q.jsx)(F, { children: sf[v ? "named" : "quick"] }),
 			v ? /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [/* @__PURE__ */ (0, Q.jsx)(I, {
 				id: "tunnel-hostname",
 				"data-settings-field": "hostname",
@@ -8322,7 +8228,7 @@ function _f({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 				isDisabled: _ || r,
 				validationBehavior: "aria",
 				onBlur: () => {
-					u.trim() && m.update("hostname", gf(u));
+					u.trim() && m.update("hostname", cf(u));
 				},
 				isInvalid: !!h.hostname,
 				hint: h.hostname || J("settings:remoteAccess.hostnameHelp")
@@ -8350,7 +8256,7 @@ function _f({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 			i.state === "running" && i.url ? /* @__PURE__ */ (0, Q.jsx)(L, {
 				tone: "info",
 				title: J("settings:cloudflareTunnel.publicUrl"),
-				children: /* @__PURE__ */ (0, Q.jsx)(ot, {
+				children: /* @__PURE__ */ (0, Q.jsx)(at, {
 					href: i.url,
 					children: i.url
 				})
@@ -8376,13 +8282,13 @@ function _f({ revision: e, initial: t, receipt: n, blocked: r = !1 }) {
 	});
 }
 // src/react/settings/network-settings.tsx
-function vf({ data: e, receipt: t, issues: n }) {
+function uf({ data: e, receipt: t, issues: n }) {
 	let [r, i] = (0, Z.useState)(e.access), a = r?.mode === "open" || r?.mode === "locked";
-	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [n, /* @__PURE__ */ (0, Q.jsx)(Ku, { entries: [
+	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [n, /* @__PURE__ */ (0, Q.jsx)(Ru, { entries: [
 		(!!e.network || e.editable && e.port_editable !== !1 && !e.section_errors?.media_sources) && {
 			id: "network-addresses",
 			label: J("settings:accessUrls.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(of, {
+			content: /* @__PURE__ */ (0, Q.jsx)(Zd, {
 				data: e,
 				receipt: t
 			})
@@ -8390,7 +8296,7 @@ function vf({ data: e, receipt: t, issues: n }) {
 		e.access && {
 			id: "network-access",
 			label: J("settings:accessPassword.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(kd, {
+			content: /* @__PURE__ */ (0, Q.jsx)(xd, {
 				initial: e.access,
 				receipt: t,
 				onSaved: i
@@ -8399,7 +8305,7 @@ function vf({ data: e, receipt: t, issues: n }) {
 		r && (r.mode === "password" || r.mode === "legacy") && {
 			id: "network-devices",
 			label: J("settings:signedInDevices.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(ef, {
+			content: /* @__PURE__ */ (0, Q.jsx)(Kd, {
 				revision: r.revision,
 				receipt: t
 			})
@@ -8407,7 +8313,7 @@ function vf({ data: e, receipt: t, issues: n }) {
 		r && e.api_token && {
 			id: "network-api-token",
 			label: J("settings:accessToken.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(Md, {
+			content: /* @__PURE__ */ (0, Q.jsx)(wd, {
 				initial: e.api_token,
 				mode: r.mode,
 				receipt: t
@@ -8416,12 +8322,12 @@ function vf({ data: e, receipt: t, issues: n }) {
 		e.certificate && {
 			id: "network-certificate",
 			label: J("settings:certificateTrust.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(Fd, { initial: e.certificate })
+			content: /* @__PURE__ */ (0, Q.jsx)(Dd, { initial: e.certificate })
 		},
 		e.tunnel && {
 			id: "network-tunnel",
 			label: J("settings:remoteAccess.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(_f, {
+			content: /* @__PURE__ */ (0, Q.jsx)(lf, {
 				revision: e.revision,
 				initial: e.tunnel,
 				receipt: t,
@@ -8431,15 +8337,15 @@ function vf({ data: e, receipt: t, issues: n }) {
 		e.peach_proxy && {
 			id: "peachProxy",
 			label: J("settings:peachProxy.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(yf, {
+			content: /* @__PURE__ */ (0, Q.jsx)(df, {
 				initial: e.peach_proxy,
 				receipt: t
 			})
 		}
 	] })] });
 }
-function yf({ initial: e, receipt: t }) {
-	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(e.mode), [o, s] = (0, Z.useState)(e.website_mode ?? "environment"), [c, l] = (0, Z.useState)(""), u = Y(), d = _u(), f = () => {
+function df({ initial: e, receipt: t }) {
+	let [n, r] = (0, Z.useState)(e), [i, a] = (0, Z.useState)(e.mode), [o, s] = (0, Z.useState)(e.website_mode ?? "environment"), [c, l] = (0, Z.useState)(""), u = Y(), d = uu(), f = () => {
 		if (i !== "proxy" || !c && n.proxy_saved) return "";
 		let e = c.trim(), t = /^(?:https?|socks5h?):\/\/([^/?#\s]+)\/?$/i.exec(e)?.[1];
 		if (t && /:\d+$/.test(t)) try {
@@ -8462,7 +8368,7 @@ function yf({ initial: e, receipt: t }) {
 			/* @__PURE__ */ (0, Q.jsxs)(R, { children: [/* @__PURE__ */ (0, Q.jsx)(B, {
 				label: J("settings:peachProxy.mode"),
 				description: J("settings:peachProxy.modeHelp"),
-				children: /* @__PURE__ */ (0, Q.jsx)(uf, {
+				children: /* @__PURE__ */ (0, Q.jsx)(tf, {
 					mode: i,
 					onChange: (e) => {
 						a(e), d.clear();
@@ -8471,7 +8377,7 @@ function yf({ initial: e, receipt: t }) {
 			}), /* @__PURE__ */ (0, Q.jsx)(B, {
 				label: J("settings:peachProxy.website"),
 				description: J("settings:peachProxy.websiteHelp"),
-				children: /* @__PURE__ */ (0, Q.jsx)(uf, {
+				children: /* @__PURE__ */ (0, Q.jsx)(tf, {
 					website: !0,
 					mode: o,
 					onChange: s
@@ -8480,7 +8386,7 @@ function yf({ initial: e, receipt: t }) {
 			i === "proxy" || n.needs_selection || u.error ? /* @__PURE__ */ (0, Q.jsxs)(V, {
 				divided: !0,
 				children: [
-					i === "proxy" ? /* @__PURE__ */ (0, Q.jsx)(df, {
+					i === "proxy" ? /* @__PURE__ */ (0, Q.jsx)(nf, {
 						id: "peachProxyAddress",
 						value: c,
 						saved: n.proxy_saved,
@@ -8509,7 +8415,7 @@ function yf({ initial: e, receipt: t }) {
 	});
 }
 // src/react/settings/entry-links-settings.tsx
-function bf(e) {
+function ff(e) {
 	let t = e.host.trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 	if (!t) return "";
 	let n = t.length > 100 ? "errors.entryLinks.hostTooLong" : /^[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)+$/i.test(t) ? "" : "errors.entryLinks.hostShape";
@@ -8519,25 +8425,25 @@ function bf(e) {
 		example: e.default_host
 	}) : "";
 }
-function xf({ initial: e, receipt: t }) {
-	let [n, r] = (0, Z.useState)(e.sites), i = Y(), a = _u(), o = (e, t) => r((n) => n.map((n) => n.key === e ? {
+function pf({ initial: e, receipt: t }) {
+	let [n, r] = (0, Z.useState)(e.sites), i = Y(), a = uu(), o = (e, t) => r((n) => n.map((n) => n.key === e ? {
 		...n,
 		host: t
 	} : n));
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:entryLinks.title"),
 		onSubmit: (e) => {
-			if (e.preventDefault(), !a.check(e.currentTarget, Object.fromEntries(n.map((e) => [e.key, bf(e)])))) return;
+			if (e.preventDefault(), !a.check(e.currentTarget, Object.fromEntries(n.map((e) => [e.key, ff(e)])))) return;
 			let o = { sites: Object.fromEntries(n.map((e) => [e.key, { host: e.host }])) };
 			i.run("save", (e) => H("/api/configuration/entry-links", o, "POST", e), (e) => {
 				r(e.sites), t(J("settings:shared.settingsSaved"));
 			});
 		},
 		children: [/* @__PURE__ */ (0, Q.jsxs)(V, { children: [
-			/* @__PURE__ */ (0, Q.jsx)(F, { children: rt }),
+			/* @__PURE__ */ (0, Q.jsx)(F, { children: nt }),
 			n.map((e) => /* @__PURE__ */ (0, Q.jsx)(I, {
 				id: `entry-link-${e.key}`,
-				label: /* @__PURE__ */ (0, Q.jsx)(Ht, {
+				label: /* @__PURE__ */ (0, Q.jsx)(Vt, {
 					site: e.key,
 					label: J("settings:entryLinks.siteAddress", { site: e.label })
 				}),
@@ -8550,9 +8456,9 @@ function xf({ initial: e, receipt: t }) {
 				onChange: (t) => {
 					o(e.key, t), a.update(e.key);
 				},
-				onBlur: () => a.update(e.key, bf(e)),
+				onBlur: () => a.update(e.key, ff(e)),
 				validationBehavior: "aria",
-				hint: a.errors[e.key] || it
+				hint: a.errors[e.key] || rt
 			}, e.key)),
 			i.error ? /* @__PURE__ */ (0, Q.jsx)(M, { children: i.error }) : null
 		] }), /* @__PURE__ */ (0, Q.jsx)(P, { children: /* @__PURE__ */ (0, Q.jsx)(j, {
@@ -8563,16 +8469,16 @@ function xf({ initial: e, receipt: t }) {
 	});
 }
 // src/react/settings/scraping-browser-settings.tsx
-var Sf = ["window", "headless"], Cf = (e) => J(e === "headless" ? "settings:scrapingBrowser.headless" : "settings:scrapingBrowser.window");
-function wf({ receipt: e }) {
+var mf = ["window", "headless"], hf = (e) => J(e === "headless" ? "settings:scrapingBrowser.headless" : "settings:scrapingBrowser.window");
+function gf({ receipt: e }) {
 	let t = X({
-		queryKey: Ot,
-		queryFn: ({ signal: e }) => hn(e),
+		queryKey: Dt,
+		queryFn: ({ signal: e }) => mn(e),
 		refetchOnMount: "always"
-	}), n = Zn({
-		mutationFn: (e) => H(kt, { browser_mode: e }),
+	}), n = Xn({
+		mutationFn: (e) => H(Ot, { browser_mode: e }),
 		onSuccess: (t) => {
-			K.setQueryData(Ot, (e) => e && {
+			K.setQueryData(Dt, (e) => e && {
 				...e,
 				browser_mode: t.browser_mode
 			}), e(J("settings:shared.settingsSaved"));
@@ -8586,16 +8492,16 @@ function wf({ receipt: e }) {
 			children: /* @__PURE__ */ (0, Q.jsx)("div", {
 				id: "scrapingBrowserModeSetting",
 				className: "shrink-0",
-				children: /* @__PURE__ */ (0, Q.jsx)(zt, {
+				children: /* @__PURE__ */ (0, Q.jsx)(Rt, {
 					"aria-label": J("settings:scrapingBrowser.mode"),
 					selectedKey: t.data?.browser_mode ?? "window",
 					isDisabled: !t.data || n.isPending,
 					onSelectionChange: (e) => {
 						e !== null && n.mutate(String(e));
 					},
-					children: Sf.map((e) => /* @__PURE__ */ (0, Q.jsx)(Vt, {
+					children: mf.map((e) => /* @__PURE__ */ (0, Q.jsx)(Bt, {
 						id: e,
-						children: Cf(e)
+						children: hf(e)
 					}, e))
 				})
 			})
@@ -8606,18 +8512,18 @@ function wf({ receipt: e }) {
 	});
 }
 // src/react/settings/cover-fallback-settings.tsx
-function Tf({ receipt: e }) {
+function _f({ receipt: e }) {
 	let t = X({
-		queryKey: Mt,
-		queryFn: ({ signal: e }) => mn(e),
+		queryKey: jt,
+		queryFn: ({ signal: e }) => pn(e),
 		refetchOnMount: "always"
-	}), n = er("cover-fallback"), r = n.error || t.error;
+	}), n = $n("cover-fallback"), r = n.error || t.error;
 	return /* @__PURE__ */ (0, Q.jsxs)(z, {
 		title: J("settings:coverFallback.title"),
 		children: [/* @__PURE__ */ (0, Q.jsx)(R, { children: /* @__PURE__ */ (0, Q.jsx)(B, {
 			label: J("settings:coverFallback.javdb"),
 			description: J("settings:coverFallback.javdbHelp"),
-			children: /* @__PURE__ */ (0, Q.jsx)(Kt, {
+			children: /* @__PURE__ */ (0, Q.jsx)(Gt, {
 				"aria-label": J("settings:coverFallback.javdb"),
 				isSelected: t.data?.javdbCoverFallback === !0,
 				isDisabled: !t.data || n.isPending,
@@ -8630,8 +8536,8 @@ function Tf({ receipt: e }) {
 	});
 }
 // src/react/settings/source-settings.tsx
-function Ef({ data: e, receipt: t, issues: n }) {
-	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [n, /* @__PURE__ */ (0, Q.jsx)(Ku, { entries: [
+function vf({ data: e, receipt: t, issues: n }) {
+	return /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [n, /* @__PURE__ */ (0, Q.jsx)(Ru, { entries: [
 		{
 			id: "sources-link",
 			label: J("settings:sourceSettings.sourcesLink"),
@@ -8644,17 +8550,17 @@ function Ef({ data: e, receipt: t, issues: n }) {
 		{
 			id: "sources-scraping-browser",
 			label: J("settings:scrapingBrowser.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(wf, { receipt: t })
+			content: /* @__PURE__ */ (0, Q.jsx)(gf, { receipt: t })
 		},
 		{
 			id: "sources-covers",
 			label: J("settings:coverFallback.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(Tf, { receipt: t })
+			content: /* @__PURE__ */ (0, Q.jsx)(_f, { receipt: t })
 		},
 		e.entry_links && {
 			id: "sources-entry-links",
 			label: J("settings:entryLinks.title"),
-			content: /* @__PURE__ */ (0, Q.jsx)(xf, {
+			content: /* @__PURE__ */ (0, Q.jsx)(pf, {
 				initial: e.entry_links,
 				receipt: t
 			})
@@ -8662,10 +8568,10 @@ function Ef({ data: e, receipt: t, issues: n }) {
 	] })] });
 }
 // src/react/settings/configuration-panel.ts
-var Df = "flex flex-col gap-6";
-function Of(e) {
+var yf = "flex flex-col gap-6";
+function bf(e) {
 	return {
-		className: e.active ? `${Df} ui-board-group-active` : Df,
+		className: e.active ? `${yf} ui-board-group-active` : yf,
 		"data-board-group": String(e.index),
 		id: e.id,
 		role: "tabpanel",
@@ -8673,7 +8579,7 @@ function Of(e) {
 	};
 }
 // src/react/settings/configuration-shape.ts
-function kf(e) {
+function xf(e) {
 	let t = e.tunnel;
 	return {
 		port: !!(e.editable && e.port_editable !== !1),
@@ -8688,7 +8594,7 @@ function kf(e) {
 		tunnelNote: !!(t && (!t.available || t.state === "starting" || t.state === "running" && t.url))
 	};
 }
-function Af(e) {
+function Sf(e) {
 	let t = e.updates, n = e.update_job?.state ?? "idle", r = !t || t.state === "unchecked" && !t.checked_at && n === "idle", i = +!!t?.package_kind + (r ? 0 : +!!t?.checked_at + (t?.state === "unchecked" ? 0 : 1) + (n === "idle" ? 0 : 1)), a = e.storage;
 	return {
 		releaseFacts: t?.package_kind ? 5 : 4,
@@ -8706,12 +8612,12 @@ function Af(e) {
 	};
 }
 // src/react/settings/configuration-page.tsx
-function jf({ receipt: e, section: t = "", diagnostics: n }) {
+function Cf({ receipt: e, section: t = "", diagnostics: n }) {
 	let r = X({
 		queryKey: Ye,
-		queryFn: ({ signal: e }) => dn(e)
+		queryFn: ({ signal: e }) => un(e)
 	}), i = r.data;
-	return i ? /* @__PURE__ */ (0, Q.jsx)(Ff, {
+	return i ? /* @__PURE__ */ (0, Q.jsx)(Df, {
 		data: i,
 		receipt: e,
 		section: t,
@@ -8729,7 +8635,7 @@ function jf({ receipt: e, section: t = "", diagnostics: n }) {
 		})
 	});
 }
-function Mf({ data: e, sections: t, reload: n, refreshing: r }) {
+function wf({ data: e, sections: t, reload: n, refreshing: r }) {
 	return /* @__PURE__ */ (0, Q.jsx)(Q.Fragment, { children: t.map((t) => {
 		let i = e.section_errors?.[t];
 		return i ? /* @__PURE__ */ (0, Q.jsx)(L, {
@@ -8746,13 +8652,13 @@ function Mf({ data: e, sections: t, reload: n, refreshing: r }) {
 		}, t) : null;
 	}) });
 }
-var Nf = "(max-width:1100px)", Pf = 0;
-function Ff({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refreshing: a }) {
-	let [o] = (0, Z.useState)(() => `board-tabs-${++Pf}`), [s, c] = (0, Z.useState)(n), l = (0, Z.useRef)(null), u = (0, Z.useRef)(null), d = (0, Z.useRef)(s);
+var Tf = "(max-width:1100px)", Ef = 0;
+function Df({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refreshing: a }) {
+	let [o] = (0, Z.useState)(() => `board-tabs-${++Ef}`), [s, c] = (0, Z.useState)(n), l = (0, Z.useRef)(null), u = (0, Z.useRef)(null), d = (0, Z.useRef)(s);
 	(0, Z.useEffect)(() => {
 		c(n);
 	}, [n]), (0, Z.useEffect)(() => {
-		In("network", kf(e)), In("maintenance", Af(e));
+		Fn("network", xf(e)), Fn("maintenance", Sf(e));
 	}, [e]), (0, Z.useLayoutEffect)(() => {
 		let e = u.current, t = l.current, n = () => t.style.setProperty("--settings-nav-height", `${e.offsetHeight}px`);
 		n();
@@ -8765,23 +8671,23 @@ function Ff({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refres
 		if (!e || !t) return;
 		let n = parseFloat(getComputedStyle(e).top);
 		if (!Number.isFinite(n) || e.getBoundingClientRect().top > n + 1) return;
-		let r = matchMedia(Nf).matches ? e.getBoundingClientRect().bottom + 8 : n;
+		let r = matchMedia(Tf).matches ? e.getBoundingClientRect().bottom + 8 : n;
 		window.scrollTo(0, Math.max(0, window.scrollY + t.getBoundingClientRect().top - r));
 	}, [s]);
 	let f = (e) => {
-		c(e), Wn(Un(e), {
+		c(e), Un(Hn(e), {
 			replace: !0,
-			state: An.navigation.location.state
+			state: kn.navigation.location.state
 		});
-	}, [p, m] = (0, Z.useState)(() => matchMedia(Nf).matches);
+	}, [p, m] = (0, Z.useState)(() => matchMedia(Tf).matches);
 	(0, Z.useEffect)(() => {
-		let e = matchMedia(Nf), t = () => m(e.matches);
+		let e = matchMedia(Tf), t = () => m(e.matches);
 		return e.addEventListener("change", t), () => e.removeEventListener("change", t);
 	}, []);
 	let h = {
 		data: e,
 		receipt: t
-	}, g = (t) => /* @__PURE__ */ (0, Q.jsx)(Mf, {
+	}, g = (t) => /* @__PURE__ */ (0, Q.jsx)(wf, {
 		data: e,
 		sections: t,
 		reload: i,
@@ -8795,12 +8701,12 @@ function Ff({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refres
 		{
 			id: "library",
 			title: Xe.library,
-			body: () => /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [g(["media_sources", "library_count"]), /* @__PURE__ */ (0, Q.jsx)(Cd, { ...h })] })
+			body: () => /* @__PURE__ */ (0, Q.jsxs)(Q.Fragment, { children: [g(["media_sources", "library_count"]), /* @__PURE__ */ (0, Q.jsx)(hd, { ...h })] })
 		},
 		{
 			id: "sources",
 			title: Xe.subscriptions,
-			body: (e) => /* @__PURE__ */ (0, Q.jsx)(Ef, {
+			body: (e) => /* @__PURE__ */ (0, Q.jsx)(vf, {
 				...h,
 				active: e,
 				issues: g(["entry_links"])
@@ -8809,7 +8715,7 @@ function Ff({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refres
 		...v ? [{
 			id: "network",
 			title: Xe.network,
-			body: () => /* @__PURE__ */ (0, Q.jsx)(vf, {
+			body: () => /* @__PURE__ */ (0, Q.jsx)(uf, {
 				...h,
 				issues: g(_)
 			})
@@ -8826,7 +8732,7 @@ function Ff({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refres
 				"update_job",
 				"automatic_updates",
 				"facts"
-			]), /* @__PURE__ */ (0, Q.jsx)(Vu, {
+			]), /* @__PURE__ */ (0, Q.jsx)(Nu, {
 				...h,
 				active: e
 			})] })
@@ -8836,7 +8742,7 @@ function Ff({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refres
 			title: Xe.diagnostics,
 			body: (e) => e ? r : void 0
 		}
-	], b = Math.max(0, y.findIndex((e) => e.title === Bn(s)));
+	], b = Math.max(0, y.findIndex((e) => e.title === zn(s)));
 	return /* @__PURE__ */ (0, Q.jsxs)("div", {
 		ref: l,
 		className: "ui-configpage",
@@ -8844,7 +8750,7 @@ function Ff({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refres
 			ref: u,
 			className: "ui-board-local-nav",
 			"data-section-nav": "",
-			children: /* @__PURE__ */ (0, Q.jsx)(Ut, {
+			children: /* @__PURE__ */ (0, Q.jsx)(Ht, {
 				group: "configuration",
 				label: J("settings:configurationPage.sectionsLabel"),
 				value: y[b].id,
@@ -8864,9 +8770,9 @@ function Ff({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refres
 				id: `${o}-panel-${e}`,
 				labelledBy: `${o}-tab-${e}`,
 				active: r === b
-			}, a = on(e);
+			}, a = an(e);
 			return /* @__PURE__ */ (0, Q.jsxs)("div", {
-				...Of(i),
+				...bf(i),
 				children: [/* @__PURE__ */ (0, Q.jsxs)("header", {
 					className: "flex min-w-0 flex-col gap-1",
 					children: [/* @__PURE__ */ (0, Q.jsx)("h2", {
@@ -8883,6 +8789,6 @@ function Ff({ data: e, receipt: t, section: n, diagnostics: r, reload: i, refres
 		})]
 	});
 }
-export { jf as ConfigurationPage };
+export { Cf as ConfigurationPage };
 
-//# debugId=55f274a3-6f1a-4e31-ae94-1a4e43bc64b0
+//# debugId=340b8b35-a6af-40da-a0ea-0761cc8d604d

@@ -865,17 +865,6 @@
     "row": "  {{tier}} {{code}} 查 {{review}} → {{source}}：资产 {{count}} 条",
     "reviewCsv": "复核 CSV → {{path}}"
   },
-  "audit_video_endcards": {
-    "offsetsNotSeconds": "抽帧偏移必须是逗号分隔的秒数",
-    "offsetsNotPositive": "抽帧偏移必须全部大于 0",
-    "needsTarget": "必须点名 --asset，或给正数 --limit 才会启动",
-    "failed": "首尾帧审计失败：{{error}}",
-    "healthReport": "健康报告 → {{path}}",
-    "candidates": "首尾帧候选 {{count}} 条 → {{path}}",
-    "sourceHealth": "来源健康 → {{path}}",
-    "candidatesOnly": "只生成候选：未修改 ledger、quality goal、媒体文件或复核决定。",
-    "description": "只读抽取视频首尾帧并生成片尾出处/不完整版候选。\n\n帧和 OCR sidecar 只写 generated/endcard-evidence；ledger、媒体文件、quality goal 与复核决定\n都不写。默认必须点名 --asset 或给正数 --limit，避免无意启动全库云盘批处理。\n"
-  },
   "clean_names": {
     "backupCheckFailed": "备份校验失败：integrity={{integrity}} foreign_keys={{foreignKeys}}",
     "checkBeforeWriteFailed": "写入前 ledger 校验失败：integrity={{integrity}} foreign_keys={{foreignKeys}}",
@@ -1801,7 +1790,6 @@
     "description": "取 YuNet 与 SFace 两个人脸模型及其许可证，逐个校验 SHA-256 后放进发行包的模型目录。\n\nWindows 构建放进程序目录的 `tools/face-models`，macOS 放 `Peach.app/Contents/Resources/tools/face-models`，\n运行时由 `peach.face_detect.bundled_model` 认这一份；Docker 镜像在 Dockerfile 里按同一组地址与哈希取。\n下载先落到缓存目录，缓存里哈希对得上的文件不再联网。\n"
   },
   "adopt_dependency_bump": {
-    "ocrRuntime": "OCR 独立 Python 依赖",
     "stepPreflight": "提交后预检（工作树根目录，PowerShell 7）：{{command}}",
     "stepTest": "测试：{{command}}",
     "stepDeliver": "交付：推送工作者分支并创建交付 PR，核对当前提交的 CI；ready 后由协调者 integrate",
@@ -2114,10 +2102,6 @@
     "zipEscapes": "候选 ZIP 路径越出目标",
     "sameNameDiffers": "候选文件同名但内容不同",
     "sha256Mismatch": "下载产物与演练的 SHA-256 不一致",
-    "imageTagMismatch": "镜像标签与发布提交或版本不一致",
-    "imageArchitectureMismatch": "镜像架构与要记录的候选不一致",
-    "imageDigestMismatch": "镜像与演练验收的摘要不一致",
-    "imageVersionRequired": "镜像核验需要版本与架构",
     "description": "GitHub CI 通过官方 REST 接口晋级同一提交的已验收产物，不调用 CLI。"
   },
   "job_status": {
@@ -2247,11 +2231,6 @@
     "startupFailed": "；新托盘启动准备失败：{{steps}}",
     "stillStarting": "；新托盘服务仍在启动，请查看托盘状态",
     "startupIncomplete": "；新托盘启动准备未完成"
-  },
-  "smoke_docker": {
-    "processingNotRegistered": "资料处理请求未登记测试视频",
-    "reloadNotConsumed": "配置重载请求未消费",
-    "notReady": "容器未就绪：{{logs}}"
   },
   "smoke_macos_media": {
     "toolsMissing": "未找到包内工具",

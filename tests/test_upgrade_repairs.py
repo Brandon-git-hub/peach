@@ -28,7 +28,7 @@ BAD_PATH = {'code': 'errors.upgradeRepairs.malformedPath', 'params': {'path': 'b
 class UpgradeRepairTests(unittest.TestCase):
     def test_upgrade_enqueues_only_stock_repairs_with_matching_old_evidence(self):
         from PIL import Image
-        from peach import artifact_rules, library_processing, upgrade_stock_repair, western_artwork
+        from peach import library_processing, upgrade_stock_repair, western_artwork
 
         self.service.prepare()
         receipt = upgrade_repairs._read(self.service.receipt)
@@ -50,12 +50,9 @@ class UpgradeRepairTests(unittest.TestCase):
                             'exception': [{'message': 'ONNXImporter: cannot read model'}]},
         }
         ambiguous = {'failed_action': 'querying_metadata', 'message_code': 'errors.javdb.identityAmbiguous'}
-        qr_failure = {'failed_action': 'generating_preview', 'message_code': 'errors.junkVisual.ocrUnavailable',
-                      'message_params': {'reason': 'OpenCV checkQRInputImage failed'}}
         state = self.service.config.directory('state')
         logs = library_processing.issues_path(self.service.config, 'legacy')
-        issues = [(1, model_failure), (2, model_failure), (7, qr_failure),
-                  (11, {'failed_action': 'fetching_cover',
+        issues = [(1, model_failure), (2, model_failure), (11, {'failed_action': 'fetching_cover',
                         'message_code': 'errors.libraryProcessing.coverDeadline'})]
         logs.write_text(''.join(json.dumps({'asset_id': asset_id, 'path': rf'R:\media\{asset_id}.mp4', **issue})
                                 + '\n' for asset_id, issue in issues), encoding='utf-8')
@@ -63,13 +60,6 @@ class UpgradeRepairTests(unittest.TestCase):
             json.dumps({'asset_id': 3, 'path': r'R:\media\3.mp4', **ambiguous}) + '\n', encoding='utf-8')
         self.contract.cover_root.mkdir()
         Image.new('RGB', (16, 16)).save(self.contract.cover_root / 'SSIS-102.jpg')
-        previews = self.contract.snapshot_root
-        previews.mkdir()
-        sheet = previews / '7.jpg'
-        Image.new('RGB', (90, 90)).save(sheet)
-        artifact_rules.remember(sheet)
-        with self.database.write_transaction() as connection:
-            connection.execute('UPDATE asset SET snapshot_path=? WHERE id=7', (str(sheet),))
         nfo = state / 'library-processing-items'
         nfo.mkdir()
         (nfo / 'index.json').write_text(json.dumps({'entries': {r'8:R:\media\8.mp4': ['', '8.json']}}),
@@ -83,8 +73,7 @@ class UpgradeRepairTests(unittest.TestCase):
         self.service.tick()
         keys = upgrade_repairs._read(self.service.receipt)['queued']
         expected = {f'upgrade-library:{rule}:{asset_id}' for rule, ids in (
-            (upgrade_stock_repair.COVER, [1]), (upgrade_stock_repair.METADATA, [3, 4, 5, 8, 9, 10]),
-            (upgrade_stock_repair.VISUAL, [7]))
+            (upgrade_stock_repair.COVER, [1]), (upgrade_stock_repair.METADATA, [3, 4, 5, 8, 9, 10]))
                     for asset_id in ids}
         self.assertEqual({key for key in keys if upgrade_repairs.item_of(key)}, expected)
         self.service.prepare()
@@ -118,28 +107,6 @@ class UpgradeRepairTests(unittest.TestCase):
                 'SELECT asset_id,state FROM ledger_upgrade_item WHERE rule=?',
                 (f'media:{upgrade_stock_repair.COVER}',))}
         self.assertEqual(states, {1: 'done', 2: 'failed'})
-
-    def test_stock_visual_repair_analyzes_the_saved_preview_without_regenerating_it(self):
-        from PIL import Image
-        from peach import artifact_rules, junk_visual, upgrade_stock_repair
-
-        self.contract.upgrade_config = self.service.config
-        self.asset(1, duration=90)
-        sheet = self.contract.snapshot_root / '1.jpg'
-        sheet.parent.mkdir()
-        Image.new('RGB', (90, 90)).save(sheet)
-        artifact_rules.remember(sheet)
-        content = sheet.read_bytes()
-        with self.database.write_transaction() as connection:
-            connection.execute('UPDATE asset SET size=1000,snapshot_path=? WHERE id=1', (str(sheet),))
-        key = f'upgrade-library:batch:{upgrade_stock_repair.VISUAL}:1'
-        with (patch('peach.image_ocr.ImageReader.read', return_value=[''] * 9),
-              patch('peach.library_processing.process_library') as process):
-            result = upgrade_repairs._media_run(self.contract, key, Mock(run_id=None))
-        process.assert_not_called()
-        self.assertEqual(result['done'], 1)
-        self.assertEqual(sheet.read_bytes(), content)
-        self.assertEqual(junk_visual.read(self.database, 1)[1]['verdict'], 'no_candidate')
 
     def test_auto_repair_speed_survives_dispatch_batches_without_changing_other_tasks(self):
         from peach import task_control

@@ -18,6 +18,7 @@ Entries are written for users to scan: one sentence each, saying where something
 
 ### Removed / 移除
 
+- **Desktop**: Docker and NAS deployment, local text recognition, task GPU readings and idle preprocessing are removed in this fork (#8). / **桌面**：本分支移除 Docker／NAS 部署、画面文字识别、任务 GPU 读数与闲时预处理（#8）。
 - **Interface**: The AI Assistant, AI connections and AI library tasks are removed in this fork (#6). / **界面**：本分支移除 AI 助手、AI 接入与馆藏 AI 任务（#6）。
 - **Settings**: Community sharing, performer-name contributions and the research study are removed in this fork (#5). / **配置**：本分支移除共建计划、艺名中文名贡献与馆藏研究（#5）。
 - **Settings**: Feature usage statistics and the in-app feedback button are removed (#4). / **配置**：移除功能使用统计与应用内反馈按钮（#4）。
@@ -620,7 +621,7 @@ Entries are written for users to scan: one sentence each, saying where something
 ### Added / 新增
 
 - **Interface**: When a title is added, open pages show a notification; click Open to go straight to it. / **界面**：作品入库后，打开着的页面弹出通知，点「打开」直达这部作品。
-- **Updates**: Docker deployments can update in one click from Settings after enabling optional Watchtower; see [Docker deployment](docs/deploy/DOCKER.md#一键更新可选-watchtower). / **更新**：Docker 部署可在配置页一键更新，需先启用可选的 Watchtower，见 [Docker 部署](docs/deploy/DOCKER.md#一键更新可选-watchtower)。
+- **Updates**: Docker deployments can update in one click from Settings after enabling optional Watchtower; see [Docker deployment](https://github.com/peach-mitao/peach/blob/015c00b06/docs/deploy/DOCKER.md). / **更新**：Docker 部署可在配置页一键更新，需先启用可选的 Watchtower，见 [Docker 部署](https://github.com/peach-mitao/peach/blob/015c00b06/docs/deploy/DOCKER.md)。
 - **Following**: JAV subscriptions add DMM/FANZA lists; the userscript can subscribe directly from performer pages on JavDB, DMM and MISSAV. / **关注**：JAV 订阅增加 DMM／FANZA 片单；用户脚本可在 JavDB、DMM、MISSAV 的女优页直接订阅。
 - **Sourcing**: Amateur titles missing performers get stage names from 素人系総合 Wiki; performers not on minnano-av get metadata from avbase. / **采集**：素人片缺演员时查素人系総合 Wiki 补上艺名；minnano-av 没收录的女优从 avbase 补资料。
 - **Sourcing**: Sources can check in one click whether each metadata source and image CDN is reachable; on the CLI use `peach check-sources` (#382). / **采集**：「来源和凭证」可一键检查各资料源与图片 CDN 能否连上，命令行用 `peach check-sources`（#382）。

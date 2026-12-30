@@ -1,8 +1,7 @@
 /* 检查更新：当前与最新版本、下载安装进度，准备好之后确认重启。
  *
  * 更新任务与检查结果读页面顶部横幅那份 `/api/client-updates` 快照（`useClientUpdates`），本页不另查：
- * 更新进行中它每 2 秒刷新，空闲时 2 分钟一次；连不上时它按退避重试，约 2 分钟仍连不上就在这里说明。
- * Docker 镜像配好 Watchtower 时给「一键更新」，没配好时列出宿主机上的两步命令。 */
+ * 更新进行中它每 2 秒刷新，空闲时 2 分钟一次；连不上时它按退避重试，约 2 分钟仍连不上就在这里说明。 */
 import { useEffect, useRef, useState } from 'react';
 import { confirmModal } from '@peach/legacy/ui';
 
@@ -10,14 +9,13 @@ import { Button, ButtonLink } from '@/components/base/buttons/button';
 
 import { apiGet, apiSend, errorMessage } from '../../api';
 import { checkClientUpdates, useClientUpdates } from '../client-updates';
-import { codedText, jobText, serverLabel, serverText } from '../../core/server-text';
+import { jobText, serverLabel, serverText } from '../../core/server-text';
 import type { ReleaseNotes, ReleaseState, UpdateJob } from '../bundle';
 import { Note } from '../components/note';
 import { AnimatedNumber } from '../components/animated-number';
 import { Progress } from '../components/progress';
 import { StatusLabel } from '../components/status-label';
-import { DockerUpdateProgress, useDockerUpdate } from './docker-update';
-import { CommandSteps, Disclosure, ErrorText, ExternalLink, Fact, FactList, Footer, Help, Section, Stack } from './section';
+import { Disclosure, ErrorText, ExternalLink, Fact, FactList, Footer, Help, Section, Stack } from './section';
 import { busyProps, useAction } from './use-action';
 import { useCheckReceipt } from './use-check-receipt';
 import { interfaceLanguage, joinList, t } from '../../i18n';
@@ -87,14 +85,7 @@ export function ReleaseUpdates({ initial, initialJob }: { initial: ReleaseState;
   const prompted = useRef(false);
   const mounted = useRef(true);
   const running = ACTIVE.has(job.state);
-  const container = useDockerUpdate(initial.current_version);
-  const oneClick = data.state === 'available' && !!data.one_click?.available;
-  const rebuilding = container.job.state === 'updating';
   const testBuild = data.installation_code === 'standalone';
-  const confirmDockerUpdate = () => void confirmModal({
-    title: t('settings:releaseUpdates.oneClickUpdate'), body: t('settings:releaseUpdates.dockerUpdateBody', { version: data.latest_version || '' }),
-    confirmLabel: t('settings:releaseUpdates.startUpdate'), cancelLabel: t('settings:shared.cancel'), onConfirm: container.run,
-  });
 
   useEffect(() => {
     mounted.current = true;
@@ -149,7 +140,7 @@ export function ReleaseUpdates({ initial, initialJob }: { initial: ReleaseState;
   });
 
   const pollError = failures >= LOST_AFTER_FAILURES ? t('settings:releaseUpdates.connectionLost') : '';
-  const error = action.error || pollError || container.error;
+  const error = action.error || pollError;
   const message = serverText(data);
   /* 下载内容只对安装包有意义，而且只在有新版或正在下载时：源码与容器换不上这个包，已是最新时也没有可下的。 */
   const packageKind = data.installation_code === 'standalone' && (data.state === 'available' || job.state !== 'idle')
@@ -161,10 +152,10 @@ export function ReleaseUpdates({ initial, initialJob }: { initial: ReleaseState;
     ? `${((job.downloaded || 0) / 1048576).toFixed(1)} / ${(job.total / 1048576).toFixed(1)} MB`
     : `${job.progress}%`;
   return (
-    <Section id="releaseUpdates" title={t('settings:releaseUpdates.check')} aside={<StatusLabel tone={error || data.state === 'error' || job.state === 'error' || container.job.state === 'timeout' ? 'error' : running || rebuilding ? 'progress' : container.job.state === 'done' ? 'success' : data.state === 'available' ? 'warning' : data.state === 'unchecked' ? 'neutral' : 'success'}>
-      {error || data.state === 'error' || job.state === 'error' ? t('settings:releaseUpdates.checkIncomplete') : container.job.state === 'timeout' ? t('settings:releaseUpdates.updateIncomplete') : running ? t('settings:releaseUpdates.preparing') : rebuilding ? t('settings:releaseUpdates.updating') : container.job.state === 'done' ? t('settings:releaseUpdates.updated') : job.state === 'ready' ? t('settings:releaseUpdates.readyToInstall') : data.state === 'available' ? t('settings:releaseUpdates.updateAvailable') : data.state === 'unchecked' ? t('settings:releaseUpdates.notChecked') : t('settings:releaseUpdates.checkDone')}</StatusLabel>}>
+    <Section id="releaseUpdates" title={t('settings:releaseUpdates.check')} aside={<StatusLabel tone={error || data.state === 'error' || job.state === 'error' ? 'error' : running ? 'progress' : data.state === 'available' ? 'warning' : data.state === 'unchecked' ? 'neutral' : 'success'}>
+      {error || data.state === 'error' || job.state === 'error' ? t('settings:releaseUpdates.checkIncomplete') : running ? t('settings:releaseUpdates.preparing') : job.state === 'ready' ? t('settings:releaseUpdates.readyToInstall') : data.state === 'available' ? t('settings:releaseUpdates.updateAvailable') : data.state === 'unchecked' ? t('settings:releaseUpdates.notChecked') : t('settings:releaseUpdates.checkDone')}</StatusLabel>}>
       <FactList>
-        <Fact term={t('settings:releaseUpdates.currentVersion')}>{container.job.state === 'done' ? container.job.version : data.current_version}</Fact>
+        <Fact term={t('settings:releaseUpdates.currentVersion')}>{data.current_version}</Fact>
         <Fact term={t('settings:releaseUpdates.installation')}>{serverLabel(`release.installation.${data.installation_code}`, data.installation)}</Fact>
         <Fact term={t('settings:releaseUpdates.channel')}>{serverLabel(`release.channel.${data.channel_code}`, data.channel)}</Fact>
         <Fact term={t('settings:releaseUpdates.latestVersion')}>{data.latest_version || t('settings:shared.notFound')}</Fact>
@@ -176,7 +167,7 @@ export function ReleaseUpdates({ initial, initialJob }: { initial: ReleaseState;
       {packageHelp ? <Stack><Help>{packageHelp}</Help></Stack> : null}
       {data.state === 'unchecked' && !data.checked_at && !error && job.state === 'idle' ? null : <Stack divided>
         {data.checked_at ? <Help>{t('settings:releaseUpdates.checkedAt', { time: new Date(data.checked_at * 1000).toLocaleString(interfaceLanguage) })}</Help> : null}
-        {container.job.state === 'done' ? null : data.state === 'available' && !error
+        {data.state === 'available' && !error
           ? <>
               <Note tone="info" title={t('settings:releaseUpdates.updateAvailable')}>{message}</Note>
               {data.notes?.length ? <ReleaseChangelog notes={data.notes} /> : null}
@@ -184,14 +175,6 @@ export function ReleaseUpdates({ initial, initialJob }: { initial: ReleaseState;
           : error || data.state === 'error'
             ? <ErrorText>{error || message}</ErrorText>
             : data.state === 'unchecked' ? null : <Help role="status">{message}</Help>}
-        {/* 容器没启用 Watchtower 时没有应用内更新：在宿主机上拉镜像、重建容器，并说明怎样才能一键更新。 */}
-        {data.state === 'available' && !error && !oneClick && container.job.state === 'idle' && data.steps?.length
-          ? <>
-              <CommandSteps label={t('settings:releaseUpdates.updateOnHost')}
-                steps={data.steps.map((step) => ({ ...step, text: serverLabel(`release.dockerStep.${step.id}`, step.text) }))} />
-              <Help>{(data.one_click?.reason ? codedText(data.one_click, 'reason') : '') || t('settings:releaseUpdates.watchtowerHint')}</Help>
-            </> : null}
-        <DockerUpdateProgress job={container.job} />
         {job.state === 'error' ? <ErrorText>{jobText(job)}</ErrorText> : null}
         {job.state !== 'idle' && job.state !== 'error' ? (
           <div aria-live="polite" className="flex flex-col gap-2">
@@ -206,13 +189,8 @@ export function ReleaseUpdates({ initial, initialJob }: { initial: ReleaseState;
         <ExternalLink href="https://github.com/peach-mitao/peach">GitHub</ExternalLink>
         <ExternalLink href={data.release_url || RELEASES_URL}>{t('settings:releaseUpdates.releasePage')}</ExternalLink>
       </div>}>
-        <Button variant={job.state === 'ready' || oneClick || (data.state === 'available' && testBuild) ? 'secondary' : 'primary'}
-          disabled={running || rebuilding} onClick={check} {...busyProps(action.busy === 'check')}>{t('settings:releaseUpdates.check')}</Button>
-        {container.job.state === 'done'
-          ? <Button variant="primary" onClick={() => window.location.reload()}>{t('settings:releaseUpdates.refreshPage')}</Button>
-          : oneClick
-            ? <Button variant="primary" onClick={confirmDockerUpdate} {...busyProps(rebuilding || container.busy)}>{t('settings:releaseUpdates.oneClickUpdate')}</Button>
-            : null}
+        <Button variant={job.state === 'ready' || (data.state === 'available' && testBuild) ? 'secondary' : 'primary'}
+          disabled={running} onClick={check} {...busyProps(action.busy === 'check')}>{t('settings:releaseUpdates.check')}</Button>
         {data.state === 'available' && data.in_app_update && job.state !== 'ready'
           ? <Button variant="primary" onClick={download} {...busyProps(running || action.busy === 'download')}>{t('settings:releaseUpdates.downloadAndInstall')}</Button>
           : data.state === 'available' && testBuild && data.asset_url

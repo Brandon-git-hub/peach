@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/SCRAPING_INTERNALS.md sha256:6273ccb2ab20 -->
+<!-- translated-from: docs/dev/SCRAPING_INTERNALS.md sha256:8efe506a4b85 -->
 
 # How the source chain works
 
@@ -84,7 +84,7 @@ Stages are defined in `metadata_routes`: `AMANE_OFFICIAL_STAGE`, `OFFICIAL_STAGE
 
 Some sites aren't answered by Peach's own parsers but by amane, in a subprocess through `tools/amane-bridge/` ([ADR-0043](../../adr/0043-amane-sites-via-thin-bridge-subprocess.md), [ADR-0125](../../adr/0125-packaged-scraping-runtime.md)).
 
-- The pinned version lives only in the bridge's `pyproject.toml` and is changed only by a person. Desktop and Docker use a standalone runtime shipped with the package. Source runs prepare a venv automatically in the tools area of the data directory, which you can also rebuild from the amane card on the **Sources** page. amane counts as installed only when its package metadata can be read in the venv; a half-built environment left by a failed rebuild still shows as not installed. For the runtime in the Docker image, see [Docker deployment](../deploy/DOCKER.md).
+- The pinned version lives only in the bridge's `pyproject.toml` and is changed only by a person. Desktop packages use a standalone runtime shipped with the package. Source runs prepare a venv automatically in the tools area of the data directory, which you can also rebuild from the amane card on the **Sources** page. amane counts as installed only when its package metadata can be read in the venv; a half-built environment left by a failed rebuild still shows as not installed.
 - The subprocess goes online according to Peach's proxy settings and each site's **Direct** setting (`direct_sites`).
 - The bridge's standard output and error output are fixed to UTF-8, with the same protocol for source runs and standalone builds. The main program decodes strictly. On an encoding mismatch it records `bridge_stdio_decode`, the code, the source, the run mode, the byte position, and the SHA-256, and doesn't treat replacement characters as normal metadata. `collection_diagnostics` in source snapshots is exported with the diagnostics bundle and scraping records. It includes the encoding and fetcher version, but no proxy credentials or response bodies.
 - Source text snapshots containing `�` are invalidated in a targeted way by an upgrade repair. The original files are kept for diagnosis, and affected videos are scheduled for refetching; normal caches and manual metadata are kept. Text already in the library follows upgrade repairs and manual review, and isn't restored by deleting characters or guessing the encoding.

@@ -1,7 +1,7 @@
 """amane 刮削站点的 Peach 侧接入：起桥子进程、读一行 JSON、把结果翻成 Peach 候选（ADR-0043）。
 
 桥本体在 `tools/amane-bridge/bridge.py`，运行环境由同目录的 `pyproject.toml` / `uv.lock`
-钉死。桌面与 Docker 使用随包独立运行环境；源码与 wheel 在数据目录的工具区自动准备 venv。
+钉死。桌面使用随包独立运行环境；源码与 wheel 在数据目录的工具区自动准备 venv。
 本模块准备并启动桥子进程，把 amane 的 `MediaMetadata` 套进 `peach.sources` 契约的
 `SiteRecord`，再投影成 `extract_peach_fields` 认得的 payload；把 amane 的 `FailureReason` 一对一映到
 契约的 `FailureReason`，由它翻成 `MetadataProviderError` 现有的 `auth` / `unavailable` / `not_found`
@@ -220,7 +220,7 @@ def _ready(tools_root: Path, *, root: Path | None = None) -> bool:
 
 
 def _requires_packaged_runtime() -> bool:
-    return bool(getattr(sys, "frozen", False)) or os.environ.get("PEACH_DISTRIBUTION") == "docker"
+    return bool(getattr(sys, "frozen", False))
 
 
 def find_uv() -> Path | None:

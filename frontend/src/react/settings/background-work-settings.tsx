@@ -15,17 +15,8 @@ import { useAction } from './use-action';
 
 const URL = '/api/configuration/background-work';
 const KEY = ['background-work-settings'];
-const TASKS = {
-  loudness_idle: 'loudness',
-  previews_idle: 'previews',
-  timeline_idle: 'timeline',
-  images_idle: 'images',
-  precompute_idle: 'idlePages',
-  precompute: 'precompute',
-} as const;
-type Task = keyof typeof TASKS;
 type Window = { start: string; end: string };
-type BackgroundWork = Record<Task, boolean> & { window: Window | null };
+type BackgroundWork = { loudness_idle: boolean; window: Window | null };
 const message = (key: string) => t('settings:backgroundWork.' + key);
 
 function Copy({ name, control = false }: { name: string; control?: boolean }) {
@@ -103,15 +94,15 @@ export function BackgroundWorkSettings({ receipt }: { receipt(message: string): 
       <WindowSettings saved={query.data?.window ?? null} ready={Boolean(query.data)} disabled={Boolean(action.busy)}
         save={window => save({ window })} />
       <Rows>
-        {(Object.keys(TASKS) as Task[]).map(task => <div key={task}
+        <div
           className="flex min-h-13 w-full items-center justify-between gap-4 border-b border-separator-border py-2.5 pr-2.5 last:border-b-0">
           <div className="flex min-w-0 flex-col">
-            <p className="text-body-regular text-text-primary"><Copy name={TASKS[task]} control /></p>
-            <p className="text-body-2-regular text-text-secondary"><Copy name={TASKS[task] + 'Help'} /></p>
+            <p className="text-body-regular text-text-primary"><Copy name="loudness" control /></p>
+            <p className="text-body-2-regular text-text-secondary"><Copy name="loudnessHelp" /></p>
           </div>
-          <Switch aria-label={message(TASKS[task])} isSelected={query.data?.[task] ?? false}
-            isDisabled={!query.data || Boolean(action.busy)} onChange={value => save({ [task]: value })} />
-        </div>)}
+          <Switch aria-label={message('loudness')} isSelected={query.data?.loudness_idle ?? false}
+            isDisabled={!query.data || Boolean(action.busy)} onChange={value => save({ loudness_idle: value })} />
+        </div>
       </Rows>
       {query.error ? <Stack divided><QueryErrorNote titleKey="settings:backgroundWork.loadFailed" query={query} /></Stack> : null}
       {action.error ? <Stack divided><ErrorText>{action.error}</ErrorText></Stack> : null}

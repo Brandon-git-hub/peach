@@ -351,20 +351,6 @@ class RuntimePackagingTests(unittest.TestCase):
         run.assert_not_called()
         self.assertEqual(private_file.read_text(encoding="utf-8"), "keep")
 
-    def test_docker_smoke_checks_the_bundled_runtime_and_matching_api_facts(self):
-        from scripts import smoke_docker
-        manifest = {**self.builder.locked_amane(), "kind": "python", "executable": ".venv/bin/python"}
-        report = {"ok": True, "amane": {"version": manifest["version"]}, "sites": list(bridge.SITES)}
-        description = {"python": "/app/amane-runtime/.venv/bin/python", "installed": True,
-                       "revision": manifest["revision"]}
-        with mock.patch.object(smoke_docker, "docker", side_effect=[json.dumps(manifest), json.dumps(report)]) as docker, \
-                mock.patch.object(smoke_docker, "request", return_value=json.dumps(description)):
-            smoke_docker.amane_checks("fixture")
-        self.assertEqual(docker.call_args_list[1], mock.call(
-            "exec", "--user", "1000:1000", "fixture",
-            "/app/amane-runtime/.venv/bin/python", "-X", "utf8",
-            "/app/tools/amane-bridge/bridge.py", "--self-check"))
-
     def test_windows_application_and_lite_payloads_keep_the_complete_bridge(self):
         from peach.update_packages import TOOL_PATHS
         from scripts.package_windows_release import package, build_lite_installer

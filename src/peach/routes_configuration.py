@@ -2,7 +2,7 @@
 
 页面整个是 `frontend/src/react/settings/` 下的 React 子树（入口 `configuration-page.tsx`），
 挂在主站的 `/configuration` 路由里（ADR-0031）；这里只回数据。桌面由托盘管理，无桌面服务由专用入口管理；调用方范围与配置写入都在服务端校验。
-桌面部署只允许本机管理；Docker 部署还允许已登录的私有网络客户端管理。
+桌面部署只允许本机管理；无桌面部署还允许已登录的私有网络客户端管理。
 `/healthz` 的 `configurable` 只控制入口显隐；这里负责实际访问检查。
 """
 from __future__ import annotations
@@ -31,13 +31,13 @@ from . import (access, auth, certs, data_storage, distribution, entry_links, err
                ledger_backups, media_libraries, onboarding, settings_file, media_configuration, tunnel)
 from .config import REPLICATION_ENABLED
 from .jobs import JobAlreadyRunning
-from .routes_auth import (FIRST_ACCESS_DENIED_CODE, login_mode, origin_allowed, require_auth, require_authenticated_client, safe_next, same_origin,
+from .routes_auth import (require_auth, require_authenticated_client, same_origin,
                           set_auth_cookie, sessions as access_sessions)
 from .web_entry import field_errors, runtime_fact_entries
 from .user_messages import UserFacingError, UserOSError, UserTimeoutError, UserValueError, error_detail, message_fields
 from .web_local_access import local_client, loopback_client, managed_configuration
 from . import (interface_text, release_updates, standalone_update, peach_proxy, desktop_alerts, desktop_startup, desktop_uninstall,
-               docker_update, media_tools, listening)
+               media_tools, listening)
 
 router = APIRouter()
 _SAVE_LOCK = threading.Lock()
@@ -766,31 +766,25 @@ def restore_ledger(request: Request, body: dict[str, Any] = Body(default_factory
 
 @router.get("/api/configuration/background-work")
 def read_background_work(request: Request, _args=Depends(require_auth)):
-    from . import background_work
     local_only(request)
-    state = request.app.state
-    return {"precompute": background_work.enabled(state.web_contract.follow_state_root),
-            **state.loudness_queue.preferences()}
+    return request.app.state.loudness_queue.preferences()
 
 
 @router.post("/api/configuration/background-work")
 def save_background_work(request: Request, body: dict[str, Any] = Body(default_factory=dict),
                          _args=Depends(require_auth)):
-    from . import background_work
+    from . import loudness_background
     local_only(request)
     same_origin(request)
     state = request.app.state
-    root = state.web_contract.follow_state_root
-    idle = background_work.idle_preferences(body)
-    if "precompute" in body or not idle:
-        value = background_work.save(root, body.get("precompute"))
-    else:
-        value = background_work.enabled(root)
-    if idle:
-        state.loudness_queue.configure(idle)
-        if idle.get("loudness_idle") is False or ("window" in idle and not background_work.window_open(idle["window"])):
-            state.playback_loudness.interrupt_background()
-    return {"precompute": value, **state.loudness_queue.preferences()}
+    changes = loudness_background.idle_preferences(body)
+    if not changes:
+        raise HTTPException(400, error_detail(UserValueError("errors.backgroundWork.invalidLoudness")))
+    state.loudness_queue.configure(changes)
+    if changes.get("loudness_idle") is False or (
+            "window" in changes and not loudness_background.window_open(changes["window"])):
+        state.playback_loudness.interrupt_background()
+    return state.loudness_queue.preferences()
 
 
 @router.get("/api/configuration/retention")
@@ -914,19 +908,6 @@ def upgrade_repairs_review(request: Request, _args=Depends(require_auth)):
         raise HTTPException(404, message_fields('api.configuration.noUpgradeReview'))
     return Response(path.read_bytes(), media_type='application/json',
                     headers={'Content-Disposition': 'attachment; filename="upgrade-review.json"'})
-
-
-@router.post("/api/configuration/docker-update")
-def run_docker_update(request: Request, _args=Depends(require_auth)):
-    """请同一 compose 里的 Watchtower 拉取新镜像并重建容器（ADR-0140）。"""
-    local_only(request)
-    same_origin(request)
-    if not distribution.docker():
-        raise HTTPException(404, message_fields("api.configuration.dockerUpdateOnly"))
-    try:
-        return docker_update.trigger()
-    except (ValueError, OSError) as exc:
-        raise HTTPException(409, error_detail(exc)) from exc
 
 
 @router.get("/api/configuration/update-status")
@@ -1167,57 +1148,6 @@ def save_access(request: Request, body: dict[str, Any] = Body(default_factory=di
     response.delete_cookie(access.COOKIE, path="/")
     if policy["mode"] == "password":
         set_auth_cookie(response, request, login=True)
-    return response
-
-
-@router.post("/api/configuration/access/first")
-def first_access(request: Request, body: dict[str, Any] = Body(default_factory=dict)):
-    """Docker 访问设置：已经配置过、还没有访问策略的部署设访问密码或明确选择免登录（ADR-0149）。
-
-    这时没有登录可言，边界只剩来源：`login_mode` 判 `setup` 才收，即本机或私有网络、
-    不带代理转发头；提交再按 `origin_allowed` 看是不是 Peach 自己的页面发的，首次设置时隧道
-    地址不算本机。文件锁里再看一次策略，局域网里两台设备同时提交，后到的收 409。
-    设了密码就给这个浏览器签发会话，提交的人直接进入。
-    """
-    path = request.app.state.settings.access_path
-    if not distribution.docker() or path is None:
-        raise HTTPException(404, "not found")
-    mode = login_mode(request)
-    if mode == "password":
-        raise HTTPException(409, message_fields("api.configuration.accessAlreadySet"))
-    if mode != "setup":
-        raise HTTPException(403, message_fields(FIRST_ACCESS_DENIED_CODE))
-    if not origin_allowed(request, guard="first-access", tunnels=False):
-        raise HTTPException(403, message_fields("api.configuration.submitFromAccessPage"))
-    if any(not isinstance(body.get(key, ""), str) for key in ("password", "confirmation", "next")):
-        raise HTTPException(400, message_fields("api.configuration.passwordNotText"))
-    choice, password = body.get("mode"), body.get("password", "")
-    if choice not in {"password", "open"}:
-        raise HTTPException(400, message_fields("api.configuration.chooseFirstAccess"))
-    if choice == "password":
-        if not password:
-            raise HTTPException(400, _field_error("api.configuration.passwordRequired", "password"))
-        try:
-            access.validate_password(password, body.get("confirmation", ""))
-        except ValueError as exc:
-            field = "confirmation" if password != body.get("confirmation", "") else "password"
-            raise HTTPException(400, _field_failure(field, exc)) from exc
-    try:
-        with FileLock(str(path.with_suffix(".lock")), timeout=0):
-            if access.load(path)["mode"] != "legacy":
-                raise HTTPException(409, message_fields("api.configuration.accessAlreadySet"))
-            policy = access.save(path, password if choice == "password" else "")
-    except Timeout:
-        raise HTTPException(409, message_fields("api.configuration.accessSaving")) from None
-    if policy["mode"] != "password":
-        _close_tunnel_without_password(request)
-    response = JSONResponse({"url": safe_next(body.get("next", "/"))}, headers={"Cache-Control": "no-store"})
-    response.delete_cookie("tok", path="/")
-    if policy["mode"] == "password":
-        try:
-            set_auth_cookie(response, request, login=True)
-        except OSError:
-            pass  # 密码已经写下；设备记录写不进去时这个浏览器转到登录页，用刚设的密码登录即可。
     return response
 
 
@@ -1500,10 +1430,7 @@ def pick_folder(request: Request, body: dict[str, Any] = Body(default_factory=di
     from . import nas_directories
     if not nas_directories.available():
         if purpose == 'data':
-            # 说明文字由页面按 container 选，容器的数据卷位置在宿主机上定，页面只读。
-            container = os.environ.get('PEACH_DISTRIBUTION') == 'docker'
-            return {'mode': 'manual', 'path': initial if isinstance(initial, str) else '',
-                    'editable': not container, 'container': container}
+            return {'mode': 'manual', 'path': initial if isinstance(initial, str) else '', 'editable': True}
         try:
             return nas_directories.browse(settings_file.load_config(), initial if isinstance(initial, str) else '',
                                           start=body.get('start') is True, offset=body.get('offset', 0))

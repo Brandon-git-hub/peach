@@ -865,17 +865,6 @@
     "row": "  {{tier}} {{code}} looked up as {{review}} → {{source}}: {{count}} items",
     "reviewCsv": "Review CSV → {{path}}"
   },
-  "audit_video_endcards": {
-    "offsetsNotSeconds": "Frame offsets must be comma-separated seconds",
-    "offsetsNotPositive": "All frame offsets must be greater than 0",
-    "needsTarget": "Name an --asset or give a positive --limit to start",
-    "failed": "Opening and ending frame audit failed: {{error}}",
-    "healthReport": "Health report → {{path}}",
-    "candidates": "Opening and ending frame candidates: {{count}} → {{path}}",
-    "sourceHealth": "Source health → {{path}}",
-    "candidatesOnly": "Candidates only: ledger, quality goal, media files and review decisions are unchanged.",
-    "description": "Read-only extraction of the first and last frames of videos to generate end-card source / incomplete-version candidates.\n\nFrames and OCR sidecars are written only to generated/endcard-evidence; the database, media files, quality goals, and\nreview decisions are never written. By default you must name an --asset or give a positive --limit, to avoid\naccidentally starting a library-wide cloud-drive batch.\n"
-  },
   "clean_names": {
     "backupCheckFailed": "Backup check failed: integrity={{integrity}} foreign_keys={{foreignKeys}}",
     "checkBeforeWriteFailed": "Ledger check before writing failed: integrity={{integrity}} foreign_keys={{foreignKeys}}",
@@ -1801,7 +1790,6 @@
     "description": "Fetch the YuNet and SFace face models and their licenses, verify each SHA-256, and place them in the release package's model directory.\n\nWindows builds put them in `tools/face-models` under the program directory, macOS in\n`Peach.app/Contents/Resources/tools/face-models`, and at runtime `peach.face_detect.bundled_model` picks up this copy;\nthe Docker image fetches them in the Dockerfile from the same URLs and hashes. Downloads land in a cache directory\nfirst; files in the cache whose hashes match are not downloaded again.\n"
   },
   "adopt_dependency_bump": {
-    "ocrRuntime": "isolated OCR Python dependencies",
     "stepPreflight": "After committing, preflight (worktree root, PowerShell 7): {{command}}",
     "stepTest": "Test: {{command}}",
     "stepDeliver": "Deliver: push the worker branch, open a delivery PR and check CI for the current commit; after ready, the coordinator runs integrate",
@@ -2114,10 +2102,6 @@
     "zipEscapes": "A candidate ZIP path escapes the destination",
     "sameNameDiffers": "Candidate files share a name but differ in content",
     "sha256Mismatch": "The downloaded artifact's SHA-256 does not match the rehearsal",
-    "imageTagMismatch": "The image tag does not match the release commit or version",
-    "imageArchitectureMismatch": "The image architecture does not match the candidate being recorded",
-    "imageDigestMismatch": "The image digest does not match the rehearsal acceptance",
-    "imageVersionRequired": "Image verification needs a version and an architecture",
     "description": "GitHub CI promotes accepted artifacts of the same commit through the official REST API, without calling the CLI."
   },
   "job_status": {
@@ -2247,11 +2231,6 @@
     "startupFailed": "; startup preparation of the new tray failed: {{steps}}",
     "stillStarting": "; the new tray's services are still starting; check the tray status",
     "startupIncomplete": "; startup preparation of the new tray is incomplete"
-  },
-  "smoke_docker": {
-    "processingNotRegistered": "The metadata processing request did not add the test video",
-    "reloadNotConsumed": "The configuration reload request was not consumed",
-    "notReady": "Container not ready: {{logs}}"
   },
   "smoke_macos_media": {
     "toolsMissing": "Bundled tools not found",

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:35ff416c3844 -->
+<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:6dc20e186751 -->
 
 # Dependency and reuse policy
 
@@ -65,7 +65,6 @@ Each row of the table below is one capability. New code must use the implementat
 | Icons | Lucide, Health Icons, Phosphor, Remix Icon | Tags, states, and interaction design |
 | Translation, diffs, tours | i18next, jsdiff, Driver.js | Terms and message codes, choosing comparisons, steps and progress |
 | Faces, text, QR codes | OpenCV with pinned opencv_zoo models, NudeNet 320n | Main face selection, thresholds, framing sidecars |
-| OCR | Windows `OcrEngine`, Apple Vision, RapidOCR (a separate subprocess on Linux) | Promotional words, sampling distribution, and review tiers |
 | Traditional/Simplified Chinese and word segmentation | OpenCC (used only when generating vocabularies), wordninja-enhanced | Conflict rejection, domain vocabularies, review CSVs |
 | Public suffixes | tldextract (using the bundled suffix list) | — |
 | Sessions, certificates, and signatures | ItsDangerous, `hashlib.scrypt`, OpenSSL for issuing, cryptography for parsing and Ed25519 signature verification, qrcode | Deadlines and revocation, CA lifecycle and reissue policy |

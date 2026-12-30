@@ -482,8 +482,6 @@ class WebContract:
         for login in getattr(self, "source_browser_logins", {}).values():
             login.close()
         self.face_models_job.stop()
-        if hasattr(self, 'task_resource_monitor'):
-            self.task_resource_monitor.close()
         if hasattr(self, "jav_discovery_metadata"):
             self.jav_discovery_metadata.stop()
         self.followups.stop()

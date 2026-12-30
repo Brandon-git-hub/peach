@@ -1157,7 +1157,6 @@ class UpgradeRepairs:
 
     def _prepare_stock(self) -> None:
         """已完成旧升级的实例也会登记新发现的存量补修。"""
-        from .image_ocr import OcrUnavailable
         from .settings_file import load_config
         receipt = _read(self.receipt)
         if receipt.get(upgrade_stock_repair.RECEIPT) is not None:
@@ -1166,7 +1165,7 @@ class UpgradeRepairs:
         try:
             with self.contract.database.read_connection() as connection:
                 targets = upgrade_stock_repair.collect(connection, config, self.contract)
-        except (OSError, ValueError, OcrUnavailable):
+        except (OSError, ValueError):
             LOGGER.exception('Could not read existing evidence for stock repair')
             return
         rows = [{'rule': f'media:{rule}', 'asset_id': asset_id}
@@ -2251,7 +2250,7 @@ class UpgradeRepairs:
             # 结算过的键已移出回执队列，防重复派发靠状态表里那一行。
             if key in seen or settled(items.get((f'media:{rule}', row['id'])), None, now):
                 continue
-            if rule != upgrade_stock_repair.VISUAL and cost_for(row['location'], row['path'], config) != 'free':
+            if cost_for(row['location'], row['path'], config) != 'free':
                 deferred.append(row['id'])
                 continue
             planned.append(Followup.item(key, MEDIA_TASK, _title(row)))
@@ -2662,7 +2661,7 @@ def _batch_run(contract, key: str, handle) -> dict:
     config = getattr(contract, 'upgrade_config', None) or load_config()
     job_id, state_file, previous = _batch_checkpoint(contract, key)
     service = getattr(contract, 'upgrade_repairs', None)
-    targets, offline, broken = _batch_assets(contract, asset_ids, check_mount=stock_stage != 'visual')
+    targets, offline, broken = _batch_assets(contract, asset_ids)
 
     def active():
         return service is None or not service.stopping.is_set()
@@ -2676,19 +2675,15 @@ def _batch_run(contract, key: str, handle) -> dict:
         if targets:
             guard = CapacityGuard(config)
             guard.check(force=True)
-            if stock_stage == 'visual':
-                unresolved = upgrade_stock_repair.analyse_previews(
-                    contract, config, targets, checkpoint=lambda: _check_visual_repair(active, guard))
-            else:
-                result = process_library(config, contract.db_path, contract.candidate_root, contract.cover_root,
-                                         database=contract.database, asset_ids=targets, stage=stock_stage or 'collect',
-                                         recheck_existing=stock_stage != 'covers', job_id=job_id, state_file=state_file,
-                                         resume_state=previous or None, active=active,
-                                         **({'protected_ids': targets} if stock_stage else {}),
-                                         report=lambda state: handle.progress(
-                                             **_media_progress(state, 'videosStage', count=len(targets))))
-                if stock_stage:
-                    unresolved = result.get('retryable_asset_ids', ())
+            result = process_library(config, contract.db_path, contract.candidate_root, contract.cover_root,
+                                     database=contract.database, asset_ids=targets, stage=stock_stage or 'collect',
+                                     recheck_existing=stock_stage != 'covers', job_id=job_id, state_file=state_file,
+                                     resume_state=previous or None, active=active,
+                                     **({'protected_ids': targets} if stock_stage else {}),
+                                     report=lambda state: handle.progress(
+                                         **_media_progress(state, 'videosStage', count=len(targets))))
+            if stock_stage:
+                unresolved = result.get('retryable_asset_ids', ())
             guard.check(force=True)
     except DiskSpaceDenied as error:
         _pause_for_capacity(service, handle, error)
@@ -2706,7 +2701,7 @@ def _batch_run(contract, key: str, handle) -> dict:
     return settled
 
 
-def _batch_assets(contract, asset_ids, *, check_mount):
+def _batch_assets(contract, asset_ids):
     """按现有挂载条件分出能运行、要等和路径本身有错误的项目。"""
     with contract.database.read_connection() as connection:
         found = dict(connection.execute(
@@ -2717,17 +2712,11 @@ def _batch_assets(contract, asset_ids, *, check_mount):
         if asset_id not in found:
             continue
         try:
-            group = offline if check_mount and mount_unreachable(found[asset_id]) else targets
+            group = offline if mount_unreachable(found[asset_id]) else targets
             group.append(asset_id)
         except MalformedPath as error:
             broken[asset_id] = nested_message(error)
     return targets, offline, broken
-
-
-def _check_visual_repair(active, guard):
-    if not active():
-        raise InterruptedError()
-    guard.check()
 
 
 def _batch_checkpoint(contract, key: str) -> tuple[str, Path, dict]:

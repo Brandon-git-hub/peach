@@ -14,8 +14,7 @@ from unittest.mock import Mock, patch
 from starlette.requests import Request
 
 from peach.streaming import CancellableFileResponse, StreamSessionRegistry
-from peach.background_work import window_open
-from peach.loudness_background import IdleLoudness, LoudnessQueue
+from peach.loudness_background import IdleLoudness, LoudnessQueue, window_open
 from peach.mp4index import segment_plan
 from peach.playback_loudness import PlaybackLoudness, playback_gain
 from peach.routes_media import hls_segment

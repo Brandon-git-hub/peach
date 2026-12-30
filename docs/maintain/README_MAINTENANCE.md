@@ -24,7 +24,7 @@ README 面向初次访问项目的人，依次讲它是什么、界面导览与�
 | --- | --- |
 | Python 与桌面命令 | `pyproject.toml`、`src/peach/cli.py`、`src/peach/tray.py` |
 | 前端工具与产物 | `frontend/package.json`、[前端](../dev/FRONTEND.md) |
-| 桌面包与平台范围 | [Windows 安装](../deploy/INSTALL_WINDOWS.md)、[macOS 安装](../deploy/INSTALL_MACOS.md)、[Docker](../deploy/DOCKER.md)、`.github/workflows/release.yml` |
+| 桌面包与平台范围 | [Windows 安装](../deploy/INSTALL_WINDOWS.md)、[macOS 安装](../deploy/INSTALL_MACOS.md)、`.github/workflows/release.yml` |
 | 当前行为与已部署范围 | 实现与测试、[运行与配置](../deploy/OPERATIONS.md)、[公开路线图](https://github.com/orgs/peach-mitao/projects/7) |
 | 来源、配置与数据边界 | [支持的来源](../guide/SOURCES.md)、[配置参考](../deploy/CONFIGURATION.md)、[CloudDrive](../guide/CLOUDDRIVE.md) |
 

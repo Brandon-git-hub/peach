@@ -307,20 +307,6 @@ class LedgerRevisionTests(unittest.TestCase):
         for key in ("entity-shapes", "catalog-group-rows", "search-recommendations:"):
             self.assertIn(key, self.contract.cache)
 
-    def test_startup_only_warms_optional_pages_after_opt_in(self):
-        import asyncio
-        from peach import api, background_work
-
-        self.contract.follow_state_root = self.db_path.parent / "state"
-        with mock.patch.object(api.web_contract, "dispatch_api_get") as dispatch:
-            asyncio.run(api._warm_ledger_aggregates(True, self.contract, asyncio.Event()))
-            self.assertEqual([call.args[1:] for call in dispatch.call_args_list], list(api.WARM_AGGREGATES))
-            dispatch.reset_mock()
-            background_work.save(self.contract.follow_state_root, True)
-            asyncio.run(api._warm_ledger_aggregates(True, self.contract, asyncio.Event()))
-            self.assertEqual([call.args[1:] for call in dispatch.call_args_list],
-                             list(api.WARM_AGGREGATES + api.OPTIONAL_AGGREGATES))
-
     def test_a_commit_during_a_versioned_computation_keeps_the_result(self):
         def derive():
             self.calls += 1

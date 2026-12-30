@@ -237,12 +237,11 @@ class RemoteReportingTests(unittest.TestCase):
         self.assertEqual(session['aggregates'][0]['exited'], 1)
         self.assertEqual(set(session['attrs']), {'release', 'environment'})
 
-    def test_distribution_tells_desktop_apps_docker_wheel_and_source_apart(self):
+    def test_distribution_tells_desktop_apps_wheel_and_source_apart(self):
         from peach import reporting_identity as identity
         cases = (
             ("windows-app", {"frozen": True, "system": "Windows"}),
             ("macos-app", {"frozen": True, "system": "Darwin"}),
-            ("docker", {"environ": {"PEACH_DISTRIBUTION": "docker"}}),
             ("wheel", {"root": Path("site-packages/peach/_resources")}),
             ("source", {"root": Path("peach-app")}),
         )
@@ -250,7 +249,6 @@ class RemoteReportingTests(unittest.TestCase):
             with self.subTest(expected), \
                     mock.patch.object(identity.sys, "frozen", case.get("frozen", False), create=True), \
                     mock.patch.object(identity.platform, "system", return_value=case.get("system", "Linux")), \
-                    mock.patch.dict(os.environ, case.get("environ", {"PEACH_DISTRIBUTION": ""})), \
                     mock.patch("peach.settings_file.PROJECT_ROOT", case.get("root", Path("peach-app"))):
                 self.assertEqual(identity.distribution(), expected)
 

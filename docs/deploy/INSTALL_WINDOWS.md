@@ -1,6 +1,6 @@
 # Windows 安装与首次使用
 
-本文写给在 Windows 电脑上使用 Peach 安装包或免安装包的人，按顺序讲下载与校验、安装、首次设置、从其他设备打开、更新、卸载和反馈问题。安装包会把本文复制到程序目录，文件名是「开始使用.md」，所以文中链接都是完整网址。macOS 见 [macOS 安装](https://github.com/peach-mitao/peach/blob/master/docs/deploy/INSTALL_MACOS.md)，NAS 与 Docker 见 [Docker 部署](https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md)，从源码运行见 [从源码运行](https://github.com/peach-mitao/peach/blob/master/docs/deploy/INSTALL_SOURCE.md)。
+本文写给在 Windows 电脑上使用 Peach 安装包或免安装包的人，按顺序讲下载与校验、安装、首次设置、从其他设备打开、更新、卸载和反馈问题。安装包会把本文复制到程序目录，文件名是「开始使用.md」，所以文中链接都是完整网址。macOS 见 [macOS 安装](https://github.com/peach-mitao/peach/blob/master/docs/deploy/INSTALL_MACOS.md)，从源码运行见 [从源码运行](https://github.com/peach-mitao/peach/blob/master/docs/deploy/INSTALL_SOURCE.md)。
 
 ## 选哪种包
 

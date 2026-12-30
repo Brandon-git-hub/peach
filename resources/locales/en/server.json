@@ -113,18 +113,6 @@
     },
     "storageFull": "Cloud drive storage is full; free up space or upgrade, then retry"
   },
-  "nasSetup": {
-    "invalidBind": "Enter the NAS LAN IP address or a loopback address.",
-    "invalidHostname": "The hostname accepts only letters, numbers, dots, and hyphens.",
-    "invalidIdentity": "UID and GID must be integers from 1 to 4294967294.",
-    "invalidImage": "The image name is invalid.",
-    "invalidMediaPath": "Enter an absolute path to the media directory on the host.",
-    "invalidPort": "The port must be between 1 and 65535.",
-    "invalidRenderDevice": "Select a render node from renderD128 through renderD191 under /dev/dri.",
-    "invalidRenderGid": "The render node GID is invalid.",
-    "renderDeviceRequired": "Specify a render node when configuring GPU permissions.",
-    "renderPermissionChoice": "Choose either an extra group GID or container device preparation for the GPU, not both."
-  },
   "ledgerBackup": {
     "purpose": {
       "auto-landing-revert": "Before undoing automatic changes",
@@ -144,12 +132,7 @@
     "channel": {
       "test": "Test build"
     },
-    "dockerStep": {
-      "pull": "Pull the new image in the directory with compose.yaml. If .env pins PEACH_VERSION to a version, change it to the new one first",
-      "recreate": "Recreate the container. The /data volume is kept"
-    },
     "installation": {
-      "docker": "Docker image",
       "source": "Running from source",
       "standalone": "Standalone test build"
     },
@@ -321,9 +304,6 @@
         "summary": "Asks rule34.xxx for each item's tag types, upload time, and video length, filling in only what's missing, about one every 2 seconds."
       }
     }
-  },
-  "setup": {
-    "firstAccessDenied": "Open Peach on the computer running Peach or on the same LAN to finish setup, or set PEACH_ACCESS_PASSWORD when starting the container."
   },
   "storage": {
     "category": {
@@ -703,7 +683,6 @@
       "assetTokenRequired": "?t=<access token> required"
     },
     "configuration": {
-      "accessAlreadySet": "Access is already set up. Refresh the page.",
       "invalidLibraryHealthSelection": "Invalid collection issue selection. Refresh and try again.",
       "accessChanged": "Access settings have changed. Refresh, then save again.",
       "accessChangedRetry": "Access settings have changed. Refresh, then try again.",
@@ -712,7 +691,6 @@
       "cannotRevokeThisDevice": "This device can't be revoked here.",
       "categoryNotCleanable": "This category can't be cleaned up here.",
       "chooseDeviceToRevoke": "Choose a device to revoke.",
-      "chooseFirstAccess": "Choose to set an access password or skip sign-in.",
       "chooseSetOrDisable": "Choose to set or turn off the password.",
       "clientErrorInvalid": "Invalid error report format.",
       "clientErrorMissingMessage": "The error report has no reason.",
@@ -726,7 +704,6 @@
       "confirmUninstall": "Confirm that you want to uninstall Peach.",
       "currentPasswordWrong": "The current access password is incorrect.",
       "deviceGone": "This device is no longer in the list.",
-      "dockerUpdateOnly": "One-click updates are only available for the Docker image.",
       "enabledNotBoolean": "enabled must be true or false.",
       "desktopAlertsUnavailable": "Configure desktop alerts on the computer running the Windows tray or Mac menu bar.",
       "errorLogUnwritable": "Can't write the error log.",
@@ -763,7 +740,6 @@
       "smbCredentialsNotText": "The SMB account and password must be text.",
       "smbUnreadable": "Can't read the SMB share. Check the address, share name, and network connection.",
       "storagePolicySaveFailed": "Couldn't save storage limits: {{error}}",
-      "submitFromAccessPage": "Submit from the Peach access setup page.",
       "tokenFromLaunch": "The token is set by the --token launch option or the PEACH_TOKEN environment variable. Change it there.",
       "tokenNotUsed": "This launch doesn't use an access token.",
       "uninstallTasksRunning": "{{tasks}} is running. Wait for it to finish or cancel it in Tasks before uninstalling.",
@@ -1437,13 +1413,6 @@
       "sourceChanged": "The source file has changed; select the text again",
       "fileNotEditable": "This file cannot be edited"
     },
-    "dockerUpdate": {
-      "watchtowerMissing": "Watchtower was not detected; start it with the compose watchtower profile",
-      "unreachable": "Cannot reach Watchtower ({{error}}); try again later",
-      "tokenMismatch": "The token Watchtower read does not match Peach; run docker compose restart watchtower in the directory that contains compose.yaml, then try again",
-      "busy": "Watchtower is running another update; try again later",
-      "httpStatus": "Watchtower returned HTTP {{status}}"
-    },
     "updatePackages": {
       "toolPathInvalid": "A path in the tool manifest is invalid",
       "toolPathEscapes": "A path in the tool manifest is outside the package or contains a link",
@@ -1494,7 +1463,6 @@
       "qualityRequired": "Quality limit only accepts {{choices}}"
     },
     "backgroundWork": {
-      "invalidPrecompute": "Background computation must be on or off.",
       "invalidLoudness": "Idle tasks must be on or off.",
       "invalidWindow": "Choose different start and end times."
     },
@@ -1514,11 +1482,6 @@
       "hostNotText": "The address for {{site}} must be text",
       "hostTooLong": "Keep the address for {{site}} within {{limit}} characters",
       "hostShape": "Enter only the domain name for {{site}}, for example {{example}}"
-    },
-    "gpuLinux": {
-      "clientIdMissing": "The GPU driver did not provide a DRM client ID for deduplication",
-      "engineFormatInvalid": "The GPU engine time or capacity format is invalid",
-      "engineTimeMissing": "The GPU driver did not provide DRM engine busy time"
     },
     "remoteMediaCache": {
       "capacityDenied": "{{detail}}",
@@ -1665,9 +1628,6 @@
       "modelMissing": "The text detection model isn't at {{path}}, and downloading isn't allowed",
       "downloadFailed": "Couldn't get the text detection model: {{error}}",
       "checksumMismatch": "The text detection model failed verification: expected {{expected}}, got {{actual}}"
-    },
-    "junkVisual": {
-      "ocrUnavailable": "Visual promotion analysis unavailable ({{reason}})"
     },
     "previewCache": {
       "playlistNotFetched": "Playlist not found",
@@ -3424,7 +3384,6 @@
       "internetShortcut": "Internet shortcut",
       "pageArchive": "Saved web page",
       "wholeNamePromo": "The whole name is promo text",
-      "visualPromotion": "Promo signals in {{matched}}/{{total}} frames, wording in {{claims}} frames",
       "mostlyPromo": "Promo text makes up most of the name",
       "promoNeighbours": "{{count}} more promo names like it in this directory",
       "promoCreator": "The creator field is a promo site domain",
@@ -3754,12 +3713,6 @@
       "notSettled": "The last tunnel didn't shut down cleanly; its result is unavailable",
       "exited": "cloudflared exited"
     },
-    "dockerUpdate": {
-      "noImageTag": "The container has no image tag, so compose.yaml may be outdated. Switch to the repository's current compose.yaml and recreate the container to enable one-click updates.",
-      "pinnedTag": "The image tag is {{tag}}, and Watchtower only pulls newer images with the same tag. Remove PEACH_VERSION from .env or set it to edge to enable one-click updates.",
-      "noToken": "The update token hasn't been created yet. Recreate the Peach container to enable one-click updates.",
-      "updating": "Watchtower is pulling the new image and recreating the container."
-    },
     "pushDiscovery": {
       "localOff": "The local channel is off",
       "noLocalRoots": "Local storage has no directories to monitor on this machine",
@@ -3812,28 +3765,12 @@
       "meterMissing": "This run hasn't registered transfer metering",
       "cpuCounter": "Task CPU counter unavailable: {{error}}",
       "cpuCapacity": "CPU capacity on the running device unavailable: {{error}}",
-      "gpuIdentity": "GPU process identity unavailable: {{error}}",
-      "gpuShared": "GPU use by the shared server process can't be attributed to this run",
       "readingMissing": "Resource readings from the running device unavailable",
       "transferMissing": "Transfer readings from the running device unavailable",
       "network": {
         "smb": "SMB caching and read-ahead hide the real speed per task",
         "fingerprint": "Data usage through the browser fingerprint transport isn't measured"
       }
-    },
-    "gpuUsage": {
-      "noCounters": "This platform has no per-process GPU counters",
-      "macos": "This version doesn't read per-process GPU counters on macOS yet, and whole-machine usage can't stand in for task usage",
-      "windowsComponent": "Windows GPU counter component unavailable",
-      "openFailed": "GPU counter unavailable ({{code}})",
-      "collectFailed": "Couldn't read the GPU counter ({{code}})",
-      "waiting": "Waiting for the next GPU sample",
-      "detailMissing": "GPU counter details unavailable ({{code}})",
-      "detailFailed": "Couldn't read GPU counter details ({{code}})",
-      "waitingProcesses": "Waiting to read the task's GPU processes",
-      "noDrmDevice": "No readable DRM GPU device found. Containers need the device mapped, and the driver must support per-process counters",
-      "sharedClient": "Several processes share a GPU client, so usage can't be attributed",
-      "taskCounter": "Task GPU counter unavailable: {{error}}"
     },
     "processingTraffic": {
       "metadata": "Video metadata",
@@ -3878,17 +3815,9 @@
       "cleanedThenFailed": "Cleaned {{labels}}, freed {{size}}; {{error}}",
       "cleanedInUseThenFailed": "Cleaned {{labels}}, freed {{size}}; {{failed}} files are in use and weren't deleted; {{error}}",
       "relocation": {
-        "docker": "The mount in compose.yaml sets the data location. Migrate it on the host. Files moved outside the volume are lost when the container is recreated",
         "unmanaged": "Moving needs the tray or the headless service (python -m peach.server) to stop and restart Peach, but this server was started directly. Start it one of those ways and try again, or quit Peach, move the data directory yourself, and set PEACH_DATA_ROOT to the new location",
         "outsideRoot": "Some data is set outside the data directory. Quit Peach and move it by hand",
         "linked": "Some data uses directory links. Quit Peach and move it by hand"
-      },
-      "dockerStep": {
-        "volume": "Find the volume name (it ends in _peach-data)",
-        "stop": "Stop Peach in the directory that has compose.yaml",
-        "copy": "Copy the volume to the new directory; UID 1000 must be able to write to it",
-        "copyCommand": "docker run --rm -v <volume-name>:/from -v <new-directory>:/to alpine cp -a /from/. /to/",
-        "edit": "In compose.yaml, change peach-data:/data to <new-directory>:/data and start again. Keep the old volume until everything works"
       },
       "relocating": "Moving the data directory. Peach will quit for now and reopen when it's done.",
       "relocatingHeadless": "Moving the data directory. The server pauses and comes back when it's done; refresh the page in a moment.",
@@ -4747,8 +4676,7 @@
       "posixMediaNote": "Enter the directory this device actually reads media from. For Docker deployments, enter the directory inside the container, for example /media."
     },
     "login": {
-      "title": "Sign in to Peach",
-      "accessSetupTitle": "Peach · Access settings"
+      "title": "Sign in to Peach"
     },
     "userscriptBridge": {
       "title": "Peach userscript connection"

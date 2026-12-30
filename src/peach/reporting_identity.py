@@ -18,11 +18,9 @@ MEMORY_BUCKETS_GB = (2, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256)
 
 
 def distribution():
-    """安装来源：桌面应用、Docker 镜像、wheel 安装或源码检出。"""
+    """安装来源：桌面应用、wheel 安装或源码检出。"""
     if getattr(sys, "frozen", False):
         return {"Windows": "windows-app", "Darwin": "macos-app"}.get(platform.system(), "packaged")
-    if os.environ.get("PEACH_DISTRIBUTION") == "docker":
-        return "docker"
     from .settings_file import PROJECT_ROOT
     return "wheel" if PROJECT_ROOT.name == "_resources" else "source"
 
@@ -51,7 +49,7 @@ def memory_bucket(total):
 
 
 def machine_facts():
-    """版本统计附带的本机量级信息；Docker 内的系统版本是宿主内核。"""
+    """版本统计附带的本机量级信息。"""
     system = platform.system()
     version = (platform.mac_ver()[0] if system == "Darwin"
                else platform.version() if system == "Windows" else platform.release())

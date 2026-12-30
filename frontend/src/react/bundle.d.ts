@@ -93,8 +93,6 @@ export interface StorageState {
     message_code?: string | null; message_params?: Record<string, unknown>;
     files?: number; bytes?: number; expected_files?: number | null };
   relocation: { available: boolean; message: string; message_code?: string; message_params?: Record<string, unknown>;
-    steps?: { id?: string; text: string; text_code?: string; command: string; command_code?: string;
-      command_params?: Record<string, unknown> }[];
     last: StorageRelocation | null };
 }
 
@@ -131,7 +129,7 @@ export interface ReleaseState {
   channel: string;
   channel_code?: string;
   installation: string;
-  installation_code: 'docker' | 'standalone' | 'source';
+  installation_code: 'standalone' | 'source';
   state: string;
   /** 检查结果的一句话；有 `message_code` 时按它取译文（`serverText`）。 */
   message: string;
@@ -145,10 +143,6 @@ export interface ReleaseState {
   asset_size?: number;
   /** 能在页面里下载并重启安装；只有 Windows 独立包是 true。 */
   in_app_update?: boolean;
-  /** 容器换新版要在宿主机上做的几步；其他安装方式是空表。`id` 用来取说明的译文。 */
-  steps?: { id?: string; text: string; command: string }[];
-  /** Docker 镜像检查到新镜像时才有：能否经 Watchtower 一键更新（ADR-0140），不能时 `reason` 说明为什么。 */
-  one_click?: { available: boolean; reason: string; reason_code?: string; reason_params?: Record<string, unknown> };
   /** 有新版本时，本机之后每一版 GitHub Release 的重点，新的在前；`en` 与 `zh-CN` 两份按界面语言取。 */
   notes?: ReleaseNotes[];
 }

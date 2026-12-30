@@ -5,7 +5,6 @@ import json
 import sys
 import time
 
-from . import distribution
 from .fsutil import atomic_write_text
 
 FILENAME = "desktop-alerts.json"
@@ -13,7 +12,7 @@ FAULT_DELAY = 45.0
 
 
 def available() -> bool:
-    return sys.platform in ("win32", "darwin") and not distribution.docker()
+    return sys.platform in ("win32", "darwin")
 
 
 def enabled(state_root) -> bool:

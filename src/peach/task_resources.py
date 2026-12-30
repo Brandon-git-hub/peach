@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import math
 import os
-import sys
 import threading
 import time
 from datetime import datetime, timezone
@@ -13,7 +12,6 @@ import psutil
 
 from . import interface_text
 from .fsutil import atomic_write_text
-from .gpu_usage import GpuCounters
 from .resource_platform import cpu_capacity, thread_times
 from .update_tasks import state_for
 from .user_messages import UserValueError, nested_message
@@ -21,7 +19,6 @@ from .user_messages import UserValueError, nested_message
 _LIVE = {}
 _LOCK = threading.RLock()
 CPU_HIGH = 50.0
-GPU_HIGH = 50.0
 NETWORK_HIGH = 10 * 1024 * 1024
 
 
@@ -155,9 +152,8 @@ def _metric(state, field, value=None, reason=None, threshold=0):
 
 
 class Monitor:
-    def __init__(self, store, *, gpu=None, clock=time.monotonic):
+    def __init__(self, store, *, clock=time.monotonic):
         self.store, self.clock = store, clock
-        self.gpu = gpu
         self.previous = {}
         self.rows = {}
         self.sampled_at = None
@@ -193,9 +189,8 @@ class Monitor:
             return None
         return value
 
-    def _sample(self, run, now, gpu, gpu_state, gpu_error):
+    def _sample(self, run, now):
         empty = {'cpu': _metric('unavailable', 'percent', reason=phrase('labels.taskResources.ownersMissing')),
-                 'gpu': _metric('unavailable', 'percent', reason=phrase('labels.taskResources.ownersMissing')),
                  'network': _metric('unavailable', 'bytes_per_second', reason=phrase('labels.taskResources.meterMissing'))}
         try:
             owners = self._owners(run)
@@ -259,27 +254,7 @@ class Monitor:
             network_metric = _metric('unavailable', 'bytes_per_second', reason=reason)
             if owners.get('network_via'):
                 network_metric['via'] = owners['network_via']
-        if hasattr(self.gpu, 'sample_processes'):
-            try:
-                identities = {root.pid: root.create_time(), **{pid: child.create_time() for pid, child in children.items()}}
-                gpu, gpu_state, gpu_error = self.gpu.sample_processes(identities)
-            except psutil.Error as error:
-                gpu, gpu_state, gpu_error = None, 'unavailable', phrase('labels.taskResources.gpuIdentity', error=type(error).__name__)
-        gpu_metric = _metric(gpu_state, 'percent', reason=gpu_error)
-        engines = {}
-        gpu_parts = {}
-        if gpu is not None:
-            for pid in children:
-                for engine, value in gpu.get(pid, {}).items():
-                    gpu_parts[(pid, engine)] = value
-                    engines[engine] = engines.get(engine, 0.0) + value
-            shared = max(gpu.get(root.pid, {}).values(), default=0.0)
-            if shared:
-                gpu_metric = _metric('unavailable', 'percent', reason=phrase('labels.taskResources.gpuShared'))
-            else:
-                gpu_metric = _metric('ready', 'percent', round(min(100.0, max(engines.values(), default=0.0)), 1), threshold=GPU_HIGH)
-        return {'cpu': cpu_metric, 'gpu': gpu_metric, 'network': network_metric,
-                '_cpu_parts': parts, '_gpu_parts': gpu_parts}
+        return {'cpu': cpu_metric, 'network': network_metric, '_cpu_parts': parts}
 
     def snapshot(self):
         with self.lock:
@@ -291,24 +266,13 @@ class Monitor:
             if not runs:
                 self.rows, self.previous, self.sampled_at = {}, {}, now
                 return self.rows
-            if self.gpu is None:
-                if sys.platform.startswith('linux'):
-                    from .gpu_linux import LinuxGpuCounters
-                    self.gpu = LinuxGpuCounters()
-                else:
-                    self.gpu = GpuCounters()
-            gpu, state, reason = self.gpu.sample()
             stamp = datetime.now(timezone.utc).isoformat()
-            self.rows = {run.id: {**self._sample(run, now, gpu, state, reason), 'sampled_at': stamp}
+            self.rows = {run.id: {**self._sample(run, now), 'sampled_at': stamp}
                          for run in runs}
             active = {run.id for run in runs}
             self.previous = {key: value for key, value in self.previous.items() if key in active}
             self.sampled_at = now
             return self.rows
-
-    def close(self):
-        if self.gpu is not None:
-            self.gpu.close()
 
     def for_run(self, run, family=None):
         """这一轮连同后代的资源占用。`family` 是 `TaskRunStore.active_families` 给这一轮的那份，
@@ -325,15 +289,12 @@ class Monitor:
             return None
         rows = self.snapshot()
         waiting = {'cpu': _metric('ready', 'percent', 0.0, threshold=CPU_HIGH),
-                   'gpu': _metric('ready', 'percent', 0.0, threshold=GPU_HIGH),
                    'network': _metric('ready', 'bytes_per_second', 0.0, threshold=NETWORK_HIGH)}
         unknown = {'cpu': _metric('unavailable', 'percent', reason=phrase('labels.taskResources.readingMissing')),
-                   'gpu': _metric('unavailable', 'percent', reason=phrase('labels.taskResources.readingMissing')),
                    'network': _metric('unavailable', 'bytes_per_second', reason=phrase('labels.taskResources.transferMissing'))}
         samples = [waiting if row['status'] == 'pending' else rows.get(row['id'], unknown) for row in family]
         result = {'sampled_at': datetime.now(timezone.utc).isoformat()}
-        for name, field, threshold in (('cpu', 'percent', CPU_HIGH), ('gpu', 'percent', GPU_HIGH),
-                                       ('network', 'bytes_per_second', NETWORK_HIGH)):
+        for name, field, threshold in (('cpu', 'percent', CPU_HIGH), ('network', 'bytes_per_second', NETWORK_HIGH)):
             values = [sample[name] for sample in samples]
             unavailable = next((value for value in values if value['state'] == 'unavailable'), None)
             if unavailable is not None:
@@ -347,15 +308,6 @@ class Monitor:
                         for key, value in sample.get('_cpu_parts', {}).items():
                             parts[key] = max(parts.get(key, 0.0), value)
                     value = round(min(100.0, sum(parts.values())), 1)
-                elif name == 'gpu':
-                    parts = {}
-                    for sample in samples:
-                        for key, value in sample.get('_gpu_parts', {}).items():
-                            parts[key] = max(parts.get(key, 0.0), value)
-                    engines = {}
-                    for (_pid, engine), value in parts.items():
-                        engines[engine] = engines.get(engine, 0.0) + value
-                    value = round(min(100.0, max(engines.values(), default=0.0)), 1)
                 else:
                     value = sum(value[field] for value in values)
                 result[name] = _metric('ready', field, value, threshold=threshold)

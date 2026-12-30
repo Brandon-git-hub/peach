@@ -41,10 +41,6 @@ def setUpModule():
     reserve = without_capacity_reserve()
     reserve.start()
     unittest.addModuleCleanup(reserve.stop)
-    # 本模块隔离系统 OCR；逐帧判定与后台接线由 test_junk_visual 覆盖。
-    reader = patch('peach.image_ocr.ImageReader.read', return_value=[''] * 9)
-    reader.start()
-    unittest.addModuleCleanup(reader.stop)
 
 
 #: 只防工作线程卡死的上限，不是判据：负载高时一轮处理要几十秒，判据是线程自己的状态。

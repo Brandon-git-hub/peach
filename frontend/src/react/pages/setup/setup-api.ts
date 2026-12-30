@@ -31,9 +31,6 @@ export interface SetupQuestion {
 
 export interface SetupQuestions {
   peach_proxy?: import('../../bundle').PeachProxyState;
-  docker?: boolean;
-  /** Docker 固定的数据目录（`/data`），不出题，只在确认页列出；其余部署为 `null`。 */
-  data_root?: string | null;
   /** 容器启动时已按 `PEACH_ACCESS_PASSWORD` 写下访问密码，访问那一项不再出题。 */
   access_preset?: boolean;
   remote_reporting?: import('../../settings/remote-reporting-settings').RemoteReportingState;
@@ -89,7 +86,7 @@ export interface SetupSubmission {
 }
 
 export class SetupRequestError extends Error {
-  constructor(readonly status: number, message: string, readonly errors?: SetupErrors, readonly docker = false) {
+  constructor(readonly status: number, message: string, readonly errors?: SetupErrors) {
     super(message);
   }
 }
@@ -105,10 +102,9 @@ async function request<T>(url: string, init: RequestInit, fallback: string): Pro
     if (init.signal?.aborted) throw cause;
     throw new SetupRequestError(0, t('shell:accessSetup.unreachable'));
   }
-  const body = await response.json().catch(() => null) as { error?: string; errors?: SetupErrors; docker?: boolean } | null;
+  const body = await response.json().catch(() => null) as { error?: string; errors?: SetupErrors } | null;
   if (!response.ok) {
-    throw new SetupRequestError(response.status, serverText(body) || fallback, bodyFieldErrors<SetupErrors>(body),
-      body?.docker === true);
+    throw new SetupRequestError(response.status, serverText(body) || fallback, bodyFieldErrors<SetupErrors>(body));
   }
   return body as T;
 }
