@@ -146,6 +146,8 @@ local = ['/Volumes/Media/media', '/Volumes/Backup/media']
 | `PEACH_REVIEW_WRITER_ORIGIN`、`PEACH_REVIEW_WRITER_PROXY` | 覆盖 `[server]` 里同名的两项 |
 | `PEACH_SHARED_DATA_ROOT`、`PEACH_SHARED_SMB_HOST`、`PEACH_SHARED_SMB_SHARE`、`PEACH_SHARED_SMB_USER` | 覆盖 `[replication]` 里对应的四项 |
 | `PEACH_FFMPEG`、`PEACH_FFPROBE`、`PEACH_UNTRUNC` | 指定 FFmpeg、ffprobe、untrunc 可执行文件 |
+| `PEACH_AUTO_SYNC_MINUTES` | 每隔几分钟自动执行一次「同步新增文件」，不设或为 0 时关闭。媒体库没有文件新增、改名或删除时不发起，见 [定时同步](OPERATIONS.md#定时同步) |
+| `PEACH_SCAN_SETTLE_SECONDS` | 新文件最后一次修改后静置几秒才登记，默认 60 |
 | `PEACH_FACE_MODELS` | 指定随包人脸模型所在目录 |
 | `PEACH_CLOUDFLARED` | 指定 cloudflared 可执行文件，优先于 `[tunnel] binary` |
 | `PEACH_TRANSCODE_BACKEND` | 转码后端诊断开关：`auto`、`software`、`nvenc`、`amf`、`qsv`、`vaapi`、`videotoolbox`。显式 `software` 同时禁用抽帧的硬件解码 |

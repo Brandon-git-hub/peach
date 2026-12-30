@@ -72,7 +72,7 @@ tooling = [
     "test_scripts.py", "test_trash_junk.py", "test_auth.py", "test_access.py", "test_cli.py",
     "test_server.py", "test_diagnostics.py", "test_error_reporting.py", "test_remote_reporting.py", 
     "test_reporting_*.py",
-    "test_library_diagnostics.py", "test_script_policy.py", "test_scan.py", "test_record_rehome.py",
+    "test_library_diagnostics.py", "test_script_policy.py", "test_scan.py", "test_auto_sync.py", "test_record_rehome.py",
     "test_media_probe.py", "test_subtitles.py",
     "test_onboarding.py", "test_configuration_sources.py",
     "test_folder_picker.py", "test_ledger_backups.py", "test_clear_camera_filename_codes.py",

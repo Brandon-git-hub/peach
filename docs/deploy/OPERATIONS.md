@@ -41,6 +41,8 @@
 - 命令行扫描中断后，用相同来源和根目录再运行一次即可接着扫；完整扫描结束后，下一次扫描重新检查整个目录。
 - 目录设置了用途并开启「新文件沿用此规则」时，新登记的文件按最近一层规则归类，已有冲突保留，见 [目录浏览](../guide/DIRECTORY_BROWSING.md)。
 
+下载中的半成品不登记：浏览器、qBittorrent、aria2、yt-dlp 的临时后缀（如 `.part`、`.!qB`、`.crdownload`、`.ytdl`），以及 yt-dlp 分开下载的音视频分段（如 `片名.f137.mp4`）。还没登记的文件最后一次修改后不足 60 秒时也先跳过，Samba 复制和下载器写盘期间修改时间一直在变，下一次扫描再登记；已登记的文件不受影响。
+
 扫描跳过 NAS 和操作系统自己的回收站、快照和元数据目录，按完整的目录名匹配，例如 Synology 的 `@eaDir`、`#recycle`、`#snapshot`，QNAP 的 `@Recycle`、`.@__thumb`，TrueNAS 的 `.zfs`，NetApp 的 `.snapshot`，飞牛的 `.@#local`，macOS 的 `.Spotlight-V100`、`.Trashes`，Windows 的 `System Volume Information`、`$Recycle.Bin`，Linux 的 `.Trash-<UID>`。`._xxx`、`.DS_Store`、`Thumbs.db`、`desktop.ini` 这类系统文件也不登记。Peach 不把任意以 `@` 或点开头的目录当作系统目录，`@creator/movie.mp4`、`.hidden.mp4` 照常登记。
 
 ### 同步方式
@@ -53,6 +55,10 @@
 - **媒体库维护**：检查全部文件，复用已有资料和预览，也可以单独执行扫描、补资料、补封面或补预览图。
 
 来源离线不等于文件被删除。
+
+### 定时同步
+
+部署时设环境变量 `PEACH_AUTO_SYNC_MINUTES`（例如 `10`），Peach 会每隔这么多分钟自动执行一次「同步新增文件」，文件直接放进媒体库目录即可入库。每一轮先遍历本机媒体库目录，只比较文件清单，不读文件内容：清单和上次同步时一样就不发起；还有文件在写（下载半成品不到 1 小时，或新文件静置不足 60 秒）就等下一轮；已有处理任务在跑时也等下一轮。SMB 地址形态的来源不参与定时同步。
 
 ### 改名与移动后的识别
 

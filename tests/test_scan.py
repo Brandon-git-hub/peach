@@ -15,6 +15,7 @@ import os
 import sqlite3
 import subprocess
 import tempfile
+import time
 import unittest
 from contextlib import closing, redirect_stdout
 from pathlib import Path, PureWindowsPath
@@ -558,6 +559,30 @@ class SidecarTests(_ScanCase):
         self.assertEqual(set(self._paths()), {
             r"R:\media\FC2-1\FC2-1-CD1.mp4", r"R:\media\创作者\sub\a.mp4",
             r"R:\media\cover.jpg", r"R:\media\notes.txt"})
+
+    def test_downloads_still_in_progress_are_left_for_the_next_scan(self):
+        self._layout(["下载/a.mp4", "下载/b.mp4.part", "下载/c.f137.mp4", "下载/c.fhls-720p.mp4",
+                      "下载/d.mp4.part-Frag3", "下载/e.mkv.!qB", "下载/f.mp4.ytdl", "下载/g.mp4.crdownload"])
+        result, _ = self._scan(r"R:\media\下载", declared_roots=self.DECLARED,
+                               mounts={"local": (self.media,)}, windows=False)
+        self.assertEqual(result.files, 1)
+        self.assertEqual({p for p in self._paths() if "下载" in p}, {r"R:\media\下载\a.mp4"})
+
+    def test_a_new_file_registers_only_after_it_has_settled(self):
+        self._layout(["新片/fresh.mp4", "新片/old.mp4"])
+        old = self.media / "新片" / "old.mp4"
+        os.utime(old, (time.time() - 120, time.time() - 120))
+        with patch.dict(os.environ, {"PEACH_SCAN_SETTLE_SECONDS": "60"}):
+            self._scan(r"R:\media\新片", declared_roots=self.DECLARED,
+                       mounts={"local": (self.media,)}, windows=False)
+            self.assertEqual({p for p in self._paths() if "新片" in p}, {r"R:\media\新片\old.mp4"})
+            old.write_bytes(b"rewritten")
+            fresh = self.media / "新片" / "fresh.mp4"
+            os.utime(fresh, (time.time() - 120, time.time() - 120))
+            self._scan(r"R:\media\新片", declared_roots=self.DECLARED,
+                       mounts={"local": (self.media,)}, windows=False)
+        self.assertEqual({p for p in self._paths() if "新片" in p},
+                         {r"R:\media\新片\old.mp4", r"R:\media\新片\fresh.mp4"})
 
     def test_artwork_names_without_a_video_beside_them_are_photos(self):
         self._layout(["写真/cover.jpg", "写真/extrafanart/1.jpg", "写真/poster-1.jpg"])

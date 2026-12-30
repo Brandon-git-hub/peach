@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/CONFIGURATION.md sha256:e430f5e570a9 -->
+<!-- translated-from: docs/deploy/CONFIGURATION.md sha256:127f034d4ddc -->
 
 # Configuration reference
 
@@ -148,6 +148,8 @@ The table below lists only variables that deployers may need. Other variables st
 | `PEACH_REVIEW_WRITER_ORIGIN`, `PEACH_REVIEW_WRITER_PROXY` | Override the two settings with the same names in `[server]` |
 | `PEACH_SHARED_DATA_ROOT`, `PEACH_SHARED_SMB_HOST`, `PEACH_SHARED_SMB_SHARE`, `PEACH_SHARED_SMB_USER` | Override the corresponding four settings in `[replication]` |
 | `PEACH_FFMPEG`, `PEACH_FFPROBE`, `PEACH_UNTRUNC` | Specify the FFmpeg, ffprobe, and untrunc executables |
+| `PEACH_AUTO_SYNC_MINUTES` | Runs "Sync new files" automatically every this many minutes; unset or 0 turns it off. No sync starts while no file in the libraries was added, renamed, or deleted. See [Scheduled sync](OPERATIONS.md#scheduled-sync) |
+| `PEACH_SCAN_SETTLE_SECONDS` | How many seconds a new file must stay unmodified before it's registered; default 60 |
 | `PEACH_FACE_MODELS` | Specifies the directory of the bundled face models |
 | `PEACH_CLOUDFLARED` | Specifies the cloudflared executable. Takes precedence over `[tunnel] binary` |
 | `PEACH_TRANSCODE_BACKEND` | Diagnostic switch for the transcoding backend: `auto`, `software`, `nvenc`, `amf`, `qsv`, `vaapi`, `videotoolbox`. An explicit `software` also disables hardware decoding for frame extraction |
