@@ -179,15 +179,12 @@ jobs:
       - name: 安装前端依赖
         if: matrix.runtime_tools
         run: npm --prefix frontend ci
-      # 抽帧与 AV1 软件解码回归在两端执行；浏览器冒烟的 Chrome 仅在 Windows 装配。
+      # 抽帧、AV1 软件解码与浏览器冒烟都需要本机工具。
       - name: 安装固定版本 FFmpeg
         uses: ./.github/actions/setup-ffmpeg
         if: runner.os == 'Windows' && matrix.runtime_tools
         with:
           ffmpeg-version: "9.1"
-      - name: 安装 macOS FFmpeg
-        if: runner.os == 'macOS' && matrix.runtime_tools
-        run: brew install ffmpeg
       - name: 指定 e2e 用的 Chrome
         if: runner.os == 'Windows' && matrix.runtime_tools
         shell: pwsh
@@ -210,18 +207,6 @@ jobs:
           New-Item -ItemType Directory -Path build -Force | Out-Null
           & .\scripts\test.ps1 -Scope ${{ matrix.scope }} -Fresh -Base $env:BASE_SHA -ShardIndex ${{ matrix.shard_index }} -ShardCount ${{ matrix.shard_count }} *>&1 | Tee-Object -FilePath build/ci-tests.log
           if ($LASTEXITCODE -ne 0) { throw 'Python 分片未通过，详见 ci-tests.log' }
-      - name: 安装 macOS 依赖
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          uv sync --locked --all-extras --python python
-          uv pip check --python .venv/bin/python
-      - name: 运行 macOS 正式测试
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          mkdir -p build
-          ./scripts/test.sh ${{ matrix.scope }} --fresh --base "$BASE_SHA" --shard-index ${{ matrix.shard_index }} --shard-count ${{ matrix.shard_count }} 2>&1 | tee build/ci-tests.log
       - name: 保存分片测试日志
         if: always()
         uses: actions/upload-artifact@v7

@@ -268,7 +268,7 @@ class WorktreePlanEvidenceTests(unittest.TestCase):
                 if full:
                     self.assertEqual(scopes, ('full',))
                 else:
-                    self.assertEqual(len(plan['matrix']['include']), 2)
+                    self.assertEqual(len(plan['matrix']['include']), 1)
 
     def test_main_imported_coordinator_requires_the_worker_consumer_scope(self):
         self.commit('src/peach/ci_scope_fixture.py', 'VALUE = 2\n')

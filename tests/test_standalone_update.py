@@ -778,7 +778,7 @@ class StandaloneUpdateTests(unittest.TestCase):
         """旧版本标签里的更新代码原样读这一版的发布条目与更新包（ADR-0120）。"""
         from scripts import update_compat
         tags = subprocess.run(["git", "tag", "--list", "v*"], cwd=update_compat.ROOT,
-                              capture_output=True, text=True, check=True).stdout.split()
+                              capture_output=True, text=True, encoding="utf-8", check=True).stdout.split()
         if not tags:
             self.skipTest("这个仓库没有发布标签，没有旧版客户端可核对")
         source, output, manifest, target, archive, release = self.release_fixture()
