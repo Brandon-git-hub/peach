@@ -101,10 +101,11 @@ def plan(event: str, paths: list[str], contents: dict | None = None, *, root: Pa
     scope = "full" if wide else "auto"
     # 独立 runner 承担分片，避免共享文件、端口和全量证据锁。
     shards = 4 if wide or selected_count >= AUTO_SHARD_FILES else 1
-    for index in range(shards):
-        rows.append({"os": "windows-latest", "python": "3.14", "scope": scope,
-                     "runtime_tools": runtime_tools,
-                     "shard_index": index, "shard_count": shards})
+    for system in ("ubuntu-latest", "windows-latest"):
+        for index in range(shards):
+            rows.append({"os": system, "python": "3.14", "scope": scope,
+                         "runtime_tools": runtime_tools,
+                         "shard_index": index, "shard_count": shards})
     wheels = [{"os": "windows-latest", "python": "3.14"}]
     shared = wide
     effective = runtime_paths(paths, contents)

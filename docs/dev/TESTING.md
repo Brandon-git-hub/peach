@@ -279,7 +279,7 @@ GitHub 的 `Test` 工作流（`.github/workflows/test.yml`）在 PR、`master` �
 | `web-bundle` | 在 Ubuntu 上执行前端类型检查、文案检查、lint（要求无诊断且扫描文件数大于零）、Vitest、构建，核对 `web/dist` 与源码一致，并做前端 npm 高危审计 |
 | `web-vendor` | 核对根目录固定的前端依赖与 `web/vendor`，并做 npm 高危审计 |
 | `frontend-ready` | 汇总所选前端检查；失败时不启动后面的完整回归 |
-| `python` | Windows 上经正式入口跑 Python 回归；需要时分片 |
+| `python` | Linux 与 Windows 上经正式入口跑 Python 回归；需要时分片 |
 | `web-e2e` | 浏览器回归，6 个 Windows runner 分担 |
 | `wheel-build`、`wheel-smoke` | 构建 wheel，在 Windows 上做一次源码树外的最小安装冒烟 |
 | `verified` | 按计划核对必需任务；缺失、失败、取消及必需任务被跳过都判失败 |
@@ -288,15 +288,15 @@ GitHub 的 `Test` 工作流（`.github/workflows/test.yml`）在 PR、`master` �
 
 | 场景 | 验证 |
 | --- | --- |
-| PR | Windows 上的 Python 3.14 按影响域验证，并按改动选择前端、vendor、wheel 与浏览器任务 |
+| PR | Linux 与 Windows 上的 Python 3.14 按影响域验证，并按改动选择前端、vendor、wheel 与浏览器任务 |
 | `master` 推送 | 合并提交的内容树已在 PR 上通过时沿用那次证明，只保留计划与汇总任务；否则相对最近成功、且是当前祖先的主线 Test 按影响域验证 |
-| 实际依赖、迁移、共享测试设施、未知影响面，或没有已验证基线 | Windows 上的 Python 3.14 全量，加全部前端、浏览器与 wheel 任务 |
+| 实际依赖、迁移、共享测试设施、未知影响面，或没有已验证基线 | Linux 与 Windows 上的 Python 3.14 全量，加全部前端、浏览器与 wheel 任务 |
 | 手动触发 | 完整矩阵 |
 
 几条与本机不同的地方：
 
 - **只改文档**：`python` 任务仍跑 `checks`，但不装前端依赖、FFmpeg，也不配置 Chrome；混合了运行时改动或有未知输入时保留完整工具。
-- **Python 分片**：全量，或 `auto` 选中的测试文件达到 150 个时，分 4 片，各用独立 runner；更小的 `auto` 用单片。Python 任务把前端工具用例交给 `web-bundle`、把两个浏览器容器用例交给 `web-e2e`（清单见 `scope_registry.toml` 的 `[ci]` 段），同模块的其他测试照常执行。
+- **Python 分片**：全量，或 `auto` 选中的测试文件达到 150 个时，两端各分 4 片，各用独立 runner；更小的 `auto` 用单片。Python 任务把前端工具用例交给 `web-bundle`、把两个浏览器容器用例交给 `web-e2e`（清单见 `scope_registry.toml` 的 `[ci]` 段），同模块的其他测试照常执行。
 - **浏览器任务**：按界面、Web API、认证与浏览器用例的改动选择，普通后端单测不触发。每片有自己的服务、演示库与日志，经正式入口的 `-Focus` 与 `-RerunFailures` 跑分配到的文件。只属于某个回流语言的译文与术语表（`resources/locales/`、`scripts/locales/` 下源文与英文以外的语言）不触发浏览器任务，因为前端只静态打包源文与英文。
 - **管理类工作流**：只改 `scope_registry.toml` `[ci]` 段 `tooling_workflows` 列出的工作流（看板、Docker、Star 图等）时选 `tooling` 与工作流检查；其余工作流改动按全量处理。
 - **前置条件**：`python` 矩阵里 `checks` 以外的行也装 Node，Windows 行另装 ffmpeg 与 Chrome，因为缺前置条件的用例在 CI 上判失败。

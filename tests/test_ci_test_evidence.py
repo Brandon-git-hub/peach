@@ -34,7 +34,7 @@ class GitHubTestEvidenceTests(unittest.TestCase):
         self.repo = 'example/peach'
         self.plan = {'wide': False, 'frontend': False, 'vendor': False, 'wheel': False, 'browser': False,
                      'matrix': {'include': [{'os': os, 'python': '3.14', 'scope': 'auto', 'shard_index': 0}
-                                            for os in ('windows-latest', 'macos-latest')]}}
+                                            for os in ('windows-latest', 'ubuntu-latest')]}}
         self.enterContext(patch.object(evidence, 'selected_plan', return_value=(self.plan, ('checks',))))
         self.run = {'id': 123, 'run_attempt': 1, 'head_sha': self.head, 'path': evidence.WORKFLOW,
                     'event': 'pull_request', 'status': 'completed', 'conclusion': 'success',
@@ -268,7 +268,7 @@ class WorktreePlanEvidenceTests(unittest.TestCase):
                 if full:
                     self.assertEqual(scopes, ('full',))
                 else:
-                    self.assertEqual(len(plan['matrix']['include']), 1)
+                    self.assertEqual(len(plan['matrix']['include']), 2)
 
     def test_main_imported_coordinator_requires_the_worker_consumer_scope(self):
         self.commit('src/peach/ci_scope_fixture.py', 'VALUE = 2\n')

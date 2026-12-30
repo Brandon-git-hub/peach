@@ -226,7 +226,7 @@ class TestPlanningTests(unittest.TestCase):
             with self.subTest(path=path):
                 result = ci_plan.plan("push", [path])
                 rows = result["matrix"]["include"]
-                self.assertEqual({row["os"] for row in rows}, {"windows-latest"})
+                self.assertEqual({row["os"] for row in rows}, {"windows-latest", "ubuntu-latest"})
                 self.assertTrue(all(not row["runtime_tools"] for row in rows))
                 self.assertIn("python", result["required_jobs"])
                 self.assertFalse(result["browser"])
@@ -355,8 +355,8 @@ class TestPlanningTests(unittest.TestCase):
     def test_matrix_keeps_full_manual_and_platform_coverage(self):
         result = ci_plan.plan('workflow_dispatch', ['web/app.js'])
         rows = result['matrix']['include']
-        self.assertEqual(len([r for r in rows if r['scope'] == 'full']), 4)
-        self.assertEqual({r['os'] for r in rows}, {'windows-latest'})
+        self.assertEqual(len([r for r in rows if r['scope'] == 'full']), 8)
+        self.assertEqual({r['os'] for r in rows}, {'windows-latest', 'ubuntu-latest'})
         self.assertEqual({r['python'] for r in rows}, {'3.14'})
         self.assertTrue(all(r['scope'] == 'full' for r in rows))
         self.assertEqual(len(result['wheel_matrix']['include']), 1)
@@ -401,7 +401,7 @@ class TestPlanningTests(unittest.TestCase):
                 scopes, _ = runner.scopes_for_changes(paths)
                 plan = ci_plan.plan('push', paths)
                 self.assertFalse(plan['wide'])
-                for system, count, runner_os in (('windows-latest', 4, 'Windows'),):
+                for system, count, runner_os in (('windows-latest', 4, 'Windows'), ('ubuntu-latest', 4, 'Linux')):
                     with self.subTest(system=system):
                         rows = [row for row in plan['matrix']['include'] if row['os'] == system]
                         self.assertEqual(len(rows), count)
@@ -416,12 +416,12 @@ class TestPlanningTests(unittest.TestCase):
                         self.assertCountEqual(serial, collected)
 
     def test_auto_partition_threshold_counts_unique_selected_files(self):
-        for count, windows_count in ((149, 1), (150, 4)):
+        for count, shard_count in ((149, 1), (150, 4)):
             with self.subTest(count=count), patch.object(runner, 'selected_files', return_value=tuple(
                     runner.TESTS / f'test_selected_{index}.py' for index in range(count))):
                 plan = ci_plan.plan('pull_request', ['src/peach/web_catalog.py'])
                 self.assertFalse(plan['wide'])
-                for system, expected in (('windows-latest', windows_count),):
+                for system, expected in (('windows-latest', shard_count), ('ubuntu-latest', shard_count)):
                     with self.subTest(system=system):
                         rows = [row for row in plan['matrix']['include'] if row['os'] == system]
                         self.assertEqual(len(rows), expected)
@@ -438,7 +438,7 @@ class TestPlanningTests(unittest.TestCase):
                     (root / path).touch()
                 (root / 'scripts/ci-browser-timings.json').write_text(
                     json.dumps({'seconds': weights}), encoding='utf-8')
-                for event, count, scope in (('pull_request', 1, 'auto'), ('workflow_dispatch', 4, 'full')):
+                for event, count, scope in (('pull_request', 2, 'auto'), ('workflow_dispatch', 8, 'full')):
                     with self.subTest(root=root.name, event=event):
                         planned = ci_plan.plan(event, [next(iter(weights))], root=root)
                         rows = planned['matrix']['include']
@@ -450,7 +450,7 @@ class TestPlanningTests(unittest.TestCase):
 
     def test_explicit_roots_count_their_python_files_at_the_auto_partition_threshold(self):
         with tempfile.TemporaryDirectory() as directory:
-            for name, count, windows_count in (('main', 149, 1), ('worker', 150, 4)):
+            for name, count, shard_count in (('main', 149, 1), ('worker', 150, 4)):
                 root = (Path(directory) / name).resolve()
                 (root / 'tests').mkdir(parents=True)
                 (root / 'frontend/e2e').mkdir(parents=True)
@@ -463,7 +463,7 @@ class TestPlanningTests(unittest.TestCase):
                     self.assertTrue(all(path.parent == root / 'tests' for path in selected))
                 planned = ci_plan.plan('pull_request', ['src/peach/sync.py'], root=root)
                 self.assertFalse(planned['wide'])
-                for system, expected in (('windows-latest', windows_count),):
+                for system, expected in (('windows-latest', shard_count), ('ubuntu-latest', shard_count)):
                     with self.subTest(root=root.name, system=system):
                         rows = [row for row in planned['matrix']['include'] if row['os'] == system]
                         self.assertEqual(len(rows), expected)
@@ -595,13 +595,13 @@ class TestPlanningTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ci_plan.validate_results(results, required, phase='unknown')
 
-    def test_dependency_and_manual_runs_are_full_on_windows(self):
+    def test_dependency_and_manual_runs_are_full_on_both_systems(self):
         for event, paths in [('push', ['uv.lock']), ('pull_request', ['migrations/0025.sql']),
                              ('workflow_dispatch', [])]:
             result = ci_plan.plan(event, paths)
             self.assertTrue(result['wide'])
             self.assertEqual({r['os'] for r in result['matrix']['include'] if r['scope'] == 'full'},
-                             {'windows-latest'})
+                             {'windows-latest', 'ubuntu-latest'})
             wheels = result['wheel_matrix']['include']
             self.assertCountEqual(wheels, [{'os': 'windows-latest', 'python': '3.14'}])
 

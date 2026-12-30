@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/TESTING.md sha256:2b191367458c -->
+<!-- translated-from: docs/dev/TESTING.md sha256:8c5d76da55c1 -->
 
 # Testing
 
@@ -281,7 +281,7 @@ GitHub's `Test` workflow (`.github/workflows/test.yml`) runs on PRs, pushes to `
 | `web-bundle` | On Ubuntu, runs frontend type checking, copy checks, lint (requiring no diagnostics and more than zero scanned files), Vitest, and the build, checks that `web/dist` matches the source, and runs the frontend npm high-severity audit |
 | `web-vendor` | Checks the pinned frontend dependencies at the root against `web/vendor`, and runs the npm high-severity audit |
 | `frontend-ready` | Aggregates the selected frontend checks; on failure, the later full regression doesn't start |
-| `python` | Runs the Python regression through the official entry point on Windows; sharded when needed |
+| `python` | Runs the Python regression through the official entry point on Linux and Windows; sharded when needed |
 | `web-e2e` | Browser regression, spread across 6 Windows runners |
 | `wheel-build`, `wheel-smoke` | Builds the wheel and runs one minimal out-of-tree install smoke test on Windows |
 | `verified` | Checks required jobs against the plan; missing, failed, cancelled, or skipped required jobs all count as failures |
@@ -290,15 +290,15 @@ How broad the coverage is depends on the commit type:
 
 | Scenario | Verification |
 | --- | --- |
-| PR | Python 3.14 on Windows verifies by affected scope, and frontend, vendor, wheel, and browser jobs are selected by the changes |
+| PR | Python 3.14 on Linux and Windows verifies by affected scope, and frontend, vendor, wheel, and browser jobs are selected by the changes |
 | Push to `master` | If the merge commit's content tree already passed on the PR, that proof is reused and only the plan and summary jobs remain; otherwise, it verifies by affected scope relative to the most recent successful mainline Test that is an ancestor of the current commit |
-| Real dependencies, migrations, shared test infrastructure, unknown affected surfaces, or no verified baseline | Full Python 3.14 on Windows, plus all frontend, browser, and wheel jobs |
+| Real dependencies, migrations, shared test infrastructure, unknown affected surfaces, or no verified baseline | Full Python 3.14 on Linux and Windows, plus all frontend, browser, and wheel jobs |
 | Manual trigger | Full matrix |
 
 Some differences from local runs:
 
 - **Docs-only changes**: the `python` job still runs `checks`, but doesn't install frontend dependencies or FFmpeg, and doesn't configure Chrome. When mixed with runtime changes or unknown inputs, the full tooling is kept.
-- **Python sharding**: for a full run, or when `auto` selects 150 or more test files, the job splits into 4 shards, each on its own runner; smaller `auto` runs use a single shard. The Python job hands frontend tooling tests to `web-bundle` and the two browser container tests to `web-e2e` (list in the `[ci]` section of `scope_registry.toml`); other tests in the same module run as usual.
+- **Python sharding**: for a full run, or when `auto` selects 150 or more test files, the job splits into 4 shards on each system, each on its own runner; smaller `auto` runs use a single shard. The Python job hands frontend tooling tests to `web-bundle` and the two browser container tests to `web-e2e` (list in the `[ci]` section of `scope_registry.toml`); other tests in the same module run as usual.
 - **Browser jobs**: selected by changes to the UI, Web API, authentication, and browser tests; ordinary backend unit tests don't trigger them. Each shard has its own server, demo library, and logs, and runs its assigned files through the official entry point's `-Focus` and `-RerunFailures`. Translations and glossaries that belong only to a language synced back from translation (languages other than the source and English under `resources/locales/` and `scripts/locales/`) don't trigger browser jobs, because the frontend statically bundles only the source language and English.
 - **Management workflows**: changes only to workflows listed in `tooling_workflows` in the `[ci]` section of `scope_registry.toml` (board, Docker, star chart, and so on) select `tooling` and the workflow check; other workflow changes are handled as a full run.
 - **Prerequisites**: rows in the `python` matrix other than `checks` also install Node, and Windows rows additionally install ffmpeg and Chrome, because tests missing prerequisites fail on CI.
