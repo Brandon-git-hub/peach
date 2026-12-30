@@ -1,4 +1,4 @@
-<!-- translated-from: docs/adr/README.md sha256:10e9e7a9e7b4 -->
+<!-- translated-from: docs/adr/README.md sha256:6cc52bdf34c3 -->
 
 # Architecture decision records (ADR)
 
@@ -125,6 +125,7 @@ Each ADR belongs to exactly one group. The "Relations" column only lists superse
 | [0186](../../adr/0186-remove-ai-assistant.md) | This fork removes the AI Assistant and model connections | Accepted | All AI features and model connections are removed; the ledger and stored translations are kept as they are. | Amends 0180, 0153 |
 | [0187](../../adr/0187-remove-help-and-tutorial.md) | This fork removes help excerpts, the guided tour, and release notices | Accepted | In-app guidance and upgrade notices are removed, releases no longer require a notice, and the ledger is kept as it is. | Amends 0152 |
 | [0188](../../adr/0188-remove-nas-ocr-gpu-idle.md) | This fork removes Docker deployment, local OCR, GPU monitoring, and idle preprocessing | Accepted | Container deployment, OCR with visual junk detection, and task GPU readings are removed; only loudness pre-analysis stays among idle tasks. | Revises 0140, 0149 |
+| [0189](../../adr/0189-local-docker-image.md) | Keep a Docker image definition for own use | Accepted | Only a Dockerfile for local builds is kept; no image is published. | Revises 0188 |
 
 ### Writing to the ledger, review, and ledger maintenance
 

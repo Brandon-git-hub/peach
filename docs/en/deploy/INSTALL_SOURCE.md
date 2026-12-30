@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/INSTALL_SOURCE.md sha256:89df3696e07e -->
+<!-- translated-from: docs/deploy/INSTALL_SOURCE.md sha256:bf6364d61be1 -->
 
 # Run from source
 
@@ -47,6 +47,18 @@ The LAN IPv4 address is chosen automatically by default. You can set it with the
 Turn it on or off under **Maintenance > Startup** in Settings. You can also select **Start only the tray, without opening the web app** and **Create a desktop shortcut**.
 
 On macOS, startup at login is a LaunchAgent, which you can also manage in a terminal: `python scripts/install_macos_agent.py install`, `status`, `uninstall`. When it's on, launchd automatically restarts the menu bar app after an unexpected exit; for the rules, see [Automatic recovery after an unexpected exit](INSTALL_MACOS.md#automatic-recovery-after-an-unexpected-exit). When you double-click the source `.app` wrapper, it is also started through launchd, so it has the same recovery while startup at login is on.
+
+## Run with Docker
+
+The `Dockerfile` at the repository root is for local builds; no image is published. The container runs as 1000:1000, so that identity must be able to write to the data directory. The media directory can be mounted read-only.
+
+```bash
+docker build -t peach-fork .
+docker run -d --name peach --init --restart unless-stopped --stop-timeout 75 \
+  -p 127.0.0.1:8900:8900 -v /path/to/peach-data:/data -v /path/to/media:/media:ro peach-fork
+```
+
+To update, rebuild the image and recreate the container. Database migrations run automatically at startup and can't be rolled back, so back up the data directory first.
 
 ## Media tools
 
