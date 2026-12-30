@@ -39,7 +39,7 @@ it('运行信息和数据与隐私分组，卸载在末尾，缺依赖时有下�
   };
   const host = await mountMaintenance(data);
   expect([...host.querySelectorAll('nav a')].map(node => node.textContent))
-    .toEqual(['更新与修复', '运行与存储', '数据与隐私', '卸载 Peach']);
+    .toEqual(['自动修复', '运行与存储', '数据与隐私', '卸载 Peach']);
   expect(section(host, '运行信息')?.closest('#maintenance-runtime')).not.toBeNull();
   expect(host.querySelector('#maintenance-privacy')).not.toBeNull();
   expect(host.querySelector('[data-toc-content]')?.lastElementChild?.getAttribute('aria-label')).toBe('卸载 Peach');

@@ -36,7 +36,7 @@ from .routes_auth import (require_auth, require_authenticated_client, same_origi
 from .web_entry import field_errors, runtime_fact_entries
 from .user_messages import UserFacingError, UserOSError, UserTimeoutError, UserValueError, error_detail, message_fields
 from .web_local_access import local_client, loopback_client, managed_configuration
-from . import (interface_text, release_updates, standalone_update, peach_proxy, desktop_alerts, desktop_startup, desktop_uninstall,
+from . import (interface_text, standalone_update, peach_proxy, desktop_alerts, desktop_startup, desktop_uninstall,
                media_tools, listening)
 
 router = APIRouter()
@@ -329,8 +329,6 @@ def snapshot(config, *, include_startup: bool = True) -> dict[str, Any]:
         ("storage", lambda: data_storage.snapshot(config)),
         ("peach_proxy", lambda: peach_proxy.describe(config.directory("secrets"))),
         ("entry_links", lambda: entry_links.snapshot(config.directory("state"))),
-        ("updates", release_updates.snapshot),
-        ("update_job", standalone_update.public),
         ("access", lambda: access.public(access.load(config.directory("secrets") / "access.json"))),
         ("media_sources", lambda: media_configuration.rows(
             config, windows=os.name == "nt", probe=True)),
@@ -409,16 +407,7 @@ def read_configuration(request: Request, include_startup: bool = True, _args=Dep
     _read_section(result, "certificate", lambda: certificate_payload(request))
     _read_section(result, "tunnel", lambda: tunnel_payload(
         config, request.app.state.tunnel.snapshot(), config.tunnel.enabled))
-    _read_section(result, "automatic_updates", lambda: request.app.state.automatic_updates.snapshot())
-    if result.get("automatic_updates", {}).get("result"):
-        result["updates"] = result["automatic_updates"]["result"]
     return result
-
-
-@router.get("/api/configuration/automatic-updates")
-def read_automatic_updates(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    return request.app.state.automatic_updates.snapshot()
 
 
 @router.post("/api/configuration/remote-reporting")
@@ -432,14 +421,6 @@ def save_remote_reporting(request: Request, body: dict = Body(...), _args=Depend
         raise HTTPException(400, error_detail(error)) from error
 
 
-@router.post("/api/configuration/automatic-updates")
-def save_automatic_updates(request: Request, body: dict = Body(...), _args=Depends(require_auth)):
-    local_only(request)
-    same_origin(request)
-    try:
-        return request.app.state.automatic_updates.save(body)
-    except (ValueError, OSError, Timeout) as exc:
-        raise HTTPException(400, error_detail(exc)) from exc
 
 
 @router.post("/api/configuration/media-tools")
@@ -809,19 +790,11 @@ def save_retention(request: Request, body: dict[str, Any] = Body(default_factory
         raise HTTPException(400, error_detail(exc)) from exc
 
 
-@router.get("/api/configuration/updates")
-def check_updates(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    result = release_updates.check()
-    request.app.state.automatic_updates.remember(result)
-    return result
-
-
 @router.get('/api/client-updates')
 def client_updates(request: Request, _args=Depends(require_auth)):
     """页面顶部横幅读的更新状态。启动迁移期间照常回应、不碰账本：升级修复的进度要查账本，先报未开始。"""
     from .client_updates import snapshot
-    result = snapshot(request.app.state.automatic_updates)
+    result = snapshot()
     result['update_job'] = standalone_update.public()
     migration = request.app.state.ledger_migration
     result['ledger_migration'] = migration.payload()
@@ -908,30 +881,6 @@ def upgrade_repairs_review(request: Request, _args=Depends(require_auth)):
         raise HTTPException(404, message_fields('api.configuration.noUpgradeReview'))
     return Response(path.read_bytes(), media_type='application/json',
                     headers={'Content-Disposition': 'attachment; filename="upgrade-review.json"'})
-
-
-@router.get("/api/configuration/update-status")
-def update_status(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    return standalone_update.public()
-
-
-@router.post("/api/configuration/update")
-def download_update(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    try:
-        return standalone_update.start()
-    except (ValueError, Timeout) as exc:
-        raise HTTPException(409, error_detail(exc)) from exc
-
-
-@router.post("/api/configuration/update-restart")
-def restart_update(request: Request, _args=Depends(require_auth)):
-    local_only(request)
-    try:
-        return standalone_update.request_restart()
-    except (ValueError, Timeout) as exc:
-        raise HTTPException(409, error_detail(exc)) from exc
 
 
 @router.post('/api/configuration/smb/test')

@@ -251,12 +251,12 @@
       "sources": "Connect content sources and manage the scraping browser, covers, and title metadata sites.",
       "downloads": "Configure local and cloud download methods, destinations, and the browser script connection.",
       "network": "Manage access addresses, sign-in protection, HTTPS certificates, remote access, and the proxy.",
-      "maintenance": "Manage app updates, automatic repairs, local operation, backups, and privacy.",
+      "maintenance": "Manage automatic repairs, local operation, backups, and privacy.",
       "diagnostics": "Check collection health, system checks, and source sessions, or export diagnostic information."
     }
   },
   "maintenanceGroups": {
-    "updates": "Updates and repairs",
+    "updates": "Automatic repairs",
     "runtime": "Runtime and storage",
     "backups": "Backups and retention",
     "privacy": "Data and privacy"

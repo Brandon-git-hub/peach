@@ -3332,8 +3332,7 @@ class LedgerActivationTests(unittest.IsolatedAsyncioTestCase):
         app = SimpleNamespace(state=SimpleNamespace())
         settings = SimpleNamespace(configured=True, db_path=Path('unused.db'))
         contract = SimpleNamespace(upgrade_repairs=SimpleNamespace(error='', available=True))
-        automatic = Mock()
-        activation = _LedgerActivation(app, settings, contract, (), automatic)
+        activation = _LedgerActivation(app, settings, contract, ())
         release, seen = threading.Event(), []
 
         def migrate(_settings, _contract, _services, migration):
@@ -3362,7 +3361,7 @@ class LedgerActivationTests(unittest.IsolatedAsyncioTestCase):
         app = SimpleNamespace(state=SimpleNamespace())
         settings = SimpleNamespace(configured=True, db_path=Path('unused.db'))
         contract = SimpleNamespace(upgrade_repairs=SimpleNamespace(error='', available=True))
-        activation = _LedgerActivation(app, settings, contract, (), Mock())
+        activation = _LedgerActivation(app, settings, contract, ())
 
         def migrate(_settings, _contract, _services, migration):
             migration.fail(RuntimeError('disk full'))
@@ -3384,8 +3383,7 @@ class LedgerActivationTests(unittest.IsolatedAsyncioTestCase):
         app = SimpleNamespace(state=SimpleNamespace())
         settings = SimpleNamespace(configured=True, db_path=Path('unused.db'))
         contract = SimpleNamespace(upgrade_repairs=SimpleNamespace(error=''))
-        automatic = Mock()
-        activation = _LedgerActivation(app, settings, contract, (), automatic)
+        activation = _LedgerActivation(app, settings, contract, ())
         with patch('peach.api._installation_in_progress', return_value=False), patch(
                 'peach.api._start_ledger_services', side_effect=[False, True]) as start:
             self.assertFalse(await activation.start())
@@ -3393,5 +3391,4 @@ class LedgerActivationTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(await activation.resume())
         self.assertEqual(start.call_count, 2)
         self.assertTrue(app.state.ledger_background_ready)
-        automatic.start.assert_called_once()
         await activation.stop()

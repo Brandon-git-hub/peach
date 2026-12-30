@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "95f1cadb-0518-4668-a00e-c21470d4e8c7", e._sentryDebugIdIdentifier = "sentry-dbid-95f1cadb-0518-4668-a00e-c21470d4e8c7");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "e095a32a-c87a-425a-98f9-f3704b68e00a", e._sentryDebugIdIdentifier = "sentry-dbid-e095a32a-c87a-425a-98f9-f3704b68e00a");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, i, o, s) => {
@@ -5359,12 +5359,12 @@ var Ge = "peach.settings.v1", Ke = {
 			sources: "Connect content sources and manage the scraping browser, covers, and title metadata sites.",
 			downloads: "Configure local and cloud download methods, destinations, and the browser script connection.",
 			network: "Manage access addresses, sign-in protection, HTTPS certificates, remote access, and the proxy.",
-			maintenance: "Manage app updates, automatic repairs, local operation, backups, and privacy.",
+			maintenance: "Manage automatic repairs, local operation, backups, and privacy.",
 			diagnostics: "Check collection health, system checks, and source sessions, or export diagnostic information."
 		}
 	},
 	maintenanceGroups: {
-		updates: "Updates and repairs",
+		updates: "Automatic repairs",
 		runtime: "Runtime and storage",
 		backups: "Backups and retention",
 		privacy: "Data and privacy"
@@ -12006,12 +12006,12 @@ var Ge = "peach.settings.v1", Ke = {
 			sources: "连接内容来源，管理采集浏览器、封面和作品资料站点。",
 			downloads: "配置本地与云端下载渠道、文件保存位置和浏览器脚本连接。",
 			network: "管理访问地址、登录保护、HTTPS 证书、远程访问和代理。",
-			maintenance: "管理应用更新、自动修复、本机运行、备份和隐私。",
+			maintenance: "管理自动修复、本机运行、备份和隐私。",
 			diagnostics: "查看馆藏健康、系统检查和来源会话状态，也可导出诊断资料。"
 		}
 	},
 	maintenanceGroups: {
-		updates: "更新与修复",
+		updates: "自动修复",
 		runtime: "运行与存储",
 		backups: "备份与保留",
 		privacy: "数据与隐私"
@@ -38518,4 +38518,4 @@ zt();
 var Ty = document.getElementById("peach-page"), Ey = Ty ? wy[Ty.dataset.page ?? ""] : void 0;
 Ty && Ey && (0, Jt.createRoot)(Ty).render(/* @__PURE__ */ (0, U.jsx)(Cy, { children: /* @__PURE__ */ (0, U.jsx)(Ey, { data: { ...Ty.dataset } }) }));
 
-//# debugId=95f1cadb-0518-4668-a00e-c21470d4e8c7
+//# debugId=e095a32a-c87a-425a-98f9-f3704b68e00a
