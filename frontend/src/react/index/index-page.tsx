@@ -87,9 +87,9 @@ export function IndexPage(props: IndexProps) {
   /* 标签页平时那排状态药丸点「已隐藏」：进标签管理，直接落在那一档。 */
   const [managerState, setManagerState] = useState<'active' | 'hidden'>('active');
   const [route, setRoute] = useState<IndexRoute>(() => indexRoute(
-    { kind: props.kind, q: props.q, scope: props.scope, view: props.view, category: props.category },
+    { kind: props.kind, q: props.q, view: props.view, category: props.category },
   ));
-  const incoming = JSON.stringify([props.kind, props.q, props.scope, props.view, props.category]);
+  const incoming = JSON.stringify([props.kind, props.q, props.view, props.category]);
   const [previousIncoming, setPreviousIncoming] = useState(incoming);
   if (incoming !== previousIncoming) {
     setPreviousIncoming(incoming);
@@ -116,7 +116,7 @@ export function IndexPage(props: IndexProps) {
      写地址排到微任务里：壳写地址会同步画侧栏、路由根也同步提交，两处都用 `flushSync`，在提交阶段里画不出来。
      这一页已卸下就不写。 */
   useEffect(() => {
-    if (route.kind === props.kind && route.scope === props.scope && route.category === props.category) return;
+    if (route.kind === props.kind && route.category === props.category) return;
     let live = true;
     queueMicrotask(() => { if (live) props.route(route, { replace: true }) });
     return () => { live = false };

@@ -15,8 +15,8 @@ const sprite = new Set(
     .map((match) => match[1]));
 
 const PAGES: [IndexPageKind, string][] = [
-  ['performers', ''], ['performers', '?scope=online'], ['creators', ''],
-  ['studios', ''], ['agencies', ''], ['series', ''], ['tags', ''], ['tags', '?scope=online&view=cloud'],
+  ['performers', ''], ['creators', ''],
+  ['studios', ''], ['agencies', ''], ['series', ''], ['tags', ''], ['tags', '?view=cloud'],
 ];
 
 it.each(['cloud', 'alphabet'])('%s 标签占位按页大小预留正文与分页', mode => {

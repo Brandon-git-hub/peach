@@ -1,4 +1,4 @@
-/* 设计决定：关注详情、作品详情、播放器与侧栏。读 `getComputedStyle` 断言用户定过的外观；共用的桩与浏览器生命周期在 `design-fixture.ts`。 */
+/* 设计决定：作品详情、播放器与侧栏。读 `getComputedStyle` 断言用户定过的外观；共用的桩与浏览器生命周期在 `design-fixture.ts`。 */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Browser, Page } from 'playwright-core';
@@ -7,7 +7,7 @@ import { assertLandscapeActions, muteVideos, openImmerse, pickClips, pinQueue, s
 import { ITEM, openItemPage } from './item-fixture.ts';
 import { DESKTOP, MOBILE, tokenColor, installDesignBrowser } from './design-fixture.ts';
 
-describe('设计决定：关注详情、作品详情、播放器与侧栏', () => {
+describe('设计决定：作品详情、播放器与侧栏', () => {
   let browser: Browser;
   installDesignBrowser((next) => { browser = next; });
 

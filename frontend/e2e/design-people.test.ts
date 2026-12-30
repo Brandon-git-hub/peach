@@ -224,7 +224,7 @@ describe('设计决定：人物与厂牌资料页', () => {
     }
   });
 
-  it('空搜索的头像与封面分栏，搜索记录排在左栏最下面，分隔线覆盖两栏', { timeout: 60_000 }, async () => {
+  it('空搜索的搜索记录与封面分栏，分隔线覆盖两栏', { timeout: 60_000 }, async () => {
     const opened = await visit(browser, '/', WIDE);
     try {
       const page = opened.page;
@@ -235,7 +235,7 @@ describe('设计决定：人物与厂牌资料页', () => {
       await settle(page);
       await page.locator('#q').click();
       await page.locator('#searchMenu [data-search-recommendations] [data-search-results][data-split]').waitFor({ state: 'visible', timeout: 5_000 });
-      // 推荐是预取好的、打开就在；搜索记录随后才到，排进左栏末尾。
+      // 推荐是预取好的、打开就在；搜索记录随后才到，排进左栏。
       await page.waitForFunction(() => [...document.querySelectorAll('#searchMenu [data-search-col]:first-child > [data-search-group] > h3')]
         .some((title) => title.textContent === '搜索记录'), undefined, { timeout: 5_000 });
       const split = await page.evaluate(() => {
@@ -243,20 +243,17 @@ describe('设计决定：人物与厂牌资料页', () => {
         const [left, right] = [...results.querySelectorAll(':scope > [data-search-col]')].map((col) => col.getBoundingClientRect());
         const box = results.getBoundingClientRect();
         const line = getComputedStyle(results, '::before');
-        // 搜索记录比推荐晚到，排在左栏末尾，到了也不把上面的往下推。
         const groups = [...results.querySelectorAll(':scope > [data-search-col]:first-child > [data-search-group]')];
         const history = groups.at(-1)!;
         return {
           box: box.height, leftWidth: left.width, rightWidth: right.width, line: parseFloat(line.height),
           historyLabel: history.querySelector('h3')?.textContent,
-          historyAfter: history.getBoundingClientRect().top >= groups.at(-2)!.getBoundingClientRect().bottom,
           historyCount: history.querySelectorAll('[data-search-option]').length,
           offset: parseFloat(line.left) + parseFloat(line.width) / 2 - ((left.right + right.left) / 2 - box.left),
         };
       });
-      assert.ok(split.rightWidth > split.leftWidth, '封面栏应比头像栏宽');
+      assert.ok(split.rightWidth > split.leftWidth, '封面栏应比记录栏宽');
       assert.equal(split.historyLabel, '搜索记录', '左栏最后一组应是搜索记录');
-      assert.equal(split.historyAfter, true, '搜索记录应排在左栏推荐之后');
       assert.equal(split.historyCount, 10);
       assert.ok(Math.abs(split.line - split.box) <= 1, `分隔线高 ${split.line}px，两栏高 ${split.box}px`);
       assert.ok(Math.abs(split.offset) <= 1, `分隔线偏离两栏之间的缝 ${split.offset}px`);
@@ -537,7 +534,7 @@ describe('设计决定：人物与厂牌资料页', () => {
 
   /* 尺寸按身份列有哪几行定：外链与看片那一行都在是 160px，缺一行是 120px。取行高百分比的话
      圆框宽、列宽、别名折行、行高绕成一个圈，折行多出的那截压进卡底内边距。
-     有资料的女优默认只有外链那一行，两行都在的那位要补上看片标识与订阅开关；七沢みあ只有看片那一行。 */
+     有资料的女优默认只有外链那一行，两行都在的那位要补上看片标识；七沢みあ只有看片那一行。 */
   for (const viewport of VIEWPORTS) {
     it(`分类图标与视频数量同排，分类位于身份行最左侧（${viewport.name}）`, { timeout: 60_000 }, async () => {
       const opened = await openProfiledPerformer(browser, viewport, 'light', { identity_labels: ['女优','西方'] });
@@ -571,7 +568,6 @@ describe('设计决定：人物与厂牌资料页', () => {
         url: 'https://www.minnano-av.com/actress12345.html' },
       { site: 'javdb', label: 'JavDB', ordinal: '', slot: 'mark', mark: 'mark-javdb', url: 'https://javdb.com/actors/NPD3' },
     ],
-    feed: { following: false },
   });
   for (const [label, open, size] of [
     ['外链与看片那一行都在', openBothRows, 160],
@@ -689,25 +685,20 @@ describe('设计决定：人物与厂牌资料页', () => {
     }
   });
 
-  it('人物页首帧保留新作和同台艺人的高度，文字先呈现、封面独立加载', { timeout: 60_000 }, async () => {
+  it('人物页首帧保留同台艺人的高度', { timeout: 60_000 }, async () => {
     const name = '七沢みあ';
     const opened = await visit(browser, '/', DESKTOP);
-    let releaseCover = () => {};
     try {
       await opened.page.route(/\/api\/entity\/shapes/, (route) => route.fulfill({ json: {
-        ok: true, entities: [{ id: 90_001, kind: 'performer', names: [name], parts: ['feed', 'costars'] }] } }));
+        ok: true, entities: [{ id: 90_001, kind: 'performer', names: [name], parts: ['costars'] }] } }));
       // 骨架插进页面的那一刻就记下它带着哪几块：之后才补进去的，就是在骨架里跳了一下。
       await opened.page.addInitScript(() => {
-        const first = { feed: null as boolean | null, foot: null as boolean | null, sheen: '' };
+        const first = { foot: null as boolean | null };
         (window as unknown as { skeletonFirst: typeof first }).skeletonFirst = first;
         new MutationObserver(() => {
           const skeleton = document.querySelector('[data-skeleton="entity/performer"]');
-          if (!skeleton || first.feed !== null) return;
-          first.feed = !!skeleton.querySelector('.feednew');
+          if (!skeleton || first.foot !== null) return;
           first.foot = !!skeleton.querySelector('.entityfoot');
-          // 骨架卡的微光和骨架同一帧就在：晚一步的话，那一步里露出来的是封面格的黑底。
-          const pic = skeleton.querySelector('.feednewskeleton .pic.imgwait');
-          first.sheen = pic ? getComputedStyle(pic, '::after').opacity : '';
         }).observe(document, { childList: true, subtree: true });
         // 真实库上启动脚本发出名单请求后还要连续跑四五百毫秒，名单的响应就在这段时间里到、
         // 排在队里。这里在发请求的同一个任务末尾占住主线程 700ms，把那一段复现出来。
@@ -731,81 +722,30 @@ describe('设计决定：人物与厂牌资料页', () => {
           related_performers: [{ id: 90_002, k: '共演者', n: 1, rep: null, has_image: false,
             has_avatar: false, avatar_focus: null }],
           links: [], metadata: {}, has_image: false, has_avatar: false, avatar_focus: null,
-          representative_asset_id: null, entry_links: [], feed: { following: true },
+          representative_asset_id: null, entry_links: [],
         } });
-      });
-      await opened.page.route(/\/api\/feeds\/discoveries\?/, (route) => route.fulfill({ json: {
-        ok: true, more: false, items: [{
-          id: 1, code: 'ABC-001', title: '标题', link: 'https://javdb.com/v/x', cover_url: null,
-          has_cover: true, cover_frame: null, poster_box: null, release_date: '2026-09-01',
-          studio: '厂牌', performers: name, source_name: '', read: false, ignored: false,
-          scrape_error: null }] } }));
-      // 封面尚未返回时，身份、标题和操作仍应可见。
-      const coverWaiting = new Promise<void>(resolve => { releaseCover = resolve });
-      await opened.page.route(/\/cover\?code=ABC-001/, async (route) => {
-        await coverWaiting;
-        await route.fulfill({ contentType: 'image/png', body: Buffer.from(PIXEL, 'base64') });
       });
       await opened.page.goto(new URL(`/performers/${encodeURIComponent(name)}`,
         opened.page.url()).href, { waitUntil: 'load' });
       const skeleton = opened.page.locator('[data-skeleton="entity/performer"]');
-      await skeleton.locator('.feednew .feednewskeleton').first().waitFor({ timeout: 15_000 });
-      const before = await skeleton.evaluate((element) => {
-        const row = element.querySelector('.feednew')!;
-        const foot = element.querySelector('.entityhero > .entityfoot');
-        // 同一个 `.pic.imgwait` 放在新作那一行外面，它的微光就是全站等待态那一种。
-        const probe = document.createElement('div');
-        probe.className = 'pic imgwait';
-        document.querySelector('#main')!.append(probe);
-        const plain = getComputedStyle(probe, '::after').backgroundImage;
-        probe.remove();
-        return { height: row.getBoundingClientRect().height,
-          footHeight: foot?.getBoundingClientRect().height ?? 0,
-          between: !!(row.previousElementSibling?.matches('[data-filter-frame]') || row.previousElementSibling?.querySelector('[data-filter-frame]'))
-            && !!row.nextElementSibling?.matches('.entitysection'),
-          sheen: getComputedStyle(row.querySelector('.pic.imgwait')!, '::after').backgroundImage, plain,
-          first: (window as unknown as { skeletonFirst: { feed: boolean; foot: boolean; sheen: string } }).skeletonFirst };
-      });
-      assert.ok(before.between, '骨架里的新作那一行不在筛选框和作品之间');
-      const { sheen, ...parts } = before.first;
-      assert.deepEqual(parts, { feed: true, foot: true }, '骨架先画了一版，新作行或同台艺人是后来才补进去的');
-      assert.equal(sheen, '1', '新作骨架卡的微光晚于骨架出现，中间露出封面格的黑底');
+      await skeleton.waitFor({ timeout: 15_000 });
+      const before = await skeleton.evaluate((element) => ({
+        footHeight: element.querySelector('[data-entity-foot], .entityfoot')?.getBoundingClientRect().height ?? 0,
+        first: (window as unknown as { skeletonFirst: { foot: boolean } }).skeletonFirst.foot,
+      }));
+      assert.equal(before.first, true, '骨架先画了一版，同台艺人是后来才补进去的');
       assert.ok(before.footHeight > 0, '骨架的资料卡底没有同台艺人那一条');
-      assert.equal(before.sheen, before.plain, '新作骨架的微光另起了一种颜色');
-      // 身份就绪后新作可以独立等待；真卡出现后不能再退回骨架。
-      await opened.page.evaluate(() => {
-        const seen = { ready: false, second: false };
-        (window as unknown as { feedSeen: typeof seen }).feedSeen = seen;
-        new MutationObserver(() => {
-          if (document.querySelector('[data-feed-new] [data-feed-id]')) seen.ready = true;
-          if (seen.ready && document.querySelector('[data-feed-new] .feednewskeleton')) seen.second = true;
-        }).observe(document.querySelector('#index')!, { childList: true, subtree: true });
-      });
       release();
-      const row = opened.page.locator('[data-feed-new]');
-      await row.locator('[data-feed-id]').waitFor({ timeout: 15_000 });
-      const after = await row.evaluate((element) => ({
-        height: element.getBoundingClientRect().height, busy: element.getAttribute('aria-busy'),
-        waiting: element.querySelectorAll('[data-feed-id] .pic.imgwait').length,
-        footHeight: document.querySelector('[data-entity-card] > [data-entity-foot]')?.getBoundingClientRect().height ?? 0,
-        second: (window as unknown as { feedSeen: { second: boolean } }).feedSeen.second }));
-      assert.equal(after.height, before.height, '占位行和到货的那一行不一样高，下面的作品网格会跳');
-      assert.equal(after.footHeight, before.footHeight, '同台艺人那一条占位和真的不一样高，资料卡会伸缩');
-      assert.equal(after.busy, null);
-      assert.equal(after.second, false, '整页画出来之后新作那一行又单独骨架了一轮');
-      assert.equal(after.waiting, 1, '封面独立等待时保留卡片标题和操作');
-      releaseCover();
-      await opened.page.waitForFunction(() => !document.querySelector('[data-feed-id] .pic.imgwait'));
-      assert.equal(await row.locator('[data-feed-id] img').first().evaluate(image =>
-        (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0), true);
+      const foot = opened.page.locator('[data-entity-card] > [data-entity-foot]');
+      await foot.locator('[data-related-performer]').first().waitFor({ timeout: 15_000 });
+      assert.equal((await foot.boundingBox())!.height, before.footHeight, '同台艺人那一条占位和真的不一样高，资料卡会伸缩');
       assert.deepEqual(opened.problems, []);
     } finally {
-      releaseCover();
       await opened.close();
     }
   });
 
-  it('卡片悬停面不顶到邻卡，三处卡片网格同一副列距', { timeout: 60_000 }, async () => {
+  it('卡片悬停面不顶到邻卡，骨架网格与首页同一副列距', { timeout: 60_000 }, async () => {
     const opened = await openCatalog(browser);
     try {
       const card = opened.page.locator('#grid [data-media-grid] > [data-media-card]').first();
@@ -815,7 +755,7 @@ describe('设计决定：人物与厂牌资料页', () => {
         const neighbor = [...element.parentElement!.children].find((other) => other !== element
           && Math.abs(other.getBoundingClientRect().top - box.top) < 1)!;
         const spread = Number(/0px 0px 0px (\d+(?:\.\d+)?)px/.exec(getComputedStyle(element).boxShadow)?.[1]);
-        // 壳画的骨架网格和关注页岛的视频列表不在首页这叠卡里：各挂一个同形的空壳读列距。
+        // 壳画的骨架网格不在首页这叠卡里：挂一个同形的空壳读列距。
         const columnGap = (build: (probe: HTMLElement) => HTMLElement) => {
           const probe = document.createElement('div');
           const host = build(probe);
@@ -828,20 +768,12 @@ describe('设计决定：人物与厂牌资料页', () => {
           spread, clearance: neighbor.getBoundingClientRect().left - (box.right + spread),
           home: parseFloat(getComputedStyle(element.parentElement!).columnGap),
           skeleton: columnGap((probe) => { probe.className = 'grid'; return probe }),
-          follow: columnGap((probe) => {
-            const island = document.createElement('div');
-            island.className = 'peach-react';
-            probe.setAttribute('data-follow-list', '');
-            island.append(probe);
-            return island;
-          }),
         };
       });
       assert.ok(geometry.spread > 0, '卡片悬停面没有往盒外铺');
       assert.ok(geometry.clearance >= geometry.spread,
         `悬停面离邻卡只剩 ${geometry.clearance}px，比它自己往外铺的 ${geometry.spread}px 还窄`);
       assert.equal(geometry.skeleton, geometry.home, '壳画的骨架网格的列距和首页不一样，真卡换上来时整排挪位');
-      assert.equal(geometry.follow, geometry.home, '关注页视频列表的列距和首页不一样');
       assert.deepEqual(opened.problems, []);
     } finally {
       await opened.close();

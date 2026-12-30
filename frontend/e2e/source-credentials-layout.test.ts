@@ -181,32 +181,5 @@ describe('来源链接与凭据布局', () => {
         assert.ok(dimensions.scrollWidth <= dimensions.viewportWidth);
       } finally { await opened.close(); }
     });
-    it(`凭据的每个输入字段占满正文宽度（${viewport.name}）`, async () => {
-      const opened = await visit(browser, '/settings/library?section='+encodeURIComponent('来源与订阅'), viewport);
-      try {
-        await opened.page.route('**/api/follow/credentials', route => route.fulfill({ json: {
-          root: '', providers: [{ provider: 'simpcity', provider_label: 'SimpCity', followable: true,
-            requirement: 'required', needs: ['cookie', 'user_agent'], fields: [], missing: ['cookie', 'user_agent'], why: '来源登录说明' }],
-        } }));
-        await opened.page.reload();
-        const field = opened.page.getByLabel('cookie', { exact: true });
-        await field.waitFor(); await settle(opened.page);
-        const labels = await opened.page.evaluate(() => ['来源凭据', '作品资料站点'].map(name => {
-          const section = document.querySelector(`[aria-label="${name}"]`)!;
-          const label = section.querySelector('p')!;
-          return { x: label.getBoundingClientRect().x, size: getComputedStyle(label).fontSize, weight: getComputedStyle(label).fontWeight };
-        }));
-        assert.deepEqual(labels[0], labels[1], '配置分区标题对齐且使用相同排版');
-        for (const name of ['cookie', 'user_agent']) {
-          const geometry = await opened.page.getByLabel(name, { exact: true }).evaluate(node => {
-            const wrapper = node.closest('[data-input-size]')!;
-            return { width: wrapper.getBoundingClientRect().width, available: wrapper.parentElement!.getBoundingClientRect().width };
-          });
-          assert.ok(Math.abs(geometry.width - geometry.available) <= 1, JSON.stringify(geometry));
-        }
-        const dimensions = await layout(opened.page);
-        assert.ok(dimensions.scrollWidth <= dimensions.viewportWidth);
-      } finally { await opened.close(); }
-    });
   }
 });

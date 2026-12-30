@@ -4,7 +4,7 @@
  * 窄屏标题采用同一字阶，面包屑普通左键走路由。回收站说明行先占位后落读数、同页重画
  * 不闪回占位，由 `design-cards.test.ts` 的回收站几何用例量。
  *
- * 批量条：目录、回收站、垃圾文件（待判断与已排除）与关注页各自列出的键和计数。回收站与垃圾文件的
+ * 批量条：目录、回收站与垃圾文件（待判断与已排除）各自列出的键和计数。回收站与垃圾文件的
  * 名单由桩给：演示库里两处都是空的。写接口一次都不点。 */
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
@@ -23,7 +23,6 @@ const unrelated = (problems: string[]) => problems.filter((line) => !line.includ
 /** `[路径, 标题, 面包屑当前项]`。数据管理之下的子页标题让给子页自己的名字。 */
 const HEADS = [
   ['/stats', '统计', ''],
-  ['/taste', '口味', ''],
   ['/review', '人工复核', '人工复核'],
   ['/data-cleanup', '数据管理', ''],
   ['/junk-files', '垃圾文件', '垃圾文件'],
@@ -31,7 +30,6 @@ const HEADS = [
   ['/quality-goals', '高清版', '高清版'],
   ['/sources', '来源和凭证', '来源和凭证'],
   ['/trash', '回收站', '回收站'],
-  ['/subscriptions', '关注管理', ''],
   ['/tasks', '任务中心', ''],
   ['/settings/library', 'Peach 配置', ''],
 ] as const;

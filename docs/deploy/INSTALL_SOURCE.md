@@ -46,6 +46,18 @@ Windows 上 TLS 私钥关闭了权限继承，只允许实际运行服务的账�
 
 macOS 的开机自启是一个 LaunchAgent，也可以在终端管理：`python scripts/install_macos_agent.py install`、`status`、`uninstall`。开启后菜单栏异常退出会由 launchd 自动拉起，规则见 [异常退出后的自动恢复](INSTALL_MACOS.md#异常退出后的自动恢复)；源码的 `.app` 外壳双击时同样交给 launchd 启动，开机自启开着时也有这层恢复。
 
+## 用 Docker 运行
+
+仓库根目录的 `Dockerfile` 供本机构建，不发布镜像。容器以 1000:1000 运行，数据目录须可由它写入；媒体目录只读挂载即可。
+
+```bash
+docker build -t peach-fork .
+docker run -d --name peach --init --restart unless-stopped --stop-timeout 75 \
+  -p 127.0.0.1:8900:8900 -v /path/to/peach-data:/data -v /path/to/media:/media:ro peach-fork
+```
+
+更新时重新构建并重建容器。启动时会自动执行数据库迁移，迁移不能回退，先备份数据目录。
+
 ## 媒体工具
 
 浏览器能直接播放的格式（例如常见的 MP4）不需要额外软件。转码、抽帧和修复损坏 MP4 需要 FFmpeg、ffprobe 和 untrunc：

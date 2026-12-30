@@ -291,6 +291,8 @@ packaging = [
 # `test_frontend_build.py` 读它——改表就得跑到 web。
 "frontend/src/react/boardui/ORIGIN.md" = ["checks", "web"]
 ".github/dependabot.yml" = ["tooling", "web"]
+"Dockerfile" = ["packaging", "tooling"]
+".dockerignore" = ["packaging", "tooling"]
 "src/peach/server.py" = ["packaging", "tooling"]
 # 一键更新的用例和镜像仓库核对一起放在 `test_release_updates.py`。
 # 源码分发包的文件清单，由打包测试与发布脚本使用。

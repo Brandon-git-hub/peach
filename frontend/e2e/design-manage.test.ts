@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Browser, Page } from 'playwright-core';
 import { layout, settle, visit } from './harness.ts';
-import { DESKTOP, MOBILE, tokenColor, openDuplicates, openIndexPage, openPlaylistsPage, holdApi, openPerformer, PROFILED, openProfiledPerformer, popmenuShadow, heroGeometry, disabledTokens, waitingActionFaces, assertDisabledFace, installDesignBrowser } from './design-fixture.ts';
+import { DESKTOP, MOBILE, tokenColor, openDuplicates, openIndexPage, openPlaylistsPage, holdApi, PROFILED, openProfiledPerformer, popmenuShadow, heroGeometry, disabledTokens, waitingActionFaces, assertDisabledFace, installDesignBrowser } from './design-fixture.ts';
 
 describe('设计决定：数据管理、索引页与资料页头', () => {
   let browser: Browser;
   installDesignBrowser((next) => { browser = next; });
 
   const cleanupCards = [
-    { path: '/data-cleanup', label: '扫描与采集', skeleton: 'cleanup', names: ['同步新增文件', '更多同步方式'] },
-    { path: '/data-cleanup/media-repair', label: '媒体修复', skeleton: 'cleanup/media-repair', names: ['开始修复'] },
+    { path: '/data-cleanup', label: '扫描与采集', skeleton: '#libraryProcessing [data-content-skeleton]', names: ['同步新增文件', '更多同步方式'] },
+    { path: '/data-cleanup/media-repair', label: '媒体修复', skeleton: '[data-skeleton="cleanup/media-repair"]', names: ['开始修复'] },
   ];
   for (const viewport of [DESKTOP, MOBILE]) for (const item of cleanupCards) {
     it(`${item.label}骨架与内容卡共用外框、内边距和操作区布局（${viewport.name}）`, { timeout: 60_000 }, async () => {
@@ -22,7 +22,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         const release = await holdApi(page);
         await page.reload({ waitUntil: 'load' });
         const card = `section[aria-label="${item.label}"]`;
-        await page.locator(`[data-skeleton="${item.skeleton}"] ${card} footer`).waitFor({ timeout: 15_000 });
+        await page.locator(`${item.skeleton} ${card} footer`).waitFor({ timeout: 15_000 });
         const geometry = () => page.locator(card).evaluateAll(cards => cards.map(card => {
           const style = (part: Element) => {
             const css = getComputedStyle(part);
@@ -35,7 +35,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         assert.equal(waiting.length, 1);
         assert.equal(waiting[0]!.face[3], '0px', '骨架卡还带着外框，页面上的卡只靠填充底');
         const expected = await disabledTokens(page);
-        const faces = await waitingActionFaces(page, `[data-skeleton="${item.skeleton}"] [data-skeleton-action]`);
+        const faces = await waitingActionFaces(page, `${item.skeleton} [data-skeleton-action]`);
         assert.deepEqual(faces.map(face => face.name).filter(Boolean), item.names);
         for (const face of faces) assertDisabledFace(face, expected);
         const buttons = page.locator(`${card} footer button`).filter({ hasText: /同步新增文件|开始修复/ }).or(
@@ -44,7 +44,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
           const box = node.getBoundingClientRect();
           return [box.width, box.height];
         }));
-        if (item.skeleton === 'cleanup') {
+        if (item.path === '/data-cleanup') {
           const ring = await page.locator(`${card} [data-split-button]`).evaluate(node => getComputedStyle(node).boxShadow);
           assert.ok(ring.includes(expected.ring), `骨架分体键外圈不是禁用描边：${ring}`);
         }
@@ -525,67 +525,6 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
     } finally { await opened.close(); }
   });
 
-  for (const viewport of [DESKTOP, MOBILE]) {
-    it(`标签联想加载图标占位稳定，滚动条贴右并避开计数（${viewport.name}）`, { timeout: 60_000 }, async () => {
-      const opened = await openIndexPage(browser, '/tags?scope=online');
-      let release = () => {};
-      const waiting = new Promise<void>(resolve => { release = resolve });
-      try {
-        const { page } = opened;
-        await page.setViewportSize({ width: viewport.width, height: viewport.height });
-        if (viewport.mobile && await page.locator('#drawer.open').count()) {
-          await page.locator('#filterBtn').click();
-          await page.waitForFunction(() => !document.querySelector('#drawer')?.classList.contains('open'));
-        }
-        await page.route('**/api/tag-management?**', async route => {
-          if (!new URL(route.request().url()).searchParams.get('q')) return route.continue();
-          await waiting;
-          return route.fulfill({ json: { items: Array.from({ length: 8 }, (_, at) => ({
-            id: `tag-${at}`, k: `tag-${at}`, n: 123456 + at, aliases: [], hidden: false,
-          })) } });
-        });
-        await page.getByRole('button', { name: '添加标签规则', exact: true }).click();
-        const input = page.getByRole('combobox', { name: '标签名称' });
-        const idle = await input.boundingBox();
-        assert.ok(idle);
-        await input.fill('tag');
-        await page.locator('dialog[open] .ui-geist-spinner').waitFor();
-        const busy = await input.boundingBox();
-        assert.ok(busy);
-        assert.ok(Math.abs(idle.x - busy.x) < 1, '加载图标改变了输入文字的起点');
-        const slot = await page.locator('dialog[open] .ui-geist-spinner').evaluate(node => {
-          const icon = node.getBoundingClientRect(), slot = node.parentElement!.getBoundingClientRect();
-          return { width: slot.width, height: slot.height,
-            centerX: icon.x + icon.width / 2 - slot.x - slot.width / 2,
-            centerY: icon.y + icon.height / 2 - slot.y - slot.height / 2 };
-        });
-        assert.deepEqual([slot.width, slot.height], [20, 20]);
-        assert.ok(Math.abs(slot.centerX) < 1 && Math.abs(slot.centerY) < 1, '加载图标没有在占位框内居中');
-        release();
-        await page.getByRole('option').first().waitFor();
-        await page.locator('[data-trigger="ComboBox"] > .ovtrack.ov-y:not([hidden])').waitFor();
-        const geometry = await page.locator('[data-trigger="ComboBox"]').evaluate(menu => {
-          const panel = menu.getBoundingClientRect();
-          const track = menu.querySelector<HTMLElement>(':scope > .ovtrack.ov-y:not([hidden])')!.getBoundingClientRect();
-          return { edgeGap: panel.right - track.right, countGaps: [...menu.querySelectorAll('[role="option"] > span:last-child')]
-            .map(count => track.left - count.getBoundingClientRect().right) };
-        });
-        assert.ok(geometry.edgeGap >= 0 && geometry.edgeGap <= 2, '滚动条没有贴在候选面板右边缘');
-        assert.ok(geometry.countGaps.every(gap => gap >= 4), '滚动条命中区与标签计数重叠');
-        await input.press('Escape');
-        await page.getByRole('listbox', { name: '搜索结果' }).waitFor({ state: 'hidden' });
-        assert.equal(await page.locator('dialog[open]').count(), 1, '收起候选时关闭了标签表单');
-        assert.equal(await input.inputValue(), 'tag');
-        await input.press('Escape');
-        await page.locator('dialog[open]').waitFor({ state: 'hidden' });
-        assert.deepEqual(opened.problems, []);
-      } finally {
-        release();
-        await opened.close();
-      }
-    });
-  }
-
   it('名册多选浮条与展开的侧栏重叠时仍能接收点击', { timeout: 60_000 }, async () => {
     const opened = await openIndexPage(browser, '/performers');
     const { page } = opened;
@@ -643,7 +582,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
     } finally { await opened.close(); }
   });
 
-  it('标签多选坞出现时页底按实际高度留白；在线词表的类型色走上游 tag_type 那一套', { timeout: 60_000 }, async () => {
+  it('标签多选坞出现时页底按实际高度留白', { timeout: 60_000 }, async () => {
     const opened = await openIndexPage(browser, '/tags');
     try {
       const page = opened.page;
@@ -657,18 +596,6 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         required: (element as HTMLElement).offsetHeight + parseFloat(getComputedStyle(element).bottom) + 16,
       }));
       assert.ok(clearance.padding >= clearance.required, `选择坞下方留白不足：${JSON.stringify(clearance)}`);
-      await page.locator('#index [role="tab"][data-tab="online"]').click({ timeout: 5_000 });
-      const dot = page.locator('#index [data-alpha-tag][data-tag-cat="r34-artist"] [data-tag-dot]');
-      await dot.waitFor({ timeout: 5_000 });
-      assert.equal(await dot.evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(227, 108, 108)');
-      // 在线词表浮条复用标签规则入口，页底按浮条的实际高度留白。
-      await dock.getByRole('button', { name: '设置标签规则', exact: true }).waitFor({ timeout: 5_000 });
-      assert.equal(await dock.count(), 1, '在线词表只摆它自己那一条多选坞');
-      const online = await dock.evaluate((element) => ({
-        padding: parseFloat(getComputedStyle(document.querySelector('#index .peach-react')!).paddingBottom),
-        required: (element as HTMLElement).offsetHeight + parseFloat(getComputedStyle(element).bottom) + 16,
-      }));
-      assert.ok(online.padding >= online.required, `在线词表选择坞下方留白不足：${JSON.stringify(online)}`);
       assert.deepEqual(opened.problems, []);
     } finally {
       await opened.close();
@@ -748,12 +675,11 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
     }
   });
 
-  it('统计、高清版和配置空清单有背景与边框，窄屏不越界', { timeout: 60_000 }, async () => {
+  it('统计、高清版和诊断空清单有背景与边框，窄屏不越界', { timeout: 60_000 }, async () => {
     const cases = [
       { path: '/stats', title: '还没有视频', height: 320 },
       { path: '/quality-goals', title: '没有标记中的高清版目标', height: 320 },
       { path: '/settings/diagnostics', title: '清单为空', height: 240 },
-      { path: '/settings/subscriptions', title: '没有可配置的来源', height: 240 },
     ];
     for (const viewport of [DESKTOP, MOBILE]) {
       for (const example of cases) {
@@ -763,7 +689,6 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
             await route.fulfill({ json: { ...report, by_loc: [] } });
           });
           await page.route('**/api/quality-goals?**', route => route.fulfill({ json: { total: 0, items: [] } }));
-          await page.route('**/api/follow/credentials', route => route.fulfill({ json: { providers: [] } }));
           await page.route('**/api/diagnostics', async route => {
             const report = await (await route.fetch()).json();
             report.library.groups = { empty: { label: '空清单样例', status: 'ok', count: 0, items: [], truncated: false } };
@@ -867,18 +792,12 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         targets: ['[data-skeleton] [data-entity-foot] [data-hero-ring]'],
         prepare: (page) => page.route(/\/api\/entity\/shapes/, (route) => route.fulfill({ json: {
           ok: true, entities: [{ id: 90_001, kind: 'performer', names: [name], parts: ['costars'] }] } })) },
-      { path: '/data-cleanup', ready: '[data-skeleton="cleanup"] [data-skeleton-action]',
-        targets: ['[data-skeleton] .inline-grid > div', '[data-skeleton] a[href="/sources"]',
-          '[data-skeleton] [data-skeleton-action]'] },
+      { path: '/data-cleanup', ready: '#libraryProcessing [data-content-skeleton] [data-skeleton-action]',
+        targets: ['#libraryProcessing [data-content-skeleton] [data-skeleton-action]'] },
       { path: '/data-cleanup/media-repair', ready: '[data-skeleton="cleanup/media-repair"] [data-skeleton-action]',
         targets: ['[data-skeleton] [data-skeleton-action]'] },
       { path: '/review', ready: '[data-skeleton="review"] .reviewtabs button',
         targets: ['[data-skeleton] .reviewtabs button', '[data-skeleton] .skeletoncard'] },
-      { path: '/follow', ready: '.followauthors .avskeleton',
-        targets: ['.followauthors .avskeleton', '.followworks .brandskeleton', '[data-skeleton^="cards/"] > div > *'] },
-      { path: '/subscriptions', ready: '[data-skeleton="board/subscriptions"] .ui-follow-skeleton-toolbar',
-        targets: ['[data-skeleton] .ui-follow-skeleton-toolbar [data-follow-toolbar-controls] button',
-          '[data-skeleton] .ui-follow-skeleton-toolbar [data-follow-toolbar-actions] > button:nth-of-type(1)'] },
     ];
     for (const { path, ready, targets, prepare } of pages) {
       const opened = await visit(browser, '/', DESKTOP);
@@ -910,7 +829,7 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
           const hit = await page.evaluate(([px, py]) => {
             const at = document.elementFromPoint(px!, py!);
             return { cursor: at ? getComputedStyle(at).cursor : '',
-              inside: !!at?.closest('[data-skeleton],.avskeleton,.brandskeleton,.tagskeleton,.skeletoncard'),
+              inside: !!at?.closest('[data-skeleton],[data-content-skeleton],.avskeleton,.brandskeleton,.tagskeleton,.skeletoncard'),
               disabled: !!at?.closest('button:disabled') };
           }, [x, y]);
           assert.ok(['auto', 'default', 'not-allowed'].includes(hit.cursor), `${path} ${target} 悬停换了光标：${hit.cursor}`);
@@ -922,10 +841,8 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
     }
   });
 
-  /* 建议由这里给，两组共 30 条，两个视口下字段下方都装不下。桌面取 1280×1000，
-     字段下缘在视口中段偏下，正是只能往下开、又放不全的那种处境。 */
-  it('浅色下看片那两枚标识悬停时有底，资料卡上带订阅新作开关', { timeout: 60_000 }, async () => {
-    // 演示库里没有人物实体：资料由这里给，入口与开关字段照服务端拼好下发的形状写。
+  it('浅色下看片那两枚标识悬停时有底', { timeout: 60_000 }, async () => {
+    // 演示库里没有人物实体：资料由这里给，入口字段照服务端拼好下发的形状写。
     const name = '七沢みあ';
     const opened = await visit(browser, '/', DESKTOP);
     try {
@@ -936,7 +853,6 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
         representative_asset_id: null,
         entry_links: [{ site: 'javdb', label: 'JavDB', ordinal: '', slot: 'mark',
           mark: 'mark-javdb', url: 'https://javdb.com/actors/NPD3' }],
-        feed: { following: false },
       } }));
       await opened.page.goto(new URL(`/performers/${encodeURIComponent(name)}`,
         opened.page.url()).href, { waitUntil: 'load' });
@@ -955,76 +871,10 @@ describe('设计决定：数据管理、索引页与资料页头', () => {
       }));
       assert.notEqual(faces.mark, 'rgba(0, 0, 0, 0)', '悬停没有垫底');
       assert.notEqual(faces.mark, faces.card, '悬停底色和资料卡同色，看不出来');
-      const toggle = opened.page.getByRole('switch', { name: '订阅新作' });
-      assert.equal(await toggle.count(), 1, '资料卡上没有订阅新作开关');
-      assert.equal(await toggle.isChecked(), false);
-      const feed = opened.page.locator('[data-entry-feed]');
-      await opened.page.emulateMedia({ reducedMotion: 'no-preference' });
-      assert.equal(await feed.evaluate((element) => getComputedStyle(element).animationName),
-        'entryfeed-breathe', '没订的那枚图标不呼吸，一枚墨色小图标没人注意到');
-      const tip = opened.page.locator('#entityFeedTip');
-      assert.equal(await tip.isVisible(), false);
-      await feed.hover();
-      assert.equal(await tip.isVisible(), true, '悬停没有说明这枚图标是干嘛的');
-      assert.equal(await tip.innerText(), '订阅新作');
-      const placed = await tip.evaluate((element) => {
-        const box = element.getBoundingClientRect();
-        return box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight;
-      });
-      assert.ok(placed, '说明浮层越出了视口');
-      await toggle.focus();
-      await opened.page.keyboard.press('Escape');
-      assert.equal(await tip.isVisible(), false, 'Escape 收不起说明浮层');
     } finally {
       await opened.close();
     }
   });
-
-  for (const viewport of [DESKTOP, MOBILE]) {
-    it(`订阅新作的说明浮层整块露在外面：不被资料卡裁掉，也不被同台艺人那条盖住（${viewport.name}）`, { timeout: 60_000 }, async () => {
-      const opened = await openPerformer(browser, viewport);
-      try {
-        const page = opened.page;
-        const feed = page.locator('[data-entry-feed]');
-        await feed.hover();
-        const tip = page.locator('#entityFeedTip');
-        await tip.waitFor({ state: 'visible', timeout: 5_000 });
-        const placement = await tip.evaluate((element) => {
-          const box = element.getBoundingClientRect();
-          const clippedBy: string[] = [];
-          // 顶层里的元素不受祖先 overflow 裁切，只有写在文档流里的浮层才要逐层量。
-          const topLayer = element.matches(':popover-open');
-          for (let node = topLayer ? null : element.parentElement; node; node = node.parentElement) {
-            const style = getComputedStyle(node);
-            if (style.overflowX === 'visible' && style.overflowY === 'visible') continue;
-            const clip = node.getBoundingClientRect();
-            if (box.left < clip.left - 0.5 || box.right > clip.right + 0.5
-              || box.top < clip.top - 0.5 || box.bottom > clip.bottom + 0.5) clippedBy.push(node.className || node.tagName);
-          }
-          // 浮层本身不接指针；临时放开再问四条边和正中最上面是谁，盖在它上面的东西就现形了。
-          // 取样点离角 16px：圆角外那一小块本来就不属于它。
-          element.style.pointerEvents = 'auto';
-          const [midX, midY] = [box.left + box.width / 2, box.top + box.height / 2];
-          const covered = [[box.left + 16, box.top + 2], [box.right - 16, box.top + 2], [box.left + 16, box.bottom - 2],
-            [box.right - 16, box.bottom - 2], [box.left + 2, midY], [box.right - 2, midY], [midX, midY]]
-            .map(([x, y]) => document.elementFromPoint(x!, y!))
-            .filter((hit) => !hit || !element.contains(hit)).map((hit) => hit?.className || 'null');
-          element.style.pointerEvents = '';
-          return { inView: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight,
-            clippedBy, covered, below: box.top >= document.querySelector('[data-entry-feed]')!.getBoundingClientRect().bottom };
-        });
-        assert.ok(placement.inView, '说明浮层越出了视口');
-        assert.deepEqual(placement.clippedBy, [], '说明浮层被外层容器裁掉了一截');
-        assert.deepEqual(placement.covered, [], '说明浮层被别的东西盖住了');
-        assert.ok(placement.below, '视口下方放得下时说明浮层应该在图标下面');
-        const page_ = await layout(page);
-        assert.ok(page_.scrollWidth <= page_.viewportWidth, '说明浮层把页面撑出了横向滚动');
-        assert.deepEqual(opened.problems, []);
-      } finally {
-        await opened.close();
-      }
-    });
-  }
 
   // 1000px 窗口侧栏展开时内容区只剩七百来像素：三栏的判据量的是内容区，这一档要排成两层，
   // 身份那一栏不能被资料表挤到只剩一个字宽。

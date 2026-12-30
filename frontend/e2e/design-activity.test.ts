@@ -93,8 +93,7 @@ describe('任务页布局', () => {
           control: { state: 'running', actions: ['pause', 'cancel'] },
           resources: {
             cpu: { state: 'ready', percent: 61.6, high: true },
-            network: { state: 'unavailable', bytes_per_second: null, high: false, via: 'cloud',
-              reason: '网盘挂载的缓存与预读无法按任务取得实际网速' },
+            network: { state: 'unavailable', bytes_per_second: null, high: false, reason: '无法按任务取得实际网速' },
             sampled_at: '2026-11-03T08:02:20Z',
           },
         }],
@@ -107,7 +106,6 @@ describe('任务页布局', () => {
       const idle = await chips.locator('[data-task-resource]').evaluateAll(nodes =>
         Object.fromEntries(nodes.map(node => [(node as HTMLElement).dataset.taskResource, 'resourceIdle' in (node as HTMLElement).dataset])));
       assert.deepEqual(idle, { cpu: false, network: false });
-      assert.equal(await chips.locator('[data-task-resource="network"]').getAttribute('data-resource-via'), 'cloud');
       const link = page.locator('[data-task-subject="7"]');
       assert.equal(await link.getAttribute('href'), '/assets/6297');
       assert.equal(await link.getAttribute('title'), name);
@@ -132,11 +130,11 @@ describe('任务页布局', () => {
       assert.deepEqual(opened.problems, []);
     } finally { await opened.close() }
   });
-  for (const viewport of VIEWPORTS) it(`${viewport.name} 追更问题展示来源原因和管理入口`, async () => {
+  for (const viewport of VIEWPORTS) it(`${viewport.name} 任务问题展示来源原因和处理入口`, async () => {
     const opened = await visit(browser, '/tasks', viewport, async page => {
       await page.route('**/api/tasks*', route => route.fulfill({ json: {
-        available: true, running: [], skipped: [], finished: [{ id: 4038, task_key: 'follow-check',
-          task_label: '追更检查', trigger: 'scheduled', status: 'succeeded',
+        available: true, running: [], skipped: [], finished: [{ id: 4038, task_key: 'library-processing',
+          task_label: '扫描与采集', trigger: 'scheduled', status: 'succeeded',
           finished_at: '2026-10-20T00:00:00Z', result_summary: { source_failed: 51,
             issues: Array.from({ length: 51 }, (_, index) => ({ source: 12 + index, label: `示例作者 ${index + 1}`,
               provider: '示例站点', kind: '检查失败', error: 'HTTP 403：站点拒绝访问' })) },
@@ -181,11 +179,11 @@ describe('任务页布局', () => {
       assert.equal(layers.smaller, true);
       assert.notEqual(layers.metaColor, layers.nameColor);
       assert.equal(layers.reasonColor, layers.metaColor);
-      const link = card.getByRole('link', { name: '查看关注来源', exact: true });
-      assert.equal(await link.getAttribute('href'), '/subscriptions');
+      const link = card.getByRole('link', { name: '查看未完成项', exact: true });
+      assert.equal(await link.getAttribute('href'), '/data-cleanup#libraryProcessing');
       await link.click();
-      await opened.page.waitForURL('**/subscriptions');
-      await opened.page.locator('[data-empty-state]').filter({ hasText: '还没有关注来源' }).waitFor();
+      await opened.page.waitForURL(url => url.pathname === '/data-cleanup');
+      await opened.page.locator('#stats section[aria-label="扫描与采集"]').waitFor();
       await settle(opened.page);
       assert.deepEqual(opened.problems, []);
     } finally { await opened.close() }

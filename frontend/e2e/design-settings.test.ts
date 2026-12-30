@@ -1,4 +1,4 @@
-/* 设计决定：设置、口味、统计与筛选玻璃。读 `getComputedStyle` 断言用户定过的外观；共用的桩与浏览器生命周期在 `design-fixture.ts`。 */
+/* 设计决定：设置、统计与筛选玻璃。读 `getComputedStyle` 断言用户定过的外观；共用的桩与浏览器生命周期在 `design-fixture.ts`。 */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Browser } from 'playwright-core';
@@ -6,7 +6,7 @@ import { requiredEnv, settle, visit, VIEWPORTS } from './harness.ts';
 import { openHome, openPanel, ORDER, PANEL, stubServer } from './settings-fixture.ts';
 import { DESKTOP, MOBILE, tokenColor, settledRun, openActivity, openIndexPage, farthestShadow, holdApi, openLightbox, installDesignBrowser } from './design-fixture.ts';
 
-describe('设计决定：设置、口味、统计与筛选玻璃', () => {
+describe('设计决定：设置、统计与筛选玻璃', () => {
   let browser: Browser;
   installDesignBrowser((next) => { browser = next; });
 
@@ -91,10 +91,6 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
     }
   });
 
-  /* 首页「未入库的新作」那一排会自己横着走，每一帧都发一次 scroll。手机上侧栏是抽屉，
-     两枚弹层一打开就碰上它；演示库没有订阅，这一排由拦下的 `/api/feeds/discoveries`
-     画出来（字段以 `src/peach/web_feeds.py` 为准）。夹具关了动效，自动滚动不起步，
-     所以这里亲手滚它，发出的是同一种 scroll。 */
   it('设置里的光晕配色和侧栏配色卡是同一组预设色块，键盘选一档两处一起换', { timeout: 60_000 }, async () => {
     const opened = await visit(browser, '/', DESKTOP);
     try {
@@ -181,7 +177,7 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
   });
 
   /* ADR-0050：设置弹层只放一行一个值、改完就生效的控件；带「保存配置」的表单在配置页，
-     要确认、要看进度的长任务在数据管理页，订阅源在关注管理页。 */
+     要确认、要看进度的长任务在数据管理页。 */
   /* 设置面板：盖住整页的弹层与作品详情浮窗同一档遮罩、同一组进出场；遮罩不带模糊，值只来自 `--scrim`。
      动效要真跑起来才读得到关键帧名，这一条自建不减动态的上下文。 */
   it('设置面板的遮罩取 --scrim、不带模糊、压在最顶层，卡片用弹层那一组关键帧进出', { timeout: 60_000 }, async () => {
@@ -379,7 +375,7 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
         await openPanel(opened.page);
         for (const section of ['外观与导航', '浏览与播放', 'JAV 与新作', '搜索与推荐', '内容显示']) {
           await opened.page.locator(PANEL).getByRole('tab', { name: section, exact: true }).click();
-          const subheadings = ({ '浏览与播放': ['作品列表', '首页', '播放', '播放控制'], 'JAV 与新作': ['作品显示', '新作显示'] } as
+          const subheadings = ({ '浏览与播放': ['作品列表', '首页', '播放', '播放控制'], 'JAV 与新作': ['作品显示'] } as
             Record<string, string[] | undefined>)[section];
           if (subheadings) {
             const headings = await opened.page.locator(`${PANEL} [data-setting-group]:not([hidden]) [data-settings-subheading]`)
@@ -470,43 +466,6 @@ describe('设计决定：设置、口味、统计与筛选玻璃', () => {
       assert.ok((server.settings.sidebarOrder as string[]).length > ORDER.length, '加回的入口没有写进数据库');
       assert.equal(await trigger.evaluate((node) => getComputedStyle(node).cursor), 'not-allowed',
         '没有可添加的入口时触发器还是普通光标');
-      assert.deepEqual(opened.problems, []);
-    } finally {
-      await opened.close();
-    }
-  });
-
-  it('来源与订阅中禁用的自动检查开关降低轨道不透明度并使用禁止光标', { timeout: 60_000 }, async () => {
-    const opened = await visit(browser, '/', DESKTOP);
-    const { page } = opened;
-    try {
-      const server = await stubServer(page);
-      server.schedule.available = false;
-      await page.goto(new URL('/settings/library', page.url()).href, { waitUntil: 'load' });
-      await settle(page);
-      const source = () => page.getByRole('tablist', { name: '配置分区' }).getByRole('tab', { name: '来源与订阅', exact: true });
-      await source().click();
-      const toggle = page.getByRole('switch', { name: '自动检查更新', exact: true });
-      await toggle.and(page.locator(':disabled:checked')).waitFor({ state: 'attached', timeout: 10_000 });
-      const face = (node: Element) => {
-        const label = node.closest('label')!;
-        const track = getComputedStyle(label.querySelector(':scope > span[aria-hidden]')!);
-        return { opacity: Number(track.opacity), gradient: track.backgroundImage, cursor: getComputedStyle(label).cursor };
-      };
-      const blocked = await toggle.evaluate(face);
-      assert.equal(blocked.opacity, 0.5);
-      assert.equal(blocked.cursor, 'not-allowed');
-      server.schedule.available = true;
-      await page.reload({ waitUntil: 'load' });
-      await settle(page);
-      await source().click();
-      await toggle.and(page.locator(':enabled:checked')).waitFor({ state: 'attached', timeout: 10_000 });
-      const live = await toggle.evaluate(face);
-      assert.equal(live.opacity, 1);
-      assert.equal(live.cursor, 'pointer');
-      assert.notEqual(live.gradient, 'none');
-      assert.equal(blocked.gradient, live.gradient, '两种状态应比较同一个已开启的开关');
-      assert.ok(blocked.opacity < live.opacity, '禁用轨道的视觉强度没有降低');
       assert.deepEqual(opened.problems, []);
     } finally {
       await opened.close();

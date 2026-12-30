@@ -1,18 +1,17 @@
 /* 设置面板（`settings-panel` 岛）的桩与入口：`settings-panel.test.ts` 与设计决定用例（`design-*.test.ts`）共用。
  *
- * 跟数据库走的 `/api/settings` 与两份机器状态（`/api/follow/schedule`、`/api/thumbnail-jobs`）各给一份
+ * 跟数据库走的 `/api/settings` 与机器状态 `/api/thumbnail-jobs` 各给一份
  * 内存桩：读写都由它接住，好看写进去的是什么，也让「刷新后保持」不依赖临时服务上的状态。 */
 import type { Browser, Page, Request } from 'playwright-core';
 
 import { settle, visit, VIEWPORTS, type Viewport, type Visit } from './harness.ts';
 
 export const PANEL = '#settingsPanel';
-export const ORDER = ['', 'follow', 'jav', 'performers', 'tags', 'studios', 'flagged', 'manage'];
+export const ORDER = ['', 'performers', 'jav', 'tags', 'studios', 'flagged', 'manage'];
 const DESKTOP = VIEWPORTS.find((viewport) => !viewport.mobile)!;
 
 export interface Server {
   settings: Record<string, unknown>;
-  schedule: Record<string, unknown>;
   thumbnails: Record<string, unknown>;
   /** 三个写接口收到的请求体，按到达顺序。 */
   posts: { path: string; body: Record<string, unknown> }[];
@@ -26,10 +25,6 @@ export async function stubServer(page: Page): Promise<Server> {
       sidebarOrder: [...ORDER], metadataRefreshDays: 30, followInitialDays: 30, postSetupTutorialDone: true,
       organizeTemplates: {}, feedHideGroupCompilations: true, feedHideSoloCompilations: false, feedHideExcerpts: true,
       searchHistoryLimit: 10,
-    },
-    schedule: {
-      available: true, enabled: true, interval_minutes: 180, running: false, last_error: null,
-      last_finished_at: '2026-09-30T08:00:00Z', last_added: 3, next_run_at: null,
     },
     thumbnails: { mode: 'precise', status: 'idle' },
     posts: [],
@@ -46,7 +41,6 @@ export async function stubServer(page: Page): Promise<Server> {
     Object.assign(server.settings, sent);
     return { ok: true, ...server.settings };
   });
-  await route('/api/follow/schedule', (sent) => Object.assign(server.schedule, sent));
   await route('/api/thumbnail-jobs', (sent) => Object.assign(server.thumbnails, sent));
   return server;
 }

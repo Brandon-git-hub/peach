@@ -89,84 +89,15 @@ describe('本地与在线艺人共用名册布局', () => {
     });
   }
   for (const viewport of VIEWPORTS) {
-    it(`订阅标记在各名册版式中可见（${viewport.name}）`, { timeout: 60_000 }, async () => {
-      const opened = await visit(browser, '/performers', viewport);
-      try {
-        const page = opened.page;
-        let following = true;
-        await page.route('**/api/index?**', route => route.fulfill({ json: {
-          items: [
-            { k: '已订阅人物', n: 3, entity_id: 901, following, has_image: true },
-            { k: '停用订阅人物', n: 2, entity_id: 902, following: false },
-            { k: '没有订阅人物', n: 1, entity_id: 903 },
-          ], has_more: false,
-        } }));
-        await page.route('**/entity-image?**', route => route.fulfill({
-          contentType: 'image/svg+xml',
-          body: '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="190"><rect width="180" height="190" fill="#888"/></svg>',
-        }));
-        await page.reload({ waitUntil: 'load' });
-        for (const [label, layout] of [['紧凑 · 圆形头像', 'compact'], ['大图 · 竖幅头像', 'big'], ['列表', 'list']]) {
-          await page.getByRole('radio', { name: label, exact: true }).press('Space');
-          await page.locator(`#index [data-index-grid][data-layout="${layout}"]`).waitFor();
-          const marker = page.locator('#index [data-k="已订阅人物"]').getByRole('img', { name: '已订阅新作', exact: true });
-          await marker.waitFor({ timeout: 5_000 });
-          await page.waitForFunction(() => {
-            const image = document.querySelector<HTMLImageElement>('#index [data-k="已订阅人物"] img');
-            return image?.complete && image.naturalWidth > 0;
-          });
-          assert.equal(await page.locator('#index [data-index-feed]').count(), 1);
-          for (const dark of [false, true]) {
-            await page.evaluate(dark => {
-              document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-              document.documentElement.classList.toggle('dark', dark);
-            }, dark);
-            const tone = await marker.evaluate(node => {
-              const badge = node;
-              const probe = document.createElement('span');
-              probe.style.color = 'var(--feed-mark)'; node.append(probe);
-              const orange = getComputedStyle(probe).color; probe.remove();
-              return { foreground: getComputedStyle(badge).color, orange, background: getComputedStyle(badge).backgroundColor };
-            });
-            assert.equal(tone.foreground, tone.orange);
-            assert.notEqual(tone.background, 'rgba(0, 0, 0, 0)');
-          }
-          assert.equal(await marker.evaluate(node => {
-            const a = node.getBoundingClientRect(), b = node.closest('[data-index-cell]')!.getBoundingClientRect();
-            return a.width >= 14 && Math.abs(a.width - a.height) < 0.5
-              && a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom;
-          }), true);
-          assert.equal(await marker.evaluate(node => {
-            const box = node.getBoundingClientRect();
-            return [box.top + 3, (box.top + box.bottom) / 2, box.bottom - 3].every(y => {
-              const hit = document.elementFromPoint((box.left + box.right) / 2, y);
-              return hit === node || (hit !== null && node.contains(hit));
-            });
-          }), true, 'RSS 标记应完整可见');
-          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-          await page.locator('#index [data-index-grid]').screenshot({
-            path: `../build/continuation-rss/rss-${viewport.name}-${layout}.png`,
-          });
-        }
-        following = false;
-        await page.reload({ waitUntil: 'load' });
-        await page.locator('#index [data-k="已订阅人物"]').waitFor({ timeout: 15_000 });
-        assert.equal(await page.locator('#index [data-index-feed]').count(), 0);
-        assert.deepEqual(opened.problems, []);
-      } finally { await opened.close() }
-    });
-  }
-  for (const viewport of VIEWPORTS) {
-    for (const [path, selected] of [['/performers', '艺人'], ['/creators', '卖家'],
-      ['/performers?scope=online', '在线']] as const) {
+    for (const [path, selected] of [['/performers', '艺人'], ['/creators', '卖家']] as const) {
       it(`加载占位页使用同级名册入口（${selected} · ${viewport.name}）`, { timeout: 60_000 }, async () => {
         const context = await browser.newContext({
-          viewport: { width: viewport.width, height: viewport.height }, isMobile: viewport.mobile,
+          locale: 'zh-CN', viewport: { width: viewport.width, height: viewport.height }, isMobile: viewport.mobile,
         });
         const page = await context.newPage();
         let release!: () => void;
         const gate = new Promise<void>(resolve => { release = resolve });
-        await page.route(url => url.pathname === '/api/index' || url.pathname === '/api/follow/authors', async route => {
+        await page.route(url => url.pathname === '/api/index', async route => {
           await gate;
           await route.continue();
         });
@@ -175,7 +106,7 @@ describe('本地与在线艺人共用名册布局', () => {
           await page.goto(requiredEnv('PEACH_E2E_ORIGIN') + path, { waitUntil: 'commit' });
           await page.locator('#index [data-skeleton]').first().waitFor();
           assert.equal(await page.locator('#index [role="tablist"]').count(), 1);
-          assert.deepEqual(await page.locator('#index [role="tab"]').allTextContents(), ['艺人', '卖家', '在线']);
+          assert.deepEqual(await page.locator('#index [role="tab"]').allTextContents(), ['艺人', '卖家']);
           assert.deepEqual(await page.locator('#index [role="tab"][aria-selected="true"]').allTextContents(), [selected]);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
           const waiting = await headControls(page, {
@@ -183,7 +114,7 @@ describe('本地与在线艺人共用名册布局', () => {
           release();
           await page.locator('#index [data-index-page]').waitFor();
           const roster = page.getByRole('navigation', { name: '人物名册', exact: true });
-          assert.deepEqual(await roster.getByRole('link').allTextContents(), ['艺人', '卖家', '在线']);
+          assert.deepEqual(await roster.getByRole('link').allTextContents(), ['艺人', '卖家']);
           assert.deepEqual(await roster.locator('a[aria-current="page"]').allTextContents(), [selected]);
           const ready = await headControls(page, {
             search: '#index [data-index-search] [data-rac]', icon: '#index [data-index-search] svg',
@@ -201,9 +132,6 @@ describe('本地与在线艺人共用名册布局', () => {
         const names = ['Jul3D', 'LazyProcrastinator', 'Suzutaru 3D (鈴太郎3D)', '很长的艺人名称'.repeat(6)];
         await page.route('**/api/index?**', route => route.fulfill({ json: {
           items: names.map(k => ({ k, n: 3 })), has_more: false,
-        } }));
-        await page.route('**/api/follow/authors?**', route => route.fulfill({ json: {
-          items: names.map(k => ({ k, key: k, n: 3, avatar: '', avatar_fallback: '', providers: [] })), has_more: false,
         } }));
         await page.reload({ waitUntil: 'load' });
         const cell = page.locator('#index [data-index-cell]').first();
@@ -224,19 +152,15 @@ describe('本地与在线艺人共用名册布局', () => {
           const layout = label.startsWith('紧凑') ? 'compact' : 'big';
           await page.locator(`#index [data-index-grid][data-layout="${layout}"]`).waitFor();
           await settle(page);
-          const local = await measure();
-          await roster.getByRole('link', { name: '在线', exact: true }).click();
-          await page.locator('#index [data-follow-author][data-index-cell]').first().waitFor();
-          await settle(page);
-          const online = await measure();
-          assert.deepEqual(online, local, '在线卡片与本地卡片的布局不同');
-          assert.ok(online.every(item => item.width >= 150 && item.contained && item.whiteSpace === 'normal'));
+          const performers = await measure();
+          assert.ok(performers.every(item => item.width >= 150 && item.contained && item.whiteSpace === 'normal'));
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
           assert.equal(await roster.count(), 1);
-          assert.deepEqual(await roster.getByRole('link').allTextContents(), ['艺人', '卖家', '在线']);
+          assert.deepEqual(await roster.getByRole('link').allTextContents(), ['艺人', '卖家']);
           await roster.getByRole('link', { name: '卖家', exact: true }).click();
           await page.locator('#index [data-index-cell]').first().waitFor();
           await settle(page);
+          assert.deepEqual(await measure(), performers, '卖家卡片与艺人卡片的布局不同');
           assert.equal(await roster.count(), 1);
           assert.equal(await page.locator('#index [aria-label="身份分类"]').count(), 0);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);

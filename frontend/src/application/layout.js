@@ -415,9 +415,9 @@ export function syncHeaderActions(){
   const catalog=isCatalogPath(path)||path==='/trash';
   syncJavSelection(path,location.search);
   if((path==='/jav'||pageSelectPath(path))&&selectMode)setSelectMode(false,true);
-  /* 标签页两种范围都能多选：本地拼目录筛选，在线做隐藏与屏蔽。本地名册做批量动作，艺人页的在线那档不在内。 */
+  /* 标签页多选拼目录筛选，名册多选做批量动作。 */
   const tagsSelectable=path==='/tags';
-  const rosterSelectable=ROSTER_PATHS.has(path)&&!(path==='/performers'&&query.get('scope')==='online');
+  const rosterSelectable=ROSTER_PATHS.has(path);
   /* 处理队列页（重复文件、复核、高清升级、数据管理里的表格）的选择集归页面，右上角开关同样能用。
      实体页四种视图（名册、视频、照片、在线）都有可选的条目。 */
   const canSelect=catalog||['people','videos','photos','online'].includes(entityView)||tagsSelectable||rosterSelectable
