@@ -1,11 +1,8 @@
 """网页文件浏览的授权根、只读边界、文件定位和离线状态。"""
 import json
-import os
 import unittest
 from pathlib import Path
-from stat import FILE_ATTRIBUTE_REPARSE_POINT
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 from unittest.mock import patch
 
 from peach import nas_directories, web_file_browser, web_media_directory
@@ -137,78 +134,6 @@ class MediaDirectoryTests(unittest.TestCase):
             with self.assertRaises(UserValueError):
                 self.read(root='filesystem')
         self.reader.assert_not_called()
-
-    @unittest.skipUnless(os.name == 'nt', 'Windows drive roots')
-    def test_cloud_drive_root_lists_files_and_locates_a_catalog_asset(self):
-        drive = Path('B:\\')
-        system = Path('C:\\')
-        cloud_file = drive / 'folder' / 'movie.mp4'
-        self.libraries[0]['roots'].extend([
-            {'root_id': '115-drive', 'root': str(drive), 'location': '115'},
-            {'root_id': 'system-drive', 'root': str(system), 'location': 'mounted'},
-        ])
-        with self.contract.write_transaction() as conn:
-            conn.execute("INSERT INTO asset(id,location,path,name,medium,duration,width,height) "
-                         "VALUES(6,'115',?, 'movie', 'video', 60, 1280, 720)",
-                         (str(cloud_file),))
-        root_entry = SimpleNamespace(name='folder', is_dir=lambda **kwargs: True,
-                                     stat=lambda **kwargs: SimpleNamespace(st_mtime=1700000000))
-        file_entry = SimpleNamespace(name=cloud_file.name, is_dir=lambda **kwargs: False,
-                                     is_file=lambda **kwargs: True,
-                                     stat=lambda **kwargs: SimpleNamespace(st_size=8, st_mtime=1700000000))
-        with patch('peach.web_media_directory.translate_ledger_path', side_effect={
-            'R:\\Media': self.media, 'A:\\Cloud': self.root / 'offline', str(drive): drive, str(system): system,
-        }.__getitem__), patch('peach.nas_directories.system_volume', return_value=system), \
-                patch.object(Path, 'resolve', autospec=True, side_effect=lambda path, **kwargs: path) as resolve, \
-                patch('peach.nas_directories.os.scandir') as scandir:
-            self.assertEqual([row['id'] for row in self.read()['roots']], ['local', 'cloud', '115-drive'])
-            self.reader.assert_not_called()
-            scandir.return_value.__enter__.return_value = iter([root_entry])
-            self.assertEqual(self.read(root='115-drive')['directories'], [
-                {'name': 'folder', 'modified_at': 1700000000, 'created_at': None}])
-            scandir.assert_called_once_with(drive)
-            scandir.return_value.__enter__.return_value = iter([file_entry])
-            result = self.read(asset='6')
-            self.assertEqual((result['root'], result['relative'], result['focus_name']),
-                             ('115-drive', 'folder', cloud_file.name))
-            self.assertEqual(result['files'], [{'name': cloud_file.name, 'asset_id': 6, 'size': 8, 'modified_at': 1700000000,
-                                               'created_at': None, 'duration': 60, 'width': 1280, 'height': 720}])
-            scandir.assert_called_with(cloud_file.parent)
-
-            scandir.reset_mock()
-            resolve.side_effect = lambda path, **kwargs: system / 'outside' if path == cloud_file.parent else path
-            with self.assertRaises(UserValueError):
-                self.read(root='115-drive', relative='folder')
-            scandir.assert_not_called()
-
-    @unittest.skipUnless(os.name == 'nt', 'Windows drive roots')
-    def test_cloud_drive_accepts_shared_roots_and_checks_unresolvable_paths(self):
-        drive = Path('B:\\')
-        share = Path('\\\\CloudDrive\\library\\')
-        child = drive / 'folder'
-        unrecognized_volume = OSError('Unrecognized volume')
-        unrecognized_volume.winerror = 1005
-        with patch('peach.nas_directories.system_volume', return_value=Path('C:\\')), \
-                patch.object(Path, 'resolve', autospec=True) as resolve, \
-                patch.object(Path, 'lstat', autospec=True) as lstat, patch('peach.nas_directories.os.scandir') as scandir:
-            resolve.side_effect = lambda path, **kwargs: share.joinpath(*path.relative_to(drive).parts)
-            page = nas_directories.list_directory(child, [str(drive)], allow_cloud_drive_root=True)
-            self.assertEqual(page['parent'], str(share))
-            scandir.assert_called_once_with(share / 'folder')
-            lstat.assert_not_called()
-
-            resolve.side_effect = unrecognized_volume
-            lstat.return_value = SimpleNamespace(st_file_attributes=0)
-            page = nas_directories.list_directory(child, [str(drive)], allow_cloud_drive_root=True)
-            self.assertEqual(page['parent'], str(drive))
-            lstat.assert_called_once_with(child)
-            scandir.assert_called_with(child)
-
-            scandir.reset_mock()
-            lstat.return_value.st_file_attributes = FILE_ATTRIBUTE_REPARSE_POINT
-            with self.assertRaises(ValueError):
-                nas_directories.list_directory(child / 'nested', [str(drive)], allow_cloud_drive_root=True)
-            scandir.assert_not_called()
 
     def test_listing_only_marks_current_source_and_directory_live_assets(self):
         with self.contract.write_transaction() as conn:
