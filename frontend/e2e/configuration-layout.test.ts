@@ -33,7 +33,7 @@ describe('配置表单与行间距', () => {
       const opened = await visit(browser, '/settings/library', viewport);
       const { page } = opened;
       try {
-        for (const section of ['媒体库与入库', '来源与订阅', '网络与访问', '应用与维护', '系统诊断']) {
+        for (const section of ['媒体库与入库', '采集来源', '网络与访问', '应用与维护', '系统诊断']) {
           await page.getByRole('tab', { name: section, exact: true }).click();
           await page.getByRole('heading', { name: section, exact: true, level: 2 }).waitFor();
           const toc = page.getByRole('navigation', { name: '本页目录', exact: true });

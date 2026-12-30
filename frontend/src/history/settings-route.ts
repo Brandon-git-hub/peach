@@ -8,7 +8,7 @@ export const PREFERENCE_SECTIONS = {
   content: t('navigation:preferenceSections.content'),
 } as const;
 export const CONFIGURATION_SECTIONS = {
-  library: t('navigation:configurationSections.library'), subscriptions: t('navigation:configurationSections.feeds'),
+  library: t('navigation:configurationSections.library'), subscriptions: t('navigation:configurationSections.sources'),
   network: t('navigation:configurationSections.network'),
   maintenance: t('navigation:configurationSections.maintenance'), diagnostics: t('navigation:configurationSections.diagnostics'),
 } as const;

@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "f8c31524-b29e-4f26-83b1-bcbc85dd8892", e._sentryDebugIdIdentifier = "sentry-dbid-f8c31524-b29e-4f26-83b1-bcbc85dd8892");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "c92f186e-6086-4957-9f40-394bf9f438b0", e._sentryDebugIdIdentifier = "sentry-dbid-c92f186e-6086-4957-9f40-394bf9f438b0");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, i, o, s) => {
@@ -4489,7 +4489,7 @@ var Ge = "peach.settings.v1", Ke = {
 		climaxCount: "Climax count",
 		climaxNote_one: "{{count, number}} climax",
 		climaxNote_other: "{{count, number}} climaxes",
-		cloudAndLocal: "Cloud and local",
+		storageLocations: "Storage locations",
 		contentTagCoverage: "Content tag coverage",
 		dailyPlays: "Daily plays",
 		disliked: "Disliked",
@@ -4967,13 +4967,11 @@ var Ge = "peach.settings.v1", Ke = {
 	}
 }, Xe = {
 	configurationSections: {
-		ai: "AI connections",
 		diagnostics: "Diagnostics",
-		downloads: "Downloads",
-		feeds: "Feeds",
 		library: "Library",
 		maintenance: "Maintenance",
-		network: "Network"
+		network: "Network",
+		sources: "Sources"
 	},
 	durationFilter: {
 		invalid: "Enter a valid non-negative duration. The maximum must be greater than 0.",
@@ -5358,7 +5356,7 @@ var Ge = "peach.settings.v1", Ke = {
 		contents: "On this page",
 		descriptions: {
 			library: "Manage media libraries and directories, and configure scanning, imports, and preview generation.",
-			sources: "Connect content sources and manage subscription fetching, metadata providers, and torrent search.",
+			sources: "Connect content sources and manage the scraping browser, covers, and title metadata sites.",
 			downloads: "Configure local and cloud download methods, destinations, and the browser script connection.",
 			network: "Manage access addresses, sign-in protection, HTTPS certificates, remote access, and the proxy.",
 			maintenance: "Manage app updates, automatic repairs, local operation, backups, and privacy.",
@@ -5998,7 +5996,7 @@ var Ge = "peach.settings.v1", Ke = {
 		defaultSortDirection: "Default sort direction",
 		detailAutoplay: "Autoplay when opening details",
 		playbackLoudness: "Loudness normalization",
-		playbackLoudnessHelp: "Reduce volume differences between videos. For local and fully cached Following videos, Peach measures loudness in the background after playback starts and applies the result as soon as it is ready. Safari and browsers on iPhone or iPad play the original audio.",
+		playbackLoudnessHelp: "Reduce volume differences between videos. For local and fully cached remote videos, Peach measures loudness in the background after playback starts and applies the result as soon as it is ready. Safari and browsers on iPhone or iPad play the original audio.",
 		feedLimit: "Number shown",
 		feedLimitHelp: "Maximum titles per new releases row on Home and performer pages.",
 		feedLimitInput: "Number of new releases shown",
@@ -6033,12 +6031,12 @@ var Ge = "peach.settings.v1", Ke = {
 		playbackHeading: "Playback",
 		previewImage: "Preview",
 		relatedLimit: "Related recommendations",
-		relatedLimitHelp: "Limits related recommendations in title and post details.",
+		relatedLimitHelp: "Limits related recommendations on title details.",
 		searchHistoryInput: "Search history",
 		searchHistoryLimit: "Search history limit",
 		searchHistoryLimitHelp: "Turn it off to stop recording new searches and hide existing history.",
 		searchRecommendations: "Show recommendations for empty search",
-		searchRecommendationsHelp: "Recommendations include titles, posts from followed accounts, and subscription releases.",
+		searchRecommendationsHelp: "Recommends random titles from your library.",
 		sectionsLabel: "Preference sections",
 		seekStep: "Skip interval",
 		seekStepHelp: "Arrow keys and double-tap seeking use the same time step.",
@@ -6195,7 +6193,7 @@ var Ge = "peach.settings.v1", Ke = {
 	backgroundWork: {
 		title: "Background tasks",
 		loudness: "Analyze loudness when idle",
-		loudnessHelp: "Measures newly imported local videos and newly cached full videos from Following. A two-hour sample took 18–19 seconds, used about 1.3 CPU cores on average, and read about 1.9 GB.",
+		loudnessHelp: "Measures newly imported local videos. A two-hour sample took 18–19 seconds, used about 1.3 CPU cores on average, and read about 1.9 GB.",
 		windowLabel: "Idle task hours",
 		windowHelp: "Tasks run after one minute without web playback, when library processing is idle. Hours follow the device running Peach and can span midnight.",
 		allHours: "Any time",
@@ -11198,7 +11196,7 @@ var Ge = "peach.settings.v1", Ke = {
 		capacityNotFound: "容量未知",
 		climaxCount: "高潮计数",
 		climaxNote: "高潮 {{count, number}}",
-		cloudAndLocal: "网盘与本地",
+		storageLocations: "存储位置",
 		contentTagCoverage: "内容标签覆盖",
 		dailyPlays: "每日播放",
 		disliked: "明确不喜欢",
@@ -11637,13 +11635,11 @@ var Ge = "peach.settings.v1", Ke = {
 	}
 }, at = {
 	configurationSections: {
-		ai: "AI 接入",
 		diagnostics: "系统诊断",
-		downloads: "下载渠道",
-		feeds: "来源与订阅",
 		library: "媒体库与入库",
 		maintenance: "应用与维护",
-		network: "网络与访问"
+		network: "网络与访问",
+		sources: "采集来源"
 	},
 	durationFilter: {
 		invalid: "请输入有效的非负时长，上限须大于 0",
@@ -12025,7 +12021,7 @@ var Ge = "peach.settings.v1", Ke = {
 		contents: "本页目录",
 		descriptions: {
 			library: "管理媒体库与文件夹，设置扫描、入库和预览生成方式。",
-			sources: "连接内容来源，管理订阅采集、资料站点和资源搜索。",
+			sources: "连接内容来源，管理采集浏览器、封面和作品资料站点。",
 			downloads: "配置本地与云端下载渠道、文件保存位置和浏览器脚本连接。",
 			network: "管理访问地址、登录保护、HTTPS 证书、远程访问和代理。",
 			maintenance: "管理应用更新、自动修复、本机运行、备份和隐私。",
@@ -12657,7 +12653,7 @@ var Ge = "peach.settings.v1", Ke = {
 		defaultSortDirection: "默认排序方向",
 		detailAutoplay: "打开详情自动播放",
 		playbackLoudness: "响度平衡",
-		playbackLoudnessHelp: "缩小视频之间的音量差。本地视频或已完整缓存的关注视频开始播放后，Peach 在后台测量响度，测完即生效。Safari 和 iPhone、iPad 上的浏览器播放原声。",
+		playbackLoudnessHelp: "缩小视频之间的音量差。本地视频或已完整缓存的远端视频开始播放后，Peach 在后台测量响度，测完即生效。Safari 和 iPhone、iPad 上的浏览器播放原声。",
 		feedLimit: "显示数量",
 		feedLimitHelp: "首页和人物页各自的新作栏最多显示多少部。",
 		feedLimitInput: "新作显示数量",
@@ -12692,12 +12688,12 @@ var Ge = "peach.settings.v1", Ke = {
 		playbackHeading: "播放",
 		previewImage: "预览图",
 		relatedLimit: "相关推荐数量",
-		relatedLimitHelp: "限制作品详情页和动态详情页的相关推荐数量。",
+		relatedLimitHelp: "限制作品详情页的相关推荐数量。",
 		searchHistoryInput: "搜索记录",
 		searchHistoryLimit: "搜索记录数量",
 		searchHistoryLimitHelp: "关闭后停止记录新搜索，并隐藏已有记录。",
 		searchRecommendations: "空搜索时显示推荐",
-		searchRecommendationsHelp: "推荐内容包括作品、关注动态和订阅新作。",
+		searchRecommendationsHelp: "从媒体库随机推荐作品。",
 		sectionsLabel: "设置分区",
 		seekStep: "快进 / 快退步长",
 		seekStepHelp: "方向键和双击快进快退使用同一时间步长。",
@@ -12845,7 +12841,7 @@ var Ge = "peach.settings.v1", Ke = {
 	backgroundWork: {
 		title: "后台任务",
 		loudness: "闲时预分析响度",
-		loudnessHelp: "提前测量新入库的本地视频和刚完整缓存的关注视频。2 小时样片实测 18–19 秒，平均占用约 1.3 个 CPU 核心，读盘约 1.9 GB。",
+		loudnessHelp: "提前测量新入库的本地视频。2 小时样片实测 18–19 秒，平均占用约 1.3 个 CPU 核心，读盘约 1.9 GB。",
 		windowLabel: "闲时任务时段",
 		windowHelp: "连续 1 分钟没有网页播放活动且资料处理空闲时才运行。时段按运行 Peach 的设备时间，可跨午夜。",
 		allHours: "全天",
@@ -38556,4 +38552,4 @@ zt();
 var Ty = document.getElementById("peach-page"), Ey = Ty ? wy[Ty.dataset.page ?? ""] : void 0;
 Ty && Ey && (0, Jt.createRoot)(Ty).render(/* @__PURE__ */ (0, U.jsx)(Cy, { children: /* @__PURE__ */ (0, U.jsx)(Ey, { data: { ...Ty.dataset } }) }));
 
-//# debugId=f8c31524-b29e-4f26-83b1-bcbc85dd8892
+//# debugId=c92f186e-6086-4957-9f40-394bf9f438b0

@@ -154,7 +154,7 @@ describe('普通 HTTP 的配置与播放', () => {
           })), { secure: false, uuid: 'undefined', random: 'function' });
           phase = `等待 ${path} 配置主体`;
           await expectBody(page, path, configurationBody(page));
-          await page.getByRole('tab', { name: '来源与订阅', exact: true }).click();
+          await page.getByRole('tab', { name: '采集来源', exact: true }).click();
           phase = `等待 ${path} 布局`;
           await settle(page, '.ui-configpage');
           const bounds = await layout(page);

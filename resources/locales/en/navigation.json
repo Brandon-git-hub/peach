@@ -1,12 +1,10 @@
 {
   "configurationSections": {
-    "ai": "AI connections",
     "diagnostics": "Diagnostics",
-    "downloads": "Downloads",
-    "feeds": "Feeds",
     "library": "Library",
     "maintenance": "Maintenance",
-    "network": "Network"
+    "network": "Network",
+    "sources": "Sources"
   },
   "durationFilter": {
     "invalid": "Enter a valid non-negative duration. The maximum must be greater than 0.",
