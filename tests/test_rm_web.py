@@ -866,10 +866,11 @@ class WebDataTests(unittest.TestCase):
                          [("Media", 1, 100), ("Media-more", 0, 0)])
 
     def test_stats_use_the_platform_system_volume_and_keep_the_old_alias(self):
-        def probe(root, *, system, timeout):
-            return {"online": True, "free": 20, "total": 100, "device": 0} if system else {"online": False}
+        def probe(roots, *, timeout):
+            return [{"online": True, "free": 20, "total": 100, "device": 0} if system else {"online": False}
+                    for _root, system in roots]
         with mock.patch.object(web_stats, "system_volume", return_value=Path("X:/")), \
-                mock.patch.object(web_stats, "volume_usage", side_effect=probe):
+                mock.patch.object(web_stats, "volume_usages", side_effect=probe):
             stats = rm_web.q_stats(self.contract)
         # 断言的是「用了 platform 给的系统卷」，不是盘符的字符串写法：
         # `Path("X:/")` 在 Windows 上渲染成 `X:\`、在 POSIX 上渲染成 `X:/`，
@@ -883,7 +884,7 @@ class WebDataTests(unittest.TestCase):
     @staticmethod
     def _probe(device=None):
         """子进程探测的替身：每个根都在线、读到同一份 20/100 容量；卷号默认按真实 `st_dev`，读不到为 0。"""
-        def probe(root, *, system, timeout):
+        def one(root):
             if device is not None:
                 number = device(root)
             else:
@@ -892,6 +893,9 @@ class WebDataTests(unittest.TestCase):
                 except OSError:
                     number = 0
             return {"online": True, "free": 20, "total": 100, "device": number}
+
+        def probe(roots, *, timeout):
+            return [one(root) for root, _system in roots]
         return probe
 
     def test_stats_report_system_and_resource_volumes(self):
@@ -900,7 +904,7 @@ class WebDataTests(unittest.TestCase):
                 mock.patch.object(web_stats, "system_volume", return_value=Path("X:/")), \
                 mock.patch.object(web_stats, "translate_ledger_path",
                                   side_effect=lambda value: Path(value)), \
-                mock.patch.object(web_stats, "volume_usage", side_effect=self._probe()):
+                mock.patch.object(web_stats, "volume_usages", side_effect=self._probe()):
             stats = rm_web.q_stats(self.contract)
 
         # 同一来源的几个根各占一行，用序号区分；单根来源不带序号。
@@ -926,7 +930,7 @@ class WebDataTests(unittest.TestCase):
             stack.enter_context(mock.patch.object(web_stats, "system_volume", return_value=system))
             stack.enter_context(mock.patch.object(
                 web_stats, "translate_ledger_path", side_effect=lambda value: Path(value)))
-            stack.enter_context(mock.patch.object(web_stats, "volume_usage", side_effect=self._probe(device)))
+            stack.enter_context(mock.patch.object(web_stats, "volume_usages", side_effect=self._probe(device)))
             stats = rm_web.q_stats(self.contract)
         for row in stats["storage_volumes"]:
             self.assertEqual(set(row), {"kind", "label", "label_code", "label_params",
@@ -1007,6 +1011,26 @@ class WebDataTests(unittest.TestCase):
         # 几个根并行探测，整页只等一个期限。
         self.assertLess(time.monotonic() - started, 8)
         self.assertEqual([row["online"] for row in rows], [False, False, False])
+
+    def test_one_process_probes_every_root_and_a_stuck_one_keeps_the_other_answers(self):
+        original_run = subprocess.run
+        started = []
+
+        def stuck_after_one_answer(command, **options):
+            started.append(command)
+            code = ("import json, time; "
+                    "print(json.dumps({'root': 1, 'value': {'online': True}}), flush=True); time.sleep(60)")
+            return original_run([sys.executable, "-c", code], **options)
+        with tempfile.TemporaryDirectory() as tmp:
+            roots = [(Path(tmp), True), (Path(tmp), False), (Path(tmp) / "missing", False)]
+            answers = media_io.volume_usages(roots, timeout=30)
+            with mock.patch.object(media_io.subprocess, "run", side_effect=stuck_after_one_answer):
+                stuck = media_io.volume_usages(roots, timeout=3)
+        self.assertEqual([answer["online"] for answer in answers], [True, True, False])
+        self.assertEqual(answers[0]["device"], answers[1]["device"])
+        self.assertGreater(answers[1]["total"], 0)
+        self.assertEqual(len(started), 1)
+        self.assertEqual([answer["online"] for answer in stuck], [False, True, False])
 
     def test_items_support_duration_range(self):
         result = rm_web.q_items(
