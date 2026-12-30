@@ -52,7 +52,7 @@ from .processing_control import checkpoint
 from .scan_timings import ScanTimings
 from .fsutil import atomic_write_text
 from .user_messages import UserFacingError
-from .discovery_rules import system_directory, system_path
+from .discovery_rules import partial_download, system_directory, system_path
 from .catalog_rules import AUDIO_EXTENSIONS, VIDEO_EXTENSIONS, is_local_extra
 
 VIDEO = VIDEO_EXTENSIONS
@@ -187,6 +187,24 @@ def _upsert_records(connection, batch, registered, conflicts, *, registered_adde
                 'SELECT id FROM asset WHERE location=? AND path IN ('
                 + ','.join('?'*len(portion))+')', (location, *portion)))
     return ids
+
+
+#: 新文件最后一次修改后要静置这么久才登记，环境变量 `PEACH_SCAN_SETTLE_SECONDS` 可改（测试运行器
+#: 设为 0）。Samba 复制、下载器写盘期间修改时间一直在刷新，登记一个还在长大的文件会记下错误的
+#: 大小，抽帧与采集也会读到截断的内容；跳过的文件下一次扫描或定时同步（`auto_sync`）再收。
+#: 已登记的文件不受影响，覆盖写入照常按新快照更新。
+SETTLE_SECONDS = 60
+
+
+def settle_seconds() -> float:
+    try:
+        return max(float(os.environ.get('PEACH_SCAN_SETTLE_SECONDS', SETTLE_SECONDS)), 0)
+    except ValueError:
+        return SETTLE_SECONDS
+
+
+def still_writing(mtime: float, now: float | None = None) -> bool:
+    return (time.time() if now is None else now) - mtime < settle_seconds()
 
 
 def medium_of(name: str) -> str:
@@ -750,6 +768,18 @@ def _follow_case_rename(connection, registered, conflicts, location, ledger_root
         registered[key] = ledger_path
 
 
+def _entry_skip(entry, ledger_path, registered, new_only) -> str | None:
+    """`known`：增量扫描时已登记，不再读属性；`arriving`：下载半成品或还在写的新文件，下一次再收。"""
+    if ledger_path.casefold() in registered:
+        return 'known' if new_only else None
+    if partial_download(entry.name):
+        return 'arriving'
+    try:
+        return 'arriving' if still_writing(entry.stat().st_mtime) else None
+    except OSError:
+        return None
+
+
 def _scan_file_stat(connection, identities, registered, observations, location, ledger_path, directory, entry, *,
                     direct, relocate=lambda path: None):
     """读取本次文件快照，接回已移动的身份或同番号的旧行，并积累提交后的身份观测。"""
@@ -900,8 +930,10 @@ def _scan_location(
                               path=ledger_path, library_roots=library_roots):
                     skipped += 1
                     continue
-                if new_only and ledger_path.casefold() in registered:
-                    here[name] = (None, None)
+                skip = _entry_skip(entry, ledger_path, registered, new_only)
+                if skip:
+                    if skip == 'known':
+                        here[name] = (None, None)
                     continue
                 _follow_case_rename(connection, registered, conflicts, location, ledger_root, walk_root,
                                     ledger_path, Path(directory) / name, direct=read_directory is None)

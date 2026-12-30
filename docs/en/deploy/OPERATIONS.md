@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/OPERATIONS.md sha256:d72d44ca117c -->
+<!-- translated-from: docs/deploy/OPERATIONS.md sha256:bb76e684faea -->
 
 # Daily use and maintenance
 
@@ -43,6 +43,8 @@ For everyday scanning, use **Manage → Library tools → Scan & fetch**. In a t
 - If a command-line scan is interrupted, run it again with the same source and root directory to continue. After a full scan finishes, the next scan checks the whole directory again.
 - If a directory has a purpose set and **Apply to new files** is on, newly registered files are classified by the nearest rule. Existing conflicts are kept. See [Directory browsing](../guide/DIRECTORY_BROWSING.md).
 
+Downloads in progress aren't registered: temporary suffixes from browsers, qBittorrent, aria2, and yt-dlp (such as `.part`, `.!qB`, `.crdownload`, and `.ytdl`), and the separate audio and video parts yt-dlp downloads (such as `title.f137.mp4`). A file that isn't registered yet is also skipped when it was last modified less than 60 seconds ago, because its modification time keeps changing while Samba copies it or a downloader writes it; the next scan registers it. Files that are already registered aren't affected.
+
 Scans skip the recycle bins, snapshots, and metadata directories that NAS systems and operating systems create. Matching uses the full directory name, for example Synology's `@eaDir`, `#recycle`, and `#snapshot`; QNAP's `@Recycle` and `.@__thumb`; TrueNAS's `.zfs`; NetApp's `.snapshot`; fnOS's `.@#local`; macOS's `.Spotlight-V100` and `.Trashes`; Windows's `System Volume Information` and `$Recycle.Bin`; and Linux's `.Trash-<UID>`. System files such as `._xxx`, `.DS_Store`, `Thumbs.db`, and `desktop.ini` aren't registered either. Peach doesn't treat every directory that starts with `@` or a dot as a system directory: `@creator/movie.mp4` and `.hidden.mp4` are registered as usual.
 
 ### Sync options
@@ -55,6 +57,10 @@ The main button on the scan and fetch card is **Sync new files**. It lists the d
 - **Library maintenance**: Checks all files and reuses existing metadata and previews. You can also run scanning, metadata fill-in, cover fill-in, or preview fill-in on its own.
 
 A source being offline doesn't mean its files were deleted.
+
+### Scheduled sync
+
+Set the environment variable `PEACH_AUTO_SYNC_MINUTES` (for example `10`) in the deployment, and Peach runs "Sync new files" every this many minutes, so files placed directly in a library directory are added on their own. Each round first walks the local library directories and compares only the file list, without reading file contents: when the list matches the last sync, nothing starts; when a file is still being written (a partial download less than an hour old, or a new file unmodified for less than 60 seconds), it waits for the next round; when a processing task is already running, it also waits for the next round. Sources given as SMB addresses don't take part in scheduled sync.
 
 ### Recognition after renaming and moving
 

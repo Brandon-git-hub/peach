@@ -26,7 +26,7 @@ RUN_METADATA = frozenset({
 CREDENTIAL_FLAGS = frozenset({'GITHUB_TOKEN', 'CI_JOB_TOKEN', 'CI_REGISTRY_PASSWORD',
                               'CI_DEPENDENCY_PROXY_PASSWORD'})
 ENTRY_FLAGS = frozenset({'PYTHONPATH', 'PEACH_REPORTING_TEST_MODE', 'PEACH_TEST_RUN_TEMP',
-                         'PEACH_E2E_CHROME', 'PEACH_LANGUAGE'})
+                         'PEACH_E2E_CHROME', 'PEACH_LANGUAGE', 'PEACH_SCAN_SETTLE_SECONDS'})
 #: 整机名额的个数与持有标记只决定何时开跑，不改变被验证的环境；算进来的话，名额设置不同的两个会话
 #: 签出的记录互不承认，持有名额期间核对的键也会和开跑前对不上。
 SCHEDULING_FLAGS = frozenset({'PEACH_TEST_SLOTS', 'PEACH_TEST_SLOTS_HELD'})

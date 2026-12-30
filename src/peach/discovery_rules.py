@@ -1,4 +1,5 @@
-"""全量扫描、推送与下载登记共用的系统元数据判据。"""
+"""全量扫描、定时同步与下载登记共用的系统元数据与半成品判据。"""
+import os
 from pathlib import PureWindowsPath
 import re
 
@@ -44,3 +45,20 @@ def system_path(path: str) -> bool:
 
 def file_browser_trash_path(path: str | None) -> bool:
     return bool(path) and any(part.casefold() == FILE_BROWSER_TRASH for part in PureWindowsPath(path).parts)
+
+
+# 下载器与传输工具写到一半的文件：浏览器、qBittorrent/µTorrent、aria2、yt-dlp 的临时后缀，
+# 以及 yt-dlp 分开下载音视频时的格式分段（`片名.f137.mp4`、`片名.fhls-1080p.mp4`）和
+# 分片（`片名.mp4.part-Frag3`）。下载完成后它们会被改名或合并成正片，登记进账本只会留下
+# 一条很快失效的行。
+_PARTIAL_SUFFIXES = frozenset({
+    '.tmp', '.temp', '.part', '.partial', '.crdownload', '.download', '.downloading',
+    '.!qb', '.!ut', '.aria2', '.ytdl',
+})
+_PARTIAL_PATTERN = re.compile(r'\.part-frag\d+$|\.f(?:hls-[\w.-]+|\d+(?:-\d+)?)\.\w+$', re.IGNORECASE)
+
+
+def partial_download(name: str) -> bool:
+    lowered = name.casefold()
+    return (os.path.splitext(lowered)[1] in _PARTIAL_SUFFIXES
+            or _PARTIAL_PATTERN.search(lowered) is not None)

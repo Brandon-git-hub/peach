@@ -628,6 +628,19 @@ def retry_after_network_recovery(contract, sync=None):
         return None
 
 
+def sync_new_files_on_schedule(contract, sync=None):
+    """定时同步（`auto_sync.AutoSync`）发起一趟「同步新增文件」，等于替人点那个按钮。
+
+    已有任务在跑、或只读端时不发起并回 False，定时器下一轮再试。
+    """
+    if sync is not None and sync.read_only:
+        return False
+    if _current(contract).get('status') in ACTIVE:
+        return False
+    w_library_processing(contract, {'incremental': True}, automatic=True)
+    return True
+
+
 def _initial_speed(contract, control, previous, body, *, resume):
     """恢复沿用任务及旧记录的档位，新任务消费显式选择、待选值或默认值。"""
     from .processing_control import default_mode

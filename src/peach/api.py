@@ -473,6 +473,18 @@ def _configure_upgrade_repairs(settings, contract, sync):
     return service
 
 
+def _auto_sync(contract, sync):
+    """定时同步新增文件；间隔取 `PEACH_AUTO_SYNC_MINUTES`，未设时 `start` 不起线程。"""
+    from . import settings_file
+    from .auto_sync import AutoSync, interval_seconds
+    from .platform import translate_ledger_path
+    from .web_library_processing import sync_new_files_on_schedule
+
+    def roots():
+        return [translate_ledger_path(root) for roots in settings_file.active().locations.values() for root in roots]
+    return AutoSync(lambda: sync_new_files_on_schedule(contract, sync), roots, interval_seconds())
+
+
 def _installation_in_progress(database):
     from . import standalone_update, update_tasks
     return update_tasks.is_pausing(database) or standalone_update.installation_pending()
@@ -671,6 +683,7 @@ def create_app(
         on_recovered=lambda: retry_after_network_recovery(contract, sync))
     # 处理任务在外部采集前按它判断网（`library_processing._network_gate`）。
     contract.network_reachability = network_reachability
+    auto_sync = _auto_sync(contract, sync)
     resolver = FFmpegResolver(settings.ffmpeg_root)
     http_transport = HttpxTransport()
     filesystem = FilesystemBackend(
@@ -770,6 +783,7 @@ def create_app(
             # javdb 的节拍和独立采集脚本共用数据根里的同一个文件，两边同时跑也不超过它的速率上限。
             from .library_processing import share_source_limits
             share_source_limits(settings.follow_state_root)
+            auto_sync.start()
         warmup = asyncio.create_task(warm_startup_entries())
         aggregate_stop = asyncio.Event()
         aggregate_warmup = asyncio.create_task(_warm_ledger_aggregates(ledger_ready, contract, aggregate_stop))
@@ -802,6 +816,7 @@ def create_app(
             await asyncio.to_thread(automatic_updates.stop)
             await asyncio.to_thread(upgrade_repairs.stop)
             await asyncio.to_thread(network_reachability.stop)
+            await asyncio.to_thread(auto_sync.stop)
             await _stop_warmup(aggregate_warmup)
             # 死链检查和资源对账的后台线程是 daemon，本来挡不住进程退出；这里显式收
             # 一下，免得在途的那一轮在解释器拆卸期间还继续查库、往没人读的状态里写。

@@ -1353,6 +1353,8 @@ def isolated_temp(base: Path | None = None):
 if __name__ == "__main__":
     # 故障注入的默认错误日志属于当前测试进程，不能写进真实数据目录。
     os.environ["PEACH_REPORTING_TEST_MODE"] = "1"
+    # 测试刚写下的文件就要能扫进账本；新文件静置判据由 test_scan 自己设值验证。
+    os.environ["PEACH_SCAN_SETTLE_SECONDS"] = "0"
     # 命令行跟系统语言（ADR-0159 第三条）；测试按源语言断言，不随跑测试那台机器的语言变。
     # 运行器自己的输出仍跟本机语言，先记下来再固定。
     from peach.interface_text import local_language
