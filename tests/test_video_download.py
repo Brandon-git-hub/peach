@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import stat
 import tempfile
 import threading
@@ -73,7 +74,8 @@ class VideoDownloadTests(unittest.TestCase):
         video_download.install_tool(self.tools, fetch=lambda url: sums if url.endswith("SUMS") else body)
         installed = video_download.tool_path(self.tools)
         self.assertEqual(installed.read_bytes(), body)
-        self.assertTrue(installed.stat().st_mode & stat.S_IXUSR)
+        if os.name == "posix":  # Windows 没有可执行位
+            self.assertTrue(installed.stat().st_mode & stat.S_IXUSR)
 
         with self.assertRaises(UserValueError):
             video_download.install_tool(self.tools, fetch=lambda url: sums if url.endswith("SUMS") else b"tampered")
@@ -82,7 +84,8 @@ class VideoDownloadTests(unittest.TestCase):
     def test_cookies_are_split_by_site_and_private(self):
         self.assertEqual(video_download.save_cookies(self.secrets, COOKIES), ["x.com", "youtube.com"])
         saved = video_download.cookie_dir(self.secrets) / "x.com.txt"
-        self.assertEqual(stat.S_IMODE(saved.stat().st_mode), 0o600)
+        if os.name == "posix":  # Windows 不按 POSIX 权限位存
+            self.assertEqual(stat.S_IMODE(saved.stat().st_mode), 0o600)
         self.assertIn("ct0", saved.read_text())
         self.assertNotIn("PREF", saved.read_text())
 
@@ -110,8 +113,9 @@ class VideoDownloadTests(unittest.TestCase):
         self.assertNotIn("--cookies", args)
         self.assertEqual(args[args.index("-P") + 1], str(self.media))
         self.assertEqual(args[args.index("-o") + 1], "%(title).50s [%(id)s].%(ext)s")
-        with_cookie = video_download.command(tool, "https://x.com/a", self.media, Path("/s/x.com.txt"))
-        self.assertEqual(with_cookie[with_cookie.index("--cookies") + 1], "/s/x.com.txt")
+        cookie = Path("/s/x.com.txt")
+        with_cookie = video_download.command(tool, "https://x.com/a", self.media, cookie)
+        self.assertEqual(with_cookie[with_cookie.index("--cookies") + 1], str(cookie))
 
     def test_queue_reports_progress_file_and_failure(self):
         self._install_fake_tool()
