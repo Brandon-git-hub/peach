@@ -143,7 +143,7 @@ function ConfigurationGroups(
         const description = configurationDescriptionKey(id);
         return <div key={id} {...groupRoot(panel)}>
           <header className="flex min-w-0 flex-col gap-1">
-            <h2 className="text-title-2-medium text-text-primary" data-copy-key={`navigation.configurationSections.${id === 'sources' ? 'feeds' : id}`}>{title}</h2>
+            <h2 className="text-title-2-medium text-text-primary" data-copy-key={`navigation.configurationSections.${id}`}>{title}</h2>
             <p className="text-body-2-regular text-text-secondary select-text" data-copy-key={'settings.' + description}>
               {t('settings:' + description)}
             </p>

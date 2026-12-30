@@ -1085,35 +1085,17 @@ class SetupJsonContractTests(_SetupHttpCase):
 
 
 class StandaloneConfigurationTests(_Case):
-    def test_automatic_update_settings_roundtrip_and_access_boundaries(self):
-        from peach.automatic_updates import AutomaticUpdates
-        path = "/api/configuration/automatic-updates"
+    def test_release_update_endpoints_are_not_served(self):
+        """这份 fork 没有发行渠道：检查、自动更新设置与下载安装的接口都不提供，配置里也不带更新状态。"""
         headers = {"X-Token": "test-token"}
-        # 自动下载只在有应用内更新的 Windows 独立包上可选；macOS 被拒见 test_automatic_updates。
-        with self.client() as client, mock.patch("peach.distribution.in_app_update", return_value=True):
-            client.app.state.automatic_updates = AutomaticUpdates(self.root, available=True)
-            self.assertEqual(client.get(path).status_code, 401)
-            self.assertEqual(client.post(path, headers=dict(headers, Origin="https://evil.example"),
-                                         json={"mode": "check", "interval_hours": 24}).status_code, 403)
-            saved = client.post(path, headers=headers, json={"mode": "download", "interval_hours": 6})
-            self.assertEqual(saved.status_code, 200, saved.text)
-            self.assertEqual(client.get(path, headers=headers).json()["mode"], "download")
-            self.assertEqual(client.get("/api/configuration", headers=headers).json()["automatic_updates"]["interval_hours"], 6)
-            self.assertEqual(client.post(path, headers=headers, json={"mode": "off", "interval_hours": 24}).status_code, 200)
-        with self.client(address="192.0.2.9") as client:
-            self.assertEqual(client.get(path, headers=headers).status_code, 403)
-            self.assertEqual(client.post(path, headers=headers, json={}).status_code, 403)
-
-    def test_release_update_endpoints_require_local_authenticated_access(self):
-        with self.client() as client, mock.patch("peach.release_updates.check", return_value={"state": "current"}) as check:
-            self.assertEqual(client.get("/api/configuration/updates").status_code, 401)
-            response = client.get("/api/configuration/updates", headers={"X-Token": "test-token"})
-            self.assertEqual(response.json(), {"state": "current"})
-            check.assert_called_once()
-            self.assertEqual(client.post("/api/configuration/update", headers={"X-Token":"test-token", "Origin":"https://evil.example"}).status_code,403)
-        with self.client(address="192.0.2.9") as client:
-            for path in ("updates", "update-status"):
-                self.assertEqual(client.get(f"/api/configuration/{path}",headers={"X-Token":"test-token"}).status_code,403)
+        with self.client() as client, mock.patch("peach.release_updates.check") as check:
+            for method, path in (("get", "updates"), ("get", "automatic-updates"), ("post", "automatic-updates"),
+                                 ("get", "update-status"), ("post", "update"), ("post", "update-restart")):
+                response = getattr(client, method)(f"/api/configuration/{path}", headers=headers)
+                self.assertIn(response.status_code, (404, 405), f"{method} {path}")
+            payload = client.get("/api/configuration", headers=headers).json()
+            self.assertFalse({"updates", "update_job", "automatic_updates"} & payload.keys())
+            check.assert_not_called()
 
     def test_missing_media_tools_have_download_links_in_the_runtime_facts(self):
         """缺工具时：没有发布工具包的平台给官方外链，Windows x64 给「安装」入口（`media_tools.supported`）。"""

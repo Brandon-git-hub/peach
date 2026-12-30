@@ -483,15 +483,14 @@ class _LedgerActivation:
 
     结构待迁移时服务先开始监听，备份与迁移在后台做，期间需要账本的请求由 `LedgerMigrationGate` 挡下。"""
 
-    def __init__(self, app, settings, contract, services, automatic_updates):
+    def __init__(self, app, settings, contract, services):
         self.app, self.settings, self.contract = app, settings, contract
-        self.services, self.automatic_updates = services, automatic_updates
+        self.services = services
         if getattr(app.state, "ledger_migration", None) is None:
             app.state.ledger_migration = LedgerMigration()
         self.migration = app.state.ledger_migration
         self.stopping = asyncio.Event()
         self.lock = asyncio.Lock()
-        self.automatic_started = False
         self.task = None
 
     async def start(self):
@@ -531,9 +530,6 @@ class _LedgerActivation:
             ready = await asyncio.to_thread(_start_ledger_services, self.settings, self.contract, self.services,
                                             self.migration)
             self.app.state.ledger_background_ready = ready
-            if not self.automatic_started:
-                self.automatic_updates.start()
-                self.automatic_started = True
             return ready
 
     async def _wait_for_installation(self):
@@ -767,7 +763,7 @@ def create_app(
         # 不等公网入口。连接进度由 `tunnel_manager.snapshot()` 报告。
         tunnel_startup = asyncio.create_task(asyncio.to_thread(_start_tunnel, settings, tunnel_manager))
         services = (recovery_service, upgrade_repairs, _app.state.cover_repair)
-        activation = _LedgerActivation(_app, settings, contract, services, automatic_updates)
+        activation = _LedgerActivation(_app, settings, contract, services)
         _app.state.ledger_activation = activation
         ledger_ready = await _activate_startup_ledger(activation, settings.configured)
         if settings.configured:

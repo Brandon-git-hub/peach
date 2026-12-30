@@ -57,14 +57,14 @@ describe('配置页等待态', () => {
         assert.ok(viewport.mobile
           ? geometry.nav.y + geometry.nav.height <= geometry.sections[0].label.y
           : geometry.nav.x + geometry.nav.width <= geometry.sections[0].label.x);
-        await nav.getByRole('tab', { name: '来源与订阅', exact: true }).click();
+        await nav.getByRole('tab', { name: '采集来源', exact: true }).click();
         // 切到别的页签后这一栏所在的面板隐藏，值仍要留在原处。
         const input = page.getByRole('textbox', { name: 'JavDB 地址', exact: true, includeHidden: true });
         await input.fill('example.invalid');
         const general = nav.getByRole('tab', { name: '媒体库与入库', exact: true });
         await general.click();
         await page.keyboard.press(viewport.mobile ? 'ArrowRight' : 'ArrowDown');
-        assert.equal(await nav.getByRole('tab', { name: '来源与订阅', exact: true }).getAttribute('aria-selected'), 'true');
+        assert.equal(await nav.getByRole('tab', { name: '采集来源', exact: true }).getAttribute('aria-selected'), 'true');
         await page.keyboard.press('End');
         assert.equal(await nav.getByRole('tab', { name: '系统诊断' }).getAttribute('aria-selected'), 'true');
         await page.keyboard.press('Home');
@@ -117,10 +117,10 @@ describe('配置页等待态', () => {
       }
     });
   }
-  /* 来源与订阅有三块另取数据的分区：整页骨架、分区骨架与读回后的终态画的是同一套结构，来源凭据的
+  /* 采集来源有三块另取数据的分区：整页骨架、分区骨架与读回后的终态画的是同一套结构，来源凭据的
      站点行取自静态登记，行数与终态一致。各块的位置与高度允许细小出入，不允许超过一行（40px）的位移。
      本机没有记录（冷启动）与正常再开两种都测：随配置变化的部分在冷启动时按最小结构画。 */
-  for (const cold of [true, false]) it(`来源与订阅的整页骨架与读回的分区结构一致、位移不超过一行（${cold ? '本机没有记录' : '再次打开'}）`, { timeout: 90_000 }, async () => {
+  for (const cold of [true, false]) it(`采集来源的整页骨架与读回的分区结构一致、位移不超过一行（${cold ? '本机没有记录' : '再次打开'}）`, { timeout: 90_000 }, async () => {
     const opened = await visit(browser, '/settings/subscriptions', VIEWPORTS[0]);
     let mount = () => {};
     try {

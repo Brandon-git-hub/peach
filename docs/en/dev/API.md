@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/API.md sha256:d148ffc3d007 -->
+<!-- translated-from: docs/dev/API.md sha256:7365951211ab -->
 
 # API reference
 
@@ -61,7 +61,7 @@ Exports that need to stay consistent across pages use a content digest: `/api/li
 
 ### Polling
 
-Each page keeps only one lightweight check resident, `GET /api/result-updates`, which returns the result versions `result_versions`, ingest notices `ingest_notices`, whether any task exists `busy`, and the queued and running tasks `running_tasks` (one `{task_key, run_id, status}` item per `task_key`, sorted by `task_key`). The page reads it every 5 seconds when there are tasks and every 10 seconds when idle, and lengthens the interval on each failure, up to 30 seconds. Other pages read this cache to decide whether to start reading their own task progress; they don't poll separately when idle.
+Each page keeps only one lightweight check resident, `GET /api/result-updates`, which returns the result versions `result_versions`, whether any task exists `busy`, and the queued and running tasks `running_tasks` (one `{task_key, run_id, status}` item per `task_key`, sorted by `task_key`). The page reads it every 5 seconds when there are tasks and every 10 seconds when idle, and lengthens the interval on each failure, up to 30 seconds. Other pages read this cache to decide whether to start reading their own task progress; they don't poll separately when idle.
 
 ## Endpoints
 
@@ -173,7 +173,7 @@ The `library` in collection queries is the persistent `library_id`; an unknown I
 
 - `POST /api/library-processing` pauses, resumes, cancels, or archives the end notice by `job_id`. `stopping` still occupies the current scope, and `cancelled` doesn't resume automatically. `scope=new` resolves to a fixed set of assets at startup and can't be combined with `asset_ids` or failure retries. Status returns only the count of newly imported items and doesn't expose internal processing paths.
 - With `retry_failed: true`, `POST /api/scraping/check-all` rechecks only the network and HTTP targets that weren't reached in the previous round, keeping other results; sign-in and cooldown problems go through their own recovery entry points.
-- The notification center in the top bar uses pending items from `/api/background-issues` and ingest notices from `/api/result-updates`, and reads `/api/player/recent` only after it's expanded. The configuration suggestions and diagnostic summary from `/api/notification-context` are given only to clients on the computer running Peach, and aren't cached.
+- The notification center in the top bar uses pending items from `/api/background-issues`, and reads `/api/player/recent` only after it's expanded. The configuration suggestions and diagnostic summary from `/api/notification-context` are given only to clients on the computer running Peach, and aren't cached.
 
 ### Configuration
 

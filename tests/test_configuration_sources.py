@@ -49,8 +49,6 @@ class ConfigurationIsolationTests(unittest.TestCase):
             ("storage", routes.data_storage, "snapshot", {}),
             ("peach_proxy", routes.peach_proxy, "describe", {}),
             ("entry_links", routes.entry_links, "snapshot", {}),
-            ("updates", routes.release_updates, "snapshot", {}),
-            ("update_job", routes.standalone_update, "public", {}),
             ("access", routes.access, "load", {}),
             ("media_sources", routes.media_configuration, "rows", []),
             ("library_count", routes.media_libraries, "libraries", []),
@@ -80,25 +78,27 @@ class ConfigurationIsolationTests(unittest.TestCase):
         from unittest.mock import Mock
         from peach import routes_configuration as routes
 
-        for failed in ("tunnel", "automatic_updates"):
+        for failed in ("tunnel", "api_token"):
             with self.subTest(failed=failed), ExitStack() as stack:
-                state = SimpleNamespace(sync=None, tunnel=Mock(), automatic_updates=Mock())
+                state = SimpleNamespace(sync=None, tunnel=Mock())
                 state.tunnel.snapshot.return_value = object()
-                state.automatic_updates.snapshot.return_value = {"state": "idle"}
-                getattr(state, failed).snapshot.side_effect = OSError("private-detail")
+                if failed == "tunnel":
+                    state.tunnel.snapshot.side_effect = OSError("private-detail")
+                token = ({"side_effect": OSError("private-detail")} if failed == "api_token"
+                         else {"return_value": {"rotatable": False}})
                 request = SimpleNamespace(app=SimpleNamespace(state=state))
                 stack.enter_context(patch.object(routes, "local_only"))
                 stack.enter_context(patch.object(routes.settings_file, "load_config", return_value=self.config))
                 stack.enter_context(patch.object(routes, "snapshot", return_value={"media_dirs": [], "port": 8900}))
                 stack.enter_context(patch.object(routes, "network_payload", return_value={"scope": "local"}))
                 stack.enter_context(patch.object(routes, "tunnel_payload", return_value={"state": "idle"}))
-                stack.enter_context(patch.object(routes, "api_token_payload", return_value={"rotatable": False}))
+                stack.enter_context(patch.object(routes, "api_token_payload", **token))
                 stack.enter_context(patch.object(routes, "certificate_payload", return_value=None))
                 stack.enter_context(patch.object(routes.error_reporting, "event"))
                 result = routes.read_configuration(request)
                 self.assertEqual(list(result["section_errors"]), [failed])
                 self.assertEqual(result["port"], 8900)
-                for key in {"tunnel", "automatic_updates"} - {failed}:
+                for key in {"tunnel", "api_token"} - {failed}:
                     self.assertIn(key, result)
 
     def test_settings_can_read_startup_separately_without_probing_it_in_the_main_snapshot(self):

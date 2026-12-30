@@ -44,7 +44,7 @@ it('常驻那一处：闲着十秒一次，有任务五秒一次，带回在跑�
   let busy = false;
   const running = [{ task_key: 'library-processing', run_id: 3, status: 'running' }];
   const { calls } = serve({ '/api/result-updates': () => ({ result_versions: {}, busy, running_tasks: busy ? running : [] }) });
-  await mountRoot(wrap(<ResultUpdates openItem={vi.fn()} />));
+  await mountRoot(wrap(<ResultUpdates />));
   expect(calls('/api/result-updates')).toBe(1);
   await tick(9999);
   expect(calls('/api/result-updates')).toBe(1);
@@ -62,7 +62,7 @@ it('常驻那一处读失败按 4、8、16、30 秒退避，恢复后回到常�
   vi.useFakeTimers();
   let down = true;
   const { calls } = serve({ '/api/result-updates': () => (down ? new Error('down') : { result_versions: {}, busy: false }) });
-  await mountRoot(wrap(<ResultUpdates openItem={vi.fn()} />));
+  await mountRoot(wrap(<ResultUpdates />));
   const steps = [4000, 8000, 16_000, 30_000, 30_000];
   for (const [index, wait] of steps.entries()) {
     await tick(wait - 1);
@@ -80,7 +80,7 @@ it('常驻那一处读失败按 4、8、16、30 秒退避，恢复后回到常�
 it('页面不可见时常驻那一处也不发请求，回到前台再接上', async () => {
   vi.useFakeTimers();
   const { calls } = serve({ '/api/result-updates': () => ({ result_versions: {}, busy: false }) });
-  await mountRoot(wrap(<ResultUpdates openItem={vi.fn()} />));
+  await mountRoot(wrap(<ResultUpdates />));
   visibility = 'hidden';
   await tick(60_000);
   expect(calls('/api/result-updates')).toBe(1);

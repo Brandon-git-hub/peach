@@ -59,7 +59,7 @@
 
 ### 轮询
 
-每个页面只常驻一处轻量检查 `GET /api/result-updates`，返回结果版本 `result_versions`、入库通知 `ingest_notices`、有没有任务 `busy`，以及在排在跑的任务 `running_tasks`（每个 `task_key` 一项 `{task_key, run_id, status}`，按 `task_key` 排序）。页面有任务时每 5 秒、闲着每 10 秒读一次，失败时逐次拉长间隔，最长 30 秒。其余页面读这份缓存决定要不要开始读自己的任务进度，闲着时不各自轮询。
+每个页面只常驻一处轻量检查 `GET /api/result-updates`，返回结果版本 `result_versions`、有没有任务 `busy`，以及在排在跑的任务 `running_tasks`（每个 `task_key` 一项 `{task_key, run_id, status}`，按 `task_key` 排序）。页面有任务时每 5 秒、闲着每 10 秒读一次，失败时逐次拉长间隔，最长 30 秒。其余页面读这份缓存决定要不要开始读自己的任务进度，闲着时不各自轮询。
 
 ## 端点
 
@@ -171,7 +171,7 @@
 
 - `POST /api/library-processing` 按 `job_id` 暂停、继续、取消或归档结束提示。`stopping` 仍占着当前范围，`cancelled` 不自动恢复。`scope=new` 在启动时解析成固定的资产集合，不能和 `asset_ids` 或失败重试混用。状态只返回新入库数量，不下发内部处理路径。
 - `POST /api/scraping/check-all` 带 `retry_failed: true` 时只重检上一轮没取到的网络与 HTTP 目标，其余结果保留；登录和冷却问题走各自的恢复入口。
-- 顶栏通知中心用 `/api/background-issues` 的待处理事项和 `/api/result-updates` 的入库通知，展开后才读 `/api/player/recent`。`/api/notification-context` 的配置建议与诊断摘要只给运行 Peach 那台电脑上的客户端，不缓存。
+- 顶栏通知中心用 `/api/background-issues` 的待处理事项，展开后才读 `/api/player/recent`。`/api/notification-context` 的配置建议与诊断摘要只给运行 Peach 那台电脑上的客户端，不缓存。
 
 ### 配置
 

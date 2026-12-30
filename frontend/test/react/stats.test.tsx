@@ -121,7 +121,7 @@ const radialCharts = (root: ParentNode) =>
 it('库存那一层每个来源一圈，图例用来源的界面名称', async () => {
   const { host } = await open();
   const charts = radialCharts(host);
-  expect(charts.map((chart) => chart.getAttribute('aria-label'))).toEqual(['网盘与本地', '媒体库']);
+  expect(charts.map((chart) => chart.getAttribute('aria-label'))).toEqual(['存储位置', '媒体库']);
   const tiles = [...charts[0]!.closest('section')!.querySelectorAll('button')];
   expect(tiles.map((tile) => tile.querySelector('span')?.textContent)).toEqual(['本地', '115']);
   expect(tiles.map((tile) => tile.querySelector('b')?.textContent)).toEqual(['3', '1']);
@@ -178,7 +178,7 @@ it('点图例把那一段钉住，读数跟着换；再点一次放开', async (
   expect(card.querySelector('header b')?.textContent).toBe('1');
   await click(tile);
   expect(tile.getAttribute('aria-pressed')).toBe('false');
-  expect(card.querySelector('h3')?.textContent).toBe('网盘与本地');
+  expect(card.querySelector('h3')?.textContent).toBe('存储位置');
 });
 
 it('库存那一层按时长、画质、文件类型各出一张分布图，页头读合计', async () => {

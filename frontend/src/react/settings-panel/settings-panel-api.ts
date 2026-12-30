@@ -41,8 +41,6 @@ export interface PanelSettings {
   containHomeScroll: boolean;
   completionPrompt: boolean;
   searchRecommendations: boolean;
-  ingestNotices: boolean;
-  ingestToasts: boolean;
   browserNotices: boolean;
   notificationLimits: NotificationLimits;
   topToolbar: TopToolbarPreferences;

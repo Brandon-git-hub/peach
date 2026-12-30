@@ -883,7 +883,7 @@
     "capacityNotFound": "容量未知",
     "climaxCount": "高潮计数",
     "climaxNote": "高潮 {{count, number}}",
-    "cloudAndLocal": "网盘与本地",
+    "storageLocations": "存储位置",
     "contentTagCoverage": "内容标签覆盖",
     "dailyPlays": "每日播放",
     "disliked": "明确不喜欢",

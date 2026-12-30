@@ -965,7 +965,7 @@
     "climaxCount": "Climax count",
     "climaxNote_one": "{{count, number}} climax",
     "climaxNote_other": "{{count, number}} climaxes",
-    "cloudAndLocal": "Cloud and local",
+    "storageLocations": "Storage locations",
     "contentTagCoverage": "Content tag coverage",
     "dailyPlays": "Daily plays",
     "disliked": "Disliked",

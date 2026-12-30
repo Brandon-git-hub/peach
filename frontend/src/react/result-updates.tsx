@@ -1,4 +1,4 @@
-/** 页面持续读取已提交结果；仅使发生变化的资料缓存失效。新到的入库通知弹 toast。
+/** 页面持续读取已提交结果；仅使发生变化的资料缓存失效。
  *  这也是全站唯一常驻的那一处检查：在排在跑的任务（`running_tasks`）由它带来，别的页面只读缓存
  *  （`running-tasks.ts`），据此决定要不要开始盯自己那份进度。 */
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -6,13 +6,10 @@ import { useQuery } from '@tanstack/react-query';
 import type { ShellActions } from './router/shell-actions';
 
 import {
-  fetchResultUpdates, RESULT_BUSY_POLL_MS, RESULT_IDLE_POLL_MS, RESULT_UPDATES_KEY, type ActivityData, type IngestNotice,
-  type ResultUpdatesData,
+  fetchResultUpdates, RESULT_BUSY_POLL_MS, RESULT_IDLE_POLL_MS, RESULT_UPDATES_KEY, type ResultUpdatesData,
 } from './activity/tasks';
 import { withBackoff } from '../polling';
 import { queryClient } from './query';
-import { showToast } from './toaster';
-import { t } from '../i18n';
 import { appSettingsStore } from '../appearance/settings';
 import { browserNoticePermission, deliverBrowserNotices, type BrowserNotice } from './browser-notifications';
 
@@ -52,51 +49,20 @@ export function createResultRefresher() {
   };
 }
 
-const escape = (value: string) => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
-
-/** 一轮轮询里到了超过这么多部就合成一条，同步一批文件时不刷屏。 */
-const NOTICE_BURST = 3;
-
-const noticeText = (item: IngestNotice) => {
-  const name = escape(item.label || t('shell:ingestToast.fallbackName'));
-  return item.kind === 'download' ? t('shell:ingestToast.downloadDone', { name }) : t('shell:ingestToast.newFile', { name });
-};
-
-/** 新到的入库通知弹成 toast，点「打开」进这部作品。首轮与服务重启后（`epoch` 变了）只记基线，不补弹。
- *  `show` 为假（设置里关掉了入库通知）时照样往前记基线、不弹：再打开时不把关着那段的补弹出来。 */
-export function announceIngests(seen: { epoch: string; last: number } | null,
-  notices: ActivityData['ingest_notices'], openItem: ShellActions['openItem'], show = true): { epoch: string; last: number } | null {
-  if (!notices) return seen;
-  const last = notices.items.reduce((max, item) => Math.max(max, item.id), 0);
-  if (!seen || seen.epoch !== notices.epoch) return { epoch: notices.epoch, last };
-  const fresh = show ? notices.items.filter((item) => item.id > seen.last) : [];
-  if (fresh.length > NOTICE_BURST) {
-    showToast(`ingest-${notices.epoch}-${last}`, { html: t('shell:ingestToast.burst', { count: fresh.length }), alert: false, timeout: 8000, action: null });
-  } else {
-    for (const item of fresh) {
-      showToast(`ingest-${notices.epoch}-${item.id}`, { html: noticeText(item), alert: false, timeout: 8000,
-        action: { label: t('shell:shared.open'), run: () => openItem(item.asset_id) } });
-    }
-  }
-  return { epoch: notices.epoch, last: Math.max(seen.last, last) };
-}
-
 /** 有任务在排在跑时五秒一次，闲着十秒一次；读失败按 4、8、16、30 秒退避，成功一次就回到常规间隔。 */
 export const resultUpdatesInterval = withBackoff<ResultUpdatesData>((data) =>
   (data?.busy ? RESULT_BUSY_POLL_MS : RESULT_IDLE_POLL_MS));
 
-export function ResultUpdates({ openItem, navigate }: Pick<ShellActions, 'openItem'> & Partial<Pick<ShellActions, 'navigate'>>) {
+export function ResultUpdates({ navigate }: Partial<Pick<ShellActions, 'navigate'>>) {
   const preferences = appSettingsStore();
   useSyncExternalStore(preferences.subscribe, preferences.version);
   const browser = preferences.value.browserNotices && browserNoticePermission() === 'granted';
   const query = useQuery({ queryKey: RESULT_UPDATES_KEY, queryFn: ({ signal }) => fetchResultUpdates(signal, browser),
     refetchInterval: resultUpdatesInterval, refetchIntervalInBackground: browser });
   const previous = useRef<Record<string, string> | undefined>(undefined);
-  const announced = useRef<{ epoch: string; last: number } | null>(null);
   const seenTasks = useRef<Set<string> | null>(null);
   const [refresh] = useState(createResultRefresher);
   const versions = query.data?.result_versions;
-  const notices = query.data?.ingest_notices;
   const tasks = query.data?.task_notices;
   useEffect(() => {
     if (!versions) return;
@@ -104,15 +70,7 @@ export function ResultUpdates({ openItem, navigate }: Pick<ShellActions, 'openIt
     previous.current = versions;
   }, [versions, refresh]);
   useEffect(() => {
-    const seen = announced.current;
     const events: BrowserNotice[] = [];
-    if (browser && notices && seen?.epoch === notices.epoch) {
-      for (const item of notices.items) {
-        if (item.kind === 'download' && item.id > seen.last) {
-          events.push({ id: `peach-download-${notices.epoch}-${item.id}`, kind: 'download', href: `/assets/${item.asset_id}` });
-        }
-      }
-    }
     if (!browser) seenTasks.current = null;
     if (browser && tasks) {
       const next = new Set<string>();
@@ -129,8 +87,6 @@ export function ResultUpdates({ openItem, navigate }: Pick<ShellActions, 'openIt
       seenTasks.current = next;
     }
     if (browser) deliverBrowserNotices(events, navigate ?? (href => window.location.assign(href)));
-    announced.current = announceIngests(seen, notices, openItem,
-      preferences.value.ingestToasts && document.visibilityState === 'visible');
-  }, [notices, tasks, openItem, navigate, browser, preferences]);
+  }, [tasks, navigate, browser]);
   return null;
 }

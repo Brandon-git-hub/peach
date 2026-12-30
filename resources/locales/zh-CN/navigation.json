@@ -1,12 +1,10 @@
 {
   "configurationSections": {
-    "ai": "AI 接入",
     "diagnostics": "系统诊断",
-    "downloads": "下载渠道",
-    "feeds": "来源与订阅",
     "library": "媒体库与入库",
     "maintenance": "应用与维护",
-    "network": "网络与访问"
+    "network": "网络与访问",
+    "sources": "采集来源"
   },
   "durationFilter": {
     "invalid": "请输入有效的非负时长，上限须大于 0",

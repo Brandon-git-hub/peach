@@ -119,7 +119,7 @@ const settings = (): PanelSettings => ({
   pictureInPictureMode: 'auto',
   relatedLimit: 24, searchHistoryLimit: 10, avatarRefreshDays: 90, faviconRefreshDays: 365,
    homeShortsLimit: 18, homeTiers: true, homePreviewOnly: false, containHomeScroll: false,
-  completionPrompt: true, searchRecommendations: true, ingestNotices: true, ingestToasts: true, browserNotices: false,
+  completionPrompt: true, searchRecommendations: true, browserNotices: false,
   notificationLimits: { ...NOTIFICATION_DEFAULTS },
   topToolbar: { order: ['immerseBtn', 'wallBtn', 'selectMode', 'density', 'notificationCenter'], hidden: [] },
 });
@@ -334,8 +334,8 @@ describe('设置面板与壳的接缝', () => {
     current.changed.mockClear();
     await click(panel.querySelector('#autoChineseSubtitlesSetting'));
     expect([current.value.autoChineseSubtitles, effects(current.changed)]).toEqual([true, []]);
-    /* 补全提示条与入库通知由各自的组件当场读这一份偏好，同样只落盘。 */
-    for (const [id, field] of [['completionPromptSetting', 'completionPrompt'], ['ingestNoticesSetting', 'ingestNotices']] as const) {
+    /* 补全提示条由它的组件当场读这一份偏好，同样只落盘。 */
+    for (const [id, field] of [['completionPromptSetting', 'completionPrompt']] as const) {
       current.changed.mockClear();
       current.save.mockClear();
       await click(panel.querySelector(`#${id}`));

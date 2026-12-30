@@ -31,6 +31,6 @@ def _identity(signature) -> dict:
     return {'version': __version__, 'build_id': digest.hexdigest()[:24]}
 
 
-def snapshot(automatic=None) -> dict:
-    saved = automatic.snapshot().get('result') if automatic is not None else None
-    return {'runtime': runtime_identity(), 'release': saved or release_updates.snapshot()}
+def snapshot() -> dict:
+    """这份 fork 没有发行渠道，不检查新版本：`release` 固定为未检查，横幅只报运行版本、迁移与修复。"""
+    return {'runtime': runtime_identity(), 'release': release_updates.snapshot()}

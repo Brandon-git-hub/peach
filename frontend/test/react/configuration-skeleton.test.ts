@@ -36,7 +36,7 @@ describe('随配置变化的分区按上次记录的结构画', () => {
 
   it('骨架里没有按像素记下的正文高度', () => {
     rememberShape('media', { folders: [1] });
-    for (const name of ['媒体库与入库', '来源与订阅', '网络与访问', '应用与维护']) {
+    for (const name of ['媒体库与入库', '采集来源', '网络与访问', '应用与维护']) {
       expect(configurationContentSkeleton(name)).not.toMatch(/--skeleton-h|--remembered-h/);
     }
     expect(Object.keys(localStorage)).toEqual([SHAPE_KEY]);

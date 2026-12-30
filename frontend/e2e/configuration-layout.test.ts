@@ -33,7 +33,7 @@ describe('配置表单与行间距', () => {
       const opened = await visit(browser, '/settings/library', viewport);
       const { page } = opened;
       try {
-        for (const section of ['媒体库与入库', '来源与订阅', '网络与访问', '应用与维护', '系统诊断']) {
+        for (const section of ['媒体库与入库', '采集来源', '网络与访问', '应用与维护', '系统诊断']) {
           await page.getByRole('tab', { name: section, exact: true }).click();
           await page.getByRole('heading', { name: section, exact: true, level: 2 }).waitFor();
           const toc = page.getByRole('navigation', { name: '本页目录', exact: true });
@@ -62,31 +62,6 @@ describe('配置表单与行间距', () => {
           assert.ok(nav && content && content.y >= nav.y + nav.height - 1 && content.y < viewport.height, section);
           assert.ok((await layout(page)).scrollWidth <= viewport.width + 1, section);
         }
-        assert.deepEqual(opened.problems, []);
-      } finally { await opened.close() }
-    });
-    it(`${viewport.name}：手动检查更新同时更新卡片并反馈成功或失败`, async () => {
-      let result = { state: 'current', message: '已是最新版本。' };
-      const opened = await visit(browser, '/settings/maintenance', viewport, async page => {
-        await page.route('**/api/configuration/updates', route => route.fulfill({ json: {
-          current_version: '1.0.0', latest_version: '1.0.0', installation: '源码运行', installation_code: 'source',
-          channel: '测试版', release_url: '', ...result,
-        } }));
-      });
-      const { page } = opened;
-      try {
-        const card = page.getByRole('region', { name: '检查更新', exact: true });
-        const check = card.getByRole('button', { name: '检查更新', exact: true });
-        const toast = page.locator('#toasts [data-sonner-toast]');
-        await check.waitFor();
-        assert.equal(await toast.filter({ hasText: result.message }).count(), 0);
-        await check.click();
-        await card.getByText(result.message, { exact: true }).waitFor();
-        await toast.and(page.locator('[data-type=success]')).filter({ hasText: result.message }).waitFor();
-        result = { state: 'error', message: '未取得发布信息。' };
-        await check.click();
-        await card.getByText(result.message, { exact: true }).waitFor();
-        await toast.and(page.locator('[data-type=error]')).filter({ hasText: result.message }).waitFor();
         assert.deepEqual(opened.problems, []);
       } finally { await opened.close() }
     });

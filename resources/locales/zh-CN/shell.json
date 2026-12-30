@@ -10,8 +10,6 @@
     "settingsSuggestion": "设置建议",
     "lanPassword": "局域网设备访问 Peach 时无需密码。设置访问密码后，连接时需要登录。",
     "openNetwork": "打开访问设置",
-    "ingested": "已入库 · {{name}}",
-    "ingestedMany": "{{count, number}} 项已入库",
     "empty": "此分类暂无通知。",
     "partUnavailable": "部分结果未能加载。",
     "all": "全部",
@@ -30,10 +28,8 @@
     "loading": "正在加载通知…",
     "issuesUnavailable": "待处理事项未能加载",
     "castByline": "{{name}} 等 {{count, number}} 人",
-    "ingestedState": "已入库",
     "viewWork": "查看作品",
     "viewTask": "查看任务",
-    "viewTasks": "打开任务中心",
     "viewPost": "查看帖子",
     "viewStartup": "查看诊断"
   },
@@ -341,17 +337,10 @@
   },
   "browserNotice": {
     "title": "Peach",
-    "download": "1 项下载已入库。",
     "completed": "后台任务已完成。",
     "failed": "后台任务失败，请打开 Peach 查看。",
     "multiple": "{{count}} 项后台结果已就绪。",
     "multipleFailed": "有 {{count}} 项后台结果，其中有任务需要处理。"
-  },
-  "ingestToast": {
-    "burst": "{{count, number}} 部作品已入库",
-    "downloadDone": "「{{name}}」已入库并整理完成",
-    "fallbackName": "一部作品",
-    "newFile": "新文件已入库：「{{name}}」"
   },
   "keyboardShortcut": {
     "needsModifier": "至少要带一个修饰键，单独的字母会和播放器快捷键冲突",

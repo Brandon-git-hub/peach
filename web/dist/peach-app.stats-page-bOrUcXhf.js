@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "38f47c5e-6622-4d8d-acff-a90130878f3b", e._sentryDebugIdIdentifier = "sentry-dbid-38f47c5e-6622-4d8d-acff-a90130878f3b");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "0c3403af-d5bd-4201-b216-225ef5b6f0a5", e._sentryDebugIdIdentifier = "sentry-dbid-0c3403af-d5bd-4201-b216-225ef5b6f0a5");
 	} catch {}
 })();
 import { $b4f18e3395fe64d7$export$3d96ec278d3efce4 as e, $b4f18e3395fe64d7$export$3e41faf802a29e71 as t, $b4f18e3395fe64d7$export$b2539bed5023c21c as n, $b4f18e3395fe64d7$export$e51a686c67fdaa2d as r, ButtonLink as i, EmptyState as a, LOC as o, MEDIA_SOURCE_ICONS as s, NR as c, Progress as l, QueryErrorNote as u, SEGMENT as d, SEGMENTED_TRACK as f, STATS_KEY as p, STAT_STRIP as m, SegmentedTabList as h, SourceMark as g, StatCard as _, StatusLabel as v, Xc as y, Xt as b, _8 as x, __toESM as S, bandRows as C, cardClass as w, codedText as T, f1 as E, fetchStats as ee, fmtCount as D, fmtSize as O, interfaceLanguage as te, known as ne, lengthRows as re, mM as ie, mediumRows as ae, percentText as oe, playedFor as se, playedItemUrl as ce, radialArc as le, radialBarSize as ue, radialCeiling as de, radialSlices as fe, reachedShare as pe, replayRows as me, require_jsx_runtime as he, require_react as ge, settingsPath as _e, statCardClass as ve, statsSkeleton as ye, t as k, uo as be, useQuery as xe, watchNote as Se, watchedShare as Ce } from "./peach-app.js";
@@ -1652,7 +1652,7 @@ function Ia({ data: e }) {
 		children: [/* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "inline-grid w-full gap-5 md:grid-cols-2",
 			children: [/* @__PURE__ */ (0, J.jsx)(ha, {
-				title: k("manage:stats.cloudAndLocal"),
+				title: k("manage:stats.storageLocations"),
 				empty: Ca,
 				rows: e.by_loc.map((e) => ({
 					name: o[e.k] ?? e.k,
@@ -2172,4 +2172,4 @@ function Ga(i) {
 }
 export { Ga as StatsPage };
 
-//# debugId=38f47c5e-6622-4d8d-acff-a90130878f3b
+//# debugId=0c3403af-d5bd-4201-b216-225ef5b6f0a5
