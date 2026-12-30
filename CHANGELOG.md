@@ -27,6 +27,7 @@ Entries are written for users to scan: one sentence each, saying where something
 
 ### Changed / 变更
 
+- **Interface**: Opening Statistics checks every media folder in one process, and the container releases memory after making thumbnails (#10). / **界面**：打开统计页只用一个进程检查全部媒体目录，容器生成缩图后会归还内存（#10）。
 - **Interface**: Select another poster while wall details are open, with an enlarged cover and a disc that fits its dimensions (#967). / **界面**：海报墙展开详情时可点选另一张海报，放大封面随之切换，光盘直径随封面宽高调整（#967）。
 - **Library**: Preview the cover crop while adjusting its frame (#967). / **馆藏**：调整封面取景时可实时预览裁切结果（#967）。
 - **Playback**: Preview subtitle styling with a sample in the player (#967). / **播放**：调整字幕样式时可在播放器里查看样例（#967）。
