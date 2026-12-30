@@ -992,14 +992,14 @@
       "invalidDataKey": "data-* 键名不合法：{{key}}"
     },
     "downloads": {
-      "disabled": "云下载没有启用",
-      "invalidCursor": "下载任务分页位置无效",
-      "invalidPage": "下载任务页码无效",
-      "bodyNotObject": "请求体必须是一个对象",
-      "missingTaskId": "缺少任务编号",
-      "settingsNotObject": "设置必须是一个对象",
-      "writableDeviceOnly": "云下载只在允许修改数据库的设备上可用",
-      "browserLoginDisabled": "浏览器登录没有启用"
+      "urlInvalid": "请贴上以 http:// 或 https:// 开头的网址。",
+      "libraryUnavailable": "这个媒体库没有本机可写的目录，不能下载到这里。",
+      "busy": "有下载正在进行，等它结束再更新下载器。",
+      "toolFetchFailed": "取下载器失败（HTTP {{status}}）。",
+      "toolChecksumMissing": "发布里没有下载器的校验和，没有更新。",
+      "toolChecksumMismatch": "下载器的校验和对不上，没有更新。",
+      "cookieInvalid": "不是 Netscape 格式的 cookies.txt。",
+      "cookieTooLarge": "cookies.txt 超过 1 MB。"
     },
     "javDiscovery": {
       "invalidMetadataAction": "action 只能是 start、refresh 或 cancel",

@@ -539,7 +539,8 @@
     "tags": "标签",
     "tasks": "任务中心",
     "taste": "口味",
-    "videoWall": "播放墙"
+    "videoWall": "播放墙",
+    "downloads": "下载"
   },
   "router": {
     "chunkNotLoaded": "页面代码还没装载",

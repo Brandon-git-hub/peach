@@ -1481,7 +1481,11 @@
     "deleteConfirm_other": "The {{count, number}} selected profiles have {{assets, number}} collection files using {{size}}. Choose what to delete.",
     "deleteShared_one": " {{count, number}} file also belongs to other profiles and will disappear from them after permanent deletion.",
     "deleteShared_other": " {{count, number}} files also belong to other profiles and will disappear from them after permanent deletion.",
-    "deleteChoice": { "profile": "Delete profiles only", "trash": "Move videos to trash", "purge": "Delete everything" },
+    "deleteChoice": {
+      "profile": "Delete profiles only",
+      "trash": "Move videos to trash",
+      "purge": "Delete everything"
+    },
     "deleteDescription": {
       "profile": "Delete profiles, aliases and identity links. Keep collection videos and media files. Scanning or scraping may create the profiles again.",
       "trash": "Delete profiles and move their collection videos to trash. Keep media files. Videos can be restored from trash later.",
@@ -1535,5 +1539,33 @@
   "libraryPhotos": {
     "empty": "This library has no images yet",
     "loadFailed": "Could not load the album"
+  },
+  "downloadsPage": {
+    "description": "Paste a video URL to download it with yt-dlp into the chosen library directory. It is added to the library about a minute after it finishes.",
+    "url": "URL",
+    "library": "Library",
+    "start": "Download",
+    "noLibrary": "No writable local library directory.",
+    "loadFailed": "Could not load downloads",
+    "status": {
+      "queued": "Queued",
+      "running": "Downloading",
+      "done": "Completed",
+      "failed": "Failed",
+      "cancelled": "Canceled"
+    },
+    "cookieHint": "This site used an uploaded cookie. If it asks you to log in, the cookie may have expired; upload it again.",
+    "cookies": "Site cookies",
+    "cookiesHelp": "For sites that need a login (such as x.com), upload a browser-exported cookies.txt (Netscape format) once. It is picked by URL.",
+    "cookieUpload": "Upload cookies.txt",
+    "cookieSaved": "Saved: {{sites}}",
+    "cookieDelete": "Delete",
+    "cookieExpired": "Expired",
+    "cookieExpires": "Valid until {{date}}",
+    "cookieUpdated": "(uploaded {{date}})",
+    "toolVersion": "yt-dlp {{version}}",
+    "toolMissing": "yt-dlp is not installed yet; it installs on the first download.",
+    "toolUpdate": "Update yt-dlp",
+    "toolUpdated": "Updated to {{version}}"
   }
 }

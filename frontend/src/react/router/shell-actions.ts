@@ -141,6 +141,7 @@ export interface ManagedOpenProps extends Record<ConfigurationPath, { section?: 
   '/jav': { tab: string };
   '/stats': Record<string, never>;
   '/photos': Record<string, never>;
+  '/downloads': Record<string, never>;
   '/review': { category: string; queue?: string } & WriterAccess;
   '/data-cleanup': Record<string, never>;
   '/duplicates': Record<string, never>;

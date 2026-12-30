@@ -89,7 +89,8 @@
     "performers": "Performers",
     "playlists": "Playlists",
     "studios": "Studios",
-    "tags": "Tags"
+    "tags": "Tags",
+    "downloads": "Downloads"
   },
   "sidebarFilters": {
     "collapseGroup": "Show fewer in {{title}}",

@@ -473,6 +473,18 @@ def _configure_upgrade_repairs(settings, contract, sync):
     return service
 
 
+def _sync_after_download(auto_sync):
+    """下载页每下完一个文件，等静置期过了替人点一次同步新增文件（没设定时同步也照样点）。"""
+    import threading
+    from .scan import settle_seconds
+
+    def later(_path):
+        timer = threading.Timer(settle_seconds() + 5, auto_sync.tick)
+        timer.daemon = True
+        timer.start()
+    return later
+
+
 def _auto_sync(contract, sync):
     """定时同步新增文件；间隔取 `PEACH_AUTO_SYNC_MINUTES`，未设时 `start` 不起线程。"""
     from . import settings_file
@@ -684,6 +696,7 @@ def create_app(
     # 处理任务在外部采集前按它判断网（`library_processing._network_gate`）。
     contract.network_reachability = network_reachability
     auto_sync = _auto_sync(contract, sync)
+    contract.video_downloads.after_download = _sync_after_download(auto_sync)
     resolver = FFmpegResolver(settings.ffmpeg_root)
     http_transport = HttpxTransport()
     filesystem = FilesystemBackend(

@@ -1,4 +1,4 @@
-<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:6dc20e186751 -->
+<!-- translated-from: docs/dev/DEPENDENCY_POLICY.md sha256:7ce6da53a037 -->
 
 # Dependency and reuse policy
 
@@ -157,7 +157,7 @@ Keeping an in-house implementation isn't a permanent exemption: when the constra
 | Jellyfin, Emby, and other media servers | Can't maintain the ledger, personal records, and the Windows path convention directly |
 | javapi (ANDonekey) | No declared license, and it's a Go deployment service |
 | javdb-python (phoenixthrush) | Parses a different site; the protocol doesn't match |
-| yt-dlp, gallery-dl, cyberdrop-dl as runtime dependencies | Full downloaders bring download, account cache, and site capabilities that aren't needed; only their protocol models are reused |
+| yt-dlp, gallery-dl, cyberdrop-dl as locked runtime dependencies | Full downloaders bring account cache and site capabilities that aren't needed, and site changes demand frequent updates; the Downloads page fetches the latest official yt-dlp zipapp at runtime, checks it against `SHA2-256SUMS`, and installs it under the data root's `tools/`, outside `uv.lock` |
 | Three.js, Pixi | Not suitable for the video wall |
 
 ## Old implementations and their current successors

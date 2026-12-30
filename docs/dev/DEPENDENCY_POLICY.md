@@ -155,7 +155,7 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 | Jellyfin、Emby 等媒体服务器 | 不能直接维护账本、个人记录和 Windows 路径约定 |
 | javapi（ANDonekey） | 未声明许可证，是 Go 部署服务 |
 | javdb-python（phoenixthrush） | 解析的是另一个站点，协议不匹配 |
-| yt-dlp、gallery-dl、cyberdrop-dl 作运行依赖 | 完整下载器带来用不到的下载、账户缓存与站点能力；只复用协议模型 |
+| yt-dlp、gallery-dl、cyberdrop-dl 作锁定运行依赖 | 完整下载器带来用不到的账户缓存与站点能力，站点改版又要求经常更新；下载页的 yt-dlp 是运行时按官方发布取最新 zipapp、核对 `SHA2-256SUMS` 后装进数据根 `tools/`，不进 `uv.lock` |
 | Three.js、Pixi | 不适用于视频墙 |
 
 ## 旧实现与当前继任者

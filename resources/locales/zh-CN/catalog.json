@@ -1404,7 +1404,11 @@
     "deleteMenu": "删除…",
     "deleteConfirm": "所选 {{count, number}} 项档案，名下共有 {{assets, number}} 个馆藏文件，占用 {{size}}。请选择删除范围。",
     "deleteShared": "其中 {{count, number}} 个文件也关联其他档案，永久删除后会同时从这些档案下消失。",
-    "deleteChoice": { "profile": "仅删资料", "trash": "馆藏移入回收站", "purge": "永久删除全部" },
+    "deleteChoice": {
+      "profile": "仅删资料",
+      "trash": "馆藏移入回收站",
+      "purge": "永久删除全部"
+    },
     "deleteDescription": {
       "profile": "删除档案、别名和身份关联，馆藏作品与媒体文件保留。再次扫描或刮削可能重新建立档案。",
       "trash": "删除档案，名下馆藏移入回收站，媒体文件保留。之后可从回收站还原作品。",
@@ -1442,5 +1446,33 @@
   "libraryPhotos": {
     "empty": "这个媒体库还没有图片",
     "loadFailed": "读取相簿失败"
+  },
+  "downloadsPage": {
+    "description": "贴上影片网址，用 yt-dlp 下载到所选媒体库的目录；下完约一分钟后自动登记进媒体库。",
+    "url": "网址",
+    "library": "媒体库",
+    "start": "下载",
+    "noLibrary": "没有可写入的本机媒体库目录。",
+    "loadFailed": "下载页读取失败",
+    "status": {
+      "queued": "排队中",
+      "running": "下载中",
+      "done": "已完成",
+      "failed": "失败",
+      "cancelled": "已取消"
+    },
+    "cookieHint": "这个站用了已上传的 cookie，若提示需要登录，cookie 可能已失效，请重新上传。",
+    "cookies": "站点 Cookie",
+    "cookiesHelp": "需要登录的站点（如 x.com）上传一次浏览器导出的 cookies.txt（Netscape 格式），按网址自动选用。",
+    "cookieUpload": "上传 cookies.txt",
+    "cookieSaved": "已保存：{{sites}}",
+    "cookieDelete": "删除",
+    "cookieExpired": "已过期",
+    "cookieExpires": "有效至 {{date}}",
+    "cookieUpdated": "（{{date}} 上传）",
+    "toolVersion": "yt-dlp 版本 {{version}}",
+    "toolMissing": "yt-dlp 尚未安装，第一次下载时会自动安装。",
+    "toolUpdate": "更新 yt-dlp",
+    "toolUpdated": "已更新到 {{version}}"
   }
 }

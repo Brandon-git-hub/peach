@@ -91,6 +91,7 @@ async function withPage(chunk: RouteChunk<unknown>, data: Promise<void>): Promis
 const javPage = routeChunk(() => import('../jav/jav-page'));
 const statsPage = routeChunk(() => import('../stats/stats-page'));
 const libraryPhotosPage = routeChunk(() => import('../library-photos/library-photos-page'));
+const downloadsPage = routeChunk(() => import('../downloads/downloads-page'));
 const reviewPage = routeChunk(() => import('../review/review-page'));
 const dataCleanupPage = routeChunk(() => import('../data-cleanup/data-cleanup-page'));
 const duplicatesPage = routeChunk(() => import('../duplicates/duplicates-page'));
@@ -160,6 +161,15 @@ export const MANAGED_ROUTES: ManagedRouteTable = {
     page: (_open, actions) => {
       const { StatsPage } = statsPage.get();
       return <StatsPage tagLabel={tagLabel} onTag={actions.openTag} />;
+    },
+  },
+  /* 下载：贴网址，服务端用 yt-dlp 下到选定媒体库。 */
+  '/downloads': {
+    element: <ManagedMatch path="/downloads" />,
+    prefetch: () => withPage(downloadsPage, downloadsPage.preload().then(({ prefetchDownloads }) => prefetchDownloads())),
+    page: () => {
+      const { DownloadsPage } = downloadsPage.get();
+      return <DownloadsPage />;
     },
   },
   /* 相簿：当前媒体库的本地图片按目录分段的照片墙。 */

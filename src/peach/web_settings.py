@@ -35,7 +35,7 @@ DEFAULT_SIDEBAR_ORDER = (
 #: 发起的动作，常驻一格换来的是每次都要跳过它，所以归到这里等人自己加。
 OPTIONAL_SIDEBAR_KEYS = (
     "series", "agencies",
-    "playlists", "immerse",
+    "playlists", "immerse", "downloads",
     "stats", "review", "data-cleanup", "trash", "quality",
 )
 ALL_SIDEBAR_KEYS = frozenset(DEFAULT_SIDEBAR_ORDER) | frozenset(OPTIONAL_SIDEBAR_KEYS)
