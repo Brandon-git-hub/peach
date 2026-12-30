@@ -462,7 +462,7 @@ function indexSurface() {
 
 const TAGS = { items: [{ k: '痴女', n: 1, cat: 'role' }], has_more: false };
 const tagsOpen = (selectMode = false) => ({
-  kind: 'tags', q: '', scope: 'local', view: 'alphabet', category: 'all', layout: 'big', selectMode, configurable: false,
+  kind: 'tags', q: '', view: 'alphabet', category: 'all', layout: 'big', selectMode, configurable: false,
 });
 
 /** 索引页的取数：`/api/index` 按需手动兑现，其余当场回空表。 */

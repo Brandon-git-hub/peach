@@ -152,7 +152,7 @@ export async function openJavMovie(code,push=true){
   const seq=peachHistory.navigation.seq;
   const restore=entityState.cloneBarsContext(currentBarsContext());
   const needsRestore=!hasReturnSurface();
-  const returnPath=takeOverlayReturn()||(needsRestore?'/jav?tab=discover':detailReturnPath)||'/jav?tab=discover';
+  const returnPath=takeOverlayReturn()||(needsRestore?'':detailReturnPath)||'/?jav=1';
   if(stageApi()?.showing()!=='jav')disposeStage(false,true,{miniplayer:false});
   writeShell({detailReturnPath:returnPath,detailReturnBarsContext:restore,detailReturnNeedsRestore:needsRestore});
   releaseHoverPreviews();

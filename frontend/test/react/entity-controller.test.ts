@@ -123,9 +123,9 @@ describe('实体与索引域控制', () => {
   });
 
   it('索引地址只写适用维度', () => {
-    expect(indexPath({ kind: 'studios', q: '甲 / 乙', scope: 'local', view: 'cloud', category: 'all' }))
+    expect(indexPath({ kind: 'studios', q: '甲 / 乙', view: 'cloud', category: 'all' }))
       .toBe('/studios?q=%E7%94%B2+%2F+%E4%B9%99');
-    expect(indexPath({ kind: 'tags', q: '', scope: 'local', view: 'alphabet', category: 'artist' }))
+    expect(indexPath({ kind: 'tags', q: '', view: 'alphabet', category: 'artist' }))
       .toBe('/tags?view=alphabet&category=artist');
   });
 

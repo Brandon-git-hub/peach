@@ -47,7 +47,7 @@ const urls = (fetcher: ReturnType<typeof serve>) => fetcher.mock.calls.map(([url
 
 function props(route: Partial<IndexRoute> = {}, patch: Partial<IndexProps> = {}): IndexProps {
   return {
-    kind: 'performers', q: '', scope: 'local', view: 'alphabet', category: 'all', ...route,
+    kind: 'performers', q: '', view: 'alphabet', category: 'all', ...route,
     layout: 'big', selectMode: false,
     route: vi.fn(), savePreference: vi.fn(), exitSelectMode: vi.fn(),
     personAvatar: vi.fn(() => ({ html: '<span class="ini">A</span>', face: '' })),
@@ -111,10 +111,10 @@ describe('地址栏上的类型', () => {
   });
 
     it('认不出的类型回到「全部」，名册页不带词表那一档', () => {
-    expect(indexRoute({ kind: 'tags', q: '', scope: 'local', view: 'alphabet', category: 'bogus' }).category).toBe('all');
-    expect(indexRoute({ kind: 'tags', q: '', scope: 'local', view: 'alphabet', category: 'role' }).category).toBe('role');
-    expect(indexRoute({ kind: 'tags', q: '', scope: 'local', view: 'alphabet', category: 'artist' }).category).toBe('all');
-    expect(indexRoute({ kind: 'studios', q: '', scope: 'local', view: 'alphabet', category: 'role' }).category).toBe('all');
+    expect(indexRoute({ kind: 'tags', q: '', view: 'alphabet', category: 'bogus' }).category).toBe('all');
+    expect(indexRoute({ kind: 'tags', q: '', view: 'alphabet', category: 'role' }).category).toBe('role');
+    expect(indexRoute({ kind: 'tags', q: '', view: 'alphabet', category: 'artist' }).category).toBe('all');
+    expect(indexRoute({ kind: 'studios', q: '', view: 'alphabet', category: 'role' }).category).toBe('all');
   });
 });
 
@@ -137,7 +137,7 @@ describe('名册', () => {
     seed(indexKey('performers', ''), [person('女优', { identity_labels:['女优','西方'] })], false, { japanese_av:1, western:1 });
     const host = await open(props());
     expect(host.querySelector('[aria-label="身份分类"]')?.textContent).toBe('全部女优西方');
-    expect(indexRoute({ kind:'creators', q:'', scope:'local', view:'alphabet', category:'japanese_av' }).category).toBe('all');
+    expect(indexRoute({ kind:'creators', q:'', view:'alphabet', category:'japanese_av' }).category).toBe('all');
   });
   it('换分类等新一页时，分类按钮行沿用上一份计数，不塌缩', async () => {
     seed(indexKey('performers', ''), [person('女优', { identity_labels:['女优'] })], false, { japanese_av:1, amateur:2, western:1 });
@@ -161,7 +161,7 @@ describe('名册', () => {
     expect(host.querySelector('[data-index-title]')?.textContent).toBe('艺人');
     expect(given.route).toHaveBeenCalledTimes(1);
     expect(given.route).toHaveBeenCalledWith(
-      expect.objectContaining({ kind: 'performers', scope: 'local', category: 'animation' }), { replace: true });
+      expect.objectContaining({ kind: 'performers', category: 'animation' }), { replace: true });
   });
   it('地址本来就规范时不改写', async () => {
     seed(indexKey('performers', ''), [person('女优')]);
@@ -183,8 +183,8 @@ describe('名册', () => {
     expect(host.querySelector('[aria-label="身份分类"]')).toBeNull();
     await click(tab(host,'performers'));
     await settle();
-    expect(given.route).toHaveBeenLastCalledWith(expect.objectContaining({kind:'performers',scope:'local',category:'all'}),{replace:false});
-    expect(indexRoute({kind:'creators',q:'',scope:'local',view:'alphabet',category:'animation'})).toMatchObject({kind:'performers',category:'animation'});
+    expect(given.route).toHaveBeenLastCalledWith(expect.objectContaining({kind:'performers',category:'all'}),{replace:false});
+    expect(indexRoute({kind:'creators',q:'',view:'alphabet',category:'animation'})).toMatchObject({kind:'performers',category:'animation'});
   });
   it('艺人名册的真人账号保留账号头像及资料页入口', async () => {
     seed(indexKey('performers',''),[person('真人账号',{entity_kind:'creator',identity_labels:['网黄博主']})],false,{blogger:1});
@@ -322,13 +322,12 @@ describe('过滤框', () => {
 });
 
 describe('标签', () => {
-    const scope = 'local';
   for (const view of ['alphabet', 'cloud'] as const) {
-    it(`${scope} ${view} 浏览使用当前名称且仅管理模式提供编辑`, async () => {
+    it(`${view} 浏览使用当前名称且仅管理模式提供编辑`, async () => {
       const row = { ...tag('眼镜', 'appearance'), entity_id: 4472, id: 'glasses', aliases: ['眼镜娘'], hidden: false };
       seed(indexKey('tags', '', 'all'), [row]);
       serve(() => ({ items: [row], total:1, categories:{ appearance:1 }, duplicate_groups: [], favorites: [], filters: [], has_more: false }));
-      const host = await open(props({ kind: 'tags', scope, view }));
+      const host = await open(props({ kind: 'tags', view }));
       await settle();
       expect(host.querySelector('[data-alpha-tag], [data-tag-chip]')?.textContent).toContain('眼镜');
       expect(host.querySelector('[data-alpha-tag], [data-tag-chip]')?.textContent).not.toContain('眼镜娘');

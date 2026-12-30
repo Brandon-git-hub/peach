@@ -18,8 +18,6 @@ import { queryClient } from '../query';
 import { t } from '../../i18n';
 
 export type IndexKind = 'performers' | 'creators' | 'studios' | 'agencies' | 'series' | 'tags';
-/** 地址里的 `scope` 只剩本地一档，旧链接带的别的值一律按本地处理。 */
-export type IndexScope = 'local';
 export type { PeopleLayout, TagView } from '../../index-skeleton';
 
 export const INDEX_URL = '/api/index';
@@ -98,7 +96,6 @@ export interface IndexPage<T> {
 export interface IndexRoute {
   kind: IndexKind;
   q: string;
-  scope: IndexScope;
   view: TagView;
   category: string;
 }
@@ -110,7 +107,7 @@ export interface PersonAvatar {
   face: string;
 }
 
-/** 索引页。地址栏是唯一真相：`kind`、`q`、`scope`、`view`、`category` 由壳从地址读出，
+/** 索引页。地址栏是唯一真相：`kind`、`q`、`view`、`category` 由壳从地址读出，
  *  `layout` 从这台浏览器的偏好读出，都只作初值；页面换档时经 `route` 与 `savePreference`
  *  写回去。取图、回落链与去处仍是遗留层唯一那一份，经 props 递进来。 */
 export interface IndexProps extends IndexRoute {
@@ -146,7 +143,7 @@ export function indexRoute(route: IndexRoute): IndexRoute {
   // 「已隐藏」是名册共有的一档，不在各自的分类表里。
   const known = categories.some(([key]) => key === route.category)
     || (route.kind !== 'tags' && route.category === 'hidden');
-  return { ...route, scope: 'local', category: known ? route.category : 'all' };
+  return { ...route, category: known ? route.category : 'all' };
 }
 
 /** 一种状态下该读哪一份：名册或词表。 */
