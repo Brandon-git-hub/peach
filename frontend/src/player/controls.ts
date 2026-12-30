@@ -597,6 +597,34 @@ function mountPlayerChromeLayout(player: VjsPlayer): void {
     }
   }, true);
   player.on('dispose', () => { if (bezelTimer) clearTimeout(bezelTimer) });
+  /* 触屏的快退、快进两颗摆在画面左右，跟控制条一起显隐；窄屏的控制条放不下另外两颗键。
+     步长读设置里的「快进秒数」，和双击两侧是同一个数。只在摸过画面之后露出（CSS 看 `data-player-input`）。 */
+  const seekStep = () => Math.max(1, Number(playerHost().settings().seekSeconds) || 10);
+  const touchSeek = document.createElement('div');
+  touchSeek.className = 'vjs-peach-touch-seek';
+  const seekButtons = ([-1, 1] as const).map((side) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'vjs-peach-touch-seek-button'; button.dataset.playerSeek = String(side);
+    button.innerHTML = `${icon(side < 0 ? 'rotate-ccw' : 'rotate-cw')}<span class="vjs-peach-touch-seek-step"></span>`;
+    button.onclick = (event) => {
+      event.stopPropagation();
+      const total = Number(player.duration()) || 0, at = Math.max(0, (Number(player.currentTime()) || 0) + side * seekStep());
+      player.currentTime(total > 0 ? Math.min(at, Math.max(0, total - .1)) : at);
+    };
+    touchSeek.append(button);
+    return { button, side };
+  });
+  const syncSeekLabels = () => {
+    const count = seekStep();
+    for (const { button, side } of seekButtons) {
+      const label = t(side < 0 ? 'catalog:playerControls.seekBack' : 'catalog:playerControls.seekForward', { count });
+      button.setAttribute('aria-label', label); button.title = label;
+      button.querySelector('.vjs-peach-touch-seek-step')!.textContent = String(count);
+    }
+  };
+  syncSeekLabels(); player.on('loadstart', syncSeekLabels);
+  touchSeek.addEventListener('pointerdown', syncSeekLabels, true);
+  controlBar.parentElement!.insertBefore(touchSeek, controlBar);
   const time = document.createElement('button'); let remaining = false;
   time.type = 'button'; time.className = 'vjs-peach-time vjs-control'; time.dataset.playerTime = '';
   time.innerHTML = '<span class="vjs-peach-time-text"></span>';

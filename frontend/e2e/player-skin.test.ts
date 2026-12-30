@@ -81,6 +81,35 @@ describe('播放器皮肤', () => {
     } finally { await opened.close() }
   });
 
+  it('摸过画面后左右出现快退、快进键，按设置的秒数跳转且不越过首尾', { timeout: 60_000 }, async () => {
+    const opened = await visit(browser, `/assets/${requiredEnv('PEACH_E2E_ITEM')}`, VIEWPORTS[1]!);
+    const { page, problems } = opened;
+    try {
+      const root = page.locator('#stage .video-js');
+      await root.locator('.vjs-peach-touch-seek').waitFor({ state: 'attached' });
+      assert.equal(await root.locator('.vjs-peach-touch-seek').evaluate(node => getComputedStyle(node).display), 'none');
+      const box = (await root.boundingBox())!;
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 3);
+      const ahead = root.locator('.vjs-peach-touch-seek-button[data-player-seek="1"]');
+      const back = root.locator('.vjs-peach-touch-seek-button[data-player-seek="-1"]');
+      await ahead.waitFor();
+      assert.equal(await ahead.getAttribute('aria-label'), '前进 10 秒');
+      assert.equal((await ahead.innerText()).trim(), '10');
+      const video = root.locator('video.vjs-tech');
+      await page.waitForFunction(() => document.querySelector<HTMLVideoElement>('#stage video.vjs-tech')!.readyState >= 1);
+      const at = () => video.evaluate(node => (node as HTMLVideoElement).currentTime);
+      const duration = await video.evaluate(node => (node as HTMLVideoElement).duration);
+      // 合成短片可能不到十秒，快进停在片尾前 0.1 秒。
+      const target = Math.min(10, duration - .1);
+      await ahead.tap();
+      await page.waitForFunction(expected => Math.abs(document.querySelector<HTMLVideoElement>('#stage video.vjs-tech')!.currentTime - expected) < .3, target);
+      await back.tap();
+      await page.waitForFunction(() => document.querySelector<HTMLVideoElement>('#stage video.vjs-tech')!.currentTime === 0);
+      assert.equal(await at(), 0, '快退不越过片头');
+      assert.deepEqual(problems, []);
+    } finally { await opened.close() }
+  });
+
   for (const viewport of VIEWPORTS) {
     it(`${viewport.name}：刷新后恢复同一视频的旋转、倍速和字幕外观`, { timeout: 60_000 }, async () => {
       const opened = await visit(browser, `/assets/${requiredEnv('PEACH_E2E_ITEM')}`, viewport, async page => {

@@ -886,6 +886,10 @@
     "mute": "Mute",
     "pictureInPicture": "Picture-in-picture",
     "remainingTooltip": "{{remaining}} left of {{duration}}. Click to show elapsed time.",
+    "seekBack_one": "Back {{count, number}} second",
+    "seekBack_other": "Back {{count, number}} seconds",
+    "seekForward_one": "Forward {{count, number}} second",
+    "seekForward_other": "Forward {{count, number}} seconds",
     "showElapsed": "Show elapsed time",
     "showRemaining": "Show remaining time",
     "subtitles": "Subtitles",
@@ -944,6 +948,7 @@
     "forward": "Forward {{delta}}  {{to}} / {{total}} · release to jump",
     "holdKey": "{{rate}}× fast-forward",
     "holdTouch": "{{rate}}× speed · release to restore",
+    "rotateFailed": "Couldn't rotate to landscape: {{reason}}",
     "seekFailed": "Can't seek right now. Try again shortly.",
     "seekTo": "Jump to {{time}}",
     "volume": "Volume {{percent}}%"

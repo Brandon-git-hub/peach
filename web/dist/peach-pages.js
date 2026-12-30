@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "e095a32a-c87a-425a-98f9-f3704b68e00a", e._sentryDebugIdIdentifier = "sentry-dbid-e095a32a-c87a-425a-98f9-f3704b68e00a");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "64703b9f-d34e-446c-9411-4f5c10d14a30", e._sentryDebugIdIdentifier = "sentry-dbid-64703b9f-d34e-446c-9411-4f5c10d14a30");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, i, o, s) => {
@@ -2386,6 +2386,10 @@ var Ge = "peach.settings.v1", Ke = {
 		mute: "Mute",
 		pictureInPicture: "Picture-in-picture",
 		remainingTooltip: "{{remaining}} left of {{duration}}. Click to show elapsed time.",
+		seekBack_one: "Back {{count, number}} second",
+		seekBack_other: "Back {{count, number}} seconds",
+		seekForward_one: "Forward {{count, number}} second",
+		seekForward_other: "Forward {{count, number}} seconds",
 		showElapsed: "Show elapsed time",
 		showRemaining: "Show remaining time",
 		subtitles: "Subtitles",
@@ -2444,6 +2448,7 @@ var Ge = "peach.settings.v1", Ke = {
 		forward: "Forward {{delta}}  {{to}} / {{total}} · release to jump",
 		holdKey: "{{rate}}× fast-forward",
 		holdTouch: "{{rate}}× speed · release to restore",
+		rotateFailed: "Couldn't rotate to landscape: {{reason}}",
 		seekFailed: "Can't seek right now. Try again shortly.",
 		seekTo: "Jump to {{time}}",
 		volume: "Volume {{percent}}%"
@@ -9283,6 +9288,8 @@ var Ge = "peach.settings.v1", Ke = {
 		mute: "静音",
 		pictureInPicture: "画中画",
 		remainingTooltip: "剩余 {{remaining}}，总时长 {{duration}}；点击显示已播放时间",
+		seekBack: "后退 {{count, number}} 秒",
+		seekForward: "前进 {{count, number}} 秒",
 		showElapsed: "显示已播放时间",
 		showRemaining: "显示剩余时间",
 		subtitles: "字幕",
@@ -9341,6 +9348,7 @@ var Ge = "peach.settings.v1", Ke = {
 		forward: "快进 {{delta}}　{{to}} / {{total}} · 松手跳转",
 		holdKey: "{{rate}}× 快进",
 		holdTouch: "{{rate}}× 倍速 · 松手恢复",
+		rotateFailed: "无法自动转成横屏：{{reason}}",
 		seekFailed: "暂时无法跳转，请稍后重试",
 		seekTo: "跳转到 {{time}}",
 		volume: "音量 {{percent}}%"
@@ -38518,4 +38526,4 @@ zt();
 var Ty = document.getElementById("peach-page"), Ey = Ty ? wy[Ty.dataset.page ?? ""] : void 0;
 Ty && Ey && (0, Jt.createRoot)(Ty).render(/* @__PURE__ */ (0, U.jsx)(Cy, { children: /* @__PURE__ */ (0, U.jsx)(Ey, { data: { ...Ty.dataset } }) }));
 
-//# debugId=e095a32a-c87a-425a-98f9-f3704b68e00a
+//# debugId=64703b9f-d34e-446c-9411-4f5c10d14a30

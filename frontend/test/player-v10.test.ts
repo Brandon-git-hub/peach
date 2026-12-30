@@ -142,7 +142,10 @@ describe('Video.js 10 播放会话', () => {
 function videoMetadata(root: HTMLElement) { root.querySelector('video')!.dispatchEvent(new Event('loadedmetadata')) }
 
 describe('移动设备全屏方向', () => {
-  afterEach(() => { Reflect.deleteProperty(document, 'fullscreenElement'); Reflect.deleteProperty(document, 'webkitFullscreenElement') });
+  afterEach(() => {
+    Reflect.deleteProperty(document, 'fullscreenElement'); Reflect.deleteProperty(document, 'webkitFullscreenElement');
+    Reflect.deleteProperty(HTMLVideoElement.prototype, 'videoWidth'); Reflect.deleteProperty(HTMLVideoElement.prototype, 'videoHeight');
+  });
   function environment(userAgent = 'Android', coarse = true, platform = 'Linux', touches = 5) {
     const lock = vi.fn<(value: string) => Promise<void>>().mockResolvedValue(undefined);
     const unlock = vi.fn();
@@ -151,13 +154,17 @@ describe('移动设备全屏方向', () => {
     vi.spyOn(navigator, 'platform', 'get').mockReturnValue(platform);
     vi.spyOn(navigator, 'maxTouchPoints', 'get').mockReturnValue(touches);
     vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: coarse })));
+    // 默认是横版画面；竖版与尺寸未知的用例自己改这两个数。
+    const size = { width: 1280, height: 720 };
+    Object.defineProperty(HTMLVideoElement.prototype, 'videoWidth', { configurable: true, get: () => size.width });
+    Object.defineProperty(HTMLVideoElement.prototype, 'videoHeight', { configurable: true, get: () => size.height });
     let fullscreen: Element | null = null;
     Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => fullscreen });
     const enter = (element: Element | null) => {
       fullscreen = element;
       document.dispatchEvent(new Event('fullscreenchange'));
     };
-    return { lock, unlock, enter };
+    return { lock, unlock, enter, size };
   }
 
   it.each([
@@ -186,6 +193,40 @@ describe('移动设备全屏方向', () => {
       expect(player.el().classList.contains('vjs-fullscreen')).toBe(false);
       expect(unlock).toHaveBeenCalledOnce();
       expect(changed).toHaveBeenCalledTimes(4);
+    } finally { player.dispose() }
+  });
+
+  it('竖版视频全屏保持原方向，尺寸未知时等读到画面再判', async () => {
+    const { lock, enter, size } = environment();
+    size.width = 720; size.height = 1280;
+    const portrait = mounted();
+    try {
+      enter(portrait.player.el());
+      expect(portrait.player.isFullscreen()).toBe(true);
+      expect(lock).not.toHaveBeenCalled();
+    } finally { portrait.player.dispose(); enter(null) }
+    size.width = 0; size.height = 0;
+    const pending = mounted();
+    try {
+      enter(pending.player.el());
+      expect(lock).not.toHaveBeenCalled();
+      size.width = 1920; size.height = 1080;
+      pending.video.dispatchEvent(new Event('loadedmetadata'));
+      expect(lock).toHaveBeenCalledWith('landscape');
+    } finally { pending.player.dispose() }
+  });
+
+  it('浏览器拒绝转向时把原因交给画面提示', async () => {
+    const { lock, enter } = environment();
+    lock.mockRejectedValue(new DOMException('screen.orientation.lock() is not available on this device.', 'NotSupportedError'));
+    const { player } = mounted();
+    const notices: string[] = [];
+    player.el().addEventListener('peach-player-notice', event => notices.push((event as CustomEvent<string>).detail));
+    try {
+      enter(player.el()); await Promise.resolve(); await Promise.resolve();
+      expect(notices).toHaveLength(1);
+      expect(notices[0]).toContain('is not available on this device.');
+      expect(player.isFullscreen()).toBe(true);
     } finally { player.dispose() }
   });
 
