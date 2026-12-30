@@ -11,7 +11,7 @@
 
 ## 决策
 
-仓库根目录保留 `Dockerfile` 与 `.dockerignore`，只在本机构建。镜像以 1000:1000 直接运行 `peach.server`，不含文字识别、一键更新与修正属主的入口。Compose 由主机自己维护。基础镜像版本由 Dependabot 跟踪。镜像固定 glibc 的内存配置区数量与归还阈值，使生成缩图后的常驻内存回落。
+仓库根目录保留 `Dockerfile` 与 `.dockerignore`，只在本机构建。镜像以 1000:1000 直接运行 `peach.server`，不含文字识别、一键更新与修正属主的入口。Compose 由主机自己维护。基础镜像版本由 Dependabot 跟踪。镜像固定 glibc 的内存归还阈值，使生成缩图后的常驻内存回落。
 
 ## 被否决的方案
 
