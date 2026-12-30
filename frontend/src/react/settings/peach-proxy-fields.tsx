@@ -33,11 +33,3 @@ export function ProxyAddressField({ id, value, onChange, saved = false, required
     validationBehavior="aria" isRequired={required} isInvalid={Boolean(error)} hint={error} />;
 }
 
-export function isLoopbackProxy(address: string): boolean {
-  try {
-    const hostname = new URL(address).hostname;
-    return ['localhost', '[::1]', '::1'].includes(hostname) || /^127\./.test(hostname);
-  } catch {
-    return false;
-  }
-}

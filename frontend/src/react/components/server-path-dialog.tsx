@@ -17,7 +17,6 @@ export interface FolderReply {
   directories?: { name: string; path: string }[];
   next_offset?: number | null;
   editable?: boolean;
-  container?: boolean;
 }
 
 export interface FolderRequest {
@@ -56,7 +55,7 @@ function DataFolderDialog({ reply, close }: { reply: FolderReply; close(path: st
   const [path, setPath] = useState(reply.path || '');
   return <PathModalFrame isOpen onOpenChange={open => { if (!open) close(null) }} width="form" surfaceClassName="peach-react">
       <ModalHeader title={t('shell:serverPath.dataTitle')} onClose={() => close(null)}
-        description={t(reply.container ? 'shell:serverPath.dataContainer' : 'shell:serverPath.dataManual')} />
+        description={t('shell:serverPath.dataManual')} />
       <div data-modal-body={reply.editable === false ? '' : 'footer'} data-modal-content="" className="overflow-y-auto">
       <Input aria-label={t('shell:serverPath.dataField')} value={path} onChange={setPath} isReadOnly={reply.editable === false} />
       </div>
@@ -128,14 +127,14 @@ function FolderDialog({ initial, initialPath, request, close }: {
   </PathModalFrame>;
 }
 
-export interface ServerPathReply { path: string; container?: boolean; media_root?: string; relative_path?: string; id?: number }
+export interface ServerPathReply { path: string; media_root?: string; relative_path?: string; id?: number }
 
 export function showServerPath(reply: ServerPathReply): Promise<void> {
   return mountDialog<void>(close => <PathModalFrame isOpen onOpenChange={open => { if (!open) close() }} width="form" surfaceClassName="peach-react">
     <ModalHeader title={t('shell:serverPath.locationTitle')} onClose={() => close()}
-      description={t(reply.container ? 'shell:serverPath.locationContainer' : 'shell:serverPath.locationServer')} />
+      description={t('shell:serverPath.locationServer')} />
     <div data-modal-body="" data-modal-content="" className="flex flex-col gap-3 overflow-y-auto">
-      <Input label={t(reply.container ? 'shell:serverPath.containerPath' : 'shell:serverPath.serverPath')} aria-label={t('shell:serverPath.locationField')} value={reply.path} isReadOnly onFocus={event => event.target.select()} />
+      <Input label={t('shell:serverPath.serverPath')} aria-label={t('shell:serverPath.locationField')} value={reply.path} isReadOnly onFocus={event => event.target.select()} />
       {reply.media_root ? <Input label={t('shell:serverPath.mediaRoot')} value={reply.media_root} isReadOnly onFocus={event => event.target.select()} /> : null}
       {reply.relative_path ? <Input label={t('shell:serverPath.relativePath')} value={reply.relative_path} isReadOnly onFocus={event => event.target.select()} /> : null}
     </div>

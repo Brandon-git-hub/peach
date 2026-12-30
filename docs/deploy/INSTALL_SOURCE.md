@@ -1,6 +1,6 @@
 # 从源码运行
 
-本文写给想直接用源码在 Windows 或 macOS 上运行 Peach 的部署者，讲依赖、克隆与安装、启动托盘、HTTPS 证书、开机自启、媒体工具和命名隧道。这些内容只适用于源码部署。安装包见 [Windows 安装](INSTALL_WINDOWS.md) 与 [macOS 安装](INSTALL_MACOS.md)，NAS 见 [Docker 部署](DOCKER.md)；设置文件、环境变量和命令行见 [配置参考](CONFIGURATION.md)；参与开发见 [开发上手](../dev/DEVELOPING.md)。
+本文写给想直接用源码在 Windows 或 macOS 上运行 Peach 的部署者，讲依赖、克隆与安装、启动托盘、HTTPS 证书、开机自启、媒体工具和命名隧道。这些内容只适用于源码部署。安装包见 [Windows 安装](INSTALL_WINDOWS.md) 与 [macOS 安装](INSTALL_MACOS.md)；设置文件、环境变量和命令行见 [配置参考](CONFIGURATION.md)；参与开发见 [开发上手](../dev/DEVELOPING.md)。
 
 ## 准备
 
@@ -54,8 +54,6 @@ macOS 的开机自启是一个 LaunchAgent，也可以在终端管理：`python 
 - **macOS 与 Linux**：没有发布的工具包，按页面上的官方下载入口自行安装，或把工具加入 PATH。
 
 首次设置缺少 OpenSSL 时也会给出下载入口。Peach 按什么顺序找这些工具，见 [工具查找顺序](CONFIGURATION.md#工具查找顺序)。
-
-垃圾文件检查在 Linux 上用独立 Python 3.14 环境中的 RapidOCR 识别画面文字。源码部署首次使用时由 uv 按独立清单准备这个环境，再下载约 30 MiB 的固定模型，按 SHA-256 校验后保存在工具目录。
 
 ## Cloudflare 公网入口
 

@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "44d9e51c-f2c0-410a-a880-e0feca11cb9e", e._sentryDebugIdIdentifier = "sentry-dbid-44d9e51c-f2c0-410a-a880-e0feca11cb9e");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "1ecac21c-e360-4855-8872-96d399051eca", e._sentryDebugIdIdentifier = "sentry-dbid-1ecac21c-e360-4855-8872-96d399051eca");
 	} catch {}
 })();
 import { AnimatedNumber as e, BackgroundIssues as t, Button as n, Chip as r, DataTableFooter as i, Disclosure as a, EmptyState as o, Gg as s, HN as c, IndexSearch as l, IssueRow as u, LinkButton as d, NameLink as f, Note as p, OV as m, ProcessingMode as h, QueryErrorNote as g, RUNNING_POLL_MS as _, TASKS_KEY as v, TRIGGER_LABELS as y, TaskIcon as b, TaskProgress as x, TaskStage as S, __toESM as C, activityKind as w, apiGet as T, busyProps as E, cardClass as D, codedText as O, confirmModal as k, controlTask as A, cx as ee, elapsedText as j, errorMessage as M, fetchTasks as te, fmtSize as ne, foldByKind as re, foldRoutine as ie, followupDetail as ae, followupTally as N, groupFollowups as oe, hasResultProblems as se, i2 as ce, interfaceLanguage as le, isActive as P, isRoutine as ue, latestOfKind as de, momentText as F, pollInterval as fe, problemDestination as pe, progressLabel as me, progressText as I, readableErrorHeadline as L, require_jsx_runtime as he, require_react as ge, runError as R, setTaskSpeed as _e, statusLabel as ve, summaryItems as ye, t as z, taskIssues as be, taskName as B, taskRunSectionsSkeleton as xe, taskSubject as V, uo as Se, useMutation as H, useMutationState as Ce, useQuery as U, useQueryClient as we, withBackoff as W } from "./peach-app.js";
@@ -207,10 +207,6 @@ var Re = {
 		name: "CPU",
 		color: "blue"
 	},
-	gpu: {
-		name: "GPU",
-		color: "purple"
-	},
 	network: {
 		name: z("manage:taskResources.network"),
 		color: "cyan"
@@ -228,11 +224,7 @@ function Ve({ run: t, active: n = P(t) || !!t.control }) {
 	return /* @__PURE__ */ (0, q.jsx)("div", {
 		"data-task-resources": t.id,
 		className: "flex min-w-0 flex-wrap items-center gap-2",
-		children: [
-			"cpu",
-			"gpu",
-			"network"
-		].map((t) => {
+		children: ["cpu", "network"].map((t) => {
 			let n = r[t], i = Re[t], a = t === "network" ? r.network.bytes_per_second : r[t].percent, o = n.state === "ready" && a !== null, s = o && n.high, c = o ? Be(t, a) : ze(n), l = [n.reason ? O(n, "reason") : "", s ? z("manage:taskResources.highUsage") : ""].filter(Boolean).join("\n");
 			return /* @__PURE__ */ (0, q.jsx)(Le, {
 				color: i.color,
@@ -772,4 +764,4 @@ function Qe() {
 }
 export { Ze as ActivityPage };
 
-//# debugId=44d9e51c-f2c0-410a-a880-e0feca11cb9e
+//# debugId=1ecac21c-e360-4855-8872-96d399051eca

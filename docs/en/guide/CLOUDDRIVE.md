@@ -1,8 +1,8 @@
-<!-- translated-from: docs/guide/CLOUDDRIVE.md sha256:4052dfa4a046 -->
+<!-- translated-from: docs/guide/CLOUDDRIVE.md sha256:70ad0ac7588a -->
 
 # CloudDrive setup and tuning
 
-This document is for people who mount a cloud drive as a local directory and let Peach scan and play from it. It covers how to add cloud drive directories, how to tune CloudDrive2 caching and reads, and how to have new files on the cloud drive added to the library automatically. For mounts in Docker, see [Docker deployment](../deploy/DOCKER.md#data-and-media). For how paths map in the settings file, see [Path mapping](../deploy/CONFIGURATION.md#path-mapping).
+This document is for people who mount a cloud drive as a local directory and let Peach scan and play from it. It covers how to add cloud drive directories, how to tune CloudDrive2 caching and reads, and how to have new files on the cloud drive added to the library automatically. For how paths map in the settings file, see [Path mapping](../deploy/CONFIGURATION.md#path-mapping).
 
 Peach can read and write files on mounted 115, PikPak, Guangya Cloud (光鸭), and OneDrive, and on "Other mounted cloud drive". First use a mount tool such as CloudDrive2 or OpenList, or the system file system, to attach the cloud drive as a local directory, then let Peach scan it. The mount tool handles the platform account, write permissions, and the actual network connection. When a file operation fails, Peach shows the actual error.
 
@@ -15,7 +15,6 @@ Whether cloud drive playback stutters depends almost entirely on CloudDrive2's c
 3. Enter the path:
    - Windows: enter the mounted drive letter path directly, for example `B:\`.
    - macOS, Linux: enter only the directory Peach actually reads, for example `/Volumes/CloudDrive/115`. Peach saves the path configuration the database needs automatically. When an existing directory moves, just change the library directory on that row.
-   - Docker: enter only the directory inside the container, for example `/media/115`; you can't enter a host path the container can't reach. You also need to mount the actual directory into the container in Compose; see [Docker deployment](../deploy/DOCKER.md#configuration-file-and-paths).
 4. Choose a "Read policy" for the new cloud drive directory: "Normal" or "Data saver" (see the next section). You also choose it for PikPak; which proxy is actually used is configured in the mount tool.
 5. Click "Save settings", and Peach reloads the settings. The right side of each folder row shows whether it's online or offline; refresh the page to read it again.
 6. Select the scan option and save, and Peach scans all online folders in turn, skipping offline ones. After a cloud drive is mounted again, select the scan option and save once more.

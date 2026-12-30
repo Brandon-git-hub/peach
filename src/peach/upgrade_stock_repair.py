@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 from itertools import chain
 from pathlib import Path
-import re
 
 from . import upgrade_rules, western_artwork
 from .catalog_rules import compile_code_patterns, normalise_code_key, release_code_from_filename

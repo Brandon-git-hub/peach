@@ -2102,10 +2102,6 @@
     "zipEscapes": "A candidate ZIP path escapes the destination",
     "sameNameDiffers": "Candidate files share a name but differ in content",
     "sha256Mismatch": "The downloaded artifact's SHA-256 does not match the rehearsal",
-    "imageTagMismatch": "The image tag does not match the release commit or version",
-    "imageArchitectureMismatch": "The image architecture does not match the candidate being recorded",
-    "imageDigestMismatch": "The image digest does not match the rehearsal acceptance",
-    "imageVersionRequired": "Image verification needs a version and an architecture",
     "description": "GitHub CI promotes accepted artifacts of the same commit through the official REST API, without calling the CLI."
   },
   "job_status": {
@@ -2235,11 +2231,6 @@
     "startupFailed": "; startup preparation of the new tray failed: {{steps}}",
     "stillStarting": "; the new tray's services are still starting; check the tray status",
     "startupIncomplete": "; startup preparation of the new tray is incomplete"
-  },
-  "smoke_docker": {
-    "processingNotRegistered": "The metadata processing request did not add the test video",
-    "reloadNotConsumed": "The configuration reload request was not consumed",
-    "notReady": "Container not ready: {{logs}}"
   },
   "smoke_macos_media": {
     "toolsMissing": "Bundled tools not found",

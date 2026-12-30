@@ -1,4 +1,4 @@
-<!-- translated-from: docs/README.md sha256:e334a24ee242 -->
+<!-- translated-from: docs/README.md sha256:9d75c6280066 -->
 
 # Peach documentation
 
@@ -6,7 +6,7 @@ This is a map of the repository documentation, grouped by who you are. Each docu
 
 | What you want to do | Where to start |
 | --- | --- |
-| Install and use Peach | [Windows](deploy/INSTALL_WINDOWS.md), [macOS](deploy/INSTALL_MACOS.md), [Docker / NAS](deploy/DOCKER.md), [Running from source](deploy/INSTALL_SOURCE.md) |
+| Install and use Peach | [Windows](deploy/INSTALL_WINDOWS.md), [macOS](deploy/INSTALL_MACOS.md), [Running from source](deploy/INSTALL_SOURCE.md) |
 | A video gets no metadata | [Supported sources](guide/SOURCES.md) |
 | A page doesn't open, or you want to report a problem | [Troubleshooting](guide/TROUBLESHOOTING.md), [Diagnostics and data sharing](guide/DIAGNOSTICS.md) |
 | Change code or open a PR | [Contributing to Peach](../../CONTRIBUTING.md), [Getting started with development](dev/DEVELOPING.md) |
@@ -40,7 +40,6 @@ For people who install Peach on their own machine or NAS.
 | --- | --- |
 | [Windows installation and first use](deploy/INSTALL_WINDOWS.md) | Installer, first-time setup, updates, and uninstalling |
 | [macOS installer](deploy/INSTALL_MACOS.md) | Installing, first launch, updates, and uninstalling |
-| [Docker deployment](deploy/DOCKER.md) | NAS and container deployment, paths, hardware transcoding, updates |
 | [Running from source](deploy/INSTALL_SOURCE.md) | Start from source with uv |
 | [Daily use and maintenance](deploy/OPERATIONS.md) | First-time setup, scanning, playback and transcoding, organizing files by template and rolling back, storage, backup and restore |
 | [Configuration reference](deploy/CONFIGURATION.md) | Settings file, path mapping, environment variables, command line |

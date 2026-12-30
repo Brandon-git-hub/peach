@@ -35,7 +35,7 @@ def loopback_client(request: Request) -> bool:
 
 
 def local_client(request: Request) -> bool:
-    """桌面限本机，Docker 允许本机与私有网络，拒绝代理转发。"""
+    """桌面限本机，无桌面部署允许本机与私有网络，拒绝代理转发。"""
     if not request.client or tunnel_forwarded(request):
         return False
     server = request.scope.get("server")

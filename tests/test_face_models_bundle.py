@@ -96,23 +96,6 @@ class FetchScriptTests(FixtureCase):
                 self.assertTrue(re.fullmatch(r"[0-9a-f]{64}", digest))
 
 
-class DockerImageTests(unittest.TestCase):
-    def test_the_image_adds_the_same_files_with_the_same_digests(self):
-        dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
-        added = {Path(target).name: (url, digest) for digest, url, target in re.findall(
-            r"ADD --chmod=a\+rX --checksum=sha256:([0-9a-f]{64}) \\\n\s+(\S+) \\\n\s+(/app/tools/face-models/\S+)",
-            dockerfile)}
-        expected = {name: (url, digest) for name, url, digest, *member in fetch_face_models.FILES if not member}
-        self.assertEqual(added, expected)
-        # 从 wheel 里解出的那几个：镜像只取脚本钉的那一个 wheel，解出的文件与成员和 `FILES` 一一对应。
-        wheels = re.findall(r"ADD --checksum=sha256:[0-9a-f]{64} \\\n\s+(\S+) \\\n\s+/tmp/\S+\.whl", dockerfile)
-        self.assertEqual(wheels, [fetch_face_models.WHEEL])
-        extracted = dict(re.findall(
-            r"open\('/app/tools/face-models/([^']+)', 'wb'\)\.write\(z\.read\('([^']+)'\)\)", dockerfile))
-        self.assertEqual(extracted, {name: member[0] for name, _, _, *member in fetch_face_models.FILES if member})
-        self.assertEqual(re.findall(r"PEACH_FACE_MODELS=(\S+)", dockerfile), ["/app/tools/face-models"])
-
-
 class FullPackageTests(FixtureCase):
     """完整包里带两个模型、哈希对得上；解开后运行时直接用它，不联网、不往数据根写。"""
 

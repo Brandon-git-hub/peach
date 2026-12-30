@@ -10,11 +10,8 @@
 | --- | --- | --- |
 | `test.yml`（Test） | 推送与拉取请求 | `--ship` 与补打标签都要求同一提交最新的 Test 为绿 |
 | `release.yml`（Release） | 版本提交、`v*.*.*` 标签、手动 | 版本提交与手动运行：构建并验收候选制品；标签：发布 |
-| `docker.yml`（Docker） | 拉取请求与 master 上的镜像相关改动、手动 | 只构建验收镜像，不发布 |
 | `upgrade-smoke.yml`（Windows 覆盖升级验收） | 手动 | 用已发布制品验证覆盖升级 |
 | `gitgud-mirror.yml`（GitGud 备份） | master 与标签推送、手动 | 推送代码；手动带标签时备份该版制品 |
-| `ghcr-mirror.yml`（补发 ghcr 镜像） | 手动 | 把 Docker Hub 上已发布的版本按摘要复制到 ghcr |
-| `dockerhub-readme.yml`（Docker Hub 概览同步） | master 上概览变更、手动 | 更新 Docker Hub 概览正文 |
 
 GitGud 只保存代码与发布制品，不跑 CI：`gitgud-mirror.yml` 推送时带 `ci.skip`，仓库里也没有 GitLab 的构建或发布流水线；发布只走 GitHub Actions（[ADR-0183](../adr/0183-github-only-release-pipeline.md)）。
 
@@ -36,7 +33,7 @@ Claude 与 Codex 的 `Stop` 钩子运行 `scripts/release_due.py --hook-event`�
 
 开工先做只读审阅，再定升级方案，然后才是全量回归与制品构建：
 
-1. 运行 `scripts/release_review.py`（匿名读取 GitHub 元数据时加 `--public-github`），覆盖三份 Python 清单与锁、两份 npm 清单、Docker 镜像、GitHub Actions、按 SHA 固定的运行依赖及登记的参考来源。报告写到 `build/release-review.json`，含提交、时间、差异与逐项错误。网络失败记为「未取得」，其余检查继续。Docker 与 GitHub Actions 的更新以 Dependabot PR 为线索，不能凭空 PR 列表断言全部最新。
+1. 运行 `scripts/release_review.py`（匿名读取 GitHub 元数据时加 `--public-github`），覆盖两份 Python 清单与锁、两份 npm 清单、工作流 Docker 镜像、GitHub Actions、按 SHA 固定的运行依赖及登记的参考来源。报告写到 `build/release-review.json`，含提交、时间、差异与逐项错误。网络失败记为「未取得」，其余检查继续。Docker 与 GitHub Actions 的更新以 Dependabot PR 为线索，不能凭空 PR 列表断言全部最新。
 2. 用 `scripts/npm_audit.py` 分别审计仓库根和 `frontend`（`--prefix frontend`）。未经补丁核对的 high 或任意 critical 漏洞会阻止发布。
 3. 用户手动提供的公开参考正文可以用 `--reference-evidence SOURCE=FILE` 交给本次检查。报告记录取证渠道、原始 URL 与正文 SHA-256；这个参数不修改来源登记、快照或之后发版的默认检查。参考来源的审阅与 `accept` 按 `peach-reference-evidence` 技能执行，人工笔记不被网页覆盖。
 
@@ -78,11 +75,8 @@ Dependabot 的 PR 一律在本地接管，不在网页上合：
 | `desktop-smoke` | 不检出完整源码，只下载候选制品：完整 ZIP、由应用更新包与工具包重建的目录、安装包静默安装与卸载、轻量安装包、`smoke_update_tasks.py --apply` 的在途任务保护与覆盖后续跑 |
 | `macos` | Apple Silicon（`macos-15`）与 Intel（`macos-15-intel`）各自构建，解释器、依赖与目标架构一致 |
 | `macos-smoke` | 只下载候选 DMG：`hdiutil verify`、只读挂载、Applications 链接、许可证、`codesign` 校验、Sparkle 框架、原生架构，再在源码树外运行 `scripts/smoke_macos.py` |
-| `docker` | amd64 与 arm64 在原生 runner 上构建，`scripts/smoke_docker.py` 用临时卷验收，并保存镜像与 image ID 记录 |
 
 验收宿主从同一检出的 `scripts/` 加载辅助模块，按发行锁核对随包的 amane 运行时；被测应用启动时清除 `PYTHONPATH`，使用移除开发工具的 PATH。所有数据都在临时目录。
-
-Docker 验收从 Docker Hub 实际发布的 `latest` 和 `edge` 取升级起点，两个标签指向同一镜像时只测一次：先用已发布镜像完成首次设置和样本扫描，再让候选镜像用原测试卷启动，核对鉴权、数据库记录、待执行迁移和迁移前备份。amd64 另用一个固定摘要的旧镜像验证一次跳版升级。
 
 下面两项不在 Release 工作流里，按需手动执行：
 
@@ -190,14 +184,13 @@ python scripts/release_tag.py --ship --apply
 | `release` | `validate` | 用 `scripts/github_release_candidate.py` 取回同一提交成功演练的桌面与 macOS 制品，生成并签名 `SHA256SUMS.txt`，创建 GitHub 预发布 |
 | `sparkle-appcast` | `release` | 仓库变量 `SPARKLE_APPCAST_ENABLED` 为 `true` 时生成并发布 macOS 更新源 |
 | `r2-mirror` | `release` | 转存到 R2 下载镜像并登记版本索引 |
-| `docker-publish` | `release` | 推送已验收的镜像；仓库变量 `DOCKERHUB_USERNAME` 为空时跳过 |
 | `project-board` | `release` | 触发项目看板同步 |
 | `gitgud-backup` | `release` | 触发 GitGud 制品备份 |
 | `publication-report` | 以上全部 | 汇总「发布同步回执」 |
 
 发布作业失败时重跑同一作业，标签不动。
 
-发布后查看标签运行的「发布同步回执」，分别核对 GitHub Release、Docker Hub 与 GHCR、R2 备用下载和 macOS 更新源。GitGud 和项目看板只显示「已触发」，要跟到各自工作流的最终结果。回执还列出在线演示实际使用的应用版本和提交；与本次发布不同时，按本次改动涉及的演示场景决定是否另行同步。
+发布后查看标签运行的「发布同步回执」，分别核对 GitHub Release、R2 备用下载和 macOS 更新源。GitGud 和项目看板只显示「已触发」，要跟到各自工作流的最终结果。回执还列出在线演示实际使用的应用版本和提交；与本次发布不同时，按本次改动涉及的演示场景决定是否另行同步。
 
 ## 签名
 
@@ -252,23 +245,13 @@ GitGud 只做备份，不跑验收：
 
 R2 只留最近三个版本，GitHub Release 与 GitGud 保留全部版本。
 
-## Docker 镜像发布
-
-镜像内容由 [Dockerfile](../../Dockerfile) 决定：Python 基础镜像和 uv 版本在其中固定；应用与 amane 独立环境分别使用各自的 `uv.lock`；应用以非 editable 包安装，包含 Web 与迁移资源；镜像默认以 UID/GID 1000 运行，内置 FFmpeg、FFprobe、OpenSSL 和 amane 独立环境；uv 与 Git 只用于构建阶段。构建上下文只允许代码与资源，不包含工作树、媒体、真实数据库或凭据。
-
-- 演练中的 `docker` 作业在 amd64 与 arm64 原生 runner 上构建候选镜像，不经 QEMU 模拟，验收后保存镜像与 image ID 记录。
-- 标签上的 `docker-publish` 排在 GitHub Release 成功之后：核对两个候选的 image ID，推送 `<版本>-amd64`、`<版本>-arm64`，再合成一个多架构 index，版本号、`edge` 与 `latest` 都指向它，然后回读核对摘要与架构。Docker Hub（`longmeidao/peach`）先推，GHCR（`ghcr.io/peach-mitao/peach`）推同一镜像（[ADR-0147](../adr/0147-image-also-published-to-ghcr.md)）。桌面包没发出去时，Docker 的版本号、`edge` 与 `latest` 都不动。
-- Docker Hub 发布用仓库变量 `DOCKERHUB_USERNAME` 和 secret `DOCKERHUB_TOKEN`，GHCR 用工作流令牌。变量为空时 `docker-publish` 整个跳过，演练里的构建验收照常执行。
-- 版本已推到 Docker Hub 却没推到 GHCR 时，手动运行「补发 ghcr 镜像」，它按摘要原样复制，不重新构建。
-- Docker Hub 概览正文取自 [docs/dockerhub/README.md](../dockerhub/README.md)。镜像、端口、目录或 Compose 示例变化时同批修改该文件；合入 master 后「Docker Hub 概览同步」更新正文和简介并从公开接口回读核对，需要补同步时在 master 上手动运行。它优先使用概览专用 secret `DOCKERHUB_DESCRIPTION_TOKEN`，未配置时用 `DOCKERHUB_TOKEN`；Docker Hub 拒绝更新时核对专用令牌是否有描述编辑权限。
-
 ## Sentry 的发布侧配置
 
 ### DSN 从哪里来
 
 `release.yml` 在工作流级环境里从 GitHub 仓库变量读取 `PEACH_SENTRY_DSN`。构建时由 `scripts/write_reporting_config.py` 写进包根的 `sentry.json`：Windows 由 `build_windows.ps1` 调用，macOS 由 `build_macos_standalone.py` 调用，Docker 镜像以同名构建参数传入，文件位于 wheel 的 `peach/_resources/`。
 
-Release 工作流的 Windows、macOS 与镜像三处构建都带强制开关（`-RequireReporting`、`--require-reporting`、`PEACH_REQUIRE_REPORTING`）：DSN 缺失或不合法时发行构建失败。在 fork 上手动运行 Release 工作流时，也要先配好这个仓库变量。本地构建不带开关时写空值。接收端项目与查询方法见 [遥测后台](TELEMETRY_BACKEND.md)。
+Release 工作流的 Windows、macOS 两处构建都带强制开关（`-RequireReporting`、`--require-reporting`）：DSN 缺失或不合法时发行构建失败。在 fork 上手动运行 Release 工作流时，也要先配好这个仓库变量。本地构建不带开关时写空值。接收端项目与查询方法见 [遥测后台](TELEMETRY_BACKEND.md)。
 
 ### Source maps
 

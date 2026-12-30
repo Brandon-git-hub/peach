@@ -63,7 +63,6 @@ Peach 以 AGPL-3.0-or-later 发布。现行做法：
 | 图标 | Lucide、Health Icons、Phosphor、Remix Icon | 标签、状态与交互设计 |
 | 翻译、差异、导览 | i18next、jsdiff、Driver.js | 术语与消息码、参照选择、步骤与进度 |
 | 人脸、文字、二维码 | OpenCV 与 opencv_zoo 定版模型、NudeNet 320n | 主脸选择、阈值、取景边车 |
-| OCR | Windows `OcrEngine`、Apple Vision、RapidOCR（Linux 独立子进程） | 推广词、采样分布与复核档位 |
 | 繁简与分词 | OpenCC（只在生成词表时使用）、wordninja-enhanced | 冲突拒绝、领域词表、复核 CSV |
 | 公共后缀 | tldextract（使用随包后缀表） | — |
 | 会话、证书与签名 | ItsDangerous、`hashlib.scrypt`、OpenSSL 签发、cryptography 解析与 Ed25519 验签、qrcode | 截止时间与撤销、CA 生命周期与补签策略 |

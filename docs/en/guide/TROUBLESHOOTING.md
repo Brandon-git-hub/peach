@@ -1,8 +1,8 @@
-<!-- translated-from: docs/guide/TROUBLESHOOTING.md sha256:73768d7ac3bd -->
+<!-- translated-from: docs/guide/TROUBLESHOOTING.md sha256:b979d36fe7ce -->
 
 # Troubleshooting
 
-This document is for people who use or deploy Peach. It covers what to do when the page won't open, the settings file has errors, you need to export a diagnostics report, you want to check this computer with `peach doctor`, or the database is damaged and needs to be recovered. Each problem has its own section, written as "Symptom → Cause → What to do". For how to report a problem and what diagnostics reports and telemetry send, see [Diagnostics and data sharing](DIAGNOSTICS.md). For access addresses, certificates, and passwords, see [Network access](../deploy/NETWORK_ACCESS.md). For Docker health checks and container logs, see [Docker deployment](../deploy/DOCKER.md#health-checks-and-container-logs).
+This document is for people who use or deploy Peach. It covers what to do when the page won't open, the settings file has errors, you need to export a diagnostics report, you want to check this computer with `peach doctor`, or the database is damaged and needs to be recovered. Each problem has its own section, written as "Symptom → Cause → What to do". For how to report a problem and what diagnostics reports and telemetry send, see [Diagnostics and data sharing](DIAGNOSTICS.md). For access addresses, certificates, and passwords, see [Network access](../deploy/NETWORK_ACCESS.md).
 
 | Symptom | Start with |
 | --- | --- |
@@ -115,11 +115,10 @@ A diagnostics report is a redacted ZIP. Attach it when you report a problem. For
 | Startup failed | Keep the complete error dialog; it shows where the automatically saved `peach-support-*.zip` is |
 | Windows installer, the service won't start | Run `Peach.exe --diagnostic-report`; the service doesn't need to start. To choose where to save it, put the file path after the argument |
 | Running from source | `python -m peach.support_bundle`; you can add a save location after it |
-| Docker | See [Docker: export a diagnostics report](../deploy/DOCKER.md#export-a-diagnostics-report) |
 
 - You can export even if first-time setup isn't complete.
 - If the target file you specify already exists, it isn't overwritten. Use a different file name.
-- Desktop deployments only allow downloading the report on the computer running Peach. Docker deployments allow signed-in devices on a private network to download it; requests forwarded through a reverse proxy are rejected.
+- Desktop deployments only allow downloading the report on the computer running Peach. Headless deployments allow signed-in devices on a private network to download it; requests forwarded through a reverse proxy are rejected.
 - Reports and error logs are saved in `logs` in the data directory by default. If that directory isn't writable, `Peach/logs` under the system temp directory is used.
 - The report on the Diagnostics page is generated in the background and can be canceled. After you refresh the page, you still see the same task. After the service restarts, you need to generate it again.
 - If the system blocks the program before Python starts, the process is killed directly, or the disk can't be written at all, Peach may not have time to leave a record. In that case, keep the system message and the complete dialog content.

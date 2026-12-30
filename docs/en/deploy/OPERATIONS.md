@@ -1,10 +1,10 @@
-<!-- translated-from: docs/deploy/OPERATIONS.md sha256:96b0b3ce67cf -->
+<!-- translated-from: docs/deploy/OPERATIONS.md sha256:bfaeeed359b9 -->
 
 # Daily use and maintenance
 
 This document is for people who have already installed Peach and for deployers. It follows the order in which you use Peach: first-time setup, scanning and libraries, the settings page, long-running tasks, playback and transcoding, file organizing, storage sync and deletion, disk usage, backup and restore, upgrades, and uninstalling.
 
-For installation, see [Windows installation](INSTALL_WINDOWS.md), [macOS installation](INSTALL_MACOS.md), [Docker deployment](DOCKER.md), and [Running from source](INSTALL_SOURCE.md). For the settings file, environment variables, the command line, and path mapping, see [Configuration reference](CONFIGURATION.md). For opening Peach from other devices, HTTPS certificates, and remote access, see [Network access](NETWORK_ACCESS.md). If Peach doesn't open, the settings file is corrupted, or you need to export a diagnostic report, see [Troubleshooting](../guide/TROUBLESHOOTING.md). For internals, see [Runtime internals](../dev/RUNTIME_INTERNALS.md). For releases and builds, see [Releasing](../../maintain/RELEASING.md) and [Building](../../maintain/BUILDING.md).
+For installation, see [Windows installation](INSTALL_WINDOWS.md), [macOS installation](INSTALL_MACOS.md), and [Running from source](INSTALL_SOURCE.md). For the settings file, environment variables, the command line, and path mapping, see [Configuration reference](CONFIGURATION.md). For opening Peach from other devices, HTTPS certificates, and remote access, see [Network access](NETWORK_ACCESS.md). If Peach doesn't open, the settings file is corrupted, or you need to export a diagnostic report, see [Troubleshooting](../guide/TROUBLESHOOTING.md). For internals, see [Runtime internals](../dev/RUNTIME_INTERNALS.md). For releases and builds, see [Releasing](../../maintain/RELEASING.md) and [Building](../../maintain/BUILDING.md).
 
 This document says "database" for Peach's local database, as the English interface does, for example **Automatic database backups**. The Chinese interface calls it the ledger (账本).
 
@@ -15,14 +15,14 @@ You can open Peach for the first time in two ways. Both give the same result:
 - **Tray (recommended)**: Run the tray app. Your browser opens the first-time setup page.
 - **Terminal**: Run `peach init` and answer the prompts. See [peach init](CONFIGURATION.md#peach-init).
 
-Both ways create the data directory, prepare the database, generate a local certificate and an access token, and write the settings file. For first-time setup in Docker, see [Docker deployment](DOCKER.md#first-time-setup).
+Both ways create the data directory, prepare the database, generate a local certificate and an access token, and write the settings file.
 
 First-time setup has four steps: welcome, media directories, access, and review. Going back to a previous step keeps what you entered. If validation fails on submit, the page returns to the step that needs fixing. The page asks for the following:
 
 1. **Media directories**: Grouped by library. For each library, you can set a name, an icon, a color, and a processing mode, and add multiple folders. **Choose directory** opens the system folder picker. You can also choose **Add libraries later**.
 2. **Data directory**: The database, covers, previews, and caches are stored here. A large collection can take up tens of GB. On Windows, the default is `%LOCALAPPDATA%\Peach\peach-data` on the system drive. If the system drive is short on space, choose a folder on another drive. After installation, you can also [move it](#move-the-data-directory) from the settings page.
 3. **Access**: **This device only** or **Devices on the same LAN**.
-4. **Peach proxy**: Follow system, direct, or a custom HTTP/SOCKS proxy. It's used for fetching metadata, covers, and tool downloads. **Advanced** also has the port and the LAN name. In Docker, if you enter a loopback proxy address, the page tells you to use a host address that the container can reach instead.
+4. **Peach proxy**: Follow system, direct, or a custom HTTP/SOCKS proxy. It's used for fetching metadata, covers, and tool downloads. **Advanced** also has the port and the LAN name.
 5. **Access password** (optional): If you leave it empty, any device that can reach Peach can enter without signing in. For the rules, see the [Security policy](../../../SECURITY.md).
 6. **Whether to scan now** and diagnostic feedback. If you chose to add libraries later, no scan starts.
 
@@ -102,7 +102,7 @@ Open it from **Settings** in the Manage menu or the preferences dialog, or from 
 
 Local-only restrictions:
 
-- In a desktop deployment, you can change these settings only on the computer that runs Peach, and only when the service is managed by the tray. Other devices don't have this item in the Manage menu; their preferences say which computer to use. For which origins Linux headless and Docker deployments accept management requests from, see the [Security policy](../../../SECURITY.md#threat-model).
+- In a desktop deployment, you can change these settings only on the computer that runs Peach, and only when the service is managed by the tray. Other devices don't have this item in the Manage menu; their preferences say which computer to use. For which origins Linux headless deployments accept management requests from, see the [Security policy](../../../SECURITY.md#threat-model).
 - On this computer, you can open the settings page with the configured `.local` name, a loopback address, or the IP the service is bound to. Peach decides whether a request is local by the IP addresses at both ends of the connection.
 - **Choose directory** opens the system folder picker (Windows File Explorer, macOS Finder) on the computer that runs Peach. It's also available only locally.
 - After you save, the tray reloads the settings and the local service restarts. Videos that are playing are interrupted. If scan and fetch tasks are running, Peach asks you to confirm first. See [What happens to tasks during a restart](#what-happens-to-tasks-during-a-restart).
@@ -157,12 +157,11 @@ If you sync while a task is still running, the card explains how the current tas
 
 ### Progress and resource usage
 
-Active tasks show blue CPU, purple GPU, and cyan network tags:
+Active tasks show blue CPU and cyan network tags:
 
-- CPU counts the computing capacity available on this machine as 100%, and includes the task's worker threads and child processes. On Linux and Docker, CPU affinity and container quotas are taken into account.
-- GPU shows the usage of the busiest engine among the task's child processes. Windows uses system counters. Linux needs the graphics driver to report engine time, and Docker also needs the GPU device mapped and permission to read process information. On macOS, or when the value can't be read, the tag shows **Unavailable** and the reason.
+- CPU counts the computing capacity available on this machine as 100%, and includes the task's worker threads and child processes. On Linux, CPU affinity and cgroup quotas are taken into account.
 - Network shows the observed download speed. Caching and read-ahead on mounts and SMB, and external requests that aren't metered, show **Unavailable** and aren't counted as zero.
-- The first reading shows **Sampling**. When CPU or GPU reaches 50%, or downloads reach 10 MiB/s, the tag color deepens. This is only a hint. Canceled tasks show a red tag.
+- The first reading shows **Sampling**. When CPU reaches 50%, or downloads reach 10 MiB/s, the tag color deepens. This is only a hint. Canceled tasks show a red tag.
 
 The scan and fetch progress panel in the lower-right corner can collapse its details, or you can close it with **Hide task notice**; background tasks keep running. The current browser tab remembers that you hid the panel for this task, so it stays hidden across refreshes, page changes, and pause and resume. To bring it back, select **Show progress panel** on the **Manage → Library tools → Scan & fetch** card. New tasks show the panel automatically. If a task finishes while the panel is hidden, you still get one completion notice, and failure details stay on the Library tools page. The task panel is hidden with its close button; dragging it doesn't collapse it.
 
@@ -179,14 +178,14 @@ A run's conclusion, the "won't ask again for 7 days" notes, the issue list, and 
 
 ## Playback and transcoding
 
-Formats that the browser can play directly (such as common MP4 files) don't need extra software. The Windows installer, the macOS app, and the Docker image include FFmpeg, ffprobe, and untrunc. For source deployments, see [Media tools](INSTALL_SOURCE.md#media-tools). For the lookup order, see [Tool lookup order](CONFIGURATION.md#tool-lookup-order).
+Formats that the browser can play directly (such as common MP4 files) don't need extra software. The Windows installer and the macOS app include FFmpeg, ffprobe, and untrunc. For source deployments, see [Media tools](INSTALL_SOURCE.md#media-tools). For the lookup order, see [Tool lookup order](CONFIGURATION.md#tool-lookup-order).
 
 During playback:
 
 - For formats the browser doesn't support, such as AVI and MKV, Peach converts the file to a compatible MP4 cache before playing it, and **doesn't change the original file**. Before the first playback, Peach probes the file for up to 20 seconds.
 - For `.ts`, `.m2ts`, and `.mts`, Peach probes the codecs before playback starts. If the video is H.264 (`yuv420p`/`yuvj420p`), or HEVC that the browser says it can play, Peach remuxes the whole file into MP4 (the video is copied as is; audio that isn't AAC is converted to AAC). Playback starts only after the whole file is copied, and later plays use the cache directly. Other codecs use segmented transcoding.
 - Streams are kept whenever possible: H.264 video isn't re-encoded, AAC audio is copied as is, and other audio is converted to AAC.
-- When video must be re-encoded, automatic mode tries hardware decoding with hardware encoding, then software decoding with hardware encoding, then software only. On Windows, Peach tries NVIDIA (NVENC), AMD (AMF), and Intel (QSV); if none is available, it decodes with D3D11VA and encodes in software. On Linux, it uses an available VAAPI node. On macOS, it uses VideoToolbox. For VAAPI device mapping in Docker, see [Docker deployment](DOCKER.md#hardware-transcoding-amd--intel-vaapi).
+- When video must be re-encoded, automatic mode tries hardware decoding with hardware encoding, then software decoding with hardware encoding, then software only. On Windows, Peach tries NVIDIA (NVENC), AMD (AMF), and Intel (QSV); if none is available, it decodes with D3D11VA and encodes in software. On Linux, it uses an available VAAPI node. On macOS, it uses VideoToolbox.
 - At most 2 transcodes or probes run at the same time, each for up to 1 hour. Closing the player page cancels its transcode.
 - Hover previews on video cards don't start a transcode: if the source needs a full transcode and there's no cache yet, no preview plays. Playback on the detail page and in immersive mode ends the transcode when it closes.
 
@@ -206,13 +205,9 @@ Turn on **Loudness normalization** in playback settings to use measurements for 
 
 Peach measures the whole track with FFmpeg’s `ebur128` and applies a fixed gain with the Web Audio `GainNode`, preserving dynamics and the user’s volume setting. It targets −18 LUFS, caps the boost at 6 dB, and accounts for measurement precision when limiting true peaks to −2 dBTP. [Folia playback gain](https://folia-site.cielaniska.top/guide/settings#声音与设备) · [Spotify loudness normalization](https://support.spotify.com/us/artists/article/loudness-normalization/) · [WebKit native HLS audio limitation](https://bugs.webkit.org/show_bug.cgi?id=306493)
 
-### Idle tasks
+### Idle loudness analysis
 
-In settings, under **Background tasks**, choose the tasks and their allowed hours. The schedule follows the Peach host’s clock and can span midnight. A task can start after one minute without web playback activity while library processing is idle. New tasks stop starting when the window closes. Pending work stays queued. The queue also checks whether updates have paused work and whether sufficient disk space is available.
-
-- **Loudness analysis** measures newly imported local videos and newly cached complete Following videos. Playback uses the same results. Playback or library processing interrupts an active measurement. The next idle period restarts that file’s measurement. The queue survives restarts.
-- **Video previews** generate contact sheets and timeline thumbnails for newly imported local videos using the existing frame extraction and cache. An existing usable timeline is kept.
-- **Image thumbnails** cover newly imported photos and new or updated covers and avatars. **Page preparation** uses the same caches as on-demand reads and can also run at startup.
+Turn it on under **Background tasks** and optionally limit its hours. The schedule follows the Peach host’s clock and can span midnight. After one minute without web playback activity while library processing is idle, Peach measures newly imported local videos and newly cached complete Following videos; playback uses the same results. Playback or library processing interrupts a measurement, and the next idle period restarts that file. The queue survives restarts.
 
 ## File organizing
 
@@ -311,8 +306,6 @@ After you reorganize directories in CloudDrive2 or a file manager, reconcile onc
 - A single watermark, domain name, or QR code, or structural hints such as short, small, or same size, aren't enough on their own to quarantine a file automatically. Subtitles and NFO files don't go into the junk queue. Plot terms don't count as evidence of advertising.
 - In cloud download directories, files other than the main video whose names don't contain this video's code are judged as bundled download files: URL text files, images, and similar files may move straight to the trash; short videos need a measured value and a main video that's much longer; archives only go to review. Covers, screenshots, and split parts carrying this video's code, and video images such as `poster` and `fanart`, don't count as bundled files.
 
-Text recognition on images runs locally: Windows uses the installed Chinese system OCR, macOS uses the system Vision framework, and Linux uses RapidOCR in a separate Python environment (preinstalled in Docker; source deployments prepare it on first use, see [Media tools](INSTALL_SOURCE.md#media-tools)). Files where recognition fails are kept for retry.
-
 The junk check doesn't read media just for itself: frame extraction skips online sources, ISO, and directories with data usage protection on. When you select **Fill in previews** for a single video on its card, Peach asks you to confirm for data-protected directories first, then reads only that one video. Full processing skips frame extraction when video previews are turned off.
 
 ## Disk usage and moving the data directory
@@ -369,9 +362,7 @@ If something fails:
 
 When running from source, the default location is `peach-data` next to the project. The `state/data-root.txt` left at the original location makes both the default location and an explicit `PEACH_DATA_ROOT` follow to the new location. When you run `peach serve` directly, there's no supervisor process, so you can't move the data directory from the settings page. Instead, start Peach with the tray or the headless service; or quit Peach, move the data directory manually, and point `PEACH_DATA_ROOT` to the new location.
 
-To move it manually, stop Peach first and keep everything in the data directory intact, including `state`, the database, manual metadata, and credentials. After moving, update `PEACH_DATA_ROOT` or `[directories]` in the settings file (for Docker, update the volume mapping), then start the service. Peach doesn't guess the new directory and doesn't rewrite media paths in the database. Disk usage is measured again after the move.
-
-In Docker, the data directory is a volume mounted from the host. Moving it inside the container would leave the volume, and the data would be lost when the container is recreated. So the settings page doesn't offer the move; instead it lists the steps and commands for moving it on the host. See [Docker deployment](DOCKER.md#migrate-the-data-directory).
+To move it manually, stop Peach first and keep everything in the data directory intact, including `state`, the database, manual metadata, and credentials. After moving, update `PEACH_DATA_ROOT` or `[directories]` in the settings file, then start the service. Peach doesn't guess the new directory and doesn't rewrite media paths in the database. Disk usage is measured again after the move.
 
 ## Database backup and restore
 
@@ -396,13 +387,12 @@ After you adjust the speed of auto-repair in Tasks, queued and later auto-repair
 
 The app tells you when a new version is available, when an update is ready, and when the page needs a refresh. If you have never set automatic updates, Peach checks for a new version once a day. A setting you have explicitly turned off stays off. Downloading, restarting to install, and refreshing the page all happen as you choose and never interrupt what you're doing. The installer resumes background tasks only after the new program passes its startup checks. If installation fails, the original program, database, configuration, and task progress are restored.
 
-For how to update on each platform, see [Windows installation](INSTALL_WINDOWS.md#update), [macOS installation](INSTALL_MACOS.md#update), [Docker deployment](DOCKER.md#updates-and-scope), and [Running from source](INSTALL_SOURCE.md#update).
+For how to update on each platform, see [Windows installation](INSTALL_WINDOWS.md#update), [macOS installation](INSTALL_MACOS.md#update), and [Running from source](INSTALL_SOURCE.md#update).
 
 ## Uninstall
 
 - Windows: See [Windows installation](INSTALL_WINDOWS.md#uninstall).
 - macOS: See [macOS installation](INSTALL_MACOS.md#uninstall).
 - Source deployment: See [Running from source](INSTALL_SOURCE.md#uninstall).
-- Docker: See [Docker deployment](DOCKER.md).
 
 No uninstall method deletes original media files. **Full uninstall** under **Maintenance → Uninstall Peach** on the settings page deletes the settings file, the settings backups Peach generated itself (`config.previous.toml`, `config.pre-media-identity.toml`, and backups named like `config.toml.<description>-<date>-<time>`), and the database, cache, credential, and other directories listed on the page. A manually copied `config.toml.bak` and other files Peach doesn't recognize are kept.

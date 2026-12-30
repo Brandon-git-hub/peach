@@ -94,16 +94,6 @@ def _serve_web(args: argparse.Namespace) -> int:
             redirect_socket, _ = listening.bind(args.host, args.port, ipv4_only=args.ipv4_only)
         listening.serve(create_redirect_app(args.redirect_origin), redirect_socket)
         return 0
-    if distribution.docker():
-        # Docker 没有托盘，日志的保留、按月切段与空进程日志清理在这里做；子进程还没起。
-        import logging
-        from . import log_retention, retention_settings
-        try:
-            config = settings_file.active()
-            log_retention.sweep(config.directory("logs"),
-                                retention=retention_settings.log_retention(config.directory("state")))
-        except Exception:
-            logging.getLogger(__name__).warning("Log maintenance failed", exc_info=True)
     with startup_diagnostics.stage("tls"):
         _validate_tls_args(args.ssl_certfile, args.ssl_keyfile)
     from .api import create_app
@@ -772,9 +762,6 @@ def _doctor(args: argparse.Namespace) -> int:
     if operation := getattr(args, "startup_diagnostics", None):
         from filelock import Timeout
         from . import startup_diagnostics
-        from .docker_entrypoint import drop_root_for_cli
-
-        drop_root_for_cli()
         state = config.directory("state")
         try:
             result = (startup_diagnostics.snapshot(state) if operation == "status"

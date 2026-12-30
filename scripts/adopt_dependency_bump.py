@@ -60,8 +60,8 @@ def delivery_steps() -> list[str]:
 #: 目录算，其余按整条路径比。
 RECIPES = {
     "docker": {
-        "label": "应用与工作流 Docker 镜像",
-        "manifests": ("Dockerfile", ".github/actions/actionlint/Dockerfile", "compose.yaml"),
+        "label": "工作流 Docker 镜像",
+        "manifests": (".github/actions/actionlint/Dockerfile",),
         "derived": (),
         "commands": (),
         "checks": (),

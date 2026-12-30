@@ -6,7 +6,6 @@
 
 - **Windows、macOS 安装包**：首次设置选「只有这台电脑」时，只能在本机打开 `http://127.0.0.1:<端口>`；选「同一局域网的设备」时，其他设备打开 `http://<mdns_name>.local:<端口>`。安装包在局域网里用 HTTP，传输不加密。
 - **源码部署**：浏览器打开 `https://<mdns_name>.local`。HTTP 地址会自动跳到 HTTPS。端口见 [从源码运行](INSTALL_SOURCE.md#访问地址与-https)。
-- **Docker**：按 Compose 映射的端口打开，见 [Docker 部署](DOCKER.md#飞牛其他-nas-与局域网访问)。
 
 `<mdns_name>` 是设置文件 `[server].mdns_name` 的值，默认 `peach`，Peach 会在局域网里广播这个名字。局域网 IPv4 地址默认自动选择，也可以用启动参数或 `PEACH_LAN_ADDRESS` 指定。
 
@@ -19,7 +18,7 @@ Android 浏览器常常打不开 `.local` 地址，这时改用局域网 IP 打�
 `[server].host` 为 `0.0.0.0` 或 `::` 时，Peach 在同一个端口上同时接收 IPv4 和 IPv6 连接；系统没有 IPv6 时只监听 IPv4。`peach serve --ipv4-only` 只监听 IPv4。
 
 - 服务确实接收 IPv6 时，`<mdns_name>.local` 同时发布 IPv4 和 IPv6 地址。IPv6 地址取与发布的 IPv4 同一块网卡上的公网地址和 ULA 地址，不含 link-local 地址；运营商更换前缀后，约 20 秒内重新发布。
-- IPv6 地址可以从公网直接访问，所以 Peach 只接受回环、link-local、ULA（`fc00::/7`）以及与本机网卡同一 /64 前缀的 IPv6 连接，其他 IPv6 来源收到 403。Docker 开了 IPv6 时，用 `PEACH_LAN_IPV6_PREFIXES` 写明宿主机局域网的前缀。
+- IPv6 地址可以从公网直接访问，所以 Peach 只接受回环、link-local、ULA（`fc00::/7`）以及与本机网卡同一 /64 前缀的 IPv6 连接，其他 IPv6 来源收到 403。局域网前缀不在本机网卡上时，用 `PEACH_LAN_IPV6_PREFIXES` 写明。
 - macOS 源码部署只监听 IPv4，不发布 IPv6 地址。
 - 证书只签发局域网 IPv4 地址。用 `https://[<IPv6 地址>]` 直接访问会报证书不匹配，用 `https://<mdns_name>.local` 访问不受影响。
 

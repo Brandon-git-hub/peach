@@ -47,7 +47,7 @@
 - **本地媒体库**：统一浏览本地硬盘、SMB 和已挂载目录，也可以按文件夹浏览，搜索、重命名和移动文件。
 - **播放与记录**：网页与外部播放器、字幕、倍速、旋转、续播、画中画和时间轴预览。
 - **馆藏管理**：新建人物、厂牌、系列和标签并批量归类影片；管理重复文件、多版本与分卷；按女优批量永久删除影片，保留人物档案和照片。资料和观看记录保存在本机。
-- **任务中心**：暂停、继续或取消本机后台任务，查看可取得的各任务 CPU、GPU 与下载活动。
+- **任务中心**：暂停、继续或取消本机后台任务，查看可取得的各任务 CPU 与下载活动。
 
 ## 下载与使用
 
@@ -55,7 +55,6 @@
 | --- | --- |
 | Windows x64 | [安装版](https://github.com/peach-mitao/peach/releases/download/v0.64.0/Peach-0.64.0-windows-x64-setup.exe) · [免安装版](https://github.com/peach-mitao/peach/releases/download/v0.64.0/Peach-0.64.0-windows-x64.zip) |
 | macOS | [Apple Silicon / ARM64](https://github.com/peach-mitao/peach/releases/download/v0.64.0/Peach-0.64.0-macos-arm64.dmg) · [Intel / x86_64](https://github.com/peach-mitao/peach/releases/download/v0.64.0/Peach-0.64.0-macos-x86_64.dmg) |
-| Docker / NAS | [部署说明](docs/deploy/DOCKER.md) |
 | 源码运行 | [安装步骤](docs/deploy/INSTALL_SOURCE.md)，需要 Git、uv 和 Python 3.14+ |
 
 安装后选择媒体目录，扫描后即可浏览与播放。Windows 测试包没有代码签名。macOS 测试包使用临时签名，尚未完成 Apple 公证。打开前请核对下载文件，详见 [Windows 指南](docs/deploy/INSTALL_WINDOWS.md) 与 [macOS 指南](docs/deploy/INSTALL_MACOS.md)。

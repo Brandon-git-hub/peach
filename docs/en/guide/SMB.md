@@ -1,8 +1,8 @@
-<!-- translated-from: docs/guide/SMB.md sha256:e869c92abfdd -->
+<!-- translated-from: docs/guide/SMB.md sha256:61957e61d045 -->
 
 # SMB media sources
 
-This document is for people who want Peach to read and write SMB shares on a NAS or another computer directly: how to add a share, and what Peach can and can't do with it. Mounting a share as a local drive letter or Docker directory isn't covered here; see [Docker deployment](../deploy/DOCKER.md#data-and-media).
+This document is for people who want Peach to read and write SMB shares on a NAS or another computer directly: how to add a share, and what Peach can and can't do with it. Mounting a share as a local drive letter isn't covered here.
 
 Peach reads and writes network shares directly over SMB 2/3, with the permissions of the share account. The machine that runs Peach makes the connection. Browsers and external players use Peach's media URLs and never get the NAS account or password.
 

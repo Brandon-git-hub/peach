@@ -8,7 +8,7 @@ import subprocess
 import sys
 import threading
 
-from . import access, distribution, interface_text, onboarding, settings_file, startup_diagnostics
+from . import access, interface_text, onboarding, settings_file, startup_diagnostics
 from .user_messages import UserFacingError, UserRuntimeError
 
 #: 容器首次启动时直接设好的访问密码（ADR-0149）；读过就从环境里删掉，不传给子进程。
@@ -68,9 +68,6 @@ def initialize() -> None:
         return
     if config.directory("database").joinpath("ledger.db").exists():
         raise UserRuntimeError("errors.server.settingsMissing")
-    if distribution.docker():
-        # 全新数据卷不替用户答题：服务以未配置状态起来，浏览器打开就是首次设置页（ADR-0149）。
-        return
     process = launch("init", "--no-input")
     try:
         code = process.wait(timeout=120)
@@ -173,29 +170,15 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _start(args: argparse.Namespace, stopping: threading.Event) -> int:
-    container_ms = os.environ.pop(startup_diagnostics.CONTAINER_MS_ENV, "")
-    if container_ms.isascii() and container_ms.isdecimal() and len(container_ms) <= 10:
-        startup_diagnostics.stage_result("container_preparation", "completed", int(container_ms))
     initialize()
-    if os.environ.get('PEACH_DISTRIBUTION') == 'docker':
-        # 起服务前写好：watchtower profile 等 Peach 就绪才启动，启动时读这份令牌（ADR-0140）。
-        from .docker_update import ensure_token
-        try:
-            ensure_token()
-        except OSError as error:
-            print(interface_text.cli("server.updateTokenFailed", error=error), file=sys.stderr, flush=True)
     with startup_diagnostics.stage("access"):
         config = settings_file.load_config()
         seeded = seed_access_password(config)
     if seeded:
         print(seeded, flush=True)
     print(interface_text.cli("server.listening", host=args.host, port=args.port), flush=True)
-    if distribution.docker() and not config.present:
-        print(interface_text.cli("server.firstSetup"), flush=True)
-    elif access.load(config.directory("secrets") / "access.json")["mode"] == "legacy":
-        print(interface_text.cli("server.firstOpen" if distribution.docker() else "server.firstSignIn"), flush=True)
-    if os.environ.get('PEACH_DISTRIBUTION') == 'docker':
-        print(interface_text.cli("server.lanAccess"), flush=True)
+    if access.load(config.directory("secrets") / "access.json")["mode"] == "legacy":
+        print(interface_text.cli("server.firstSignIn"), flush=True)
     result = supervise(args.host, args.port, stopping)
     startup_diagnostics.finish("failed" if result else "interrupted")
     return result

@@ -400,30 +400,22 @@ class DataStorageTests(unittest.TestCase):
         self.assertEqual((written["source"], written["target"]), (str(self.data), str(target)))
 
     def availability_with(self, **environ):
-        names = ("PEACH_DISTRIBUTION", "PEACH_TRAY_MANAGED", "PEACH_HEADLESS_MANAGED")
+        names = ("PEACH_TRAY_MANAGED", "PEACH_HEADLESS_MANAGED")
         clean = {key: value for key, value in os.environ.items() if key not in names}
         with patch.object(distribution, "standalone", return_value=False), \
                 patch.dict(os.environ, {**clean, **environ}, clear=True):
-            return data_storage.availability(self.config()), data_storage.manual_steps()
+            return data_storage.availability(self.config())
 
     def test_tray_and_headless_services_can_relocate_from_the_settings_page(self):
         for marker in ("PEACH_TRAY_MANAGED", "PEACH_HEADLESS_MANAGED"):
             with self.subTest(marker):
-                (available, message), steps = self.availability_with(**{marker: "1"})
-                self.assertEqual((available, message, steps), (True, "", []))
+                available, message = self.availability_with(**{marker: "1"})
+                self.assertEqual((available, message), (True, ""))
 
     def test_a_directly_started_service_explains_how_to_relocate(self):
-        (available, message), steps = self.availability_with()
+        available, message = self.availability_with()
         self.assertFalse(available)
         self.assertIn("PEACH_DATA_ROOT", message)
-        self.assertEqual(steps, [])
-
-    def test_containers_get_host_side_steps_instead_of_a_relocation(self):
-        (available, message), steps = self.availability_with(PEACH_DISTRIBUTION="docker", PEACH_HEADLESS_MANAGED="1")
-        self.assertFalse(available)
-        self.assertIn("宿主机", message)
-        self.assertEqual([step["command"] for step in steps][1:2], ["docker compose down"])
-        self.assertIn("<新文件夹>:/data", steps[-1]["text"])
 
     def test_relocation_never_redirects_another_live_data_directory(self):
         make_ledger(self.data / "database" / "ledger.db")

@@ -4,7 +4,7 @@
 
 | 你想做什么 | 从哪里开始 |
 | --- | --- |
-| 装起来用 | [Windows](deploy/INSTALL_WINDOWS.md)、[macOS](deploy/INSTALL_MACOS.md)、[Docker / NAS](deploy/DOCKER.md)、[从源码运行](deploy/INSTALL_SOURCE.md) |
+| 装起来用 | [Windows](deploy/INSTALL_WINDOWS.md)、[macOS](deploy/INSTALL_MACOS.md)、[从源码运行](deploy/INSTALL_SOURCE.md) |
 | 某部片刮不到资料 | [支持的来源](guide/SOURCES.md) |
 | 页面打不开、要反馈问题 | [故障排查](guide/TROUBLESHOOTING.md)、[诊断与数据分享](guide/DIAGNOSTICS.md) |
 | 改代码、提 PR | [参与 Peach](../CONTRIBUTING.zh-CN.md)、[开发上手](dev/DEVELOPING.md) |
@@ -38,7 +38,6 @@
 | --- | --- |
 | [Windows 安装与首次使用](deploy/INSTALL_WINDOWS.md) | 安装包、首次设置、更新与卸载 |
 | [macOS 安装包](deploy/INSTALL_MACOS.md) | 安装、首次打开、更新与卸载 |
-| [Docker 部署](deploy/DOCKER.md) | NAS 与容器部署、路径、硬件转码、更新 |
 | [从源码运行](deploy/INSTALL_SOURCE.md) | 用 uv 从源码启动 |
 | [日常使用与维护](deploy/OPERATIONS.md) | 首次设置、扫描、播放与转码、按模板整理文件与回滚、存储、备份与恢复 |
 | [配置参考](deploy/CONFIGURATION.md) | 设置文件、路径映射、环境变量、命令行 |

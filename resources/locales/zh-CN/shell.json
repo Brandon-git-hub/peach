@@ -42,14 +42,9 @@
     "instruction": "按住鼠标、空格键或回车键 2 秒确认，提前松开取消。"
   },
   "accessSetup": {
-    "enterWithoutPassword": "免登录进入",
     "lanPasswordHint": "局域网访问建议设置密码，否则同一网络中的设备可直接进入。",
-    "lede": "选择打开 Peach 时是否需要登录。",
     "passwordHelp": "开启后，访问 Peach 需要先登录。",
     "passwordLength": "请输入 8–256 个字符。",
-    "saveFailed": "没能保存访问设置，请重试",
-    "setPasswordAndEnter": "设置密码并进入",
-    "title": "访问设置",
     "unreachable": "连接不到 Peach，请确认它仍在运行后重试"
   },
   "artworkGap": {
@@ -313,9 +308,6 @@
   "fileSize": {
     "unknown": "大小未知"
   },
-  "firstAccess": {
-    "denied": "从运行 Peach 的电脑或同一局域网打开 Peach 完成设置，或在启动容器时设置 PEACH_ACCESS_PASSWORD。"
-  },
   "followRange": {
     "anyTime": "不限时间",
     "last30Days": "最近 30 天",
@@ -378,7 +370,6 @@
     "accessToken": "访问口令",
     "signIn": "登录",
     "staySignedIn": "保持登录",
-    "tokenHintDocker": "在宿主机执行 {{command}} 查看。",
     "tokenHintLocal": "在运行 Peach 的环境中执行 {{command}} 查看。",
     "wrongPassword": "访问密码不正确",
     "wrongToken": "访问口令不正确"
@@ -596,10 +587,8 @@
   },
   "setupForm": {
     "accessLede": "选择访问范围，也可以为馆藏设置密码。",
-    "accessLedeDocker": "为馆藏设置访问密码，并选择资料采集的连接方式。",
     "accessScope": "访问范围",
     "accessTitle": "在哪里使用 Peach？",
-    "accessTitleDocker": "访问与网络",
     "addDirectoryTo": "给 {{name}} 添加文件夹",
     "addFolder": "添加文件夹",
     "addLater": "稍后添加",
@@ -630,8 +619,6 @@
     "libraryNameNamed": "{{name}} 名称",
     "libraryNumbered": "媒体库 {{number}}",
     "localOnlyHint": "只有运行 Peach 的电脑能访问；设了密码仍需登录。",
-    "loopbackProxyBody": "回环地址指向容器自身；宿主机代理需使用容器可访问的宿主机地址。",
-    "loopbackProxyTitle": "请填写容器可访问的代理地址",
     "mediaDirectories": "媒体目录",
     "mediaLede": "连接已有文件夹，或先进入界面看看。",
     "mediaTitle": "你的媒体，放在哪里？",
@@ -652,7 +639,6 @@
     "scanLaterHint": "先保存处理方式，稍后在「媒体库与入库」开始扫描。",
     "scanManually": "稍后手动开始",
     "scanNowHint": "扫描会在后台开始，期间可以进入 Peach。",
-    "scopeCompose": "按 Compose 端口映射",
     "scopeLan": "同一局域网的设备",
     "scopeLocal": "只有这台电脑",
     "scopePasswordOff": "未设置访问密码",
@@ -933,7 +919,6 @@
   "serverPath": {
     "dataTitle": "数据目录",
     "dataField": "服务端数据目录",
-    "dataContainer": "容器数据位置由宿主机的数据卷挂载决定，请在 NAS 容器管理器中配置。",
     "dataManual": "请填写运行 Peach 的服务器上的数据目录；保存时会检查目录是否可用。",
     "useFolder": "使用此目录",
     "close": "关闭",
@@ -951,9 +936,7 @@
     "noRoots": "尚未配置媒体挂载目录，请先手动填写容器内的路径。",
     "choose": "选择此目录",
     "locationTitle": "查看文件位置",
-    "locationContainer": "在 NAS 文件管理器中打开挂载给 Peach 的共享文件夹，再按目录内位置查找。容器路径与 NAS 共享路径可能不同。",
     "locationServer": "文件位于运行 Peach 的服务器上，可以复制路径后在服务器中查找。",
-    "containerPath": "容器内路径",
     "serverPath": "服务端路径",
     "locationField": "服务端文件位置",
     "mediaRoot": "媒体目录",

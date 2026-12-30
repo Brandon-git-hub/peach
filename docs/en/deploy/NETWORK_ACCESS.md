@@ -1,4 +1,4 @@
-<!-- translated-from: docs/deploy/NETWORK_ACCESS.md sha256:b7f9afa92e42 -->
+<!-- translated-from: docs/deploy/NETWORK_ACCESS.md sha256:fe9dbc50ad2b -->
 
 # Network access
 
@@ -8,7 +8,6 @@ This page is for users and deployers who want to open Peach from a phone, tablet
 
 - **Windows and macOS installers**: if you chose **Only the computer running Peach** during first-time setup, you can open `http://127.0.0.1:<port>` only on this computer. If you chose **Devices on the same LAN**, other devices open `http://<mdns_name>.local:<port>`. The installers use HTTP on the LAN, so traffic isn't encrypted.
 - **Source deployment**: open `https://<mdns_name>.local` in your browser. HTTP addresses redirect to HTTPS automatically. For ports, see [Run from source](INSTALL_SOURCE.md#access-address-and-https).
-- **Docker**: open the port that Compose maps; see [Docker deployment](DOCKER.md#fnos-other-nas-systems-and-lan-access).
 
 `<mdns_name>` is the value of `[server].mdns_name` in the settings file, `peach` by default. Peach announces this name on the LAN. The LAN IPv4 address is chosen automatically by default; you can also set it with a startup option or `PEACH_LAN_ADDRESS`.
 

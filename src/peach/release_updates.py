@@ -8,7 +8,7 @@ import sys
 
 import httpx
 
-from . import __version__, distribution, docker_update
+from . import __version__, distribution
 from .http import HttpRequest, HttpxTransport
 from .update_packages import TOOL_PATHS
 from . import interface_text, release_words
@@ -31,7 +31,7 @@ DOWNLOADS_FOLD = re.compile(rf"<details>\s*<summary>(?:{'|'.join(map(re.escape, 
                             r"[^<]*</summary>.*?</details>", re.S)
 #: 安装方式与更新通道：响应带 `installation_code`、`channel_code`，前端按它取译文和判断；
 #: 同层的名字按 zh-CN 渲染（`server:release.installation.<id>`、`server:release.channel.<id>`）。
-INSTALLATIONS = ("docker", "standalone", "source")
+INSTALLATIONS = ("standalone", "source")
 CHANNELS = ("test",)
 #: 检查结果的一句话，`message_code` 是 `release.message.<键>`。
 MESSAGES = ("unchecked", "empty", "error", "staleListing", "available", "ahead", "current", "imagePending",
@@ -52,23 +52,13 @@ def download_sources(url: str) -> tuple[str, ...]:
     return (url,)
 
 
-#: 容器换新版在宿主机上做：拉镜像、重建容器，`/data` 卷保留。每步一个 id、一句说明加一条命令，
-#: 命令按仓库的 compose.yaml 写（镜像标签取 `.env` 的 `PEACH_VERSION`，缺省是 `edge`）。
-#: 说明在 `server:release.dockerStep.<id>`。
-DOCKER_STEPS = (("pull", "docker compose pull"), ("recreate", "docker compose up -d"))
-
-
 def snapshot() -> dict:
-    docker = distribution.docker()
-    installation = "docker" if docker else "standalone" if distribution.standalone() else "source"
+    installation = "standalone" if distribution.standalone() else "source"
     return {"current_version": __version__, "latest_version": None,
             "channel": interface_text.text("server:release.channel.test"), "channel_code": "test",
             "installation": interface_text.text(f"server:release.installation.{installation}"),
             "installation_code": installation,
             "in_app_update": distribution.in_app_update(),
-            "steps": [{"id": step, "text": interface_text.text(f"server:release.dockerStep.{step}"), "command": command}
-                      for step, command in DOCKER_STEPS]
-            if docker else [],
             "state": "unchecked", **_message("unchecked"), "release_url": RELEASES_URL}
 
 
@@ -258,15 +248,6 @@ def check(*, transport=None, system: str | None = None, machine: str | None = No
         message = _message(state)
         if state == "available":
             result["notes"] = _release_notes(listed, current, version)
-        if distribution.docker():
-            # 版本号跟着 Windows 包判；镜像在 Release 之后才推送，空窗里拉到的还是旧镜像，
-            # 所以以 Docker Hub 上版本号标签与 edge 指向同一镜像为准（ADR-0140）。
-            latest = tag.removeprefix("v")
-            if state == "available" and not docker_update.published(client, latest):
-                state, message = "pending", _message("imagePending", version=latest)
-            extra = {"one_click": docker_update.status()} if state == "available" else {}
-            return dict(result, latest_version=latest, state=state, release_url=release_url, **extra,
-                        **(_message("imageAvailable") if state == "available" else message))
         delta = asset.get("delta")
         if delta:
             result["delta"] = {"url": f"{directory}/{delta['name']}", "size": delta["size"],

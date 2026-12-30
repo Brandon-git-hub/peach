@@ -1,4 +1,4 @@
-<!-- translated-from: SECURITY.zh-CN.md sha256:248b69037ba8 -->
+<!-- translated-from: SECURITY.zh-CN.md sha256:d7003acdb66c -->
 
 # Security
 
@@ -23,7 +23,7 @@ The access password decides whether a browser has to sign in when it opens Peach
 - Each source can try to sign in at most 10 times per minute; after that, it must wait one minute.
 - The password is stored as an scrypt hash in `<Peach data directory>/secrets/access.json` on the local computer. It isn't stored in the database and isn't part of any sync.
 
-In Docker deployments, first-time setup and access settings accept only the host or LAN sources, and you can also preset the password at startup with `PEACH_ACCESS_PASSWORD`; see [ADR-0149](docs/adr/0149-docker-first-access-setup.md). Other existing deployments without `access.json` use the access token below on the sign-in page.
+ Other existing deployments without `access.json` use the access token below on the sign-in page.
 
 ## Access token
 
@@ -46,7 +46,7 @@ Both token and password comparisons use constant-time comparison.
 - Source deployments use HTTPS, with certificates issued by a self-signed local CA rather than a public CA. `peach init` generates the CA and server certificate in `<Peach data directory>/secrets/tls/`. The server certificate is valid for 397 days (Apple's limit for TLS server certificates is 398 days). When the local address changes, Peach reissues it from the same CA, and devices that already trust this CA don't need to reinstall it.
 - Devices that need access install and trust only `peach-local-ca.crt`; no private key ever leaves the computer. Settings offers only the re-encoded public certificate for download. The download address for scanning with a phone carries a signature valid for 10 minutes, can only fetch this public certificate, and stops working when Peach restarts. For installation and fingerprint checks, see [Network access](docs/en/deploy/NETWORK_ACCESS.md).
 - The standalone Windows test package uses HTTP on the LAN, so traffic isn't encrypted.
-- Settings management in Linux headless deployments accepts only authenticated loopback and private network connections, and rejects management requests from public, link-local, and reserved addresses, as well as those carrying forwarding headers. Addresses are classified with the Python standard library. Container ports are published to the host's loopback by default; for deployment, see [Docker deployment](docs/en/deploy/DOCKER.md).
+- Settings management in Linux headless deployments accepts only authenticated loopback and private network connections, and rejects management requests from public, link-local, and reserved addresses, as well as those carrying forwarding headers. Addresses are classified with the Python standard library.
 - **Don't expose Peach directly to the internet with port forwarding or a reverse proxy.** Peach has no audit log and no second authentication factor, so doing this hands over your entire collection and full write access.
 - **Cloudflare remote access** in Settings requires an access password before it can start and is meant only for temporary previews. For long-term access from the internet, use a private channel such as a VPN.
 - Every response asks search engines not to index it (`X-Robots-Tag: noindex`, and `/robots.txt` disallows crawling). This can't be turned off.

@@ -49,14 +49,9 @@
     "instruction": "Hold the mouse button, Space or Enter for 2 seconds to confirm. Release early to cancel."
   },
   "accessSetup": {
-    "enterWithoutPassword": "Continue without sign-in",
     "lanPasswordHint": "Recommended for LAN access. Without one, any device on the same network can get in.",
-    "lede": "Choose whether opening Peach requires sign-in.",
     "passwordHelp": "When on, Peach requires sign-in.",
     "passwordLength": "Use 8–256 characters.",
-    "saveFailed": "Couldn't save access settings. Try again.",
-    "setPasswordAndEnter": "Set password and continue",
-    "title": "Access settings",
     "unreachable": "Can't reach Peach. Make sure it's still running, then try again."
   },
   "artworkGap": {
@@ -358,9 +353,6 @@
   "fileSize": {
     "unknown": "Unknown size"
   },
-  "firstAccess": {
-    "denied": "Open Peach on the computer running it or from the same LAN to finish setup, or set PEACH_ACCESS_PASSWORD when starting the container."
-  },
   "followRange": {
     "anyTime": "Any time",
     "last30Days": "Last 30 days",
@@ -424,7 +416,6 @@
     "accessToken": "Access token",
     "signIn": "Sign in",
     "staySignedIn": "Stay signed in",
-    "tokenHintDocker": "Run {{command}} on the host to view it.",
     "tokenHintLocal": "Run {{command}} where Peach is running to view it.",
     "wrongPassword": "Incorrect access password",
     "wrongToken": "Incorrect access token"
@@ -656,10 +647,8 @@
   },
   "setupForm": {
     "accessLede": "Choose who can access Peach, and optionally set a password.",
-    "accessLedeDocker": "Set an access password and choose how Peach connects to fetch metadata.",
     "accessScope": "Access",
     "accessTitle": "Where will you use Peach?",
-    "accessTitleDocker": "Access and network",
     "addDirectoryTo": "Add a directory to {{name}}",
     "addFolder": "Add directory",
     "addLater": "Add later",
@@ -692,8 +681,6 @@
     "libraryNameNamed": "{{name}} name",
     "libraryNumbered": "Library {{number}}",
     "localOnlyHint": "Only the computer running Peach can access it. With a password, opening Peach still requires sign-in.",
-    "loopbackProxyBody": "Loopback addresses point to the container itself. For a proxy on the host, use a host address the container can reach.",
-    "loopbackProxyTitle": "Use a proxy address the container can reach",
     "mediaDirectories": "Media directories",
     "mediaLede": "Connect existing directories, or look around first.",
     "mediaTitle": "Where's your media?",
@@ -715,7 +702,6 @@
     "scanLaterHint": "Processing choices are saved; start a scan later in Settings > Library.",
     "scanManually": "Start manually later",
     "scanNowHint": "The scan starts in the background; you can use Peach meanwhile.",
-    "scopeCompose": "Per Compose port mapping",
     "scopeLan": "Devices on the same LAN",
     "scopeLocal": "Only the computer running Peach",
     "scopePasswordOff": "No access password",
@@ -1007,7 +993,6 @@
   "serverPath": {
     "dataTitle": "Data directory",
     "dataField": "Data directory on the server",
-    "dataContainer": "The container's data location is set by the host's data volume. Configure it in the NAS container manager.",
     "dataManual": "Enter the data directory on the server that runs Peach. It is checked when you save.",
     "useFolder": "Use this directory",
     "close": "Close",
@@ -1025,9 +1010,7 @@
     "noRoots": "No media directory is mounted yet. Enter the path inside the container first.",
     "choose": "Choose this directory",
     "locationTitle": "File location",
-    "locationContainer": "In the NAS file manager, open the share mounted for Peach, then find the file by its location in the directory. Container paths can differ from NAS share paths.",
     "locationServer": "The file is on the server that runs Peach. Copy the path and find it there.",
-    "containerPath": "Path in the container",
     "serverPath": "Path on the server",
     "locationField": "File location on the server",
     "mediaRoot": "Media directory",

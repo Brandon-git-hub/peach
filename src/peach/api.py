@@ -35,7 +35,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.datastructures import MutableHeaders
 from starlette.middleware.gzip import DEFAULT_EXCLUDED_CONTENT_TYPES, GZipMiddleware
 
-from . import (__version__, browser_transport, distribution, interface_text, ledger_backups, tunnel, web_contract)
+from . import (__version__, browser_transport, interface_text, ledger_backups, tunnel, web_contract)
 from . import routes_api, routes_auth, routes_configuration, routes_media, routes_pages, routes_subtitles
 from .buildinfo import frozen_build
 from .config import MEDIA_ROOT_DECLARATIONS, PeachSettings
@@ -63,13 +63,13 @@ from .previews import (
     cover_thumb_root,
     entity_thumb_root,
 )
-from .web_local_access import local_client, loopback_client
+from .web_local_access import loopback_client
 from .sample_images import SampleCache
 from .sample_images import cache_root as sample_cache_root
 from .providers import OpenCodeGoClient, default_registry
 from .repository import LedgerDatabase, LedgerRepository
 from .review_mirror import ReviewMirror
-from .routes_auth import FIRST_ACCESS_DENIED_CODE, AssetLoginRequired, PageLoginRequired
+from .routes_auth import AssetLoginRequired, PageLoginRequired
 from .segments import HlsSegmentService
 from .streaming import StreamSessionRegistry, shutdown_stream_executor
 from .sync import LedgerSync
@@ -131,31 +131,6 @@ class ResponseHeadersMiddleware:
             await send(message)
 
         await self.app(scope, receive, send_headers)
-
-
-class FirstSetupSourceMiddleware:
-    """Docker 首次设置完成前，服务没有口令也没有访问策略，谁连得上谁就能调接口（ADR-0149）。
-
-    这段时间 `/api/` 与写请求只收 `local_client` 认的来源：本机或私有网络、不带代理转发头。
-    页面壳与静态资源照常给，来源不满足的浏览器也能看到首次设置页上那句说明。配置完成后
-    服务换成正常模式，由口令与访问策略把关，这一层不再起作用。
-    """
-
-    def __init__(self, app):
-        self.app = app
-
-    async def __call__(self, scope, receive, send):
-        if scope["type"] == "http" and distribution.docker():
-            request = Request(scope)
-            settings = request.app.state.settings
-            if (not settings.configured
-                    and (scope["path"].startswith("/api/") or scope["method"] not in {"GET", "HEAD"})
-                    and not local_client(request)):
-                response = JSONResponse({**message_fields(FIRST_ACCESS_DENIED_CODE, key="error"),
-                                         "docker": True}, status_code=403)
-                await response(scope, receive, send)
-                return
-        await self.app(scope, receive, send)
 
 
 #: 启动迁移期间，需要账本的请求回 503 时带的那一句（ADR-0159）；前端认这个 code 立即查一次更新状态。
@@ -356,7 +331,7 @@ def _idle_loudness_worker(state, resolver, config, stop):
 def _prune_ledger_backups(settings: PeachSettings) -> None:
     """账本旁的写入前备份按保留份数清退，规则与托盘启动时同一份（`ledger_backups.prune`）。
 
-    Docker 与 `peach serve` 没有托盘，只有服务启动这一处能清；有托盘的部署两处都清，删过的
+    `peach serve` 没有托盘，只有服务启动这一处能清；有托盘的部署两处都清，删过的
     再删是空操作。要先做一次整库完整性检查，所以放在后台线程里，不挡后台服务启动；失败只记日志。"""
     import threading
     from . import retention_settings
@@ -968,7 +943,6 @@ def create_app(
     )
 
     app.add_middleware(LedgerMigrationGate)
-    app.add_middleware(FirstSetupSourceMiddleware)
     app.add_middleware(ResponseHeadersMiddleware)
     app.add_middleware(MediaDeliveryTimings, diagnostics=app.state.runtime_diagnostics)
 

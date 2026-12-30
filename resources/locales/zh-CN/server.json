@@ -113,18 +113,6 @@
     },
     "storageFull": "网盘空间不足，扩容或清理后重试"
   },
-  "nasSetup": {
-    "invalidBind": "请填写 NAS 的局域网 IP 或回环地址",
-    "invalidHostname": "主机名只接受字母、数字、点和连字符",
-    "invalidIdentity": "UID 和 GID 应为 1 到 4294967294 之间的整数",
-    "invalidImage": "镜像名称无效",
-    "invalidMediaPath": "请填写宿主机上的媒体目录绝对路径",
-    "invalidPort": "端口应在 1 到 65535 之间",
-    "invalidRenderDevice": "请选择 /dev/dri 下的渲染节点 renderD128 到 renderD191",
-    "invalidRenderGid": "渲染节点 GID 无效",
-    "renderDeviceRequired": "设置核显权限时须同时指定渲染节点",
-    "renderPermissionChoice": "核显请选择额外组 GID，或选择容器内设备权限准备，不能同时使用"
-  },
   "ledgerBackup": {
     "purpose": {
       "auto-landing-revert": "撤回自动写入前",
@@ -144,12 +132,7 @@
     "channel": {
       "test": "测试版"
     },
-    "dockerStep": {
-      "pull": "在 compose.yaml 所在目录拉取新镜像；.env 里把 PEACH_VERSION 固定成版本号的，先改成新版本",
-      "recreate": "重建容器，/data 数据卷保留"
-    },
     "installation": {
-      "docker": "Docker 镜像",
       "source": "源码运行",
       "standalone": "独立测试包"
     },
@@ -321,9 +304,6 @@
         "summary": "逐条向 rule34.xxx 补问标签分类、上传时间和视频时长，只补缺的，约 2 秒 1 条。"
       }
     }
-  },
-  "setup": {
-    "firstAccessDenied": "请从部署 Peach 的机器或同一局域网打开 Peach 完成设置，或在启动容器时设置 PEACH_ACCESS_PASSWORD。"
   },
   "storage": {
     "category": {
@@ -703,7 +683,6 @@
       "assetTokenRequired": "需要 ?t=口令"
     },
     "configuration": {
-      "accessAlreadySet": "访问设置已完成，请刷新页面",
       "invalidLibraryHealthSelection": "馆藏问题选择无效，请刷新后重试",
       "accessChanged": "访问设置已变更，请刷新后再保存",
       "accessChangedRetry": "访问设置已变更，请刷新后再操作",
@@ -712,7 +691,6 @@
       "cannotRevokeThisDevice": "不能在这里撤销本机",
       "categoryNotCleanable": "这一类不能在这里清理",
       "chooseDeviceToRevoke": "请选择要撤销的设备",
-      "chooseFirstAccess": "请选择设置访问密码或免登录",
       "chooseSetOrDisable": "请选择设置或关闭密码",
       "clientErrorInvalid": "错误记录格式无效",
       "clientErrorMissingMessage": "错误记录缺少原因",
@@ -726,7 +704,6 @@
       "confirmUninstall": "请确认卸载 Peach",
       "currentPasswordWrong": "当前访问密码不正确",
       "deviceGone": "这台设备已经不在列表里了",
-      "dockerUpdateOnly": "只有 Docker 镜像有一键更新",
       "enabledNotBoolean": "enabled 必须是 true 或 false",
       "desktopAlertsUnavailable": "请在运行 Windows 托盘或 Mac 菜单栏的电脑上配置桌面提醒。",
       "errorLogUnwritable": "错误日志无法写入",
@@ -763,7 +740,6 @@
       "smbCredentialsNotText": "SMB 账号和密码必须是文字",
       "smbUnreadable": "SMB 共享无法读取，请检查地址、共享名和网络连接",
       "storagePolicySaveFailed": "容量设置保存失败：{{error}}",
-      "submitFromAccessPage": "请从 Peach 访问设置页提交",
       "tokenFromLaunch": "口令由启动参数 --token 或环境变量 PEACH_TOKEN 指定，请在那里更换。",
       "tokenNotUsed": "这次启动没有使用访问口令。",
       "uninstallTasksRunning": "{{tasks}}正在运行，请在任务中心等它完成或取消后再卸载",
@@ -1436,13 +1412,6 @@
       "replacementInvalid": "新文案必须是文字，且不能超过 2000 字",
       "sourceChanged": "源文件已变化，请重新选择文字",
       "fileNotEditable": "不能修改这个文件"
-    },
-    "dockerUpdate": {
-      "watchtowerMissing": "没有检测到 Watchtower，请用 compose 的 watchtower profile 启动",
-      "unreachable": "连不上 Watchtower（{{error}}），请稍后重试",
-      "tokenMismatch": "Watchtower 读到的令牌与 Peach 不一致；在 compose.yaml 所在目录运行 docker compose restart watchtower 后重试",
-      "busy": "Watchtower 正在执行另一次更新，请稍后再试",
-      "httpStatus": "Watchtower 返回 HTTP {{status}}"
     },
     "updatePackages": {
       "toolPathInvalid": "工具清单路径无效",
@@ -3744,12 +3713,6 @@
       "notSettled": "上次 Tunnel 运行意外中断，结果无法确认",
       "exited": "cloudflared 已退出"
     },
-    "dockerUpdate": {
-      "noImageTag": "容器里没有镜像标签，compose.yaml 可能还是旧版；换成仓库当前的 compose.yaml 并重建容器后可一键更新。",
-      "pinnedTag": "镜像标签是 {{tag}}，Watchtower 只换同一标签的新镜像；把 .env 的 PEACH_VERSION 删掉或改成 edge 后可一键更新。",
-      "noToken": "更新令牌还没有生成，重建 Peach 容器后可一键更新。",
-      "updating": "Watchtower 正在拉取新镜像并重建容器。"
-    },
     "pushDiscovery": {
       "localOff": "本地通道没有打开",
       "noLocalRoots": "本地来源在这台机器上没有可监视的目录",
@@ -3852,17 +3815,9 @@
       "cleanedThenFailed": "已清理{{labels}}，释放 {{size}}；{{error}}",
       "cleanedInUseThenFailed": "已清理{{labels}}，释放 {{size}}；{{failed}} 个文件正在使用，未能删除；{{error}}",
       "relocation": {
-        "docker": "数据目录由 compose.yaml 的挂载配置决定。请在宿主机上迁移。移出数据卷的文件会在重建容器时丢失",
         "unmanaged": "迁移要由托盘或无桌面服务（python -m peach.server）停止并重新启动 Peach，当前服务是直接启动的。请改用其中一种方式启动后再迁移；也可以退出 Peach，手动移动数据目录，再将 PEACH_DATA_ROOT 设为新位置",
         "outsideRoot": "部分数据设置在数据目录之外，请退出 Peach 后手动迁移",
         "linked": "部分数据使用了目录链接，请退出 Peach 后手动迁移"
-      },
-      "dockerStep": {
-        "volume": "查出数据卷的名字（以 _peach-data 结尾）",
-        "stop": "在 compose.yaml 所在目录停止 Peach",
-        "copy": "把数据卷复制到新文件夹；新文件夹要让 UID 1000 可写",
-        "copyCommand": "docker run --rm -v <数据卷名>:/from -v <新文件夹>:/to alpine cp -a /from/. /to/",
-        "edit": "把 compose.yaml 里的 peach-data:/data 改成 <新文件夹>:/data，再启动；确认一切正常前不要删除旧数据卷"
       },
       "relocating": "正在迁移数据目录，Peach 将暂时退出，完成后自动重新打开。",
       "relocatingHeadless": "正在迁移数据目录，服务会暂停，完成后自动恢复，稍后刷新页面。",
@@ -4721,8 +4676,7 @@
       "posixMediaNote": "填写这台设备实际读取媒体的文件夹；Docker 部署填写容器内目录，例如 /media。"
     },
     "login": {
-      "title": "登录 Peach",
-      "accessSetupTitle": "Peach · 访问设置"
+      "title": "登录 Peach"
     },
     "userscriptBridge": {
       "title": "Peach 用户脚本连接"

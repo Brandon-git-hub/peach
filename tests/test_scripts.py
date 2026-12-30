@@ -4551,8 +4551,7 @@ class ReleaseRehearsalGateTests(unittest.TestCase):
     def test_each_gate_reads_the_built_artifact_before_it_is_handed_on(self):
         """每道检查排在它要读的制品产出之后、交出候选制品之前（ADR-0183 第二条）。"""
         gates = {"scripts/update_compat.py": "scripts/package_windows_release.py",
-                 "scripts/smoke_macos_media.py": "scripts/build_macos_standalone.py",
-                 "reporting_identity.distribution()": "docker/build-push-action"}
+                 "scripts/smoke_macos_media.py": "scripts/build_macos_standalone.py"}
         jobs = release_workflow_jobs()
         for gate, producer in gates.items():
             with self.subTest(gate=gate):
@@ -4564,10 +4563,9 @@ class ReleaseRehearsalGateTests(unittest.TestCase):
                 self.assertLess(checked[0], uploaded[0])
 
     def test_every_release_build_requires_the_reporting_targets(self):
-        """缺 DSN 的构建照常产出安装包，只是不再上报；三个平台的发行构建都要带上强制开关。"""
+        """缺 DSN 的构建照常产出安装包，只是不再上报；两个平台的发行构建都要带上强制开关。"""
         switches = {"scripts/build_windows.ps1": "-RequireReporting",
-                    "scripts/build_macos_standalone.py": "--require-reporting",
-                    "docker/build-push-action": "PEACH_REQUIRE_REPORTING=1"}
+                    "scripts/build_macos_standalone.py": "--require-reporting"}
         steps = [step for job in release_workflow_jobs().values() for step in job["steps"]]
         builds = {entry: [step for step in steps if entry in step] for entry in switches}
         self.assertEqual({entry: len(found) for entry, found in builds.items()}, dict.fromkeys(switches, 1))
@@ -4780,15 +4778,14 @@ class ReleaseDownloadNotesTests(unittest.TestCase):
             self.assertTrue(all(url.startswith('https://github.com/peach-mitao/peach/releases/download/v1.0.0/')
                                 for url in links))
 
-    def test_each_language_has_one_table_covering_windows_macos_and_docker(self):
+    def test_each_language_has_one_table_covering_windows_and_macos(self):
         from scripts.package_windows_release import download_sections
         english, chinese = download_sections('1.0.0', lite_installer=True)
         for section, header in ((english, '| Platform | Download'), (chinese, '| 平台 | 下载')):
             tables = [block for block in section.split('\n\n') if block.startswith(header)]
             self.assertEqual(len(tables), 1)
             rows = [line.split(' | ')[0].lstrip('| ') for line in tables[0].splitlines()[2:]]
-            self.assertEqual(rows, ['Windows x64'] * 3 + ['macOS Apple Silicon', 'macOS Intel', 'Docker / NAS'])
-            self.assertIn('`longmeidao/peach:1.0.0`', tables[0])
+            self.assertEqual(rows, ['Windows x64'] * 3 + ['macOS Apple Silicon', 'macOS Intel'])
         self.assertIsNone(re.search(r'[\u4e00-\u9fff]', english))
 
 

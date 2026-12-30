@@ -1,16 +1,13 @@
 """任务资源只使用临时登记、伪进程计数器。"""
 from __future__ import annotations
 
-import ctypes
-from ctypes import wintypes
 import json
-import math
 import os
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 import psutil
 

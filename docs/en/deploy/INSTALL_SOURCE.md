@@ -1,8 +1,8 @@
-<!-- translated-from: docs/deploy/INSTALL_SOURCE.md sha256:5aaa3fafb3b9 -->
+<!-- translated-from: docs/deploy/INSTALL_SOURCE.md sha256:89df3696e07e -->
 
 # Run from source
 
-This page is for deployers who want to run Peach directly from source on Windows or macOS. It covers dependencies, cloning and installing, starting the tray, HTTPS certificates, startup at login, media tools, and named tunnels. Everything here applies only to source deployments. For the installers, see [Windows installation](INSTALL_WINDOWS.md) and [macOS installation](INSTALL_MACOS.md). For NAS, see [Docker deployment](DOCKER.md). For the settings file, environment variables, and command line, see [Configuration reference](CONFIGURATION.md). To contribute to development, see [Getting started with development](../dev/DEVELOPING.md).
+This page is for deployers who want to run Peach directly from source on Windows or macOS. It covers dependencies, cloning and installing, starting the tray, HTTPS certificates, startup at login, media tools, and named tunnels. Everything here applies only to source deployments. For the installers, see [Windows installation](INSTALL_WINDOWS.md) and [macOS installation](INSTALL_MACOS.md). For the settings file, environment variables, and command line, see [Configuration reference](CONFIGURATION.md). To contribute to development, see [Getting started with development](../dev/DEVELOPING.md).
 
 ## Prerequisites
 
@@ -56,8 +56,6 @@ Formats that browsers can play directly (for example common MP4 files) don't nee
 - **macOS and Linux**: there are no published tool packages. Install the tools yourself from the official download links on the page, or add them to PATH.
 
 If OpenSSL is missing during first-time setup, a download link is shown as well. For the order in which Peach looks for these tools, see [Tool lookup order](CONFIGURATION.md#tool-lookup-order).
-
-On Linux, the junk file check uses RapidOCR in a separate Python 3.14 environment to read on-screen text. In a source deployment, uv prepares this environment from a separate manifest the first time it's used, then downloads a pinned model of about 30 MiB, verifies it with SHA-256, and saves it in the tools folder.
 
 ## Cloudflare remote access
 

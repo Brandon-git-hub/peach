@@ -2102,10 +2102,6 @@
     "zipEscapes": "候选 ZIP 路径越出目标",
     "sameNameDiffers": "候选文件同名但内容不同",
     "sha256Mismatch": "下载产物与演练的 SHA-256 不一致",
-    "imageTagMismatch": "镜像标签与发布提交或版本不一致",
-    "imageArchitectureMismatch": "镜像架构与要记录的候选不一致",
-    "imageDigestMismatch": "镜像与演练验收的摘要不一致",
-    "imageVersionRequired": "镜像核验需要版本与架构",
     "description": "GitHub CI 通过官方 REST 接口晋级同一提交的已验收产物，不调用 CLI。"
   },
   "job_status": {
@@ -2235,11 +2231,6 @@
     "startupFailed": "；新托盘启动准备失败：{{steps}}",
     "stillStarting": "；新托盘服务仍在启动，请查看托盘状态",
     "startupIncomplete": "；新托盘启动准备未完成"
-  },
-  "smoke_docker": {
-    "processingNotRegistered": "资料处理请求未登记测试视频",
-    "reloadNotConsumed": "配置重载请求未消费",
-    "notReady": "容器未就绪：{{logs}}"
   },
   "smoke_macos_media": {
     "toolsMissing": "未找到包内工具",

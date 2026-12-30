@@ -28,7 +28,7 @@ BAD_PATH = {'code': 'errors.upgradeRepairs.malformedPath', 'params': {'path': 'b
 class UpgradeRepairTests(unittest.TestCase):
     def test_upgrade_enqueues_only_stock_repairs_with_matching_old_evidence(self):
         from PIL import Image
-        from peach import artifact_rules, library_processing, upgrade_stock_repair, western_artwork
+        from peach import library_processing, upgrade_stock_repair, western_artwork
 
         self.service.prepare()
         receipt = upgrade_repairs._read(self.service.receipt)
