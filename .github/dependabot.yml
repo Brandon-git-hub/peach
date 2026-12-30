@@ -31,7 +31,6 @@ updates:
   - package-ecosystem: uv
     directories:
       - /
-      - /resources/ocr/environment
     schedule:
       interval: weekly
       day: monday
