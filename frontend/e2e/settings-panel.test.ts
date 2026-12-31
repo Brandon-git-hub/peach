@@ -449,6 +449,21 @@ describe('设置面板', () => {
       const tops = await page.locator(PANEL).getByRole('tab').evaluateAll((nodes) =>
         nodes.slice(0, 3).map((node) => Math.round(node.getBoundingClientRect().top)));
       assert.equal(new Set(tops).size, 1, '窄屏下分区没有横排');
+      // 手指横滑分区条是滚动，不是拖动排序：滚过去，顺序不变。
+      const nav = page.locator(`${PANEL} [data-settings-nav]`);
+      const titles = () => page.locator(PANEL).getByRole('tab').allInnerTexts();
+      const order = await titles();
+      const strip = (await nav.boundingBox())!;
+      const session = await page.context().newCDPSession(page);
+      const y = strip.y + strip.height / 2;
+      const touch = (type: string, x: number) => session.send('Input.dispatchTouchEvent',
+        { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+      await touch('touchStart', strip.x + strip.width - 20);
+      for (let step = 1; step <= 10; step += 1) await touch('touchMove', strip.x + strip.width - 20 - step * 20);
+      await touch('touchEnd', strip.x + 20);
+      await page.waitForTimeout(300);
+      assert.ok(await nav.evaluate((node) => node.scrollLeft) > 0, '手指横滑没有滚动分区条');
+      assert.deepEqual(await titles(), order, '手指横滑改了分区顺序');
       await page.locator(PANEL).getByRole('tab', { name: 'JAV 与新作', exact: true }).click();
       await page.locator('#javImageSetting').waitFor({ state: 'visible', timeout: 5_000 });
       assert.deepEqual((await layout(page)).offenders, []);

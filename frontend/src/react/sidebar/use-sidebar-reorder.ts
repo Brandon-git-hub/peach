@@ -63,6 +63,15 @@ function showDragPreview(node: HTMLElement, keyAttribute: string): HTMLElement |
   return preview;
 }
 
+/** 触控只从声明 touch-action:none 的把手起拖，其余滑动交给浏览器滚动。 */
+function touchHandle(target: Element, root: Element) {
+  for (let node: Element | null = target; node; node = node.parentElement) {
+    if (getComputedStyle(node).touchAction === 'none') return true;
+    if (node === root) break;
+  }
+  return false;
+}
+
 function clearDragPreview(gesture: Gesture) {
   gesture.preview?.remove();
   gesture.node.removeAttribute('data-navigation-drag-source');
@@ -159,6 +168,7 @@ export function useSidebarReorder(column: RefObject<HTMLElement | null>, order: 
     if (event.button !== 0 || !event.isPrimary) return;
     ignoreClick.current = false;
     if (fixed.includes(key)) return;
+    if (event.pointerType === 'touch' && !touchHandle(event.target as Element, event.currentTarget)) return;
     const controls = tableHeader ? 'button,input,select,a,label,.react-aria-ColumnResizer' : 'button,input,select,a';
     const control = (event.target as Element).closest(controls);
     const draggableControl = control && (tableHeader
