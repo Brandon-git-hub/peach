@@ -85,7 +85,7 @@ def error_page(status: int, message: str, *, language: str = interface_text.SOUR
 
     标题、说明的显隐与「返回首页」归页面包，这里只给状态码和按 `language` 渲染好的说明。
     """
-    return page_shell("Peach", "error", {"status": str(status), "detail": message}, language=language)
+    return page_shell("Vault", "error", {"status": str(status), "detail": message}, language=language)
 
 
 def _setup_text(code: str, params: dict | None = None) -> dict[str, object]:

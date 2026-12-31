@@ -214,7 +214,7 @@
     "watchLaterTip": "Watch later · Add to or remove from the queue"
   },
   "detailGate": {
-    "externalPlayerRequested": "Opening in the player on the computer running Peach",
+    "externalPlayerRequested": "Opening in the player on the computer running Vault",
     "isoDisc": "ISO disc image",
     "isoHint": "Open it in an external player that supports disc images.",
     "onlineUnresolved": "This video has no local file, so it can't be played.",
@@ -263,7 +263,7 @@
     "reveal": "Show source file",
     "revealTip": "Open the source file's directory in the file manager",
     "syncDeletions": "Sync deletions",
-    "syncDeletionsTip": "Check this directory: files deleted from disk move to the Peach trash, and those with your activity are marked as gone"
+    "syncDeletionsTip": "Check this directory: files deleted from disk move to the Vault trash, and those with your activity are marked as gone"
   },
   "detailSpecs": {
     "openRegion": "Show videos from this region",
@@ -442,7 +442,7 @@
     "redetect": "Detect players again",
     "schemeHint": "If nothing opens, the player isn't installed on this device; copy the URL into another player. The link is valid for 6 hours.",
     "streamUrl": "Stream URL",
-    "streamUrlHint": "The link is valid for 6 hours. The playing device must be able to reach this Peach address.",
+    "streamUrlHint": "The link is valid for 6 hours. The playing device must be able to reach this Vault address.",
     "streamUrlVr": "Stream URL / VR"
   },
   "feedCover": {
@@ -901,7 +901,7 @@
     "loadFailed": "Couldn't load saved playback state. Try again.",
     "saveFailed": "Couldn't save playback state. Try again.",
     "resumeSyncFailed": "The resume position has not synced to Peach. {{reason}}",
-    "resumeSyncUnconfirmed": "Peach did not confirm the save."
+    "resumeSyncUnconfirmed": "Vault did not confirm the save."
   },
   "playerMenu": {
     "copyFailed": "Couldn't copy. Copy the URL from the address bar.",

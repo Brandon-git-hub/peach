@@ -176,7 +176,7 @@ describe('数据库那一份落进本地缓存', () => {
 
   it('服务端报的系统语言缓存在本地，变了也交给壳判断要不要重载', () => {
     const { store, changed, save } = stage({ interfaceLanguage: 'auto' });
-    applySyncedSettings({ interfaceLanguage: 'auto', systemLanguage: 'zh-TW' }, changed, store);
+    applySyncedSettings({ interfaceLanguage: 'auto', systemLanguage: 'zh-Hans-SG' }, changed, store);
     expect([store.value.systemLanguage, save.mock.calls.length, changed.mock.calls]).toEqual(['zh-CN', 1, [['interfaceLanguage']]]);
     applySyncedSettings({ interfaceLanguage: 'auto', systemLanguage: 'zh-CN' }, changed, store);
     applySyncedSettings({ interfaceLanguage: 'auto' }, changed, store);

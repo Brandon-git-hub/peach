@@ -1,1 +1,4738 @@
-{}
+{
+  "download": {
+    "failure": {
+      "config": "配置或登入有誤",
+      "duplicate": "下載任務已存在",
+      "invalid_link": "連結無效",
+      "mismatch": "下載內容與目標作品不符",
+      "network": "網路暫時不可用",
+      "no_source": "沒有可用下載源或進度長時間未更新",
+      "not_accepted": "下載器沒有收下任務",
+      "not_landed": "目標目錄中未找到下載檔案",
+      "quota": "下載額度已用完",
+      "rejected": "網盤拒絕下載該資源",
+      "removed": "下載器裡的任務已刪除",
+      "storage": "網盤空間不足"
+    },
+    "postprocess": {
+      "complete": "整理完成",
+      "failed": "整理失敗",
+      "not_requested": "整理未開始",
+      "pending": "等待整理",
+      "queued": "整理已排隊",
+      "running": "整理中"
+    },
+    "state": {
+      "cancelled": "已取消",
+      "candidate": "待選擇的資源",
+      "failed": "失敗",
+      "ingested": "已入庫",
+      "landed": "檔案已可訪問",
+      "remote_done": "網盤下載完成",
+      "remote_running": "網盤下載中",
+      "selected": "已選定",
+      "stalled": "長時間未完成",
+      "submit_pending": "等待自動重新提交",
+      "submitted": "已提交",
+      "local": {
+        "remote_done": "下載完成",
+        "remote_running": "下載中"
+      }
+    }
+  },
+  "http": {
+    "methodNotAllowed": "這個地址不接受這種請求。",
+    "notFound": "這個地址下沒有頁面。",
+    "serverError": "服務處理失敗，請匯出診斷報告"
+  },
+  "identity": {
+    "category": {
+      "amateur": "素人",
+      "animation": "動畫作者",
+      "blogger": "網黃博主",
+      "japanese_av": "女優",
+      "seller": "賣家",
+      "western": "西方"
+    },
+    "classification": {
+      "identity": {
+        "person": "個人",
+        "account": "釋出賬號",
+        "organization": "機構",
+        "platform": "平臺",
+        "collection": "合集目錄",
+        "release": "作品標識",
+        "unknown": "身份待核驗"
+      },
+      "occupation": {
+        "adult_performer": "成人出演者",
+        "amateur_performer": "非職業出演者",
+        "model": "模特",
+        "actor": "演員",
+        "artist": "藝術創作者",
+        "animator": "動畫作者",
+        "content_creator": "內容創作者"
+      },
+      "market": {
+        "japanese_av": "日本 AV",
+        "western_adult": "西方成人發行"
+      },
+      "account_role": {
+        "seller": "賣家",
+        "publisher": "釋出者",
+        "studio": "發行廠牌"
+      }
+    }
+  },
+  "javBrowser": {
+    "notQueued": "這個番號不在排隊中",
+    "paused": {
+      "config": {
+        "hint": "修好下載設定後自動繼續",
+        "reason": "下載渠道暫不可用"
+      },
+      "message": "{{reason}}，已暫停；{{hint}}",
+      "network": {
+        "connectionRefused": "CloudDrive2 拒絕連線",
+        "hint": "下載服務恢復後自動繼續",
+        "timeout": "連線 CloudDrive2 超時",
+        "reason": "連不上 CloudDrive2"
+      },
+      "quota": {
+        "hint": "額度恢復後自動繼續",
+        "reason": "下載額度已用完"
+      },
+      "search": {
+        "hint": "到時自動繼續",
+        "reason": "資源搜尋暫不可用"
+      },
+      "storage": {
+        "hint": "擴容或清理後自動繼續",
+        "reason": "網盤空間不足"
+      }
+    },
+    "storageFull": "網盤空間不足，擴容或清理後重試"
+  },
+  "ledgerBackup": {
+    "purpose": {
+      "auto-landing-revert": "撤回自動寫入前",
+      "download": "下載後整理前",
+      "manual": "手動備份",
+      "migrate": "遷移前",
+      "organize": "整理前",
+      "other": "寫入前自動備份",
+      "restore": "恢復前另存",
+      "sar": "顯示尺寸補測前",
+      "schema": "遷移前",
+      "tag-management": "標籤管理前",
+      "upgrade": "自動修復前"
+    }
+  },
+  "release": {
+    "channel": {
+      "test": "測試版"
+    },
+    "installation": {
+      "source": "原始碼執行",
+      "standalone": "獨立測試包"
+    },
+    "message": {
+      "ahead": "當前版本高於已釋出測試版。",
+      "available": "有新版本可下載。",
+      "current": "已是最新測試版。",
+      "empty": "暫未找到可下載的測試版。",
+      "error": "未能取得版本資訊，請重試。",
+      "imageAvailable": "有新映象可拉取。",
+      "imagePending": "Vault {{version}} 的映象尚未釋出，請稍後再檢查。",
+      "staleListing": "GitHub 版本查詢失敗，映象清單可能過期，請重試。",
+      "unchecked": "尚未檢查"
+    }
+  },
+  "repairCenter": {
+    "history": {
+      "catalog": "資料與番號整理",
+      "dangling-candidates": "失效的複核候選",
+      "follow-evidence-reclaim": "清理關注抓取的舊快照",
+      "cover-artwork": "已裝封面的版式",
+      "javdb-actor-records": "人物頁的 JavDB 入口",
+      "quality-resolution": "畫質分檔",
+      "source-resolution-tags": "來源的 4K 標籤",
+      "video-medium": "改登記為影片",
+      "sidecar-assets": "移出館藏的 NFO 與海報",
+      "avatar-faces": "補測頭像人臉",
+      "stale-filename-codes": "清除誤認的番號",
+      "label-suffix-codes": "補回番號尾字母",
+      "studio-unbounded-misses": "廠牌查詢快取",
+      "verification-settlement": "核查差異結算",
+      "performer-spacing": "帶空格的演員名",
+      "enhancement-suffix-names": "名字裡的影片增強代號",
+      "fc2-seller-backfill": "補掛 FC2 賣家",
+      "code-sibling-identity": "同番號副本補齊演員與創作者",
+      "feed-overflow-discoveries": "補回超出單輪上限的新作",
+      "interface-text-codes": "任務記錄的介面文字",
+      "entity-link-values": "資料頁連結",
+      "fc2-seller-studios": "FC2 賣家記成廠牌",
+      "scrape-mark-titles": "FC2 標題裡的混淆串",
+      "alias-flat-names": "廠牌與系列名",
+      "tag-vocabulary": "退役標籤",
+      "feed-bluray-duplicates": "重複的藍光版",
+      "want-image-acquired": "被封面標成已到手的想要",
+      "download-text-codes": "雲下載說明",
+      "unconfirmed-fc2-cast": "FC2 作品上未核實的演員",
+      "descriptive-performers": "建成女優的描述稱呼",
+      "code-folder-creators": "當成創作者的番號目錄",
+      "case-duplicates": "同一檔案登記了兩次",
+      "r18-merges": "r18.dev 英文名建成的實體",
+      "rule34video-characters": "rule34video 的角色分類",
+      "rule34-details": "rule34.xxx 的標籤分類與上傳時間"
+    },
+    "items": {
+      "catalog": {
+        "summary": "按新規則修正番號、標題等自動寫入的資料，你手動改過的不動",
+        "title": "資料與番號整理"
+      },
+      "cover-artwork": {
+        "summary": "升級後在後臺按新規則重新切舊版本裝的封面，換用清晰度相近的 DVD 封套，原圖先備份",
+        "title": "已裝封面的版式"
+      },
+      "dangling-candidates": {
+        "summary": "資產刪除後留下的候選改掛到同一檔案的新編號，對不上的撤下",
+        "title": "失效的複核候選"
+      },
+      "display-local": {
+        "summary": "重新讀取本機與區域網影片的檔案頭，修正橫豎屏判斷",
+        "title": "本地影片顯示尺寸"
+      },
+      "follow-evidence": {
+        "summary": "每個關注來源只留最近 3 份原始快照和條目引用的那幾份，其餘刪除，刪除後不能恢復",
+        "title": "關注抓取的舊快照"
+      },
+      "garbled-people": {
+        "summary": "解除早期採集亂碼留下的人物關聯，重新補採演員",
+        "title": "亂碼人物"
+      },
+      "javdb-entries": {
+        "summary": "和作品署名同為有碼或同為無碼的同名演員頁不再給入口，訂著它的訂閱停用",
+        "title": "人物頁的 JavDB 入口"
+      },
+      "quality-bands": {
+        "summary": "1920×1080 等按新的長邊閾值重新分檔，只改仍是舊規則算出的值，不重讀檔案",
+        "title": "畫質分檔"
+      },
+      "resolution-tags": {
+        "summary": "資料站標的 4K 指官方出過 4K 版，不是這份檔案的畫質，這類標籤解除",
+        "title": "來源的 4K 標籤"
+      },
+      "video-medium": {
+        "summary": "WebM 等以前登記成其他檔案的影片改回影片，進館藏後自動補時長、預覽與資料",
+        "title": "改登記為影片"
+      },
+      "system-files": {
+        "summary": "NAS 系統目錄裡的縮圖、macOS 的 ._ 附屬檔案等移出館藏，檔案本身不刪",
+        "title": "系統附屬檔案"
+      },
+      "sidecar-assets": {
+        "summary": "舊版當成作品登記的 NFO、海報、劇照和截圖縮圖移出館藏，檔案本身不動",
+        "title": "NFO 與海報"
+      },
+      "avatar-faces": {
+        "summary": "人臉模型不可用時裝上的頭像補測人臉，圓頭像按臉取景；只讀本機圖片",
+        "title": "頭像人臉取景"
+      },
+      "interface-text": {
+        "title": "任務記錄的介面文字",
+        "summary": "舊任務記錄裡的說明和結論改存 code，英文介面也能顯示；對不上的保留原文"
+      },
+      "entity-links": {
+        "title": "資料頁連結",
+        "summary": "地址裡帶 &amp; 的連結重新開啟到正確的頁面，通用連結名按介面語言顯示。"
+      },
+      "fc2-studios": {
+        "title": "FC2 賣家記成廠牌",
+        "summary": "廠牌寫成賣家的 FC2 作品改為 FC2-PPV，賣家保留為創作者。"
+      },
+      "scrape-mark-titles": {
+        "title": "FC2 標題裡的混淆串",
+        "summary": "去掉 JavDB 插進 FC2 標題的亂碼串。"
+      },
+      "alias-flat-names": {
+        "title": "廠牌與系列名",
+        "summary": "記成別名的廠牌和系列改用主名。"
+      },
+      "tag-vocabulary": {
+        "title": "退役標籤",
+        "summary": "退役與撤掉的標籤、舊版本地 NFO 匯入的標籤按現行標籤表改名或撤下。"
+      },
+      "bluray-duplicates": {
+        "title": "重複的藍光版",
+        "summary": "新作裡和 DMM 配信版同時列出的藍光版去掉。"
+      },
+      "want-acquired": {
+        "title": "被封面標成已到手的想要",
+        "summary": "因封面圖先到被標成已到手的想要，改指影片或回到待找。"
+      },
+      "download-text": {
+        "title": "雲下載說明",
+        "summary": "舊雲下載記錄的說明按介面語言顯示。"
+      },
+      "unconfirmed-fc2-cast": {
+        "title": "FC2 作品上未核實的演員",
+        "summary": "JavDB 給 FC2 作品自動填入、身份沒有核實的演員解除關聯，回到複核。"
+      },
+      "descriptive-performers": {
+        "title": "建成女優的描述稱呼",
+        "summary": "把身高、人數這類標題描述建成的女優去掉。"
+      },
+      "code-folder-creators": {
+        "title": "當成創作者的番號目錄",
+        "summary": "由番號目錄或站點帖子目錄建成的創作者去掉，番號補給正片。"
+      },
+      "case-duplicates": {
+        "title": "同一檔案登記了兩次",
+        "summary": "路徑只差大小寫的同一檔案合成一行，個人記錄保留。"
+      },
+      "r18-merges": {
+        "title": "r18.dev 英文名建成的實體",
+        "summary": "按 r18.dev 英文名建成的女優與系列，併入同一位、同一系列的日文名實體。"
+      },
+      "rule34video-characters": {
+        "title": "rule34video 的角色分類",
+        "summary": "逐條讀取詳情頁，把站方單列的角色從普通標籤改記為角色，每秒 1 條。"
+      },
+      "rule34-details": {
+        "title": "rule34.xxx 的標籤分類與上傳時間",
+        "summary": "逐條向 rule34.xxx 補問標籤分類、上傳時間和影片時長，只補缺的，約 2 秒 1 條。"
+      }
+    }
+  },
+  "storage": {
+    "category": {
+      "accounts": {
+        "description": "訪問令牌與資料站登入用的瀏覽器資料",
+        "label": "登入狀態",
+        "note": "刪除後需要重新登入各個網站與裝置"
+      },
+      "backups": {
+        "description": "升級、遷移與整理前自動留下的資料庫副本",
+        "label": "資料庫備份",
+        "note": "每處保留最近一份，更早的無法再恢復"
+      },
+      "database": {
+        "description": "影片、人物、標籤與觀看記錄",
+        "label": "資料庫",
+        "note": "刪除賬本會清空媒體庫的全部資料"
+      },
+      "downloads": {
+        "description": "從資料站下載的封面、頭像、廠牌標誌與網頁快取",
+        "label": "封面與網路資料",
+        "note": "刪除後要重新聯網下載，已下架的來源再也取不回來"
+      },
+      "follow_snapshots": {
+        "description": "關注來源檢查時儲存的原始響應",
+        "label": "關注抓取快照",
+        "note": "清理時保留每個來源最近 3 份及條目仍引用的快照"
+      },
+      "logs": {
+        "description": "執行日誌與崩潰記錄",
+        "label": "日誌",
+        "note": "只清理已歸檔的日誌與崩潰記錄，正在寫入的保留"
+      },
+      "other": {
+        "description": "資料目錄中未歸類的檔案",
+        "label": "其他",
+        "note": "Vault 無法判斷它們的用途，請自行確認後手動處理"
+      },
+      "playback": {
+        "description": "瀏覽器不能直接播放的影片轉碼後的副本",
+        "label": "播放快取",
+        "note": "再次播放時重新轉碼"
+      },
+      "previews": {
+        "description": "從影片抽幀生成的九宮格、海報與進度條預覽",
+        "label": "預覽圖",
+        "note": "重新生成需讀取整部影片，網盤影片還需重新下載"
+      },
+      "project_archives": {
+        "description": "另行儲存的專案資料，如構建產物、驗收材料和運維備份",
+        "label": "本機專案歸檔",
+        "note": "請按專案需要逐項核對，再手動歸檔或清理"
+      },
+      "records": {
+        "description": "斷點續跑、自動修復回執、待複核清單與歸檔",
+        "label": "任務與複核記錄",
+        "note": "刪除會丟失任務進度和尚未處理的複核結論"
+      },
+      "source_snapshots": {
+        "description": "採集作品資料時保留的原始網頁、響應和附帶檔案",
+        "label": "資料採集快照",
+        "note": "後續採集會複用這些檔案，刪除後可能需要聯網重取"
+      },
+      "sources": {
+        "description": "從其他軟體匯入的資料和本機儲存的瀏覽記錄",
+        "label": "匯入資料與瀏覽記錄",
+        "note": "Vault 無法重新生成這些原始記錄"
+      },
+      "thumbnails": {
+        "description": "封面與頭像的小尺寸副本，列表和網格里顯示的就是它",
+        "label": "縮圖",
+        "note": "瀏覽時從本機已有的封面重新縮小"
+      },
+      "tools": {
+        "description": "FFmpeg、人臉識別等播放、抽幀與識別用到的程式",
+        "label": "媒體工具",
+        "note": "刪除後播放、預覽與識別不可用，需要重新安裝"
+      }
+    }
+  },
+  "subtitles": {
+    "unsupportedLanguage": "字幕語言只支援 zh 或 en"
+  },
+  "task": {
+    "amane-bridge": "amane 橋重建",
+    "batch": "批次操作",
+    "code-samples": "番號樣張採集",
+    "cover-artwork-repair": "封面版式補修",
+    "creator-identity": "創作者身份查詢",
+    "diagnostic-export": "診斷匯出",
+    "download-postprocess": "雲下載後處理",
+    "entity-avatar": "資料圖片補全",
+    "face-models": "人臉模型下載",
+    "feed-check": "訂閱源拉取",
+    "feed-cover": "新作封面採集",
+    "feed-scrape": "新作資料採集",
+    "follow-backfill": "關注條目補填",
+    "follow-check": "追更檢查",
+    "follow-creator": "關注作者建檔",
+    "follow-evidence-reclaim": "關注舊快照清理",
+    "follow-resolve": "關注來源查詢",
+    "jav-covers": "封面批次抓取",
+    "jav-discovery-metadata": "發現頁資料讀取",
+    "ledger-backup": "賬本備份",
+    "ledger-restore": "從備份恢復賬本",
+    "library-processing": "掃描與採集",
+    "link-check": "連結檢查",
+    "link-prune": "失效連結清理",
+    "media-repair": "媒體修復",
+    "mp4-header-repair": "播放檔案頭修復",
+    "organize": "按模板整理",
+    "performer-alias": "女優別名補全",
+    "performer-profile": "女優資料補全",
+    "resource-apply": "資源同步清理",
+    "resource-scan": "資源同步檢查",
+    "scrape-codes": "番號資料刮削",
+    "scraping-cover": "封面採集",
+    "seed-import": "初始資料匯入",
+    "source-check": "資料源連線檢查",
+    "studio-mark": "廠牌官網與標識補全",
+    "taste-refresh": "口味分析",
+    "timeline-thumbnails": "影片縮圖採集",
+    "upgrade-library": "資料自動修復",
+    "upgrade-repairs": "自動修復",
+    "want-scrape": "想要作品資料採集",
+    "want-search": "想要作品查詢資源"
+  },
+  "taskRun": {
+    "progress": {
+      "item": "{{task}}：{{name}}",
+      "items": "{{task}}：{{first}} 等 {{count}} 部",
+      "downloadLanded": "下載已入庫：{{name}}",
+      "waitingForUpdate": "等待安裝完成後繼續",
+      "waitingForService": "等待服務啟動後繼續",
+      "pausedWaiting": "已暫停，等待繼續",
+      "batch": "{{first}} 等 {{count}} 部",
+      "subjectStage": "{{subject}} · {{stage}}",
+      "videosStage": "{{count}} 部影片 · {{stage}}",
+      "schedulingRepairs": "安排自動更新資料",
+      "paused": "已暫停 · {{stage}}",
+      "pausing": "正在暫停 · {{stage}}",
+      "resumesAfterUpdate": "任務將在安裝完成後自動繼續。",
+      "pausedOnly": "已暫停",
+      "pausingOnly": "正在暫停"
+    },
+    "error": {
+      "skippedBy": "與第 {{run}} 輪（{{trigger}}觸發）衝突，本次跳過",
+      "skipped": "已有一輪在進行，本次跳過",
+      "interrupted": "服務重啟，這一輪沒有跑完",
+      "unknownFollowup": "未找到已登記的後續任務 {{task}}",
+      "dispatchInterrupted": "資料派發被中斷，正在重新安排",
+      "stoppedEarly": "提前收工，退出碼 {{code}}"
+    }
+  },
+  "stage": {
+    "library": {
+      "scanFiles": "掃描檔案",
+      "checkCompanions": "檢查配套檔案",
+      "probeMedia": "讀取時長與解析度",
+      "checkNetwork": "檢查外網連線",
+      "checkJunk": "檢查垃圾檔案",
+      "recheckJunk": "複查垃圾檔案",
+      "prepareImages": "準備讀取配套圖片",
+      "readImages": "讀取配套圖片",
+      "preparePreviews": "準備生成預覽",
+      "makePreviews": "生成預覽圖",
+      "prepareMetadata": "準備採集外部資料",
+      "prepareSources": "準備採集工具",
+      "fetchMetadata": "採集缺失資料",
+      "saveCandidates": "儲存待確認資料",
+      "fetchCovers": "採集缺失封面",
+      "collectResults": "整理採集結果",
+      "finished": "處理結束",
+      "startAll": "準備處理",
+      "startCollect": "準備採集資料",
+      "startPreviews": "準備生成預覽圖",
+      "startScan": "準備掃描檔案",
+      "fillPerformerProfiles": "補齊女優資料"
+    },
+    "backup": {
+      "prepareBackup": "準備備份",
+      "copyLedger": "複製賬本",
+      "checkIntegrity": "檢查備份完整性",
+      "backupDone": "備份完成",
+      "prepareRestore": "準備恢復",
+      "copyBackup": "複製備份",
+      "migrateBackup": "把備份遷到當前結構",
+      "saveCurrent": "另存當前賬本",
+      "writeLedger": "寫入賬本",
+      "restoreDone": "恢復完成"
+    },
+    "diagnostics": {
+      "prepare": "準備匯出",
+      "readSystem": "讀取系統診斷",
+      "collectLogs": "整理診斷日誌",
+      "collectEvidence": "整理刮削證據",
+      "readCandidates": "讀取欄位候選",
+      "collectSnapshots": "整理來源快照",
+      "scrapingDone": "刮削記錄已生成",
+      "cancelling": "正在取消匯出",
+      "done": "匯出已完成",
+      "cancelled": "匯出已取消"
+    },
+    "mediaRepair": {
+      "scan": "掃描",
+      "repair": "修復",
+      "done": "完成",
+      "readTimestamps": "讀取幀時間戳"
+    },
+    "organize": {
+      "checkingPlan": "正在核對計劃",
+      "running": "正在整理",
+      "rollingBack": "正在回滾上一批"
+    },
+    "thumbnails": {
+      "fetch": "採集縮圖"
+    },
+    "download": {
+      "isolateExtras": "隔離推廣附件",
+      "probeMedia": "讀取下載媒體屬性",
+      "fetchMetadata": "採集作品資料",
+      "organizeFiles": "按模板整理檔案"
+    },
+    "upgrade": {
+      "updateMetadata": "更新影片資料",
+      "displayDimensions": "補測顯示尺寸",
+      "displayDimensionsAll": "補測影片顯示尺寸"
+    },
+    "job": {
+      "waitingForUpdate": "等待安裝完成後繼續",
+      "cancelled": "已取消",
+      "stopped": "已停止"
+    }
+  },
+  "batchOperation": {
+    "like": "批次標記喜歡",
+    "seen": "批次標記看過",
+    "later": "批次加入稍後看",
+    "dispose": "批次移入回收站",
+    "restore": "批次還原",
+    "delete": "批次永久刪除",
+    "dismiss-junk": "批次確認不是垃圾",
+    "reconsider-junk": "批次重新判定垃圾",
+    "keep-duplicates": "重複組標記都保留",
+    "reconsider-duplicates": "重複組重新列出",
+    "region": "批次判定產地",
+    "performer-delete": "按女優永久刪除影片",
+    "revert-like": "撤銷批次喜歡",
+    "revert-seen": "撤銷批次看過",
+    "revert-later": "撤銷批次稍後看"
+  },
+  "outcome": {
+    "semicolon": "；",
+    "comma": "，",
+    "listComma": "、",
+    "gone": "資料記錄已不存在",
+    "unfetched": "採集失敗",
+    "needsReview": "待人確認",
+    "registered": "已登記",
+    "installed": "已儲存資料圖片",
+    "hasIdentity": "已有創作者分類",
+    "noVideoLists": "兩個來源均未提供作品列表",
+    "changedElsewhere": "資料已被其他操作修改，本次未儲存",
+    "isStudioOrSeries": "是廠牌或系列",
+    "merged": "{{absorbed}} 併入 {{kept}}",
+    "aliasesAdded": "登記 {{count}} 個別名",
+    "noNewAliases": "未發現新別名",
+    "noMatchTwo": "兩個來源均未找到與該人物相符的資料頁",
+    "noMatchThree": "三個來源均未找到與該人物相符的資料頁",
+    "noMatch": "未找到與該人物相符的資料頁",
+    "siteSaved": "已儲存來自 {{site}} 的資料",
+    "siteLinked": "已關聯 {{site}} 資料頁",
+    "stillCurrent": "現有資料仍在有效期內",
+    "officialSite": "廠牌官網",
+    "hasMark": "已有標識",
+    "noSiteLink": "無官網連結",
+    "faceGateOff": "人像閘未生效，不自動裝（{{reason}}）",
+    "stillWordmark": "仍是字標",
+    "onlySmallIcon": "只有小圖示",
+    "paddedWordmark": "字標補白",
+    "sharedIcon": "平臺通用圖示",
+    "portraitNotMark": "人像不是標識",
+    "hasAvatar": "已有頭像",
+    "galleryIndexUnfetched": "相簿索引讀取失敗",
+    "galleryMissing": "相簿裡沒有這個名字",
+    "galleryTooSmall": "相簿那張太小",
+    "imageTooSmall": "圖片解析度不足",
+    "smallImageKept": "已保留身份核對通過的小尺寸圖片",
+    "galleryMatchUnavailable": "相簿 {{count}} 張，比對模型不可用：{{reason}}",
+    "galleryNoMatch": "相簿 {{count}} 張裡比不出她",
+    "galleryUnsure": "相簿 {{count}} 張認不準",
+    "galleryDisagree": "相簿 {{count}} 張彼此認不出同一個人",
+    "faceModelUnavailable": "人臉模型不可用：{{reason}}",
+    "matchModelUnavailable": "比對模型不可用：{{reason}}",
+    "noCoverFace": "封面上沒有能截的臉",
+    "clearestCoverFace": "已是最清楚的封面人臉",
+    "coverCutFailed": "封面截不出這一塊",
+    "noIdentity": "賬號沒有本人身份依據",
+    "noSheetFace": "作品畫面上沒有能截的臉",
+    "sheetFacesUnconfirmed": "作品畫面截到 {{count}} 張臉，湊不齊兩部互證",
+    "clearestSheetFace": "已是最清楚的作品畫面人臉",
+    "sheetCutFailed": "畫面截不出這一塊",
+    "offsiteUnfetched": "avwikidb 單人作品查詢失敗：{{error}}",
+    "offsiteNoWorks": "avwikidb 上沒有她的單人作品",
+    "offsiteNoFace": "館外 {{count}} 部單人作品封面上沒有能截的臉",
+    "offsiteFacesUnconfirmed": "館外單人作品封面只截到 {{count}} 張臉，湊不齊兩部互證",
+    "sourceGalleryByCovers": "{{label}}（按封面人臉認定）",
+    "sourceGalleryByGallery": "{{label}}（按相簿互證認定）",
+    "sourceGallerySmall": "{{label}}（備用小圖）",
+    "sourceCover": "作品封面 {{code}}",
+    "sourceOffsiteCover": "館外單人作品封面 {{code}}（{{count}} 部互證）",
+    "sourceSheet": "作品畫面 {{code}}（{{count}} 部互證）",
+    "noCodes": "沒有要補的番號",
+    "samplesLanded": "補上 {{landed}} 部的樣張（{{images}} 張）",
+    "noSamples": "這一輪沒有補上樣張",
+    "skipped": "跳過 ",
+    "skipNoSite": "{{count}} 部沒有可問的官方站",
+    "skipRecentMiss": "{{count}} 部那一站近期說過沒有",
+    "skipPaused": "{{count}} 部因來源暫不可用",
+    "skipDeferred": "{{count}} 部留到下一輪（已達到本輪查詢次數上限）",
+    "remainingNext": "還有 {{count}} 部待補，接著排下一輪",
+    "remainingLater": "還有 {{count}} 部待補，等下一次處理",
+    "seedAliases": "別名 {{count}}",
+    "seedRefs": "編號 {{count}}",
+    "seedLinks": "連結 {{count}}",
+    "seedProfiles": "資料 {{count}}",
+    "seedMemberships": "歸屬 {{count}}",
+    "seedMakers": "片商 {{count}}",
+    "seedRefreshed": "換新 {{count}}",
+    "seedWithdrawn": "撤銷 {{count}}",
+    "seedNames": "中文名 {{count}}",
+    "seedConflicts": "不一致 {{count}}",
+    "seedDuplicates": "重複身份 {{count}}",
+    "seedWithdrawalConflicts": "撤銷待複核 {{count}}",
+    "seedNothing": "沒有可補的（對上 {{count}} 位）",
+    "scheduled": "已安排 {{count}} 項處理",
+    "videoUpgraded": "影片升級補全完成",
+    "videosUpgraded": "影片升級補全完成 {{count}} 部",
+    "videosDeferred": "目錄無法讀取或資料來源暫不可用，{{count}} 部已延後處理",
+    "videosMalformed": "路徑寫法無法識別，失敗 {{count}} 部",
+    "dimensionsMeasured": "顯示尺寸補測完成",
+    "deferredBy": "已延後：{{reason}}",
+    "deferMountMedia": "影片所在目錄讀不到，掛載恢復後再補全",
+    "deferMountDimensions": "影片所在目錄讀不到，掛載恢復後再補測",
+    "deferBilling": "計費來源的流量還沒確認，稍後再補測",
+    "deferCooling": "資料來源暫不可用，恢復後再補全",
+    "faceModelFetched": "已取得人臉模型",
+    "matchModelFetched": "已取得人臉比對模型",
+    "faceModelsReady": "人臉模型已就緒"
+  },
+  "api": {
+    "fileBrowser": {
+      "invalidRequest": "檔案操作引數無效。",
+      "invalidName": "請使用有效的檔名或資料夾名。",
+      "invalidTarget": "請選擇同一媒體目錄中不同的目標資料夾。",
+      "configuredRoot": "所選路徑涉及已配置的媒體目錄，請從對應的媒體目錄進入，或在設定中調整掛載。",
+      "catalogConflict": "目標路徑已存在館藏記錄。",
+      "changed": "檔案或館藏記錄已變化，請重新整理目錄後再試。",
+      "catalogRolledBack": "館藏路徑更新失敗，檔案已移回原處。{{error}}",
+      "rollbackFailed": "館藏路徑更新失敗，檔案未能移回原處。請核對源路徑和目標路徑。{{error}}",
+      "targetExists": "目標位置已存在同名項。",
+      "sourceMissing": "檔案或目標目錄已不存在，請重新整理後再試。",
+      "operationFailed": "檔案操作失敗。{{error}}",
+      "trashMissing": "檔案回收站中沒有這條記錄。",
+      "restoreInBrowser": "此檔案在檔案回收站中，請從瀏覽檔案開啟檔案回收站並還原。"
+    },
+    "listening": {
+      "outsideLan": "這個地址只接受區域網內的連線"
+    },
+    "auth": {
+      "invalidRememberDays": "請選擇有效的保持登入時間",
+      "loginFormInvalid": "登入表單欄位過多",
+      "loginFormTooLarge": "登入表單過大",
+      "sessionNotSaved": "登入裝置未能記下，請檢查資料目錄能否寫入後重試",
+      "submitFromSettings": "Vault 無法確認請求來自當前頁面。請直接開啟此 Vault 例項的頁面，再重試原操作。",
+      "tooManyAttempts": "嘗試次數較多，請一分鐘後重試",
+      "assetTokenRequired": "需要 ?t=口令"
+    },
+    "configuration": {
+      "invalidLibraryHealthSelection": "館藏問題選擇無效，請重新整理後重試",
+      "accessChanged": "訪問設定已變更，請重新整理後再儲存",
+      "accessChangedRetry": "訪問設定已變更，請重新整理後再操作",
+      "accessSaving": "訪問設定正在儲存，請稍後重試",
+      "accessUnreadable": "訪問設定無法讀取，請在本機檢查配置檔案",
+      "cannotRevokeThisDevice": "不能在這裡撤銷本機",
+      "categoryNotCleanable": "這一類不能在這裡清理",
+      "chooseDeviceToRevoke": "請選擇要撤銷的裝置",
+      "chooseSetOrDisable": "請選擇設定或關閉密碼",
+      "clientErrorInvalid": "錯誤記錄格式無效",
+      "clientErrorMissingMessage": "錯誤記錄缺少原因",
+      "clientErrorRateLimited": "錯誤記錄過於頻繁",
+      "clientErrorTooLong": "錯誤記錄過長",
+      "cloudProxiesUnconfirmed": "未能確認 CloudDrive2 已儲存，請重新讀取配置後核對",
+      "cloudProxiesUnreadable": "無法讀取 CloudDrive2 代理配置，請檢查連線和令牌許可權",
+      "configurationChanged": "配置已變更，請重新整理後再儲存",
+      "configurationSaveFailed": "配置儲存失敗：{{error}}",
+      "confirmDisablePassword": "關閉訪問密碼前先勾選確認",
+      "confirmUninstall": "請確認解除安裝 Vault",
+      "currentPasswordWrong": "當前訪問密碼不正確",
+      "deviceGone": "這臺裝置已經不在列表裡了",
+      "enabledNotBoolean": "enabled 必須是 true 或 false",
+      "desktopAlertsUnavailable": "請在執行 Windows 托盤或 Mac 選單欄的電腦上配置桌面提醒。",
+      "errorLogUnwritable": "錯誤日誌無法寫入",
+      "fieldNotText": "{{field}} 必須是文字",
+      "fileManaged": "此部署通過配置檔案管理服務",
+      "hostRequired": "請選擇訪問範圍",
+      "indexersNotSaved": "索引器配置沒有儲存，請檢查本機憑據目錄許可權",
+      "indexersUnreadable": "索引器配置讀不出來",
+      "invalidCode": "請填寫有效番號",
+      "mdnsNameRequired": "請填寫區域網名稱",
+      "needsChanges": "有幾項需要修改",
+      "noLocalCertificate": "這臺電腦沒有提供 HTTPS 的本機證書",
+      "noUpgradeReview": "暫無升級複核記錄",
+      "openDiagnosticsOnHost": "請在執行 Vault 的電腦上開啟系統診斷",
+      "startupCaptureUnavailable": "無法更新本機啟動診斷",
+      "openOnHost": "請在執行 Vault 的電腦上開啟配置",
+      "passwordNotText": "密碼需要是文字",
+      "passwordRequired": "請輸入訪問密碼",
+      "portManagedByTray": "訪問埠由托盤管理",
+      "primaryOnly": "只在本機寫入端可用",
+      "qrExpired": "二維碼已過期，請在配置頁重新掃碼",
+      "relocateBusy": "遷移請求正在處理",
+      "relocateRejected": "無法遷移到這個位置",
+      "repairUnknown": "沒有名為 {{item}} 的修復。",
+      "restoreConfirmRequired": "恢復會替換當前賬本，請先確認",
+      "retentionBusy": "保留期限正在儲存，請稍後再試",
+      "serverManagedByLaunch": "訪問範圍與名稱由服務啟動配置管理",
+      "sessionsWriting": "裝置記錄正在寫入，請稍後重試",
+      "settingsChanged": "設定已變更，請重新整理後再儲存",
+      "settingsSaving": "設定正在儲存，請稍後重試",
+      "settingsWriteFailed": "設定寫入失敗：{{error}}",
+      "setupRequired": "請先完成首次設定",
+      "smbAccessDenied": "SMB 登入失敗或沒有讀取許可權，請檢查賬號、密碼和共享許可權",
+      "smbCredentialsNotText": "SMB 賬號和密碼必須是文字",
+      "smbUnreadable": "SMB 共享無法讀取，請檢查地址、共享名和網路連線",
+      "storagePolicySaveFailed": "容量設定儲存失敗：{{error}}",
+      "tokenFromLaunch": "口令由啟動引數 --token 或環境變數 PEACH_TOKEN 指定，請在那裡更換。",
+      "tokenNotUsed": "這次啟動沒有使用訪問口令。",
+      "uninstallTasksRunning": "{{tasks}}正在執行，請在任務中心等它完成或取消後再解除安裝",
+      "updateInstalling": "正在安裝更新，請稍後重試"
+    },
+    "javBrowser": {
+      "errorReportInvalid": "錯誤記錄格式無效",
+      "errorReportTooLong": "錯誤記錄過長",
+      "primaryOnly": "瀏覽器新增只在允許修改資料庫的裝置上可用",
+      "tokenRequired": "請在 Vault 下載渠道啟用瀏覽器新增並配置專用令牌"
+    },
+    "pages": {
+      "bodyNotObject": "請求正文要是 JSON 物件",
+      "needsChanges": "有幾項需要修改",
+      "openSetupLocally": "請使用本機地址開啟設定",
+      "passwordRequired": "請輸入訪問密碼",
+      "restoreMissingConfig": "此目錄中沒有有效的 config.toml",
+      "restoreMissingDatabase": "此目錄中沒有資料庫，請選擇儲存原配置和資料庫的資料目錄",
+      "restoreNeedsAbsolutePath": "請選擇已有資料目錄的絕對路徑",
+      "restoreRejected": "無法使用此資料目錄",
+      "submitFromSetup": "請從 Vault 設定頁提交"
+    },
+    "routes": {
+      "importEmpty": "匯出檔案為空",
+      "importTooLarge": "匯出檔案超過 1 GB",
+      "revealFailed": "開啟檔案管理器失敗，請重試",
+      "revealMissing": "這個位置已經不在了",
+      "revealOutsideDataRoot": "這個位置不歸 Vault 管，只能自己開啟",
+      "revealUnreachable": "這個位置所在的盤沒有及時響應，請稍後再試",
+      "revealUnsupported": "這臺機器上打不開檔案管理器",
+      "taskAlreadyRunning": "{{task}}已有一輪在進行，等它跑完再試",
+      "taskCanceled": "任務已取消，已儲存的結果保留",
+      "taskChanged": "任務已變化，請重新整理後重試",
+      "taskOnOtherHost": "請在執行這輪任務的寫入端操作"
+    },
+    "settings": {
+      "choiceInvalid": "{{key}} 只收 {{choices}}",
+      "empty": "沒有要寫入的設定",
+      "interfaceLanguageInvalid": "interfaceLanguage 只收 {{choices}}",
+      "libraryOrderInvalid": "媒體庫順序須使用不重複的媒體庫 ID",
+      "navigationOrderUnknownEntry": "導航順序包含無效專案",
+      "navigationOrdersInvalid": "導航排序需要已知分組與順序陣列",
+      "performerNameLanguageInvalid": "performerNameLanguage 只收 zh-CN、ja、en、ja-local 或 local-ja",
+      "sortControlsInvalid": "排序項設定需要有效分組、順序和隱藏項陣列",
+      "sidebarFiltersInvalid": "側欄篩選的分組或順序無效",
+      "tableLayoutsInvalid": "表格列布局設定無效",
+      "browsePreferencesInvalid": "瀏覽或外觀偏好無效",
+      "profileMissing": "profile {{profile}} 不存在",
+      "searchHistoryLimitInvalid": "searchHistoryLimit 只收 0 到 {{max}} 的整數",
+      "switchNotBoolean": "{{key}} 只收 true 或 false",
+      "unknownKeys": "這些設定不跟資料庫同步：{{keys}}"
+    },
+    "subtitles": {
+      "fileTooLarge": "字幕檔案超過 4 MiB",
+      "invalidVideo": "影片標識無效",
+      "memoryTooLarge": "字幕內容過大",
+      "trackMissing": "字幕不存在",
+      "videoMissing": "影片不存在"
+    },
+    "tasks": {
+      "cursorIdInvalid": "before_id 必須是正整數",
+      "cursorIncomplete": "before_finished_at 與 before_id 要一起給",
+      "cursorWithFilter": "before_finished_at／before_id 只用於最近完成那一段，不和 status、task_key 同用",
+      "invalidPage": "任務頁碼無效",
+      "noTaskTable": "資料庫缺少任務記錄表，請按執行文件檢查備份後執行 peach migrate upgrade --yes"
+    },
+    "review": {
+      "fieldNotInBatch": "所選欄位資料不在當前批次，無法批准",
+      "fieldNotPending": "只有待確認的資料欄位可以批准",
+      "candidateJsonInvalid": "待確認資料的 JSON 格式無效",
+      "sourceNotPending": "所選來源的資料不在當前待確認列表中",
+      "itemNotInBatch": "所選資料不在當前批次，無法批准",
+      "imageNotPassed": "只有通過圖片質量檢查的備選圖片可以使用",
+      "imageChecksumMissing": "所選圖片缺少有效的 SHA-256 校驗值",
+      "imageNotCached": "所選圖片不在本機快取：{{digest}}",
+      "imageContentMismatch": "圖片內容與待確認記錄不一致，無法使用",
+      "noLocalImage": "所選資料中沒有可用的本機圖片，無法使用",
+      "imageNotSaved": "所選圖片未儲存在本機：{{name}}",
+      "labelFileNameInvalid": "廠牌名無法生成存檔檔名",
+      "imageFormatUnsupported": "不支援的圖片格式：{{suffix}}",
+      "restoreNotAllowed": "只有稍後處理或已忽略的資料可以恢復，已批准的資料不會撤回",
+      "restoreItemGone": "所選資料已不在當前候選中，未恢復",
+      "revisionNotInteger": "{{field}} 必須是整數",
+      "sourceRequired": "批准資料欄位時，請先選擇要採用的來源",
+      "itemNotCandidate": "只有 candidate 狀態的複核項可以批准",
+      "submissionMismatch": "提交內容與所選資料不一致，未儲存",
+      "creatorOverApproveLimit": "該創作者有 {{count}} 條作品，超過單次批准上限 {{limit}}，請在頁面上顯式勾選後再通過",
+      "genreEmpty": "要收錄的 genre 是空的",
+      "tagNameInvalid": "標籤名須為 1 到 80 個字元，且不能是出演者標記"
+    },
+    "libraryProcessing": {
+      "currentVideoChanged": "當前影片已變化或不在採集外部資料，請重新整理後重試",
+      "taskChanged": "任務已變化，請重新整理頁面後重試",
+      "archiveAfterFinish": "任務結束後才能歸檔提示",
+      "actionInvalid": "處理動作無效",
+      "taskRequired": "請選擇正在處理的任務",
+      "noActiveTask": "當前沒有可暫停或繼續的任務",
+      "waitingForStop": "正在等待任務停止，請稍後重試",
+      "issuesUnavailable": "完整問題記錄不可用，請匯出診斷日誌",
+      "issuesChanged": "問題記錄已變化，請重新匯出",
+      "originalTaskChanged": "原任務已變化，請重新整理頁面後重試",
+      "retryItemsInvalid": "重試專案格式無效",
+      "retryItemNotFailed": "重試專案不屬於原任務的失敗集合",
+      "incrementalNotBoolean": "新增檔案範圍必須為開關值",
+      "incrementalExclusive": "新增檔案發現不能與其他處理範圍同時使用",
+      "newScopeExclusive": "新入庫範圍不能與其他處理範圍同時使用",
+      "noNewVideos": "暫無待處理的新入庫影片",
+      "addMediaDirectory": "請先新增媒體目錄",
+      "collectionConfigMismatch": "當前館藏與媒體配置不一致",
+      "selectionInvalid": "請選擇有效的影片專案",
+      "recheckNotBoolean": "recheck 只能是 true 或 false",
+      "recheckSelectedOnly": "重新採集只用於點名的至多 {{limit}} 部影片與資料階段",
+      "selectionRetryExclusive": "選擇專案與失敗重試不能同時使用",
+      "stageInvalid": "處理階段無效",
+      "incrementalStageUnsupported": "新增檔案發現只支援掃描或同步",
+      "directoryOutsideLibrary": "請選擇媒體庫內的有效目錄",
+      "directoryUnavailable": "無法讀取該目錄，請檢查掛載或許可權",
+      "directoryStageUnsupported": "目錄範圍只能用於單獨掃描",
+      "previewsDisabled": "影片預覽生成已關閉，請先在媒體庫設定中開啟",
+      "meteredGrantNotBoolean": "流量保護授權必須為開關值",
+      "meteredGrantPreviewsOnly": "流量保護授權只用於指定影片的補全預覽",
+      "libraryMustMatch": "重試或恢復必須沿用原任務的媒體庫",
+      "videoOutsideLibrary": "所選影片不屬於當前媒體庫",
+      "libraryNoPending": "所選媒體庫暫無待處理影片"
+    },
+    "scraping": {
+      "codeNotInCollection": "館藏未找到這個番號",
+      "sourceConnectionFailed": "來源連線失敗，請檢查來源連線設定；已有圖片保留。",
+      "localCoverFailed": "本機封面讀取或儲存失敗，請檢查封面目錄許可權與磁碟空間。",
+      "coverProcessingFailed": "封面處理失敗（{{errorType}}），未能完成比較；請檢視服務日誌。"
+    },
+    "resourceSync": {
+      "addMediaDirectory": "請先在配置頁新增媒體目錄",
+      "scanExpired": "清理確認已過期，請重新檢查"
+    },
+    "organize": {
+      "sourceMissing": "不認識的來源：(空)",
+      "unknownSource": "不認識的來源：{{location}}",
+      "confirmRequired": "整理需要確認",
+      "cloudRollbackRequired": "上次 PikPak 整理還有待確認的檔案，請先回滾上一批。",
+      "rollbackConfirmRequired": "回滾需要確認",
+      "noBatchToRollBack": "沒有可以回滾的批次"
+    },
+    "autoLandings": {
+      "selectionRequired": "請選擇要撤回的資料",
+      "writeGone": "這條自動寫入已不在，請重新整理後重試：{{item}}",
+      "writesChanged": "這幾條自動寫入已有變化，請重新預覽"
+    },
+    "batch": {
+      "quarantinePathMismatch": "隔離恢復路徑不符",
+      "quarantineContentMismatch": "隔離恢復內容不符"
+    },
+    "mediaRepair": {
+      "libraryNotFound": "沒有這個媒體庫",
+      "repairUnavailable": "這個服務例項沒有接上轉碼與修復元件",
+      "libraryRequired": "先選一個媒體庫"
+    },
+    "performerDelete": {
+      "selectionRequired": "請先選擇女優",
+      "selectionInvalid": "請選擇有效的女優",
+      "performerGone": "所選女優不存在，請重新整理列表",
+      "planRequired": "請先檢視影片刪除清單",
+      "planChanged": "影片清單已變化，請關閉確認視窗後重新檢視",
+      "nothingToDelete": "沒有可刪除的影片"
+    },
+    "entityBatch": {
+      "previewStale": "檔案或館藏已變化，請關閉確認框後重新選擇刪除範圍",
+      "selectionInvalid": "請選擇有效的條目",
+      "selectionChanged": "所選條目已變化，請重新整理後重試",
+      "operationInvalid": "不支援這項批次操作"
+    },
+    "entityMerge": {
+      "thirdParty": "這些名字還屬於另一份檔案：{{names}}；請先處理那份檔案"
+    },
+    "media": {
+      "invalidPlaybackOrigin": "播放地址無效",
+      "localPlaybackUnavailable": "請使用網路播放地址或 M3U 播放列表在此裝置開啟",
+      "playerLaunchFailed": "無法開啟播放器，請檢查系統檔案關聯或選擇其他播放器",
+      "playbackLinkExpired": "播放連結已失效，請在作品詳情重新開啟",
+      "discNeedsExternalPlayer": "ISO 原盤請使用作品詳情中的外部播放器開啟",
+      "coverMissing": "這個番號沒有封面",
+      "coverUnreadable": "這張封面讀不出來",
+      "invalidCropBox": "框選的區域不成立",
+      "socialAvatarUnavailable": "社媒頭像暫不可用，來源查詢可能失敗或正在等待重試",
+      "mediaIndexMissing": "媒體序號不存在",
+      "imageSourceUnavailable": "圖片來源不可用",
+      "coverNotFound": "封面不可用",
+      "previewPlaylistTooLarge": "預覽清單過大",
+      "unrecognizedImage": "這不是一張能識別的圖片",
+      "publicHttpsRequired": "只接受指向公網的 https 地址",
+      "noImage": "沒有可用的圖片",
+      "unrecognizedCode": "認不出這個番號"
+    },
+    "follow": {
+      "itemMissing": "關注內容不存在",
+      "itemUnavailable": "關注內容已不可用",
+      "entriesNotList": "entries 必須是列表",
+      "imageDimsBatchLimit": "一次最多回寫 {{limit}} 張",
+      "entryNotObject": "每一項必須是物件",
+      "invalidImageDims": "width/height 必須是正整數",
+      "sourceMissing": "這個關注來源不存在",
+      "addedPendingCheck": "已登記，等待檢查更新",
+      "addedCheckBusy": "已登記，另一次檢查正在進行，這條稍後再查",
+      "creatorBindingIncomplete": "entity_id 與 key 都要給",
+      "aliasGroupSpansProfiles": "這組別名關聯了多份創作者檔案，請先確認檔案歸屬",
+      "creatorNameRequired": "請填寫有效的創作者名稱",
+      "nothingToResolve": "沒有可解析的內容",
+      "resolveLineLimit": "一次最多解析 {{limit}} 行，收到 {{count}} 行",
+      "credentialsNotAccepted": "{{provider}} 不接受憑據",
+      "credentialsProviderMissing": "(空) 不接受憑據",
+      "unknownCredentialFields": "{{provider}} 不認識這些欄位：{{fields}}"
+    },
+    "feeds": {
+      "javdbLoginRequired": "JavDB 返回登入頁，請在「來源和憑證」為 JavDB 配置有效 Cookie 後重試",
+      "pageUnparsable": "這一頁解不出任何條目",
+      "publicHttpsRequired": "訂閱地址必須是解析到公網的 HTTPS 地址",
+      "sourceHttpStatus": "來源回了 HTTP {{status}}",
+      "scheduleDisabled": "訂閱源拉取沒有啟用",
+      "noSourceIds": "這位在 JavDB 與 DMM 上都沒有編號",
+      "performerMissing": "找不到這位女優",
+      "nameRequired": "要先給一個女優名",
+      "javdbSearchFailed": "JavDB 沒有搜成：{{error}}",
+      "javdbHttpStatus": "JavDB 回了 HTTP {{status}}",
+      "javdbSearchLogin": "JavDB 回的是登入頁，這一趟搜不了；稍後再試",
+      "nameEmpty": "女優名不能為空",
+      "cardRequired": "請至少勾選一個來源頁",
+      "cardsSpanPeople": "所選頁面分屬資料庫裡不同的人：{{names}}",
+      "dmmPagesNotLinked": "所選 DMM 頁面未關聯到這位藝人，請重新搜尋後選擇",
+      "dmmSearchFailed": "DMM 搜尋請求失敗（{{error}}）",
+      "catalogDateInvalid": "請選擇有效的發行日期",
+      "catalogFacetInvalid": "請選擇有效的廠牌或標籤",
+      "catalogUnavailable": "DMM 目錄請求失敗（{{error}}）",
+      "invalidActorId": "所選 JavDB 頁面編號無效",
+      "pageLinkedElsewhere": "所選頁面已訂閱到其他藝人名下"
+    },
+    "catalog": {
+      "invalidReleaseYear": "發行年份須為四位年份或未知年份",
+      "invalidColumnFilters": "列篩選格式無效，請重新選擇",
+      "tagNotInVocabulary": "該標籤不在當前詞表中"
+    },
+    "links": {
+      "noCompletedCheck": "沒有已完成的檢查結果",
+      "checkExpired": "檢查結果已過期，請重新檢查",
+      "nothingToRetry": "沒有可重試的連結",
+      "selectionRequired": "請選擇失效連結",
+      "selectionOutsideCheck": "所選連結不在本次失效清單中",
+      "confirmRequired": "需要 confirm"
+    },
+    "entry": {
+      "invalidDataKey": "data-* 鍵名不合法：{{key}}"
+    },
+    "downloads": {
+      "urlInvalid": "請貼上以 http:// 或 https:// 開頭的網址。",
+      "libraryUnavailable": "這個媒體庫沒有本機可寫的目錄，不能下載到這裡。",
+      "busy": "有下載正在進行，等它結束再更新下載器。",
+      "toolFetchFailed": "取下載器失敗（HTTP {{status}}）。",
+      "toolChecksumMissing": "釋出裡沒有下載器的校驗和，沒有更新。",
+      "toolChecksumMismatch": "下載器的校驗和對不上，沒有更新。",
+      "cookieInvalid": "不是 Netscape 格式的 cookies.txt。",
+      "cookieTooLarge": "cookies.txt 超過 1 MB。"
+    },
+    "javDiscovery": {
+      "invalidMetadataAction": "action 只能是 start、refresh 或 cancel",
+      "invalidReleaseMetadataAction": "action 只能是 start 或 cancel"
+    },
+    "libraryShortcuts": {
+      "filterMissing": "此篩選已不存在，請從已儲存的篩選重新選擇",
+      "invalidFilterHref": "篩選地址過長或格式不正確",
+      "collectionFiltersOnly": "只能儲存館藏篩選",
+      "unsupportedFilterCondition": "篩選包含不支援的條件",
+      "filtersChanged": "篩選列表已變化，請重新開啟後排序",
+      "invalidFavorite": "收藏物件不存在或狀態不正確",
+      "onlineTagMissing": "線上標籤不存在，請重新整理後重試",
+      "favoritesLimit": "最多收藏 1000 項",
+      "filterNameLength": "篩選名稱須為 1 到 80 個字元",
+      "filtersLimit": "最多儲存 100 個篩選",
+      "unsupportedAction": "不支援的收藏操作",
+      "profileMissing": "當前使用者設定不存在"
+    },
+    "javBrowserPerformer": {
+      "invalidName": "女優名無效",
+      "invalidSourceUrl": "來源網頁地址無效",
+      "unsupportedPage": "這一頁不是支援的女優頁",
+      "dmmLookupFailed": "DMM 沒有取到這位女優：{{error}}",
+      "nameMissing": "沒有讀到這位女優的名字",
+      "javdbUnconfirmed": "JavDB 上按「{{name}}」沒能確認是同一位女優，請到她的 JavDB 演員頁訂閱",
+      "invalidEnabled": "enabled 只能是 true 或 false",
+      "notInLibrary": "Vault 裡沒有這位女優"
+    },
+    "playlists": {
+      "nameRequired": "播放列表名稱不能為空",
+      "nameTooLong": "播放列表名稱最多 80 個字元",
+      "itemsRequired": "播放列表至少需要一個影片",
+      "tooManyItems": "播放列表最多 {{limit}} 個影片",
+      "unavailableVideo": "播放列表含不可用影片：{{assetId}}",
+      "mixSeedMissing": "Mix 種子必須在播放列表中",
+      "reorderIncomplete": "排序必須完整包含當前播放列表的所有影片",
+      "progressOutsidePlaylist": "續播位置不在這個播放列表中"
+    },
+    "tasteSignals": {
+      "chooseSubject": "請只給番號或女優 id 其中一個"
+    },
+    "javBrowserPeople": {
+      "snapshotTooLarge": "本地人物快照過大",
+      "snapshotInvalid": "本地人物快照格式無效",
+      "snapshotUnavailable": "本地人物快照不可用",
+      "performersLimit": "出演者最多 10 位，每位不超過 60 個字元",
+      "codesLimit": "每次最多查詢 50 個番號",
+      "performersNeedSingleCode": "出演者只能隨單個番號查詢"
+    },
+    "folders": {
+      "folderMissing": "目錄不存在或已移出媒體庫",
+      "unsupportedAction": "不支援的目錄規則操作"
+    },
+    "javDetail": {
+      "invalidCode": "需要有效的作品番號",
+      "previewImageMissing": "預覽圖不存在",
+      "officialCoverMissing": "沒有找到可用的官方封面"
+    },
+    "tags": {
+      "unknownScope": "未知的標籤詞表",
+      "unknownState": "未知的標籤狀態",
+      "unknownView": "未知的標籤檢視",
+      "tagsChanged": "標籤已變化，請重新預覽操作範圍"
+    },
+    "wants": {
+      "missingId": "缺少想要條目編號"
+    },
+    "resourceSearch": {
+      "downloadsDisabled": "雲下載服務沒有啟用",
+      "invalidSizeRange": "體積區間必須是位元組數"
+    },
+    "timelineThumbnails": {
+      "invalidMode": "採集密度無效",
+      "previewsDisabled": "影片預覽生成已關閉，請先在媒體庫設定中開啟",
+      "ffmpegMissing": "未找到 ffmpeg，無法採集縮圖"
+    },
+    "mediaTools": {
+      "installed": "已安裝 {{label}}（{{version}}）",
+      "alreadyInstalled": "{{label}} 已安裝（{{version}}），無需重新下載"
+    },
+    "ledger": {
+      "migrating": "正在更新本地資料庫，完成後重新整理頁面即可使用。",
+      "migrationFailed": "本地資料庫更新失敗，後臺任務沒有啟動：{{error}}"
+    }
+  },
+  "errors": {
+    "ledger": {
+      "writeBusy": "本地資料庫正忙：這次寫入排隊超過 {{seconds}} 秒，沒有儲存，請稍後重試。",
+      "writeCorrupt": "本地資料庫已損壞。請在「設定 → 應用與維護 → 賬本備份」恢復經過校驗的備份。"
+    },
+    "hardwareTranscode": {
+      "backendInvalid": "PEACH_TRANSCODE_BACKEND 必須為 {{backends}}"
+    },
+    "processingInventory": {
+      "previewEnded": "目錄預檢已結束，請重新開啟同步彈窗"
+    },
+    "gfriends": {
+      "indexHttpStatus": "Gfriends 索引 HTTP {{status}}",
+      "indexTooLarge": "Gfriends 索引超過大小上限"
+    },
+    "trayDetached": {
+      "venvHomeMissing": "虛擬環境缺少基礎直譯器目錄：{{path}}",
+      "desktopProcessMissing": "找不到當前會話的 Windows 桌面程序，請確認已登入 Windows 桌面"
+    },
+    "entities": {
+      "tagAliasConflict": "標籤別名存在衝突，請先合併重複標籤",
+      "mergeIntoSelf": "不能合併到同一份檔案",
+      "mergeTargetMissing": "合併目標檔案 {{id}} 不存在"
+    },
+    "feeds": {
+      "dmmActressIdDigits": "DMM 女優編號只認數字",
+      "httpsRequired": "訂閱地址必須以 https:// 開頭",
+      "duplicateUrl": "這個訂閱地址已經在列表裡了"
+    },
+    "mp4recover": {
+      "stagedSizeMismatch": "寫到原目錄的副本大小不對",
+      "noDecodableReference": "沒有一個參照切得出能解碼的片子",
+      "backupExists": "同目錄已有一份留檔：{{name}}"
+    },
+    "javdbPublic": {
+      "budgetExceeded": "已達到本次查詢的次數、流量或時間上限",
+      "imageSourcePaused": "圖片來源暫時不可用，請稍後重試",
+      "sourcePaused": "作品資料來源暫時不可用，請稍後重試",
+      "notFound": "JavDB 沒有找到這個番號",
+      "identityAmbiguous": "同番號對應多個作品，請核對來源身份：{{identities}}",
+      "reviewPageOutOfRange": "評論頁碼必須在 1 至 8 之間",
+      "performerAvatarMissing": "出演者頭像不存在",
+      "previewImageMissing": "預覽圖不存在",
+      "unavailable": "JavDB 作品資料查詢失敗，請稍後重試",
+      "unrecognizedFormat": "作品資料來源格式未識別",
+      "identityMismatch": "來源作品身份不匹配",
+      "imageUnavailable": "JavDB 圖片載入失敗"
+    },
+    "storageBudget": {
+      "unsupportedField": "容量設定包含不支援的欄位",
+      "gibOutOfRange": "{{key}} 必須是 {{minimum}} 到 1048576 之間的整數 GiB",
+      "switchRequired": "{{key}} 必須是開關值",
+      "externalPathNotString": "外部快取目錄必須是路徑",
+      "externalPathNotAbsoluteDirectory": "外部快取目錄必須是本機可讀取的絕對目錄",
+      "policyUnreadable": "容量設定讀取失敗：{{error}}",
+      "externalPathOverlaps": "外部快取目錄必須獨立於 Vault 資料及各配置目錄",
+      "hardLinkIdentityMissing": "檔案系統未提供硬連結身份，無法計算實際佔用空間",
+      "externalPathForeign": "外部快取路徑不適用於當前系統，請更新路徑",
+      "externalDirectoryInaccessible": "外部快取目錄不可訪問",
+      "cacheLayoutChanged": "快取目錄在統計期間發生變化，請重新統計",
+      "dataLayoutChanged": "資料目錄在統計期間發生變化，請重新統計",
+      "capacityLayoutChanged": "容量目錄在統計期間發生變化，請重新統計",
+      "externalDirectoryMoved": "外部快取目錄不可訪問，遷移後請更新容量設定中的路徑",
+      "usageUnavailable": "容量統計失敗：{{errors}}",
+      "scanPaused": "掃描期間磁碟餘量觸線，已暫停當前寫入，請清理或重試：{{reasons}}",
+      "cacheWritesStopped": "{{reasons}}；磁碟空間不足，已停止寫入快取，請清理後重試",
+      "intakeStopped": "{{reasons}}；已停止領取新項，請調整容量或清理後重試",
+      "checkUnavailable": "容量保護檢查失敗，已暫停：{{error}}"
+    },
+    "mediaConfiguration": {
+      "smbAddressRequired": "請填寫 smb://伺服器/共享/目錄",
+      "smbCredentialsNotText": "SMB 賬號和密碼必須是文字",
+      "smbOptionsInvalid": "SMB 連線選項無效",
+      "smbRootInvalid": "SMB 目錄的內部路徑無效",
+      "controlCharacters": "路徑不能包含控制字元",
+      "rootMappingMissing": "無法自動配置媒體目錄，請檢查配置檔案中的目錄對應關係",
+      "driveLetterRequired": "媒體路徑必須包含磁碟機代號，例如 B:\\；網路共享請先對映為 Windows 磁碟機代號",
+      "mappingFormatInvalid": "配置檔案中 [media.locations] 的路徑格式無效；請使用 Windows 格式，例如 R:\\media",
+      "fullPathRequiredWindows": "請填寫媒體目錄的完整路徑，例如 D:\\Movies",
+      "fullPathRequiredPosix": "請填寫媒體目錄的完整路徑，例如 /media",
+      "parentSegment": "媒體目錄路徑不能包含上級目錄 ..",
+      "rowInvalid": "媒體來源格式不正確",
+      "locationRequired": "請選擇列表中的媒體來源",
+      "costRequired": "請選擇代理流量保護設定",
+      "pathOverlaps": "媒體路徑與另一資料夾重複或互相包含",
+      "mappingOverlaps": "配置檔案中的目錄對應關係重複或互相包含",
+      "directoryOverlaps": "媒體目錄與另一行重複或互相包含",
+      "rowCount": "請新增 1 到 100 個媒體目錄"
+    },
+    "smbMedia": {
+      "addressInvalid": "SMB 地址或埠無效",
+      "addressFormat": "請填寫 smb://伺服器/共享/目錄，賬號和密碼單獨填寫",
+      "sharePathInvalid": "SMB 地址需要共享名，目錄不能包含上級目錄或路徑分隔符",
+      "rootIdentityInvalid": "SMB 媒體目錄身份無效",
+      "credentialsNotText": "SMB 賬號和密碼必須是文字",
+      "outsideRoot": "媒體目錄越界",
+      "rootNotWritable": "不能寫入宣告的媒體根目錄",
+      "rootNotRenamable": "不能修改宣告的媒體根目錄",
+      "rootNotDeletable": "不能刪除宣告的媒體根目錄",
+      "rootNotReplaceable": "不能建立或替換宣告的媒體根目錄",
+      "renameAcrossRoots": "SMB 改名僅支援同一媒體根目錄"
+    },
+    "jobs": {
+      "meteredSourceDenied": "{{location}} 的目錄已開啟代理流量保護；確認預算後顯式加 --allow-metered",
+      "runInProgress": "{{task}} 已有一輪在進行",
+      "freeSpaceUnreadable": "無法讀取 {{path}} 的磁碟餘量",
+      "freeSpaceLow": "{{path}} 僅剩 {{free}} GiB（閾值 {{minimum}} GiB）",
+      "freeSpaceLowWhileRunning": "執行中 {{path}} 僅剩 {{free}} GiB（閾值 {{minimum}} GiB）；已停止任務。檢查第三方快取目錄，本任務的產物目錄未必是消耗方",
+      "alreadyRunning": "已有例項在跑（PID {{pid}}）",
+      "startFailed": "任務未能啟動",
+      "serviceStopped": "服務關停，這一輪沒有跑完",
+      "superseded": "這一輪已被新的任務頂替",
+      "failed": "任務失敗"
+    },
+    "organizeTemplates": {
+      "unclosedPlaceholder": "佔位符的 `{` 沒有配對的 `}`",
+      "unknownPlaceholder": "不認識的佔位符 `{{placeholder}}`；可用的是 {{available}}",
+      "unopenedGroup": "可選分組的 `]` 沒有配對的 `[`",
+      "unclosedGroup": "可選分組的 `[` 沒有配對的 `]`",
+      "tooLong": "模板太長",
+      "driveLetter": "模板不能帶磁碟機代號；它只描述來源根下面的相對位置",
+      "leadingSeparator": "模板不能以分隔符開頭；它只描述來源根下面的相對位置",
+      "separatorInFilename": "檔名模板不能帶目錄分隔符；分層寫在目錄模板裡",
+      "dotSegment": "模板不能包含 `.` 或 `..`",
+      "emptyLevel": "目錄模板裡有空的一層"
+    },
+    "desktopUninstall": {
+      "deleteDataChoiceRequired": "請選擇是否刪除 Vault 資料",
+      "sourceInstall": "原始碼安裝請先退出托盤，再手動移除專案目錄",
+      "programDirectoryUnsuitable": "程式目錄不適合自動解除安裝",
+      "programDataOverlap": "程式與資料目錄重疊，請手動解除安裝",
+      "externalDataDirectories": "資料使用了外部或巢狀目錄，請保留資料解除安裝後按目錄清單手動清理",
+      "mediaOverlap": "解除安裝目錄與媒體目錄重疊，請手動檢查",
+      "sourceInstallStartup": "原始碼安裝請先關閉開機自啟並退出托盤，再手動移除專案與資料目錄",
+      "updateRunning": "更新任務尚未結束，請完成後解除安裝",
+      "configChanged": "配置已變更，請重新確認解除安裝"
+    },
+    "scrapingDiagnostics": {
+      "codesInvalid": "請填寫有效番號，單次最多 {{limit}} 個"
+    },
+    "tasteBrowsers": {
+      "historyFormatUnsupported": "瀏覽器歷史格式不受支援，請選擇包含網頁訪問記錄的歷史檔案",
+      "historyExUnsupported": "HistoryEx 未包含可識別的網頁訪問記錄；115 下載記錄不能用於瀏覽歷史，請選擇 History 檔案",
+      "historyLocked": "歷史檔案正在使用，請退出該瀏覽器後新增",
+      "historyUnreadable": "無法讀取瀏覽器歷史檔案，請檢查資料目錄",
+      "nameAndPathRequired": "請填寫瀏覽器名稱和資料目錄",
+      "noHistoryFiles": "目錄中未找到瀏覽器歷史或書籤檔案",
+      "browserMissing": "瀏覽器來源不存在",
+      "operationInvalid": "瀏覽器操作無效"
+    },
+    "taskControl": {
+      "actionInvalid": "請選擇暫停、繼續、取消或調整速度",
+      "otherHost": "請在執行這輪任務的寫入端操作",
+      "runFinished": "這輪任務已經結束",
+      "cancelling": "任務正在取消，不能再暫停或繼續",
+      "shuttingDown": "服務正在關閉，已儲存的進度留待恢復",
+      "runMissing": "找不到這條任務，請重新整理後重試"
+    },
+    "tasteHistory": {
+      "snapshotTimeout": "複製瀏覽器歷史快照超時，請退出該瀏覽器後重試",
+      "takeoutNoActivity": "Takeout 未包含可識別的瀏覽或搜尋活動",
+      "takeoutHistoryListMissing": "Takeout Chrome History 缺少 Browser History 列表",
+      "takeoutHistoryRowInvalid": "Takeout Chrome History 含無效記錄",
+      "takeoutActivityUnparsed": "{{profile}} 含無法解析的活動記錄：{{count}}",
+      "historyInUse": "歷史檔案正在使用，請退出該瀏覽器後重新讀取",
+      "historyNotRead": "瀏覽器歷史讀取失敗，請檢查資料目錄或退出瀏覽器後重試"
+    },
+    "localPoster": {
+      "unreadable": "配套圖片無法讀取",
+      "tooLarge": "配套圖片體積超出範圍"
+    },
+    "seedPack": {
+      "duplicateField": "種子 JSON 欄位重複：{{key}}",
+      "previousNameTaken": "原規範名已被其他實體佔用，未撤回中文名"
+    },
+    "organizeClouddrive": {
+      "pikpakRootInvalid": "PikPak 媒體根必須是已宣告的 Windows 格式絕對路徑",
+      "cloudDirectoryInvalid": "PikPak 雲端目錄格式無效",
+      "mountMismatch": "CloudDrive 的當前掛載和配置的雲端路徑無法唯一對應。",
+      "accountMismatch": "CloudDrive 未能確認此目錄屬於同一 WebDAV 賬號。",
+      "folderNotConfirmed": "CloudDrive 重新整理父目錄後未找到新建的目錄。",
+      "cloudPrefixIsRoot": "PikPak 雲端字首不能是 CloudDrive 總根目錄",
+      "pathOutsideSource": "路徑越出已宣告的 PikPak 來源",
+      "sampleOutsideRoot": "認證樣本不屬於已宣告的 PikPak 媒體根",
+      "prefixNotUnique": "請在推送發現中為該 PikPak 媒體根配置唯一的 CloudDrive 路徑字首",
+      "webdavResponseTooLarge": "WebDAV 返回的資料量超過上限",
+      "webdavNoResponse": "WebDAV 請求未收到響應",
+      "webdavTreeTooLarge": "檢視 WebDAV 目錄時超過掃描上限，或遇到了迴圈目錄",
+      "webdavTooManyFiles": "WebDAV 目錄中的檔案數量超過上限",
+      "targetParentNotDirectory": "目標父路徑不是目錄",
+      "webdavMkcolFailed": "WebDAV 建立父目錄失敗：HTTP {{status}}",
+      "crossParentRename": "官方介面只接受同父改名或保留名稱的移動；跨父改名須先拆成兩步",
+      "moveNotExecuted": "官方介面拒絕或未執行移動，原件已確認留在原處",
+      "cloudPathTooDeep": "雲端目錄巢狀層級超過上限",
+      "cloudListingInvalid": "官方目錄成員越界、重名或體積無效",
+      "cloudListingTooLarge": "雲端目錄中的檔案和子目錄數量超過上限",
+      "moveMismatch": "官方移動來源、父目錄或檔名不符",
+      "renameOutsideParent": "官方改名只支援已宣告來源內的同父目錄",
+      "refreshFailed": "目錄快取重新整理失敗：{{status}}",
+      "directLinkAuthMissing": "未找到 CloudDrive 直鏈認證資訊",
+      "directLinkMismatch": "既有直鏈來源或路徑不符",
+      "webdavAuthMissing": "未找到 WebDAV 認證資訊",
+      "authSampleMissing": "未找到 CloudDrive 認證樣本",
+      "tokenMissing": "未找到 CloudDrive 令牌",
+      "webdavSourceMissing": "未找到已配置的 PikPak WebDAV 來源",
+      "tokenRootRestricted": "網盤整理要用根目錄為 / 的 CloudDrive2 令牌，當前令牌只能訪問 {{root}}",
+      "accountRootMissing": "CloudDrive 未返回 WebDAV 賬號根目錄",
+      "prefixOutsideAccountRoot": "CloudDrive 路徑字首不屬於返回的賬號根目錄",
+      "webdavUnavailable": "WebDAV 暫時不可用：{{status}}",
+      "cloudListingUnavailable": "讀取官方完整目錄失敗：{{status}}",
+      "webdavSourceNotFound": "找不到 WebDAV 來源",
+      "webdavTargetExists": "WebDAV 目標已存在",
+      "cloudParentMissing": "官方父目錄未列出所需目錄",
+      "moveUnconfirmed": "無法確認檔案是否已移動，操作已停止。移動記錄已保留，未再次移動檔案或更新媒體庫。"
+    },
+    "downloads": {
+      "infohashInvalid": "磁力連結裡的 infohash 不是 40 位十六進位制或 32 位 base32",
+      "magnetRequired": "請貼上磁力連結",
+      "magnetNotBittorrent": "磁力連結裡沒有 urn:btih，Vault 只接受 BitTorrent 磁力",
+      "targetIsRoot": "目標目錄要寫成網盤裡的一個具體資料夾，不能是網盤根目錄",
+      "addressFormat": "{{label}} 地址只寫協議、主機和埠，例如 http://127.0.0.1:19798",
+      "addressPortInvalidIpv6": "{{label}} 地址的埠必須是 1–65535 的整數，IPv6 地址須放在方括號內",
+      "addressPortInvalid": "{{label}} 地址的埠必須是 1–65535 的整數",
+      "notPikpakRoot": "{{root}} 不是已宣告的 PikPak 媒體根；已知：{{known}}",
+      "notPikpakRootNoneDeclared": "{{root}} 不是已宣告的 PikPak 媒體根；已知：（設定檔案裡沒有 pikpak 來源）",
+      "invalidEditionPreferences": "下載版本順序有重複或包含不支援的版本",
+      "waitHoursNotNumber": "等待上限要寫成小時數",
+      "waitHoursOutOfRange": "等待上限在 1 到 {{max}} 小時之間",
+      "writerOnly": "雲下載只在允許修改資料庫的裝置上可用",
+      "channelUnavailable": "請選擇媒體庫中可用的雲下載渠道",
+      "targetOutsideLibrary": "下載目標目錄必須位於所選媒體庫內",
+      "taskNotFound": "沒有這個下載任務",
+      "taskFinished": "這個任務已經結束，不能取消",
+      "cancelFailed": "遠端沒有取消成功：{{detail}}",
+      "nothingToRetry": "這個任務沒有失敗的後處理可以重試",
+      "remoteRejectedNoReason": "遠端拒絕了這個任務：遠端沒有給出原因",
+      "remoteBlocked": "115 攔截了這個資源（違規內容，50038），不會重試：{{text}}",
+      "remoteQuota": "離線配額不夠：{{text}}",
+      "remoteStorageFull": "擴容或清理網盤空間後再提交",
+      "remoteDuplicate": "遠端已有同一個任務：{{text}}",
+      "remoteInvalidLink": "遠端不認這個連結：{{text}}",
+      "remoteRejected": "遠端拒絕了這個任務：{{text}}",
+      "retriesExhausted": "{{detail}}（自動重試 {{checks}} 次後仍未提交）",
+      "noSeeders": "等了 {{hours}} 小時遠端還沒完成，多半是沒有人做種。可以取消，或換一個磁力",
+      "notAccepted": "網盤沒有收下這個任務：提交後離線列表裡始終沒有它，目標目錄裡也沒有檔案",
+      "remoteRemoved": "網盤裡的這個任務不見了：離線列表裡找不到它，目標目錄裡也沒有檔案",
+      "targetNotMapped": "目標目錄對應不到媒體目錄，請檢查媒體庫掛載和雲端路徑字首關聯",
+      "notLanded": "遠端已完成，但掛載目錄裡一直沒有出現 {{path}}",
+      "localNotAccepted": "下載器沒有收下這個任務：提交後列表裡始終沒有它",
+      "localRemoved": "下載器裡的任務已刪除，Vault 尚未確認下載完成；殘留檔案不會按完成任務入庫",
+      "localTargetInvalid": "儲存目錄要寫成下載器裡的一個具體資料夾，例如 /vol1/media/Peach",
+      "notLocalRoot": "{{root}} 不是已宣告的本地媒體根；已知：{{known}}",
+      "notLocalRootNoneDeclared": "{{root}} 不是已宣告的本地媒體根；已知：（設定檔案裡沒有 local 來源）",
+      "localTargetMismatch": "qBittorrent 裡已有這個磁力，但儲存在 {{target}}，不在當前下載目錄 {{root}} 內；請先在 qBittorrent 裡刪除它再提交"
+    },
+    "followStore": {
+      "aliasNamesRequired": "規範創作者名和平臺別名都不能為空",
+      "aliasSameAsName": "這兩個名字歸一化後相同，不需要維護別名",
+      "nameRequired": "統一名稱不能為空",
+      "aliasGroupMissing": "這個創作者別名組不存在，請重新整理列表",
+      "nameTaken": "這個名稱已屬於另一位創作者，請先確認是否需要合併",
+      "aliasRequired": "別名不能為空",
+      "aliasMissing": "這個創作者別名不存在",
+      "canonicalNotRemovable": "規範名不能作為別名移除",
+      "itemMissing": "追更條目不存在：{{id}}",
+      "itemNotFound": "追更條目 {{id}} 不存在",
+      "noWorkUrl": "候選沒有作品頁 URL，無法作為線上作品儲存"
+    },
+    "followCreators": {
+      "holdGone": "這組關注作者已經不在等確認了，重新整理後再看"
+    },
+    "onlineTagManagement": {
+      "blockScopeInvalid": "請選擇有效的內容遮蔽範圍",
+      "hiddenInvalid": "標籤隱藏設定無效",
+      "nameInvalid": "標籤名須為 1 至 80 個字元，不含逗號或控制字元",
+      "nameTaken": "「{{name}}」已屬於標籤「{{tag}}」，請使用合併標籤",
+      "selectionInvalid": "請選擇有效的線上標籤，單次最多 2000 個",
+      "tagsChanged": "標籤已變化，請重新整理後重試",
+      "mergeSelection": "請選擇至少兩個標籤，並從中選擇保留的標籤",
+      "mergeSameType": "請選擇相同來源型別的標籤合併",
+      "previewStale": "標籤已變化，請重新預覽操作範圍",
+      "itemTagLimit": "每條內容最多新增 100 個手動標籤"
+    },
+    "tagManagement": {
+      "selectionInvalid": "請選擇有效的標籤，單次最多 2000 個",
+      "nameInvalid": "標籤名須為 1 至 80 個字元",
+      "nameTaken": "「{{name}}」已屬於標籤「{{tag}}」，請使用合併標籤",
+      "tagsChanged": "標籤已變化，請重新整理後重試",
+      "mergeSelection": "請選擇至少兩個標籤，並從中選擇保留的標籤",
+      "previewStale": "標籤已變化，請重新預覽操作範圍"
+    },
+    "reviewMirror": {
+      "notWriter": "目標例項當前不是 ledger writer",
+      "readFailed": "無法讀取寫入端：{{type}}: {{error}}",
+      "readFailedWithCurl": "無法讀取寫入端：{{type}}: {{error}}；系統網路通道：{{curl}}",
+      "responseTooLarge": "寫入端複核響應超過 8 MiB 上限",
+      "invalidJson": "寫入端返回的不是有效 JSON",
+      "notObject": "寫入端返回的不是 JSON 物件",
+      "curlStartFailed": "curl 啟動失敗：{{type}}: {{error}}",
+      "curlExit": "curl 退出 {{code}}：{{detail}}",
+      "curlExitNoDetail": "curl 退出碼 {{code}}，未返回錯誤詳情",
+      "responseMissingKey": "寫入端複核響應缺少 {{key}}",
+      "queuesMissing": "寫入端未提供複核狀態，請更新寫入端",
+      "queueMissing": "無法查詢寫入端的複核狀態 {{key}}",
+      "strictHttpsMissing": "未配置可嚴格校驗的寫入端 HTTPS"
+    },
+    "subtitleSearch": {
+      "urlUnsupported": "字幕下載地址不受支援",
+      "responseTooLarge": "字幕響應超過 4 MiB",
+      "unreachable": "SubtitleCat 暫時無法連線，請稍後重試",
+      "tooManyRedirects": "字幕下載重定向次數過多",
+      "idInvalid": "字幕編號無效",
+      "queryInvalid": "搜尋詞需為 3–200 個字元，分頁位置無效時請重新搜尋",
+      "searchPageMissing": "SubtitleCat 搜尋頁載入失敗，請稍後重試",
+      "fileMissing": "字幕檔案不存在",
+      "fileTooLarge": "字幕檔案超過 4 MiB",
+      "formatUnsupported": "請選擇 SRT、ASS、SSA 或 VTT 文本字幕",
+      "noTimeline": "字幕檔案中沒有可播放的時間軸"
+    },
+    "devCopy": {
+      "placeholdersChanged": "請保留原有佔位符，只修改文字；字面花括號寫成 {{open}} 和 {{close}}",
+      "placeholdersIncomplete": "請保留全部佔位符，各出現一次",
+      "textTooLong": "請選擇不超過 2000 字的文案",
+      "replacementInvalid": "新文案必須是文字，且不能超過 2000 字",
+      "sourceChanged": "原始檔已變化，請重新選擇文字",
+      "fileNotEditable": "不能修改這個檔案"
+    },
+    "updatePackages": {
+      "toolPathInvalid": "工具清單路徑無效",
+      "toolPathEscapes": "工具清單路徑越界或包含連結",
+      "manifestInvalid": "更新包工具清單無效",
+      "fileListInvalid": "更新包工具檔案清單無效",
+      "requiredFileMissing": "更新包工具清單缺少必需檔案",
+      "downloadInfoInvalid": "更新包工具下載資訊無效"
+    },
+    "feedFollowup": {
+      "noMetadata": "來源鏈 {{chain}} 上都沒有這個番號的資料",
+      "chainTimedOut": "來源鏈 {{chain}} 在 {{seconds}} 秒內沒有答覆"
+    },
+    "westernCatalog": {
+      "http": "{{source}} 返回 HTTP {{status}}",
+      "invalid": "{{source}} 未返回可用的作品資料",
+      "invalidKey": "請輸入有效的 API 金鑰",
+      "keyMissing": "請先配置 {{source}} API 金鑰",
+      "keyRejected": "{{source}} 未接受此 API 金鑰",
+      "redirect": "{{source}} 請求跳轉到其他網站，連線已停止"
+    },
+    "westernArtwork": {
+      "babepediaUrlMismatch": "Babepedia 返回的檔案地址不匹配",
+      "babepediaHttp": "Babepedia 請求失敗（HTTP {{status}}）",
+      "babepediaIdentityMismatch": "Babepedia 返回的檔案身份不匹配",
+      "babepediaHostMismatch": "Babepedia 返回了其他域名",
+      "officialCoverHttp": "官方封面請求失敗（HTTP {{status}}）",
+      "officialCoverInvalid": "官方封面介面未返回有效資料"
+    },
+    "peachProxy": {
+      "modeRequired": "請選擇 Vault 代理的連線方式",
+      "websiteModeRequired": "請選擇 Vault 官網搜尋的連線方式",
+      "addressInvalid": "請填寫帶埠的 HTTP 或 SOCKS 代理地址",
+      "conflict": "來源代理設定不同，請先在配置頁選擇 Vault 代理",
+      "requestFailed": "外部請求失敗（{{kind}}）"
+    },
+    "wants": {
+      "codeEmpty": "認不出番號：（空）",
+      "codeUnrecognized": "認不出番號：{{text}}",
+      "alreadyInLibrary": "{{code}} 已經在庫裡",
+      "feedItemMissing": "找不到這條新作",
+      "followItemMissing": "找不到這條關注條目",
+      "wantMissing": "找不到這條想要"
+    },
+    "mediaProcessingPolicy": {
+      "previewStateRequired": "請選擇影片預覽生成狀態",
+      "accelerationModeRequired": "請選擇自動或僅軟體模式",
+      "choiceRequired": "請選擇媒體處理方式",
+      "qualityRequired": "畫質上限只收 {{choices}}"
+    },
+    "backgroundWork": {
+      "invalidLoudness": "閒時任務設定必須為開啟或關閉。",
+      "invalidWindow": "請選擇不同的開始與結束時間。"
+    },
+    "retentionSettings": {
+      "choiceInvalid": "{{key}} 只收 {{choices}}",
+      "empty": "沒有要儲存的保留期限"
+    },
+    "server": {
+      "databaseMissing": "已有配置但缺少資料庫，請恢復資料庫後啟動",
+      "migrateFailed": "資料庫升級失敗，退出碼 {{code}}；服務未啟動",
+      "settingsMissing": "已有資料庫但缺少配置檔案，請恢復 config.toml 後啟動",
+      "initFailed": "初始化失敗，退出碼 {{code}}"
+    },
+    "entryLinks": {
+      "sitesRequired": "請提交每個站點的地址",
+      "siteMissing": "缺少 {{site}} 的設定",
+      "hostNotText": "{{site}} 的地址必須是文字",
+      "hostTooLong": "{{site}} 的地址請控制在 {{limit}} 個字元以內",
+      "hostShape": "{{site}} 只需填寫域名，例如 {{example}}"
+    },
+    "remoteMediaCache": {
+      "capacityDenied": "{{detail}}",
+      "incompleteResponse": "媒體響應長度不完整",
+      "unavailable": "媒體快取不可用"
+    },
+    "supportBundle": {
+      "notWritable": "診斷報告無法寫入資料目錄或臨時目錄"
+    },
+    "smbTransport": {
+      "hostShareNotComponent": "SMB 主機和共享名必須是單獨的路徑分量",
+      "invalidPort": "SMB 埠無效",
+      "invalidTimeout": "SMB 請求期限必須是有限正數",
+      "pathNotRelative": "SMB 路徑必須相對共享根",
+      "invalidPathComponent": "SMB 路徑含無效分量",
+      "authenticationFailed": "SMB 身份驗證失敗",
+      "accessDenied": "SMB 訪問被拒絕",
+      "connectionUnavailable": "SMB 連線不可用",
+      "requestTimedOut": "SMB 請求超時",
+      "transportClosed": "SMB 傳輸已關閉",
+      "disconnected": "SMB 連線已斷開",
+      "connectionClosed": "SMB 連線已關閉",
+      "dfsNotAllowed": "SMB DFS 共享不允許重解析",
+      "reparsePoint": "SMB 重解析點不可訪問",
+      "rootNotModifiable": "不能修改共享根目錄",
+      "rootNotReplaceable": "不能替換共享根目錄",
+      "rootNotWritable": "不能寫入共享根目錄",
+      "readNoCredits": "SMB 讀取沒有可用額度",
+      "unexpectedEnd": "SMB 檔案在宣告的結尾之前結束",
+      "writeNoCredits": "SMB 寫入沒有可用額度",
+      "writeIncomplete": "SMB 寫入未完成",
+      "requestFailed": "SMB 請求失敗"
+    },
+    "resourceSearch": {
+      "invalidEndpoint": "索引器地址格式不正確",
+      "endpointFormat": "填寫 HTTP 或 HTTPS API 地址；API key 單獨填寫，地址不帶查詢引數",
+      "unreadableConfig": "索引器配置讀不出來，請在本機「配置 → 下載」中重新儲存",
+      "tooManyIndexers": "最多配置 {{max}} 個索引器",
+      "indexerNotObject": "索引器配置必須是物件",
+      "invalidIndexerKey": "索引器編號為空或重複",
+      "invalidRetrySource": "此搜尋來源已不可用",
+      "invalidIndexerName": "索引器名稱須為 1 到 80 個字元",
+      "invalidApiKey": "API key 格式不正確",
+      "invalidSizeRange": "體積區間須在 0 到 1 TiB 之間，下限不能大於上限",
+      "invalidGoal": "質量目標只能是高畫質、中字或無碼",
+      "responseTooLarge": "索引器響應超過 2 MiB",
+      "xmlEntities": "索引器 XML 含不支援的實體宣告",
+      "notTorznab": "索引器沒有返回 Torznab XML",
+      "invalidCode": "請輸入可識別的作品番號",
+      "indexerLimitExceeded": "索引器數量超過上限",
+      "noCodeSearch": "索引器沒有宣告番號搜尋能力"
+    },
+    "scrapingAccess": {
+      "unknownSource": "未知採集來源",
+      "cookieFileFormat": "Cookie 檔案須為 Netscape 文本格式",
+      "cookieOneLine": "請貼上一行 Cookie 請求頭",
+      "invalidCookieHeader": "Cookie 請求頭格式無效",
+      "chooseNetwork": "請選擇來源連線方式",
+      "cookieNotAccepted": "此來源不接受登入 Cookie",
+      "cookieOneMethod": "Cookie 貼上與檔案匯入只選一種",
+      "cookieTooLarge": "Cookie 文本超過 256 KiB",
+      "noValidCookie": "未找到該來源尚未過期的 Cookie",
+      "redirectNotHttps": "採集重定向必須使用 HTTPS",
+      "redirectOutsideSource": "來源請求重定向到了其他站點",
+      "tooManyRedirects": "採集重定向次數超過上限",
+      "accountSuspended": "{{label}} 賬號被臨時停用（站方判定瀏覽太快），{{time}} 自動恢復；停的是賬號，換出口沒用，Vault 先暫停向它請求",
+      "geoRestricted": "{{label}} 不對當前出口所在的地區開放，請在代理裡給它換一個它接受的地區的出口；暫停向它請求 {{minutes}} 分鐘",
+      "ipBanned": "{{label}} 封禁了當前出口 IP，暫停向它請求一段時間，也可以在代理裡給它換一個出口",
+      "requestBudgetSpent": "已達到本次查詢次數上限。重新執行可繼續，已有圖片會保留。",
+      "timeBudgetSpent": "已達到本次查詢的時間上限。重新執行可繼續，已有圖片會保留。",
+      "downloadBudgetSpent": "已達到本次下載流量上限。重新執行可繼續，已有圖片會保留。",
+      "coolingDown": "已暫時停止訪問來源，請稍後重試。已有圖片會保留。",
+      "challengeTimedOut": "來源的人機驗證超時，已有圖片保留。等來源恢復後再試。若需手動驗證，請先選「保留視窗」，再在執行 Vault 的電腦上切換到採集瀏覽器",
+      "rateLimited": "來源限制了請求頻率，請稍後重試。已有圖片會保留。",
+      "coolingDownNamed": "{{label}} 暫停中，約 {{minutes}} 分鐘後再試",
+      "rateLimitedNamed": "{{label}} 限流，約 {{minutes}} 分鐘後再試",
+      "refusedNamed": "{{label}} 拒絕了當前出口的請求，多半是請求太頻繁或出口被攔；暫停約 {{minutes}} 分鐘，也可以在代理裡給它換一個出口",
+      "refusedCookieNamed": "{{label}} 拒絕了請求：可能是請求太頻繁、出口被攔，或貼過的 Cookie 已過期；暫停約 {{minutes}} 分鐘，可以換個出口或重貼 Cookie",
+      "refused": "來源拒絕訪問，暫停向它請求一段時間；已有圖片保留",
+      "browserModeInvalid": "採集瀏覽器模式只收 {{choices}}"
+    },
+    "downloadPostprocess": {
+      "noLandingPath": "下載服務未提供檔案儲存位置",
+      "noVideoInLanding": "下載目錄裡沒有可識別的影片",
+      "mainBoundToOtherCode": "正片已繫結其他番號：{{code}}",
+      "configMismatchProbe": "當前館藏與媒體庫設定不一致，無法讀取下載檔案的資訊",
+      "configMismatchCollect": "當前館藏與媒體配置不一致，不能採集下載資料",
+      "collectFailed": "資料採集失敗",
+      "organizeIncomplete": "檔案整理未完成：{{reasons}}",
+      "integrityBefore": "整理前 ledger 校驗失敗：integrity={{integrity}}",
+      "integrityAfter": "整理後 ledger 校驗失敗：integrity={{integrity}} new_foreign_keys={{count}}",
+      "notIngested": "雲下載任務尚未入庫"
+    },
+    "subtitleMemory": {
+      "invalidFields": "播放記憶欄位無效",
+      "chooseSubtitle": "請選擇字幕或關閉字幕",
+      "invalidRotation": "旋轉角度無效",
+      "invalidRate": "播放速度無效",
+      "invalidCaptionStyle": "字幕外觀無效",
+      "invalidPosition": "續播位置無效",
+      "invalidOffsets": "字幕時間偏移無效",
+      "invalidQuality": "播放清晰度無效",
+      "invalidSelection": "字幕選擇無效",
+      "invalidVideoKey": "影片標識無效",
+      "invalidTrack": "字幕軌道無效",
+      "invalidTrackContent": "字幕內容或名稱無效",
+      "selectionNotSaved": "選擇的字幕尚未儲存"
+    },
+    "entityIdentityResearch": {
+      "nameMismatch": "身份清單與實體名稱不一致",
+      "performerNeedsOccupation": "出演者遷移需要已取得的公開職業來源",
+      "planExpired": "身份計劃已過期",
+      "multiplePublishers": "作品存在多個釋出者，需複核",
+      "recordChanged": "身份修復記錄已發生後續改動",
+      "newIdentityChanged": "新身份已發生後續改動",
+      "newIdentityHasVideos": "新身份出現額外作品關係",
+      "newIdentityHasData": "新身份出現額外資料"
+    },
+    "updateTasks": {
+      "gateBusy": "任務閘門正忙，稍後自動重試。",
+      "stateUnreadable": "任務保護狀態無法讀取，請檢查資料目錄後重試。",
+      "stateInvalid": "任務保護狀態無效，請檢查資料目錄後重試。",
+      "preparingInstall": "正在準備安裝更新，暫時不能啟動新任務。請等待安裝完成。",
+      "installInProgress": "已有更新安裝正在進行，請等待完成。",
+      "reservedBusy": "{{message}}",
+      "pausedForInstall": "任務已暫停，安裝完成後自動繼續。",
+      "batchStateUnknown": "批處理程序狀態無法確認，安裝已取消。",
+      "reservationExpired": "更新安裝預約已失效，請重新準備更新。"
+    },
+    "avatarProvider": {
+      "unsupportedFormat": "暫不支援 {{format}} 圖片格式，請換用 JPEG、PNG、WebP 或 AVIF 圖片",
+      "unsupportedFormatUnknown": "暫不支援 這種 圖片格式，請換用 JPEG、PNG、WebP 或 AVIF 圖片",
+      "imageTooLarge": "圖片畫素尺寸過大，請縮小後重新選擇",
+      "unrecognizedImage": "無法識別圖片內容，檔案可能損壞或格式未支援，請重新匯出圖片",
+      "incompleteImage": "圖片資料不完整或無法解碼，請重新下載或匯出圖片"
+    },
+    "processingControl": {
+      "invalidMode": "請選擇低佔用、標準或高強度模式",
+      "jobChanged": "任務已變化，請重新整理頁面後重試",
+      "stopped": "處理任務已停止",
+      "userStopped": "使用者停止任務"
+    },
+    "avatarWatermark": {
+      "modelMissing": "文字檢測模型不在 {{path}}，且不允許下載",
+      "downloadFailed": "取文字檢測模型失敗：{{error}}",
+      "checksumMismatch": "文字檢測模型校驗不符：期望 {{expected}}，實際 {{actual}}"
+    },
+    "previewCache": {
+      "playlistNotFetched": "播放列表載入失敗",
+      "contentSteering": "暫不支援 Content Steering 播放列表",
+      "sourceUnavailable": "預覽來源不可用",
+      "objectMissing": "預覽物件不存在",
+      "manifestNotFetched": "預覽清單載入失敗"
+    },
+    "metadataRoutes": {
+      "overrideFormat": "來源鏈覆蓋要寫成 `型別=來源,來源`",
+      "unknownContentType": "未知內容型別：{{type}}",
+      "unknownSources": "未知來源：{{sources}}"
+    },
+    "libraryNfo": {
+      "tooLargeOrEntities": "NFO 檔案過大或包含實體宣告",
+      "notVideo": "NFO 不是影片或單集資料",
+      "multipleCodes": "NFO 包含多個不同番號"
+    },
+    "remoteReporting": {
+      "notBoolean": "遙測和自動錯誤診斷必須是布林值",
+      "mustMatch": "版本統計與錯誤診斷須同時開啟或關閉"
+    },
+    "studioIcons": {
+      "hashMismatch": "候選檔案與複核記錄雜湊不一致，拒絕安裝：{{name}}",
+      "notSquare": "無法生成可用的方形圖片，未安裝：{{name}}"
+    },
+    "fileIdentity": {
+      "invalidCache": "本地檔案身份快取格式無效"
+    },
+    "releaseUpdates": {
+      "toolPackageNotFound": "未能從釋出頁取得工具包資訊，請檢查網路與 Vault 代理後重試"
+    },
+    "sourcePreflight": {
+      "unknownSource": "請選擇已登記的資料源 ID"
+    },
+    "libraryProcessingScope": {
+      "libraryGone": "所選媒體庫已不存在，請重新選擇",
+      "noDirectories": "所選媒體庫沒有可處理的目錄"
+    },
+    "access": {
+      "passwordMismatch": "兩次輸入的密碼不一致",
+      "passwordLength": "訪問密碼需為 8–256 個字元",
+      "invalidRememberDays": "請選擇有效的保持登入時間"
+    },
+    "downloadsPikpak": {
+      "missingCredentials": "請填寫 PikPak 賬號和密碼",
+      "captchaRequired": "PikPak 要求先完成人機驗證：開啟驗證頁完成後，回到設定頁再點一次登入",
+      "shapeNotJson": "PikPak 介面回包形狀不對（HTTP {{status}} 不是 JSON），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeNotObject": "PikPak 介面回包形狀不對（回包不是物件），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeHttpStatus": "PikPak 介面回包形狀不對（HTTP {{status}}），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeNoCaptchaToken": "PikPak 介面回包形狀不對（沒有 captcha_token），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeNoLoginToken": "PikPak 介面回包形狀不對（登入回包裡沒有 token），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeAuthAfterRefresh": "PikPak 介面回包形狀不對（重新整理 token 之後仍未通過認證），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeFileList": "PikPak 介面回包形狀不對（檔案列表），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeNoTask": "PikPak 介面回包形狀不對（提交回包裡沒有 task），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeTaskList": "PikPak 介面回包形狀不對（任務列表），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeTaskPhase": "PikPak 介面回包形狀不對（任務狀態 {{phase}}），介面可能已經變了。可以先複製磁力手動新增",
+      "shapeTaskPhaseEmpty": "PikPak 介面回包形狀不對（任務狀態 為空），介面可能已經變了。可以先複製磁力手動新增",
+      "unreachable": "連不上 PikPak：{{error}}",
+      "serverUnavailable": "PikPak 暫時不可用（HTTP {{status}}）",
+      "unknownWebClient": "PikPak 網頁端的客戶端標識是 {{client}}，Vault 沒有它的簽名常量，提交不了離線任務。可以先複製磁力手動新增",
+      "webSignatureRejected": "PikPak 拒絕了網頁端的請求籤名：{{description}}（{{code}}）。網頁端的簽名常量可能已經更新，可以先複製磁力手動新增",
+      "notSignedIn": "還沒有登入 PikPak",
+      "signInExpired": "PikPak 登入已過期，請在設定頁重新登入：{{description}}（{{code}}）",
+      "webRefreshRejected": "PikPak 拒絕重新整理網頁登入的令牌：{{description}}（{{code}}）。請在設定頁點「用瀏覽器登入」重新登入",
+      "folderMissing": "PikPak 裡沒有 {{path}} 這個資料夾",
+      "targetNeedsFolder": "目標目錄要寫成 PikPak 裡的一個具體資料夾",
+      "signInInvalid": "PikPak 登入已失效，請在設定頁重新登入：{{description}}（{{code}}）",
+      "captchaDemanded": "PikPak 要求人機驗證，請在設定頁重新登入：{{description}}（{{code}}）",
+      "quotaExceeded": "PikPak 離線次數或空間不夠：{{description}}（{{code}}）",
+      "linkRejected": "PikPak 不認這個連結：{{description}}（{{code}}）",
+      "taskRejected": "PikPak 拒絕了這個任務：{{description}}（{{code}}）",
+      "noRemoteId": "這個任務還沒有 PikPak 任務號，無法取消",
+      "signInFailed": "PikPak 登入失敗：{{description}}（{{code}}）",
+      "offlineFailed": "遠端拒絕了這個任務：PikPak 報告離線失敗"
+    },
+    "upgradeRepairs": {
+      "invalidReceipt": "更新後的處理記錄格式無效",
+      "noDanglingReceipt": "沒有懸空候選補修的回執",
+      "integrityFailed": "更新已有資料時賬本完整性校驗失敗",
+      "foreignKeyFailed": "更新已有資料時關聯校驗失敗",
+      "receiptNeedsPrepare": "更新後的處理記錄需要重新準備，請重試",
+      "primaryOnly": "更新後自動處理只在本機寫入端可用",
+      "mediaRepairIncomplete": "影片升級補全未完成，請在任務中心檢視後重試",
+      "resumeAfterRestart": "服務重啟後繼續",
+      "displayBackupNoSpace": "顯示尺寸補測備份空間不足，已暫停本批媒體",
+      "mediaPaused": "{{message}}",
+      "malformedPath": "影片路徑寫法無法識別：{{path}}",
+      "malformedPathReason": "影片路徑寫法無法識別（{{reason}}）：{{path}}"
+    },
+    "tunnel": {
+      "standalonePortInvalid": "獨立包 Tunnel 的 HTTP 埠無效：{{port}}",
+      "lanAddressUnknown": "無法確定原始碼服務的區域網地址",
+      "lanAddressNotIp": "原始碼 Tunnel 的區域網地址不是 IP：{{address}}",
+      "mdnsMissing": "原始碼服務沒有配置 mDNS 名稱",
+      "caMissing": "原始碼 Tunnel 需要專案 CA：{{path}}",
+      "httpsPortInvalid": "原始碼 Tunnel 的 HTTPS 埠無效：{{port}}",
+      "accessLocked": "訪問設定損壞，不能啟動公網 Tunnel",
+      "passwordRequired": "啟動公網 Tunnel 前必須先設定訪問密碼",
+      "unsupportedAccessMode": "訪問設定不是受支援的密碼模式",
+      "internalTokenMissing": "缺少 Vault 內部訪問令牌，不能啟動公網 Tunnel",
+      "invalidMode": "tunnel.mode 只能是 quick 或 named：{{value}}",
+      "hostnameRequired": "命名隧道需要填寫公開主機名",
+      "invalidHostname": "公開主機名不是有效的域名：{{value}}",
+      "standaloneQuickOnly": "獨立包只支援臨時連結",
+      "tokenRequired": "命名隧道需要填寫 Cloudflare 隧道令牌",
+      "httpsRequired": "原始碼 Tunnel 需要正在執行的 HTTPS 服務",
+      "cloudflaredMissing": "找不到 cloudflared：安裝官方 cloudflared，或用設定檔案的 tunnel.binary 與 PEACH_CLOUDFLARED 指定路徑",
+      "exitedBeforeEntry": "cloudflared 在取得入口前退出",
+      "startFailed": "cloudflared 啟動失敗：{{error}}",
+      "noOutput": "cloudflared 沒有輸出通道",
+      "stateFailed": "Tunnel 啟動狀態失敗：{{error}}",
+      "noEntry": "cloudflared 未在限定時間內取得入口",
+      "notConnected": "cloudflared 未在限定時間內連線到 Cloudflare 邊緣",
+      "stateWriteFailed": "Tunnel 狀態寫入失敗：{{error}}"
+    },
+    "automaticUpdates": {
+      "chooseInterval": "請選擇檢查頻率",
+      "chooseMode": "請選擇自動更新方式",
+      "downloadUnsupported": "自動下載僅適用於 Windows 獨立測試包",
+      "needsTray": "自動更新需要由托盤管理的服務",
+      "unreadable": "自動更新設定無法讀取，請重新儲存。"
+    },
+    "certs": {
+      "opensslFailed": "openssl {{command}} 失敗：{{detail}}",
+      "opensslMissing": "未找到 OpenSSL，請安裝並加入 PATH 後重試"
+    },
+    "clouddriveProxy": {
+      "accountChanged": "網盤賬號已變化，請重新讀取",
+      "chooseMode": "請選擇直連、跟隨系統、HTTP 或 SOCKS5",
+      "chooseSettings": "請選擇需要儲存的代理設定",
+      "clearPasswordNotBoolean": "清除密碼需要是布林值",
+      "configChanged": "CloudDrive2 配置已變化，請重新讀取後儲存",
+      "hostOnly": "代理地址只填主機名或 IP",
+      "hostUserNotText": "代理地址和使用者名稱需要是文字",
+      "invalidCredentials": "代理憑據格式無效",
+      "libraryChanged": "媒體庫已變化，請重新讀取",
+      "needsModifyPermission": "CloudDrive2 API 令牌需要“修改雲盤”許可權",
+      "needsViewPermission": "CloudDrive2 API 令牌需要“檢視雲盤”許可權",
+      "notConfigured": "請先在下載設定中填寫 CloudDrive2 地址和 API 令牌",
+      "portRange": "代理埠需要在 1–65535 之間",
+      "tokenUnreadable": "CloudDrive2 API 令牌無法讀取，請在下載設定中重新填寫"
+    },
+    "customMetadata": {
+      "chooseNetwork": "請選擇直連或 Vault 代理",
+      "chooseSource": "請選擇來源",
+      "codeMismatch": "來源返回的番號與查詢番號不一致",
+      "codePathRequired": "請填寫響應中番號欄位的路徑",
+      "configNotObject": "來源配置必須是物件",
+      "connectionFailed": "來源連線失敗",
+      "contentTypeRequired": "至少選擇一種有效內容型別",
+      "enabledNotBoolean": "啟用狀態必須為布林值",
+      "endpointNeedsCode": "介面地址需要包含一個 {code}",
+      "endpointNotPublicHttps": "介面需要使用固定公網域名的 HTTPS 地址，埠為 443",
+      "fieldNeedsText": "{{field}} 欄位需要文本或數值",
+      "fieldNeedsTextArray": "{{field}} 欄位需要文本陣列",
+      "hostNotPublic": "來源域名必須解析到公網地址",
+      "httpStatus": "來源響應 HTTP {{status}}",
+      "invalidCodeFormat": "番號格式無效",
+      "invalidFieldPath": "欄位對映只接受物件鍵或陣列下標組成的點路徑",
+      "invalidJson": "來源響應不是有效 JSON",
+      "invalidSavedConfig": "自定義來源配置無效",
+      "nameLength": "來源名稱需要 1–80 個字元",
+      "proxyConfigMissing": "缺少 Vault 代理配置",
+      "responseTooLarge": "來源響應超過 1 MiB",
+      "sourceMissing": "來源不存在，請重新整理",
+      "timedOut": "來源查詢已超時",
+      "tooManySources": "最多儲存 {{max}} 個來源"
+    },
+    "dataStorage": {
+      "backupNotCleaned": "資料庫備份未清理：{{reason}}",
+      "busy": "正在統計或清理，請稍候",
+      "busyBeforeMigration": "正在統計或清理，請完成後再遷移",
+      "categoryNotCleanable": "這一類不能在這裡清理",
+      "chooseTarget": "請選擇新的資料目錄",
+      "copyIncomplete": "複製沒有完成（程式碼 0x{{code}}）",
+      "copyMismatch": "複製結果不完整：原目錄 {{sourceFiles}} 個檔案、{{sourceSize}}，新位置 {{targetFiles}} 個檔案、{{targetSize}}",
+      "databaseCheckFailed": "資料庫檢查未通過",
+      "driveRootNotAllowed": "請選擇或新建一個專用資料夾，不要直接使用磁碟根目錄",
+      "fileExists": "這個位置已有同名檔案",
+      "folderNotEmpty": "請選擇空資料夾，或新建一個資料夾",
+      "fullPathRequired": "請填寫完整路徑",
+      "layoutChanged": "容量目錄在統計期間發生變化，請重新統計",
+      "localDiskRequired": "請選擇本機磁碟上的資料夾，例如 D:\\Peach\\peach-data",
+      "measureFirst": "請先統計佔用空間",
+      "measureStopped": "統計已停止",
+      "migrationCanceled": "遷移已取消",
+      "notEnoughSpace": "新位置所在磁碟剩餘 {{free}}，遷移需要約 {{needed}}",
+      "notWritable": "當前使用者無法寫入這個位置",
+      "overlapsCurrent": "新位置不能與當前資料目錄相同或互相包含",
+      "overlapsMedia": "新位置不能與媒體目錄重疊",
+      "overlapsProgram": "新位置不能與程式目錄重疊",
+      "pathsNotRewritten": "預覽圖路徑未能改寫（{{error}}），下次處理館藏時會重新登記",
+      "sourceChanged": "資料目錄已變更，請重新選擇",
+      "trayStillRunning": "托盤尚未退出",
+      "updateRunning": "更新任務尚未結束，請完成後再遷移"
+    },
+    "desktopInstaller": {
+      "cachedToolInvalid": "本地工具包校驗失敗：{{name}}。請重新下載或移走此檔案後重試。",
+      "peachStillRunning": "Vault 尚未退出，安裝未完成。請稍後重試。"
+    },
+    "devCopyRuntime": {
+      "applying": "文案正在生效，請稍後再編輯",
+      "buildFailed": "構建失敗：{{detail}}",
+      "buildIncomplete": "構建產物不完整，詳情見 build/copy-editor/build.log",
+      "nothingToRetry": "沒有可重試的生效任務",
+      "npmMissing": "未找到 npm，請安裝專案所需的 Node.js",
+      "saving": "正在儲存其他文案，請稍後重試",
+      "serviceNotRecovered": "服務尚未恢復，請檢視托盤日誌"
+    },
+    "entityClassification": {
+      "classificationConflict": "實體分類來源衝突，需先複核",
+      "identityLinkConflict": "身份關聯來源衝突，需先複核",
+      "reviewedClaim": "不能覆蓋已複核斷言"
+    },
+    "fieldOwners": {
+      "revisionConflict": "資產已被改過：期望 revision {{expected}}，資料庫現值 {{current}}"
+    },
+    "coverArtwork": {
+      "userCoverKept": "這部片用的是你換上的封面，自動採集不替換"
+    },
+    "itemCover": {
+      "tooLarge": "圖片太大，最多 32 MB",
+      "empty": "沒有收到圖片",
+      "unreadable": "讀不出這張圖片，請換一張 JPEG、PNG 或 WebP",
+      "tooSmall": "圖片太小，至少要 200 × 200",
+      "nothingToRestore": "這部片用的不是換上的封面，沒有可恢復的"
+    },
+    "catalogMembership": {
+      "profileDetailsInvalid": "請檢查資料格式，並填寫完整的 HTTP 或 HTTPS 連結。",
+      "profileChanged": "檔案資料已發生變化，請重新整理後重新編輯。",
+      "profileNameUnavailable": "請選擇已有名稱，或先新增別名。該名稱也可能已被其他檔案使用。",
+      "aliasesInvalid": "最多填寫 20 個別名，每個不能超過 200 個字。",
+      "descriptionInvalid": "簡介不能超過 2,000 個字。",
+      "aliasTaken": "「{{alias}}」已是同類檔案的名稱，請換一個別名。",
+      "selectionInvalid": "請選擇有效的歸屬檔案和館藏影片。廠牌和系列每次只能選擇一項。",
+      "videoMissing": "部分影片已不在館藏裡，請重新選擇。",
+      "planChanged": "館藏或歸屬已變更，請重新檢視歸類範圍。"
+    },
+    "itemEdit": {
+      "assetMissing": "這部影片已經不在館藏裡",
+      "malformed": "提交的編輯內容格式不對",
+      "unknownField": "不能編輯這些欄位：{{fields}}",
+      "restoreAndEdit": "同一個欄位不能既修改又恢復自動：{{fields}}",
+      "controlCharacters": "內容裡不能有換行或控制字元",
+      "tooLong": "內容太長，最多 1000 個字",
+      "releaseDateFormat": "發行日期要寫成 2025-11-04 這樣的格式",
+      "regionUnknown": "認不出這個產地",
+      "entityMissing": "選中的檔案已經不在了，請重新選擇",
+      "entityNameInvalid": "名稱不能為空，也不能超過 200 個字"
+    },
+    "applicationPicker": {
+      "busy": "已有一個系統選擇視窗開啟",
+      "cannotOpen": "這臺電腦無法啟動系統應用程式選擇器",
+      "failed": "無法開啟應用程式選擇器",
+      "unsupportedSystem": "當前系統不支援選擇本機播放器",
+      "headless": "此部署不支援選擇本機播放器"
+    },
+    "folderPicker": {
+      "busy": "已經有一個選擇資料夾的視窗開著",
+      "cannotOpen": "這臺電腦上打不開系統資料夾對話方塊",
+      "failed": "沒能開啟資料夾對話方塊",
+      "unsupportedSystem": "這個系統上沒有可用的資料夾對話方塊",
+      "headless": "無桌面部署請在網頁中選擇媒體掛載目錄"
+    },
+    "followEvidence": {
+      "estimating": "還在統計能清理的檔案，請稍後再試",
+      "running": "正在清理，請等這一次做完"
+    },
+    "javBrowser": {
+      "channelNotConfigured": "請先在下載渠道配置網盤賬號和目標目錄",
+      "chooseAction": "請選擇啟用、更新令牌或關閉",
+      "codeNotRecognized": "未識別到作品番號，請選中頁面的完整番號後加入 Vault",
+      "codeProductMismatch": "頁面番號與商品號不一致，請核對作品詳情",
+      "codeRequired": "請提供一個明確的 JAV 番號",
+      "deviceNotAllowed": "瀏覽器新增只在允許修改資料庫的裝置上可用",
+      "invalidDismiss": "確認引數無效",
+      "invalidEdition": "版本引數無效",
+      "invalidSwitch": "換磁力引數無效",
+      "manualRejectsSource": "手動新增不接受來源網頁地址",
+      "notEnabled": "請先啟用瀏覽器新增",
+      "nothingToRetry": "這個番號沒有失敗的整理可以重試",
+      "queueFull": "新增佇列已滿，請等待當前任務結束",
+      "unsupportedPage": "請從支援的 JAV 影片詳情頁新增",
+      "searchUnavailable": "資源搜尋暫不可用，請在 Vault 檢查來源後重試"
+    },
+    "localPlayback": {
+      "deploymentUnsupported": "此部署請使用網路播放地址或 M3U 播放列表",
+      "fileUnsupported": "此檔案請使用網路播放地址或 M3U 播放列表",
+      "playerMissing": "播放器未安裝，請重新選擇",
+      "invalidCustomPlayer": "所選播放器不可用，請重新選擇"
+    },
+    "mediaFolders": {
+      "folderMissing": "目錄不存在或已移出媒體庫"
+    },
+    "mediaTools": {
+      "checksumFailed": "{{label}} 工具包檔案校驗失敗",
+      "digestMismatch": "{{label}} 工具包與釋出摘要不符，已丟棄這次下載，請重試",
+      "downloadFailed": "{{label}} 工具包下載失敗：{{error}}",
+      "installing": "{{label}} 正在安裝，請稍候",
+      "manifestMissing": "{{label}} 工具包缺少有效的檔案清單",
+      "unknownTool": "未知的媒體工具",
+      "unsupportedPlatform": "釋出只提供 Windows x64 的 {{label}} 工具包，請從官方下載並加入 PATH"
+    },
+    "metadataAutoApply": {
+      "codeMismatch": "來源返回的不是 {{code}}：id={{providerId}} content_id={{contentId}}",
+      "confidenceOutOfRange": "欄位候選置信度越界",
+      "invalidConfidence": "欄位候選置信度無效",
+      "invalidPerformer": "演員候選條目無效",
+      "invalidReleaseDate": "發行日期候選無效",
+      "invalidSource": "欄位候選來源無效",
+      "invalidTitle": "標題候選為空、過長或含控制字元",
+      "noMatchingAsset": "當前 ledger 已沒有匹配的可用資產",
+      "performersEmpty": "演員候選為空",
+      "performersNotArray": "演員候選必須是陣列",
+      "r18TitleEvidenceMissing": "缺少 r18 標題原文證據，請重新採集資料",
+      "releaseDateFormat": "發行日期候選必須是 YYYY-MM-DD",
+      "tagsEmpty": "標籤候選為空",
+      "tagsNotArray": "標籤候選必須是陣列",
+      "tooManyAssets": "同番號資產 {{count}} 條，超過單次批准上限 {{limit}}",
+      "undecodableText": "來源文字含無法解碼的字元，請重新採集資料",
+      "unmappedField": "該後設資料欄位沒有 Vault 寫入對映",
+      "unnormalizedName": "候選仍含重複或未規範化的實體名，拒絕寫入"
+    },
+    "metadataCreatorAttributions": {
+      "assetChanged": "資產 {{asset}} 已發生後續改動，拒絕回滾整批",
+      "creatorLinkExists": "創作者關係已存在，拒絕回滾整批",
+      "creatorLinksChanged": "創作者關係已發生後續改動，拒絕回滾整批",
+      "creatorWriteRefused": "資產 {{asset}} 的創作者欄位拒絕寫入",
+      "labelLinksChanged": "廠牌關係已發生後續改動，拒絕回滾整批",
+      "multipleCreators": "資產 {{asset}} 有多個存續創作者，需複核相容投影",
+      "newLabelChanged": "新廠牌資料已發生後續改動",
+      "newLabelHasExtra": "新廠牌出現額外資料，拒絕回滾整批",
+      "planOutdated": "審計計劃與當前資料庫不一致，請重新預覽",
+      "plannedAccountMissing": "計劃中的賬號身份不存在",
+      "plannedLabelMissing": "計劃中的廠牌身份不存在",
+      "profileMissing": "檔案已不存在，拒絕回滾整批"
+    },
+    "metadataTextRepair": {
+      "entityTaken": "實體 {{id}}「{{name}}」的 id 或名字已被佔用，整批拒絕還原"
+    },
+    "recordRehome": {
+      "batchMissing": "沒有可撤回的批次 {{batch}}",
+      "oldNotVanished": "只能接回已消失的行",
+      "oldRowTaken": "舊行 {{row}} 的 id 或路徑已被佔用，不能撤回",
+      "targetNotPresent": "只能接到在庫的另一行"
+    },
+    "seedCorrections": {
+      "contentChanged": "同版本種子內容與已匯入歷史不同",
+      "legacyVersionBack": "舊格式種子版本不得回退",
+      "revisionReused": "種子 revision 不得回退或複用",
+      "withdrawalsMissing": "種子必須原樣繼承全部歷史撤銷"
+    },
+    "standaloneUpdate": {
+      "checksumFailed": "更新包校驗失敗，請重新下載",
+      "dataInsideProgram": "資料目錄位於程式目錄內，不能自動替換",
+      "databaseRestoreCheckFailed": "資料庫恢復檢查失敗",
+      "databaseUpgradeFailed": "資料庫更新失敗",
+      "expandedTooLarge": "更新包展開體積超限",
+      "inAppUnsupported": "此安裝方式不支援應用內更新，請從釋出頁下載新版本",
+      "invalidPath": "更新包含無效路徑",
+      "invalidSize": "{{label}}大小無效",
+      "invalidUpdateDirectory": "更新目錄無效",
+      "missingChecksum": "{{label}}缺少 SHA-256 校驗資訊",
+      "newVersionNotReady": "新版本未能就緒",
+      "notReady": "更新尚未準備完成",
+      "notStandalone": "更新包不是獨立 Windows 版本",
+      "pathConflict": "更新包路徑重複或越界",
+      "recoveryPathOutside": "任務恢復路徑越界",
+      "secondaryCannotMigrate": "讀取端不能遷移賬本",
+      "secondaryNeedsPrimary": "本機不能遷移賬本：{{reason}}；請先在寫入端遷移並同步",
+      "signatureFailed": "釋出簽名校驗未通過，已停止更新；請到釋出頁手動下載新版本",
+      "sizeMismatch": "下載體積與釋出記錄不符",
+      "stateFileMismatch": "更新狀態檔案不匹配",
+      "toolChecksumFailed": "{{tool}} 工具包檔案校驗失敗",
+      "toolReuseFailed": "{{tool}} 工具複用校驗失敗",
+      "trayStillRunning": "托盤尚未退出，安裝已取消",
+      "unlistedToolFile": "工具包包含清單外的檔案",
+      "versionMismatch": "包內版本與釋出版本不符"
+    },
+    "subtitles": {
+      "encodingUnknown": "編碼未識別",
+      "imageSubtitle": "圖形字幕不能作為文本軌播放"
+    },
+    "westernProfiles": {
+      "identityChanged": "藝人身份已變化，請重新預覽"
+    },
+    "libraryProcessing": {
+      "stopped": "處理任務已停止",
+      "companionImageChangedOnSave": "配套圖片在儲存時發生變化",
+      "readOnlyDevice": "這臺電腦是隻讀端，請在寫入端掃描和匯入資料",
+      "evidenceNotSaved": "資料證據無法儲存：{{error}}",
+      "invalidSelection": "請選擇有效的影片專案",
+      "selectionGone": "所選影片已不存在或已移入回收站，請重新整理後重試",
+      "previewNotGenerated": "預覽圖未生成，請檢查媒體檔案後重試",
+      "previewUnreadable": "預覽圖無法讀取，請重試",
+      "previewNotSaved": "預覽圖無法儲存：{{error}}",
+      "progressNotSaved": "處理進度無法儲存：{{error}}",
+      "invalidStage": "處理階段無效",
+      "previewsDisabled": "影片預覽生成已關閉，請先在媒體庫設定中開啟",
+      "selectionWithRetry": "選擇專案與失敗重試不能同時使用",
+      "previewsNeedWriter": "生成預覽圖需要共享館藏寫入連線",
+      "nfoCodeConflict": "檔名與 NFO 番號衝突，請複核",
+      "notInLibrary": "所選影片不屬於當前媒體庫",
+      "deadlineRetryLater": "讀取外部資料超時，請稍後重試",
+      "deadline": "讀取外部資料超時",
+      "noAmaneSites": "這個番號的鏈上沒有經 amane 橋問的站",
+      "amaneBridgeFailed": "amane 橋：{{error}}",
+      "amaneSitesSaidNo": "amane 橋問的幾站都沒有這個番號",
+      "communitySaidNo": "社群來源都沒有這個番號",
+      "fc2ArchivesSaidNo": "FC2 與幾個存檔站上都沒有這個商品",
+      "noCover": "官方與社群來源都沒有這部片的封面",
+      "ffmpegMissing": "未找到 FFmpeg，無法生成預覽圖，請在診斷頁檢查工具狀態",
+      "mediaInaccessible": "媒體檔案不可訪問",
+      "ffprobeMissing": "未找到 ffprobe，無法讀取影片時長",
+      "durationUnavailable": "無法讀取影片時長，請檢查媒體檔案後重試",
+      "sourceProblem": "{{source}}：{{problem}}",
+      "coverNotImproved": "來源封面 {{width}}x{{height}} 不比本機封面好",
+      "problems": "{{first}}；{{rest}}",
+      "sourceReturned": "來源返回 {{status}}",
+      "processingError": "處理出錯（{{type}}）",
+      "missMetadata": "外部來源沒有這部片的資料，7 天內不再問",
+      "missCover": "外部來源沒有這部片的封面，7 天內不再問",
+      "offline": "無法連線外部資料來源",
+      "interrupted": "處理被中斷，可重試未完成的部分。",
+      "interruptedCheckFolders": "處理被中斷。核對媒體目錄後重試。",
+      "companionImageTimeout": "讀取配套圖片超時，可稍後重試",
+      "companionImageUnreadable": "配套圖片無法讀取",
+      "metadataPaused": "外部資料本趟沒輪到：{{problems}}",
+      "metadataUnfetched": "外部資料採集失敗：{{problems}}",
+      "javdbTagsDeadline": "JavDB 標籤查詢超出時間上限",
+      "javdbTagsUnfetched": "JavDB 標籤採集失敗：{{problem}}",
+      "coverDeadline": "封面採集超出時間上限，可稍後重試",
+      "coverPaused": "封面本趟沒輪到：{{problem}}",
+      "coverUnfetched": "封面採集失敗：{{problem}}",
+      "sourceRootUnreadable": "{{source}} 來源目錄讀取失敗：{{error}}",
+      "sourceRootOffline": "{{source}} 來源離線",
+      "itemSkipped": "已跳過這部影片，可在任務結束後重試",
+      "captureTimeout": "影片抽幀超時，可重試；反饋問題請匯出診斷報告",
+      "captureFfmpegFailed": "FFmpeg 抽幀失敗，反饋問題請匯出診斷報告",
+      "captureNoFrame": "取樣位置沒有可用畫面，反饋問題時請匯出診斷報告",
+      "captureUnfetched": "影片抽幀失敗，反饋問題時請匯出診斷報告",
+      "previewTimeout": "生成預覽圖超時，請重試",
+      "previewFailed": "生成預覽圖失敗，請檢查 FFmpeg 與目錄許可權後重試",
+      "toolsNotPrepared": "採集工具準備失敗：{{error}}",
+      "someSourcesUnfetched": "已從其他來源取到資料；沒答上的來源：{{problems}}",
+      "someCoverSourcesUnfetched": "封面已有；沒答上的圖源：{{problems}}"
+    },
+    "followStream": {
+      "coolingDown": "{{provider}} 限制了請求頻率，請在 {{seconds}} 秒後重試",
+      "recentMiss": "上次讀取來源媒體失敗，請稍後再試",
+      "noSuchMedia": "媒體序號不存在",
+      "badMediaEntry": "媒體條目格式不符",
+      "gofileUntrustedUrl": "Gofile 返回了不受信任的媒體地址",
+      "gofileTokenMissing": "Gofile API token 未配置",
+      "fanboxUntrustedUrl": "FANBOX 返回了不受信任的圖片地址",
+      "f95UntrustedUrl": "F95 返回了不受信任的圖片地址",
+      "f95NeedsSession": "F95 附件需要登入會話",
+      "mediaUrlUnavailable": "來源媒體地址不可用",
+      "unsupportedProvider": "媒體來源不受支援",
+      "needsSession": "媒體需要來源登入會話",
+      "rule34videoDetailUrlUnavailable": "Rule34Video 詳情地址不可用",
+      "iwaraUrlUnavailable": "Iwara 影片地址不可用",
+      "sourceFailed": "{{reason}}",
+      "rule34videoDetailNotFetched": "Rule34Video 詳情頁載入失敗",
+      "rule34videoVideoUrlNotFetched": "無法解析 Rule34Video 正片地址"
+    },
+    "mediaIdentity": {
+      "libraryNameInvalid": "媒體庫名稱請使用 1 到 80 個可見字元",
+      "libraryIconInvalid": "請選擇列表中的媒體庫圖示",
+      "libraryColorInvalid": "請選擇列表中的來源色",
+      "libraryPolicyInvalid": "請選擇列表中的處理方式",
+      "stagesInvalid": "處理步驟無效",
+      "rootLibraryMissing": "儲存根目錄的媒體庫不存在",
+      "rootPathNotWindows": "儲存根目錄必須使用完整 Windows 路徑",
+      "rootSourceInvalid": "儲存根目錄的來源或讀取策略無效",
+      "rootOverlap": "媒體路徑與另一資料夾重複或互相包含",
+      "transportInvalid": "媒體連線方式無效",
+      "mountNotAbsolute": "掛載目錄必須使用完整路徑",
+      "mountOverlap": "媒體目錄與另一行重複或互相包含",
+      "mountOverlapsRoot": "掛載目錄與賬本路徑重疊，請使用獨立目錄",
+      "rootChanged": "儲存根目錄已變更，請重新整理配置",
+      "rootIdentityFixed": "已有根目錄的來源和賬本路徑不可更換；請新增另一目錄",
+      "relocateOrAdd": "請選擇重定位此目錄，或新增另一目錄",
+      "rootDuplicate": "同一儲存根目錄不能登記多次",
+      "libraryMismatch": "同一媒體庫的名稱、圖示、來源色和處理方式必須一致"
+    },
+    "ledgerBackups": {
+      "ledgerMissing": "賬本不存在",
+      "backupIntegrityFailed": "備份沒有通過完整性檢查：{{check}}",
+      "chooseBackup": "請選擇列表裡的一份備份",
+      "backupGone": "這份備份已經不在了，請重新整理列表",
+      "thisBackupIntegrityFailed": "這份備份沒有通過完整性檢查：{{check}}",
+      "schemaMismatch": "這份備份的結構與當前程式不符：{{error}}",
+      "migratedIntegrityFailed": "備份遷到當前結構後沒有通過完整性檢查：{{check}}",
+      "pageSizeMismatch": "這份備份的頁面大小與當前賬本不同，不能在服務執行時恢復",
+      "savedCopyIntegrityFailed": "當前賬本另存後沒有通過完整性檢查，沒有恢復",
+      "restoredIntegrityFailed": "恢復後的賬本沒有通過完整性檢查：{{check}}",
+      "restoreSettled": "{{message}}",
+      "busy": "備份或恢復正在進行，請等它完成",
+      "writerOnly": "只有寫入端能恢復賬本：{{reason}}",
+      "tasksRunning": "還有後臺任務在執行：{{tasks}}。請等它們結束或停止後再恢復",
+      "tasksRunningNotRestored": "還有後臺任務在執行：{{tasks}}。沒有恢復",
+      "restoringBusy": "正在從備份恢復賬本，暫時不能啟動新任務。"
+    },
+    "onboarding": {
+      "dataRootEmpty": "Vault 資料目錄不能為空",
+      "dataRootIsFile": "{{path}} 是一個檔案，Vault 資料目錄要是目錄",
+      "mediaDirEmpty": "媒體目錄不能為空",
+      "mediaDirMissing": "目錄不存在，或者不是目錄：{{path}}。先建好再填。",
+      "mediaDirNotDrive": "{{path}} 不是磁碟機代號路徑；網路位置先對映成磁碟機代號再來",
+      "hostChoice": "填 1（只有這臺電腦）或 2（同一區域網的裝置）",
+      "portInvalid": "埠要是 1 到 65535 之間的整數",
+      "portInUse": "這個埠已被佔用，請換一個埠",
+      "mdnsNameInvalid": "名字只能用字母、數字和連字元，不能以連字元開頭或結尾",
+      "yesNo": "填 y 或 n",
+      "tooManyAttempts": "「{{prompt}}」連續 {{attempts}} 次沒有拿到有效值。",
+      "inputEnded": "輸入已結束。",
+      "mediaDirDuplicate": "與 {{other}} 重複",
+      "mediaDirNested": "已經在 {{other}} 裡面，不用再加"
+    },
+    "pushDiscovery": {
+      "badSegment": "✗ 雲端路徑裡有不能接受的層級：{{segment}}",
+      "nothingAfterPrefix": "✗ 雲端路徑在字首之後沒有內容",
+      "noCloudPath": "✗ 請求裡沒有云端路徑",
+      "pathIsPrefix": "✗ 雲端路徑就是字首本身，沒有檔案",
+      "noPrefixes": "✗ {{path}} 不在任何已配置的字首下；已知：（一條都沒配）",
+      "notUnderPrefix": "✗ {{path}} 不在任何已配置的字首下；已知：{{known}}",
+      "noDeclaredRoots": "{{root}} 不是已宣告的媒體根；已知：（設定檔案裡一個都沒有）",
+      "undeclaredRoot": "{{root}} 不是已宣告的媒體根；已知：{{known}}",
+      "duplicatePrefix": "字首 {{prefix}} 登記了不止一次",
+      "cloudChannelOff": "✗ 雲端通道沒有開啟",
+      "notUnderStorage": "✗ {{path}} 不在任何媒體來源已配置的目錄下",
+      "writerOnly": "推送發現只在允許修改資料庫的裝置上可用"
+    },
+    "organize": {
+      "scopeNotDirectory": "整理路徑必須是目錄路徑",
+      "scopeTraversal": "整理路徑不能包含上級目錄跳轉或空字元",
+      "scopeNotAbsolute": "整理路徑須為所選來源內的絕對目錄路徑，不能包含上級目錄跳轉",
+      "scopeOutsideLocation": "整理路徑不在所選來源內",
+      "smbSameRootOnly": "SMB 整理僅支援同一媒體根目錄",
+      "rowChanged": "資料庫裡這一行已經變了"
+    },
+    "desktopStartup": {
+      "shortcutTimeout": "Windows 快捷方式操作超時（等待 {{seconds}} 秒），請稍後重試。",
+      "shortcutNotSaved": "啟動項未能儲存，請檢查當前使用者的啟動資料夾許可權（PowerShell：{{reason}}）",
+      "desktopShortcutForeign": "桌面快捷方式屬於另一份 Vault 安裝",
+      "startupEntryForeign": "啟動項屬於另一份 Vault 安裝",
+      "optionsNotBoolean": "啟動選項必須為開或關",
+      "desktopShortcutUnsupported": "此係統未提供桌面快捷方式",
+      "trayMissing": "未找到本機托盤入口",
+      "platformUnsupported": "此係統未提供登入自啟入口"
+    },
+    "folderRules": {
+      "settingsInvalid": "使用者設定格式不正確",
+      "rulesInvalid": "目錄規則格式不正確",
+      "choosePurpose": "請選擇目錄用途",
+      "scopeRequired": "目錄範圍與新檔案設定須明確選擇",
+      "nameTooLong": "關聯名稱最多 200 個字元",
+      "nameRequired": "請輸入關聯名稱",
+      "nameAmbiguous": "名稱存在多個身份或不同寫法，請使用資料頁的規範名稱",
+      "settingsMissing": "當前使用者設定不存在",
+      "planChanged": "目錄內容或歸屬已變化，請重新預覽"
+    },
+    "diagnosticExports": {
+      "chooseKind": "請選擇診斷報告或刮削記錄",
+      "alreadyRunning": "已有診斷匯出正在進行，請等待完成或取消",
+      "jobChanged": "匯出任務已變化，請重新整理後重試",
+      "jobNotFound": "找不到匯出任務",
+      "fileNotReady": "匯出檔案尚未就緒，請重新生成"
+    },
+    "migrations": {
+      "unsupportedMigrations": "資料庫包含當前程式不支援的遷移，請使用匹配版本或升級前備份",
+      "checksumChanged": "已應用 migration {{version}} 的 checksum 已變化"
+    },
+    "followScheduler": {
+      "autoRunOff": "自動執行沒有開啟",
+      "feedWriterOnly": "訂閱源拉取只在寫入端可用"
+    },
+    "tasteBookmarks": {
+      "tooLarge": "書籤檔案超過 64 MB",
+      "missingRoots": "書籤 JSON 缺少 Chromium roots",
+      "invalidNode": "書籤 JSON 含無效節點",
+      "invalidFolder": "書籤 JSON 含無效資料夾",
+      "unsupportedFile": "請選擇瀏覽器匯出的 HTML 書籤檔案或 Chromium Bookmarks 檔案",
+      "unreadable": "書籤檔案讀取失敗，請檢查檔案格式後重新匯入",
+      "browserBookmarksNotRead": "瀏覽器書籤讀取失敗，請檢查資料目錄或退出瀏覽器後重試"
+    },
+    "displayDimensionsRepair": {
+      "notPrepared": "顯示尺寸補測記錄尚未準備",
+      "ffprobeMissing": "找不到 ffprobe，無法補測顯示尺寸",
+      "notMeasured": "無法測量顯示尺寸，已保留原有記錄",
+      "changedDuringRepair": "補測期間影片或測量已變化，請重試"
+    },
+    "fanbox": {
+      "emptyPostType": "FANBOX 正文型別不受支援：空",
+      "unsupportedPostType": "FANBOX 正文型別不受支援：{{type}}",
+      "missingBody": "FANBOX 公開正文缺少 body"
+    },
+    "storageExternalCache": {
+      "remoteNeedsManualPath": "遠端 CloudDrive 請手動填寫 Vault 可訪問的快取對映目錄",
+      "tokenNeedsPermission": "自動讀取需要 CloudDrive API 令牌的“檢視系統設定”許可權",
+      "noCacheDirectory": "CloudDrive 未返回快取目錄，請手動填寫"
+    },
+    "downloadsPikpakBrowser": {
+      "browserMissing": "未找到 Chrome 或 Edge。請改用賬號和密碼登入",
+      "proxyWithCredentials": "瀏覽器登入不支援帶憑據的代理地址，請選擇系統代理或無需認證的本機代理"
+    },
+    "taskResources": {
+      "ownersUnavailable": "本輪任務的資源歸屬記錄不可用",
+      "ownersInvalid": "這輪任務的資源歸屬記錄無效"
+    },
+    "genreDecisions": {
+      "emptyGenre": "要收錄的 genre 是空的"
+    },
+    "mediaProbe": {
+      "isoNotProbed": "跳過讀取 ISO 檔案的影片資訊"
+    },
+    "platform": {
+      "windowsDirectoryUnavailable": "無法確定 Windows 系統目錄"
+    },
+    "seedFollowup": {
+      "digestMismatch": "種子內容與排隊任務的摘要不一致，請重新派發"
+    },
+    "follow": {
+      "internal": "{{detail}}",
+      "historyEnd": "沒有更多歷史內容"
+    },
+    "followSecrets": {
+      "missingFields": "{{provider}} 憑據缺少欄位：{{fields}}",
+      "invalidProvider": "provider 名稱非法",
+      "unreadable": "{{provider}} 憑據檔案無法解析",
+      "notObject": "{{provider}} 憑據檔案必須是 JSON 物件"
+    },
+    "followGofile": {
+      "notPremium": "Gofile 檔案列表 API 需要 Premium 賬戶；token 有效，但當前賬戶套餐不支援此介面",
+      "tokenRejected": "Gofile 拒絕了 API token",
+      "httpStatus": "Gofile 返回 HTTP {{status}}",
+      "listUnavailable": "Gofile 檔案列表讀取失敗",
+      "requestFailed": "Gofile 請求失敗",
+      "responseTooLarge": "Gofile 響應超出大小上限"
+    },
+    "followAvatar": {
+      "unsupportedProfile": "不支援這個社交資料",
+      "litlinkHttpStatus": "lit.link 資料頁返回 HTTP {{status}}",
+      "litlinkNoAvatar": "lit.link 資料頁沒有本人頭像",
+      "xHttpStatus": "X 資料頁返回 HTTP {{status}}",
+      "xNoAvatar": "X 資料頁沒有本人頭像",
+      "patreonHttpStatus": "Patreon 資料返回 HTTP {{status}}",
+      "patreonCreatorMissing": "Patreon 資料裡沒有這個創作者",
+      "patreonNoTrustedAvatar": "Patreon 資料沒有可信的頭像地址",
+      "unsupportedOfficialSource": "不支援這個官方頭像來源",
+      "fanboxProfileHttpStatus": "FANBOX 官方資料返回 HTTP {{status}}",
+      "fanboxProfileMalformed": "FANBOX 官方資料格式不符",
+      "fanboxProfileNoTrustedAvatar": "FANBOX 官方資料沒有可信的頭像地址",
+      "fanboxPageHttpStatus": "FANBOX 官方頁面返回 HTTP {{status}}",
+      "fanboxPageNoProfile": "FANBOX 官方頁面沒有可用的創作者資料",
+      "fanboxPageNoCreatorId": "FANBOX 官方頁面沒有可用的創作者 id"
+    },
+    "followDiscovery": {
+      "creatorListMalformed": "{{provider}} 的創作者清單格式不符",
+      "termRequired": "請先輸入要查詢的名字或 id",
+      "termTooLong": "名字或 id 最長 {{limit}} 個字元",
+      "termForbiddenCharacters": "名字或 id 裡不能包含 / \\ ? # & < > 引號或控制字元"
+    },
+    "followSources": {
+      "requestFailedAfterRetries": "{{provider}} 請求失敗（已嘗試 {{attempts}} 次）：{{detail}}",
+      "requestFailed": "{{provider}} 請求失敗：{{detail}}",
+      "responseTooLarge": "{{provider}} 響應超出大小上限",
+      "accessDenied": "{{provider}} 拒絕訪問（HTTP {{status}}）：需要有效憑據，或站點已加機器人驗證",
+      "httpStatus": "{{provider}} 返回 HTTP {{status}}",
+      "rateLimited": "{{provider}} 返回 HTTP 429：請求過於頻繁，稍後再試",
+      "rateLimitBody": "{{provider}} 觸發頻率限制：每 {{seconds}} 秒最多 {{count}} 次請求，請稍後再試",
+      "notJson": "{{provider}} 返回的不是合法 JSON",
+      "notJsonWithSnippet": "{{provider}} 返回的不是合法 JSON：{{snippet}}",
+      "urlNotSupported": "{{provider}} 暫不支援從連結登記",
+      "iwaraUrlShape": "Iwara 請貼上作者主頁，例如 https://www.iwara.tv/profile/username",
+      "iwaraAccessDenied": "Iwara 拒絕訪問（HTTP {{status}}）：登入憑據可能已過期，或站點要求瀏覽器驗證，請核對來源與訂閱設定",
+      "iwaraNotFound": "Iwara 未返回這個作者或影片，可能已刪除或需要訪問許可權",
+      "iwaraResponseMalformed": "Iwara 介面響應格式不符",
+      "iwaraContentUnavailable": "無法訪問 Iwara 內容，請確認賬號有訪問權並更新登入憑據",
+      "iwaraRequestRejected": "Iwara 介面拒絕請求，請在來源頁面核對內容狀態",
+      "iwaraRefInvalid": "Iwara 的 ref 必須是作者使用者名稱",
+      "iwaraNegativePage": "Iwara 頁碼不能小於 0",
+      "iwaraProfileMalformed": "Iwara 作者資料格式不符",
+      "iwaraUserIdUnavailable": "無法識別 Iwara 作者 ID",
+      "iwaraVideoListMalformed": "Iwara 影片列表格式不符",
+      "iwaraVideoEntryNoId": "Iwara 影片條目缺少有效 ID",
+      "iwaraVideoIdInvalid": "Iwara 影片 ID 無效",
+      "iwaraFileUrlUnavailable": "Iwara 未返回正片地址，請開啟來源頁面核對訪問權",
+      "iwaraUntrustedFileUrl": "Iwara 返回了不受信任的檔案介面地址",
+      "iwaraFileNoExpiry": "Iwara 檔案介面缺少有效期限",
+      "iwaraFormatListMalformed": "Iwara 播放格式清單不符",
+      "iwaraNoFormats": "Iwara 未返回正片格式",
+      "kemonoUrlShape": "{{host}} 的連結要指向某個創作者，形如 https://{{host}}/fanbox/user/30917150",
+      "kemonoUnknownProvider": "未知的 kemono 系來源：{{provider}}",
+      "kemonoRefInvalid": "{{provider}} 的 ref 必須形如 `service/user_id`，收到：{{ref}}",
+      "postListMalformed": "{{provider}} 的帖子列表格式不符",
+      "rule34videoUrlShape": "rule34video 的連結要指向作者頁，形如 https://rule34video.com/models/lazyprocrastinator/",
+      "rule34videoRefInvalid": "rule34video 的 ref 必須是作者 slug，收到：{{ref}}",
+      "rule34videoNoWorks": "rule34video 創作者頁沒有解析出任何作品：頁面結構可能已變，或該 slug 不存在",
+      "rule34xxxUrlShape": "rule34.xxx 的連結要帶標籤，形如 https://rule34.xxx/index.php?page=post&s=list&tags=lazyprocrastinator",
+      "rule34xxxCredentialsRequired": "rule34xxx 需要 user_id 與 api_key；請把它們寫進 peach-data/secrets/follow/rule34xxx.json",
+      "rule34xxxCredentialsRejected": "rule34xxx 拒絕了 user_id/api_key",
+      "rule34xxxRefInvalid": "rule34xxx 的 ref 必須是單個標籤，收到：{{ref}}",
+      "rule34xxxAutocompleteMalformed": "rule34xxx 的標籤補全格式不符",
+      "pahealUrlShape": "rule34.paheal 的連結要帶搜尋標籤，形如 https://rule34.paheal.net/post/view/7428820#search=InitialA",
+      "pahealRefInvalid": "rule34.paheal 的 ref 必須是單個標籤，收到：{{ref}}",
+      "pahealNoWorks": "rule34.paheal 標籤頁沒有解析出任何作品",
+      "xenforoNoToken": "{{provider}} 搜尋表單裡沒有 _xfToken：cookie 可能已失效",
+      "f95UrlShape": "f95zone 的連結要指向一個執行緒，形如 https://f95zone.to/threads/xxx.50685/",
+      "f95RefInvalid": "f95zone 的 ref 必須是執行緒 id，收到：{{ref}}",
+      "f95NoReplies": "f95zone 執行緒頁沒有解析出任何回覆：可能需要登入，或頁面結構已變",
+      "f95UnknownCategory": "未知的 f95zone 分類：{{category}}",
+      "f95SearchNeedsCookie": "f95zone 站內搜尋需要登入 cookie；請把它寫進 peach-data/secrets/follow/f95zone.json",
+      "f95ProfileNeedsCookie": "讀 f95zone 首樓的作者主頁連結需要登入 cookie；請把它寫進 peach-data/secrets/follow/f95zone.json",
+      "fanboxUrlShape": "FANBOX 的連結要指向創作者主頁，形如 https://creator.fanbox.cc/",
+      "fanboxRefInvalid": "fanbox 的 ref 必須是創作者 id，收到：{{ref}}",
+      "fanboxPostListMalformed": "fanbox 返回的帖子列表格式不符",
+      "fanboxPageListNotModified": "fanbox 歷史頁清單意外返回 304",
+      "fanboxPageListMalformed": "fanbox 的歷史頁清單格式不符",
+      "fanboxRequestFailed": "fanbox 請求失敗",
+      "fanboxPostError": "fanbox 帖子詳情返回錯誤：{{error}}",
+      "fanboxPostMalformed": "fanbox 帖子詳情格式不符",
+      "fanboxPostNotPublic": "fanbox 帖子詳情不是公開免費正文",
+      "subscribestarUrlShape": "SubscribeStar 的連結要指向創作者主頁，形如 https://subscribestar.adult/creator",
+      "subscribestarRefInvalid": "subscribestar 的 ref 必須形如 subscribestar.adult/creator",
+      "subscribestarNoBackfill": "SubscribeStar 官方來源暫不支援向前翻頁",
+      "pageNotUtf8": "{{provider}} 返回的頁面不是 UTF-8",
+      "patreonUrlShape": "Patreon 的連結要指向創作者主頁，形如 https://patreon.com/cw/creator",
+      "patreonRefInvalid": "patreon 的 ref 必須是創作者短名，收到：{{ref}}",
+      "patreonNoBackfill": "Patreon 官方來源暫不支援向前翻頁",
+      "simpcityUrlShape": "simpcity 的連結要指向一個執行緒，形如 https://simpcity.cr/threads/xxx.21229/",
+      "simpcityNeedsCookie": "simpcity 需要登入 cookie：站點不讓遊客讀帖。登入後把瀏覽器裡 simpcity.cr 的整條 Cookie 請求頭寫進憑據檔案的 cookie 欄位。",
+      "simpcityAccessDenied": "simpcity 拒絕訪問（HTTP 403）：站點不讓遊客讀帖，cookie 可能已過期或不完整，請重新登入後更新憑據檔案",
+      "simpcityRefInvalid": "simpcity 的 ref 必須是執行緒 id，收到：{{ref}}",
+      "simpcityNoPosts": "simpcity 執行緒頁沒有解析出任何樓層：頁面結構可能已變",
+      "simpcityCookieNotRecognized": "simpcity 沒有認出這份 cookie（頁面仍是遊客態）：請重新登入後複製整條 Cookie 請求頭",
+      "urlRequired": "請先貼上一條來源連結",
+      "urlInvalid": "這不是一條合法連結",
+      "urlSchemeUnsupported": "只接受 http(s) 連結",
+      "urlHasCredentials": "連結裡不能帶賬號密碼",
+      "hostUnknown": "不認識 {{host}}。當前支援 {{hosts}}。",
+      "unknownProvider": "未知的追更來源：{{provider}}"
+    },
+    "mp4repair": {
+      "sttsLengthMismatch": "stts 長度和宣告的條目數對不上",
+      "probeIdle": "ffprobe 連續 {{seconds}} 秒沒有解碼輸出",
+      "probeIncomplete": "ffprobe 沒跑完：{{error}}",
+      "probeExitCode": "ffprobe 退出碼 {{code}}",
+      "duplicateDts": "dts 有重複，認不出哪一幀是哪一幀",
+      "frameWithoutTimestamp": "有幀沒有時間戳",
+      "timestampNotInStts": "解碼器報的時間戳不在 stts 裡",
+      "frameOutputTwice": "同一幀被輸出了兩次",
+      "frameCountMismatch": "解碼出 {{decoded}} 幀，樣本表裡有 {{samples}} 個",
+      "trackDurationUnknown": "算不出軌道時長",
+      "zeroTimescale": "媒體時間刻度是 0",
+      "offsetNeedsCo64": "偏移超出 32 位，這個片源要 co64 才修得了",
+      "missingMoovOrMdat": "頂層缺 moov 或 mdat",
+      "needsSingleMoovAndMdat": "頂層必須各有一個 moov 和 mdat",
+      "moovTooLargeOrMdatEmpty": "moov 太大或 mdat 是空的",
+      "leadingIndexTooLarge": "媒體前的索引段太大",
+      "boxesAfterMdat": "mdat 後面還有盒子，這個佈局還沒支援",
+      "trailingIndexTooLarge": "媒體後的索引段太大",
+      "videoSampleTableMissing": "找不到影片軌的樣本表",
+      "cttsPresent": "這個片源已經有 ctts",
+      "videoSttsMissing": "影片軌沒有 stts",
+      "nothingToRepair": "顯示順序本來就等於解碼順序，沒有要修的",
+      "editStartAmbiguous": "尾部索引的編輯起點無法區分預卷與裁剪",
+      "rebuiltHeaderLengthMismatch": "重建後的頭長度對不上",
+      "legacyTimetableVersion": "舊邊車的時間表版本無效",
+      "legacyTimetableLength": "舊邊車的時間表長度不符",
+      "legacySampleCount": "舊邊車的樣本數不符",
+      "legacyShiftIncomplete": "舊邊車的整體平移量不完整",
+      "legacyNoMoov": "舊邊車沒有 moov",
+      "legacyNoTimetable": "舊邊車缺少修復時間表",
+      "legacyEditListInvalid": "舊邊車的編輯列表無效",
+      "legacyHeaderLength": "舊邊車的重建頭長度不符",
+      "headerNotRepaired": "播放檔案頭未能修復"
+    },
+    "avatarOnline": {
+      "notThisCreator": "這張備選圖片不屬於當前創作者",
+      "imageNotFound": "圖片載入失敗，請稍後重試",
+      "imageOverLimit": "圖片超過大小上限"
+    },
+    "avatarPicker": {
+      "coverChanged": "這張封面剛換過，返回備選圖片重新框一次",
+      "codeUnrecognized": "認不出這個番號",
+      "codeCoverUnrecognized": "這個番號的封面不是一張能識別的圖片",
+      "addressUnusable": "無法從這個地址讀取可用圖片：{{reason}}",
+      "notCached": "這張圖不在本機快取裡了",
+      "fetchFailed": "取不到這張圖：{{error}}",
+      "fetchNoResponse": "取不到這張圖：無響應",
+      "fetchHttpStatus": "取不到這張圖：HTTP {{status}}",
+      "imageOver16Mib": "圖片超過 16 MiB，請縮小後重新選擇",
+      "convertedOver16Mib": "圖片轉換後超過 16 MiB，請縮小後重新選擇",
+      "imageTooLarge": "圖太大了",
+      "imageIncomplete": "圖片無法完整讀取，請重新選擇圖片",
+      "artworkUnavailable": "這一次取不到作品畫面",
+      "choiceUnrecognized": "無法識別這張備選圖片",
+      "assetNotOwned": "這部作品不在這個人名下",
+      "assetCoverNotLocal": "這部作品的封面還沒有落在本機",
+      "assetCellNotLocal": "這部作品的第 {{cell}} 格還沒有落在本機",
+      "assetCoverUnreadable": "讀不出這部作品的封面",
+      "assetCellUnreadable": "讀不出這部作品的第 {{cell}} 格",
+      "onlineUnavailable": "線上備選頭像不可用",
+      "codeCoverNotFetched": "這個番號的封面還沒有取過",
+      "addressNotFetched": "這個地址的圖還沒有取過",
+      "notInIndex": "當前索引中沒有這張備選圖片",
+      "offlineNotDownloaded": "這張圖還沒下載過，而這一次不允許聯網",
+      "invalidCropBox": "框選的區域不成立",
+      "cropFailed": "這一塊裁不出來"
+    },
+    "browserTransport": {
+      "notStarted": "瀏覽器沒有啟動：{{error}}",
+      "debugPortNotConnected": "瀏覽器的除錯口沒有接上：{{error}}",
+      "exitedAtStart": "瀏覽器啟動後立即退出（{{code}}）",
+      "debugPortMissing": "瀏覽器沒有寫出除錯口"
+    },
+    "downloadsClouddrive": {
+      "addressEmpty": "CloudDrive2 地址沒填",
+      "noLocalAnswer": "沒有填 CloudDrive2 地址，本機 {{tried}} 都沒有應答。確認 CloudDrive2 已啟動，或在位址列填上它的實際地址",
+      "unreachable": "{{action}}時連不上 CloudDrive2：{{details}}",
+      "tokenRejected": "CloudDrive2 拒絕了這個 API 令牌（{{action}}）：{{details}}",
+      "pathNotFound": "{{action}}：CloudDrive2 裡沒有這個路徑",
+      "callFailed": "{{action}}失敗：{{details}}",
+      "tokenMissing": "還沒有填 CloudDrive2 的 API 令牌",
+      "folderMissing": "CloudDrive2 裡沒有 {{path}} 這個資料夾",
+      "outsideTokenRoot": "CloudDrive2 令牌只能訪問 {{root}}，{{path}} 不在裡面；目標目錄要放在它下面",
+      "folderNotCreated": "CloudDrive2 沒有新建 {{path}}：{{reason}}",
+      "folderNotCreatedNoReason": "CloudDrive2 沒有新建 {{path}}：沒有給出原因",
+      "cancelRefused": "CloudDrive2 沒有取消這個任務：{{reason}}",
+      "addressMissing": "還沒有填 CloudDrive2 地址，先在設定頁「檢查」探測本機埠後儲存",
+      "offlineUnsupported": "{{target}} 所在的網盤不支援離線下載",
+      "quotaUsedUp": "雲下載配額已用完（{{used}}/{{total}}）",
+      "cancelUnsupported": "這個網盤不支援從 Vault 取消雲下載，請到網盤中處理",
+      "offlineFailed": "遠端拒絕了這個任務：115 報告離線失敗，多半是資源無人做種或被拒"
+    },
+    "routesMedia": {
+      "imageTimedOut": "圖片請求超時",
+      "coverAddressUnusable": "封面地址不可用",
+      "avatarSourcesFailed": "{{reasons}}",
+      "onlineImageNotFound": "找不到線上圖片",
+      "missingEntityId": "缺少實體 id",
+      "mibNotJav": "韓國 MIB 不適用 JAV 封面來源",
+      "codeCoverNotFound": "官方渠道沒有這個番號的封面",
+      "codeCoverUnavailable": "取不到這個番號的封面：{{error}}",
+      "codeCoverTimedOut": "{{seconds}} 秒內沒取到這個番號的封面，稍後再試",
+      "sourcePaused": "{{reason}}",
+      "sourceConnectionFailed": "來源連線失敗，請檢查來源連線設定",
+      "avatarSourceUnavailable": "頭像來源暫不可用"
+    },
+    "webDownloads": {
+      "credentialsUnreadable": "本機憑據檔案讀不出來，請在設定頁重新填寫：{{error}}",
+      "unknownChannel": "不認識的雲下載渠道：{{key}}"
+    },
+    "metadata": {
+      "relayed": "{{detail}}",
+      "authRequired": "{{source}} 需要登入或已被拒絕：{{reason}}"
+    },
+    "javCoverFetch": {
+      "officialNoImage": "官方封面地址都沒有取到圖片",
+      "officialTooSmall": "官方封面只有縮圖或佔位圖",
+      "placeholder": "來源給的是「準備中」佔位圖",
+      "officialPlaceholderOnly": "官方封面地址只回「準備中」佔位圖：未發售的新作是官方還沒出圖，舊作多半已從官方下架",
+      "mibNotJav": "韓國 MIB 不適用 JAV 封面來源",
+      "noCandidates": "沒有找到可用的封面",
+      "hostsUnreachable": "官方圖片主機都連不上",
+      "deadline": "等待資料來源響應超時，請稍後重試",
+      "dmmFailed": "DMM：{{error}}",
+      "coolingDown": "已暫時停止訪問封面來源，請稍後重試。已有圖片會保留。",
+      "catalogUnfinished": "官方目錄查詢未完成，暫時無法確認是否有可用封面",
+      "allAnimated": "官方候選都是動圖",
+      "downloadsFailed": "可用候選完整下載都失敗",
+      "sizeChanged": "尺寸變化：日誌 {{expectedWidth}}x{{expectedHeight}}，當前 {{width}}x{{height}}",
+      "stoppedEarly": "提前收工，退出碼 {{exitCode}}"
+    },
+    "communityCatalog": {
+      "animatedOrSmall": "社群來源給的封面都是動圖或太小",
+      "animatedOrSmallPartlyMissed": "社群來源給的封面都是動圖或太小；另有 {{count}} 張封面沒下載到",
+      "downloadFailed": "社群來源的封面下載失敗",
+      "mismatch": "{{origins}} 給的封面不是同一張圖，無法互相印證",
+      "mismatchPartlyMissed": "{{origins}} 給的封面不是同一張圖，無法互相印證；另有 {{count}} 張封面沒下載到",
+      "noUnwatermarked": "沒有找到無 JavDB 水印的封面",
+      "noUnwatermarkedPartlyMissed": "已檢查的封面中沒有找到無 JavDB 水印的版本，另有 {{count}} 張下載失敗",
+      "noCovers": "社群來源沒有這部片的封面"
+    },
+    "javOfficialPreview": {
+      "dmmUnavailable": "DMM 影片預覽查詢失敗，請稍後重試",
+      "dmmUnrecognized": "DMM 給出的影片預覽地址無法識別（{{host}}），重試不會好轉",
+      "javdbUnavailable": "JavDB 影片預覽查詢失敗，請稍後重試",
+      "officialUnavailable": "官方影片預覽查詢失敗，請稍後重試"
+    },
+    "avbase": {
+      "unrecognized": "AVBase 頁面結構未識別，可能在驗證訪問",
+      "notFound": "AVBase 沒有這個番號"
+    },
+    "dmm": {
+      "unrecognizedCode": "認不出可以問 DMM 的番號",
+      "notFound": "DMM 沒有這個番號",
+      "notWorkJson": "DMM 返回的不是作品 JSON",
+      "notListJson": "DMM 返回的不是片單 JSON",
+      "refused": "DMM 拒絕了這條查詢",
+      "refusedWithMessage": "DMM 拒絕了這條查詢：{{message}}"
+    },
+    "base": {
+      "codeMismatch": "來源返回的番號不匹配",
+      "itemNotListed": "{{label}} 上沒有這個商品",
+      "cloudflareUpdateCookie": "{{label}} 要求 Cloudflare 驗證，請在採集設定裡更新 Cookie"
+    },
+    "r18dev": {
+      "notWorkJson": "r18.dev 返回的不是作品 JSON"
+    },
+    "fc2": {
+      "unrecognizedCode": "這個番號認不出 FC2 商品號"
+    },
+    "fc2ppvdb": {
+      "ageGate": "{{label}} 送到了年齢確認頁，瀏覽器沒有點過去"
+    },
+    "javten": {
+      "translatedPage": "{{label}} 回的是譯文頁，只收日文原頁"
+    },
+    "javbus": {
+      "notFound": "JavBus 沒有這個番號",
+      "ageGate": "JavBus 回的不是作品頁，多半是年齡確認頁：到採集設定給 JavBus 貼上瀏覽器裡的 Cookie"
+    },
+    "javdb": {
+      "notFound": "javdb 沒有這個番號",
+      "loginRequired": "javdb 要求登入",
+      "identityAmbiguous": "javdb 同番號對應多個作品，請核對來源身份：{{identities}}",
+      "detailCodeMismatch": "javdb 詳情頁的番號與搜尋結果不一致",
+      "budgetExceeded": "JavDB 作品資料查詢達到上限"
+    },
+    "onepondo": {
+      "unrecognizedCode": "這個番號不是{{label}}的寫法",
+      "notFound": "{{label}}站上沒有這部片",
+      "notWorkJson": "{{label}}返回的不是作品 JSON",
+      "movieIdMismatch": "{{label}}回的作品號對不上這個番號"
+    },
+    "seesaa": {
+      "notInSearch": "Wiki 搜尋結果裡沒有完全匹配的作品表格行",
+      "notInEntries": "Wiki 搜尋結果裡沒有番號完全匹配的作品",
+      "conflictingRows": "Wiki 精確番號存在衝突行，需複核原頁",
+      "budgetStopped": "Wiki 本批請求已停止或達到限額",
+      "networkFailed": "Wiki 網路請求失敗",
+      "httpFailed": "Wiki 請求失敗（HTTP {{status}}）",
+      "requestTimedOut": "Wiki 請求超時",
+      "pageTooLarge": "Wiki 頁面超過讀取上限",
+      "redirectUnverified": "無法驗證 Wiki 重定向後的頁面身份",
+      "botCheckFailed": "Wiki 返回機器人驗證頁"
+    },
+    "metadataAmane": {
+      "refused": "{{message}}（{{reason}}）",
+      "refusedWithStatus": "{{message}}（{{reason}}，HTTP {{status}}）",
+      "notFound": "{{label}} 上沒有這個番號（{{reason}}）",
+      "unavailable": "{{label}} 資料查詢失敗（{{reason}}）",
+      "unavailableWithStatus": "{{label}} 資料查詢失敗（{{reason}}，HTTP {{status}}）",
+      "unavailableDetail": "{{label}} 資料查詢失敗（{{reason}}）：{{detail}}",
+      "unavailableWithStatusDetail": "{{label}} 資料查詢失敗（{{reason}}，HTTP {{status}}）：{{detail}}",
+      "runtimeUnavailable": "amane 執行環境不可用",
+      "packagedRuntimeProblem": "安裝包中的採集工具缺失或版本不匹配，請重新安裝 Vault",
+      "bridgeMissing": "amane 橋未安裝：在「來源和憑證」頁重建，或放到 {{python}}",
+      "bridgeScriptMissing": "amane 橋指令碼缺失：{{path}}",
+      "stdioDecode": "amane 橋編碼錯誤（bridge_stdio_decode，{{code}}，{{sites}}，runtime={{runtime}}，expected=utf-8，bytes={{bytes}}，offset={{start}}:{{end}}，sha256={{sha256}}）",
+      "bridgeTimeout": "amane 橋查詢超時",
+      "bridgeStartFailed": "無法啟動 amane 橋：{{error}}",
+      "bridgeNotJson": "amane 橋返回了非 JSON 輸出：{{detail}}",
+      "bridgeFailed": "amane 橋查詢失敗（exit {{exitCode}}）",
+      "dateIdentityUnconfirmed": "無法確認 {{label}} 返回的日期式番號 {{code}} 與本地作品相同。請核對番號和廠牌。",
+      "productMismatch": "{{label}} 返回的商品不是 {{code}}：content_id={{contentId}}",
+      "preparing": "amane 執行環境正在準備，請稍後重試",
+      "installDirUnwritable": "amane 安裝目錄無法讀寫：{{error}}",
+      "bundleFileMissing": "安裝包裡缺少 amane 橋的檔案：{{path}}；重新安裝 Vault 後可用",
+      "manifestUnreadable": "amane 橋的清單讀不出來：{{error}}",
+      "uvMissing": "未找到 uv，請先安裝 uv 再重建 amane 橋",
+      "rebuildTimeout": "重建 amane 橋超過 {{timeout}} 秒未完成",
+      "uvStartFailed": "無法啟動 uv：{{error}}",
+      "uvSyncFailed": "uv sync 失敗（exit {{exitCode}}）：{{detail}}",
+      "installIncomplete": "amane 安裝未完成：執行環境中沒有可用的包後設資料",
+      "selfCheckFailed": "amane 執行環境自檢失敗，請在來源和憑證中重新安裝",
+      "selfCheckUnfinished": "amane 執行環境自檢未完成，請在來源和憑證中重試"
+    },
+    "performerAliasFollowup": {
+      "coolingDown": "已暫時停止訪問來源",
+      "requestsUsedUp": "這一條的請求數用完了",
+      "networkFailed": "網路請求失敗：{{type}}",
+      "rateLimited": "來源限流（429）",
+      "refused": "來源拒絕訪問或要求機器人驗證",
+      "pageMissing": "站上沒有這一頁"
+    },
+    "settingsFile": {
+      "locatorUnreadable": "無法讀取資料目錄位置：{{locator}}：{{error}}",
+      "locatorInvalid": "資料目錄位置無效或迴圈：{{locator}}",
+      "locatorTooDeep": "資料目錄位置的跳轉次數超過八次",
+      "unreadable": "設定檔案讀不出來：{{path}}：{{error}}",
+      "notUtf8": "設定檔案讀不出來：{{path}}：不是 UTF-8 編碼（{{error}}）",
+      "tomlSyntax": "設定檔案讀不出來：{{path}}：TOML 語法錯誤：{{error}}",
+      "notTable": "設定檔案讀不出來：{{path}}：`{{key}}` 必須是一個表（[{{key}}]）",
+      "notString": "設定檔案讀不出來：{{path}}：`{{key}}` 必須是字串",
+      "notInteger": "設定檔案讀不出來：{{path}}：`{{key}}` 必須是整數",
+      "notBoolean": "設定檔案讀不出來：{{path}}：`{{key}}` 必須是 true 或 false",
+      "notStringOrArray": "設定檔案讀不出來：{{path}}：`{{key}}` 必須是字串，或者字串陣列",
+      "emptyArrayItem": "設定檔案讀不出來：{{path}}：`{{key}}` 的數組裡不能有空串",
+      "duplicatePaths": "設定檔案讀不出來：{{path}}：`{{key}}` 的數組裡有重複的路徑",
+      "unknownDirectories": "設定檔案讀不出來：{{path}}：`directories` 裡有不認識的鍵：{{keys}}",
+      "driveLetterKeys": "設定檔案讀不出來：{{path}}：`[media]` 下不再接受磁碟機代號鍵：{{keys}}。改寫成 `[media.mounts] <location-id> = <本機路徑>`，ID 取 `[media.locations]` 中已配置的來源鍵，路徑填寫該來源的本機媒體目錄，例如 `local = '/mnt/media'`",
+      "locationsWithoutPrefix": "設定檔案讀不出來：{{path}}：`[media.locations]` 中這些媒體來源沒有配置目錄字首：{{keys}}",
+      "undeclaredMounts": "設定檔案讀不出來：{{path}}：`[media.mounts]` 裡有沒在 `[media.locations]` 宣告過的來源：{{keys}}",
+      "mountCountMismatch": "設定檔案讀不出來：{{path}}：`[media.mounts] {{key}}` 配置了 {{mounts}} 個媒體目錄，但 `[media.locations] {{key}}` 配置了 {{prefixes}} 個數據庫路徑字首；兩邊按順序一一對應，要麼數目相同，要麼整項留空",
+      "costInvalid": "設定檔案讀不出來：{{path}}：`[media.costs]` 只接受 free 或 metered",
+      "identityInvalid": "設定檔案讀不出來：{{path}}：媒體庫身份配置無效：{{error}}",
+      "identityInvalidOnSave": "媒體庫身份配置無效：{{error}}",
+      "fileExists": "設定檔案已存在，加 --force 才覆蓋：{{path}}"
+    },
+    "scan": {
+      "pathConflict": "同一規範路徑有多條檔案記錄（記錄 {{ids}}）：{{path}}；已保留全部記錄，請複核；其他檔案繼續處理",
+      "unknownSource": "✗ 未宣告的來源 {{location}}；[media.locations] 裡已知：{{known}}",
+      "unknownSourceNoneDeclared": "✗ 未宣告的來源 {{location}}；[media.locations] 裡已知：（設定檔案裡一個都沒有）",
+      "rootBelongsElsewhere": "✗ 掃描目錄與媒體來源不一致：{{location}} 的資料庫路徑字首是 {{prefixes}}，但要掃的是 {{root}}（該目錄屬於 {{actual}}）",
+      "rootOutsideMedia": "✗ 掃描目錄與媒體來源不一致：{{location}} 的資料庫路徑字首是 {{prefixes}}，但要掃的是 {{root}}（不在任何已配置的媒體目錄下）",
+      "noMounts": "✗ 媒體來源 {{location}} 未配置本機目錄，無法轉換 {{path}} 的路徑；請先在 [media.mounts] 中配置媒體目錄",
+      "outsideMounts": "✗ {{path}} 不在來源 {{location}} 的掛載點 {{mounts}} 之下",
+      "smbNotSaved": "SMB 目錄尚未儲存到媒體庫配置",
+      "prefixWithoutMount": "✗ 媒體來源 {{location}} 的第 {{index}} 個數據庫路徑字首沒有對應的本機目錄；請先在 [media.mounts] 中按相同順序配置媒體目錄",
+      "checkpointMismatch": "掃描目錄與儲存的斷點不一致，請核對掛載設定",
+      "rootUnreadable": "✗ 無法列出掃描目錄 {{root}}（{{error}}）；本次沒有掃描，也沒有檔案被算作已消失"
+    },
+    "faceDetect": {
+      "faceModelMissing": "缺少人臉模型：{{path}}",
+      "faceModelFetchFailed": "取人臉模型失敗：{{error}}",
+      "faceModelChecksum": "人臉模型校驗不符：期望 {{expected}}，實際 {{actual}}",
+      "matchModelMissing": "缺少人臉比對模型：{{path}}",
+      "matchModelFetchFailed": "取人臉比對模型失敗：{{error}}",
+      "matchModelChecksum": "人臉比對模型校驗不符：期望 {{expected}}，實際 {{actual}}",
+      "detectorUnsupported": "當前 OpenCV 沒有 FaceDetectorYN；需要 4.5.4 以上"
+    },
+    "faceMatch": {
+      "recognizerUnsupported": "當前 OpenCV 沒有 FaceRecognizerSF；需要 4.5.4 以上"
+    },
+    "taskRetry": {
+      "relayed": "{{message}}"
+    },
+    "catalogRules": {
+      "codePatternsNotList": "番號識別規則要寫成一組正規表示式",
+      "codePatternsTooMany": "番號識別規則最多 {{limit}} 條",
+      "codePatternTooLong": "第 {{index}} 條規則超過 {{limit}} 個字元",
+      "codePatternInvalid": "第 {{index}} 條規則不是有效的正規表示式：{{error}}"
+    },
+    "reviewCsv": {
+      "readFailed": "複核 CSV 讀取失敗：{{path}}，第 {{line}} 行：{{error}}"
+    },
+    "mediaIo": {
+      "deadlinePassed": "媒體讀取已超過期限",
+      "readTimedOut": "讀取媒體目錄或配套檔案超時，已跳過，可重試",
+      "readerFailed": "媒體讀取程序未完成"
+    },
+    "webStats": {
+      "tasteNotFound": "沒有口味分析記錄",
+      "tasteReadStopped": "口味讀取已停止"
+    },
+    "webBatch": {
+      "changedDuringQuarantine": "檔案在隔離備份期間發生變化",
+      "pathUnmapped": "媒體路徑未對映到可訪問的掛載目錄",
+      "storageOffline": "媒體來源未掛載或不可讀取",
+      "purgingCannotRestore": "正在永久刪除的條目不能還原"
+    },
+    "webFeeds": {
+      "checkStopped": "訂閱檢查已停止"
+    },
+    "webFollow": {
+      "checkStopped": "關注檢查已停止",
+      "resolveStopped": "關注來源查詢已停止"
+    },
+    "webLibraryProcessing": {
+      "recoveryFailed": "任務未能自動恢復：{{reason}}",
+      "recoveryFailedRestart": "任務未能自動恢復：請重新發起任務"
+    },
+    "webLinks": {
+      "checkStopped": "連結檢查已停止",
+      "pruneStopped": "連結清理已停止"
+    },
+    "webMediaRepair": {
+      "repairStopped": "媒體修復已停止",
+      "scanStopped": "媒體檢查已停止"
+    },
+    "webOrganize": {
+      "rollbackStopped": "整理回滾已停止",
+      "stopped": "整理已停止"
+    },
+    "webResourceSync": {
+      "cacheCleanupStopped": "快取清理已停止",
+      "cleanupStopped": "資源清理已停止",
+      "scanStopped": "資源檢查已停止"
+    },
+    "webScraping": {
+      "candidateChecksFailed": "候選封面未通過檢查。",
+      "downloadFailed": "候選封面下載或校驗失敗，無法儲存。",
+      "noCoverCandidates": "來源沒有返回這個番號的封面候選，無法判斷是否有高畫質版。",
+      "sourceAccessDenied": "來源拒絕訪問（HTTP {{status}}），請檢查登入或來源驗證狀態。",
+      "sourceConnectionFailed": "來源連線失敗，未能完成封面比較；請檢查來源連線設定。",
+      "sourceServerError": "來源服務異常（HTTP 5xx），請稍後重試。",
+      "unusableCandidate": "候選封面未通過檢查。可能無法下載、無法解碼或寬度不足 700px。"
+    },
+    "webWants": {
+      "scrapeStopped": "想要資料任務已停止",
+      "searchStopped": "想要查詢資源任務已停止"
+    },
+    "webFolders": {
+      "rulesChanged": "目錄規則已變化，請重新開啟設定"
+    },
+    "webTasks": {
+      "runMissing": "沒有第 {{run_id}} 輪任務"
+    },
+    "previews": {
+      "snapshotUnavailable": "預覽幀檔案缺失",
+      "snapshotChanged": "預覽幀在生成預覽圖時有變化，請重試",
+      "avatarFailed": "頭像生成失敗",
+      "snapshotTooDark": "預覽幀太暗，生成不了頭像",
+      "avatarSnapshotChanged": "預覽幀在生成頭像時有變化，請重試",
+      "emptyStudio": "廠牌名為空",
+      "logoUnavailable": "這個廠牌沒有標識圖",
+      "invalidEntityKind": "實體型別無效",
+      "entityImageUnavailable": "沒有快取的資料圖片",
+      "ffmpegUnavailable": "沒找到 FFmpeg",
+      "ffmpegFailed": "生成預覽圖失敗",
+      "photoChanged": "圖片在生成縮圖時有變化，請重試",
+      "photoThumbnailFailed": "圖片縮圖生成失敗"
+    },
+    "metadataPerformerProfiles": {
+      "avatarUnfetched": "{{name}} 的頭像採集失敗：{{reason}}"
+    },
+    "cli": {
+      "processingIncomplete": "資料處理未完成"
+    },
+    "jobRecovery": {
+      "unreadable": "任務恢復記錄無法讀取，請重新發起任務。"
+    },
+    "nasDirectories": {
+      "invalidOrder": "目錄排序、搜尋或每頁條數無效。",
+      "invalidPurpose": "請選擇媒體目錄或資料目錄",
+      "invalidOffset": "目錄分頁位置無效，請重新讀取目錄",
+      "outsideRoots": "只能瀏覽已配置的媒體掛載目錄；新掛載路徑可在媒體目錄輸入框中填寫",
+      "timedOut": "媒體目錄讀取超時，請稍後重試或手動填寫路徑",
+      "unreadable": "媒體目錄不可讀取，請檢查掛載與目錄許可權"
+    },
+    "followBackfill": {
+      "credentialMissing": "先在關注來源裡填好 rule34.xxx 的 API 憑據",
+      "running": "正在補填，請等這一次做完"
+    },
+    "downloadsQbittorrent": {
+      "addressMissing": "還沒有填寫 qBittorrent 地址",
+      "credentialsMissing": "還沒有填寫 qBittorrent 使用者名稱和密碼",
+      "unreachable": "{{action}}時連線 qBittorrent 失敗：{{details}}",
+      "forbidden": "{{action}}失敗：qBittorrent 拒絕請求，請檢查登入狀態",
+      "apiNotFound": "{{action}}失敗：qBittorrent Web API 不存在，請確認地址和埠",
+      "serverError": "{{action}}失敗：qBittorrent 返回 HTTP {{status}}",
+      "rejected": "{{action}}失敗：HTTP {{status}} {{details}}",
+      "badJson": "{{action}}失敗：qBittorrent 返回了無法解析的資料",
+      "loginFailed": "qBittorrent 登入失敗，請檢查使用者名稱和密碼",
+      "addRejected": "qBittorrent 沒有接受這個磁力，請檢查資源或下載目錄許可權",
+      "cancelNoInfohash": "這個任務沒有 infohash，無法取消",
+      "taskFailed": "qBittorrent 報告任務失敗（{{state}}）"
+    }
+  },
+  "jobMessage": {
+    "tasteHistory": {
+      "readingProfile": "讀取瀏覽記錄：第 {{index}} / {{total}} 個瀏覽器資料，已讀取 {{count}} 條",
+      "preparingSnapshot": "準備瀏覽器快照：第 {{index}} / {{total}} 個資料",
+      "analyzing": "分析瀏覽記錄：已處理 {{checked}} / {{total}} 條",
+      "reporting": "正在生成口味分析報告與候選清單"
+    },
+    "tasteBookmarks": {
+      "reading": "正在讀取瀏覽器書籤"
+    },
+    "webStats": {
+      "partialHistory": "部分瀏覽記錄讀取失敗",
+      "analysisUpdated": "口味分析已更新",
+      "findingProfiles": "正在查詢 Vault 主機上的瀏覽器資料",
+      "summarizing": "正在彙總口味分佈、標籤與創作者排名"
+    },
+    "standaloneUpdate": {
+      "interrupted": "更新任務已中斷，請重試。",
+      "downloadingTool": "正在下載 {{tool}} 工具包",
+      "verifyingTool": "正在校驗 {{tool}} 工具包",
+      "verifying": "正在校驗",
+      "extracting": "正在解壓",
+      "downloading": "正在下載",
+      "reusingTools": "正在複用和校驗已安裝工具",
+      "packageUnusable": "應用更新包無法使用（{{error}}），改為下載完整包",
+      "preparingInstall": "正在準備安裝",
+      "ready": "更新已準備好，重啟後安裝。",
+      "connecting": "正在連線釋出源",
+      "savingTasks": "正在儲存任務進度，隨後重啟安裝",
+      "restartFailed": "未能重啟：{{error}}",
+      "updatingDatabase": "正在更新本地資料庫",
+      "preflightFailed": "安裝預檢未通過，程式與資料庫未更改：{{error}}",
+      "keepingOld": "正在保留舊版本",
+      "installing": "正在安裝新版本",
+      "starting": "正在啟動新版本",
+      "complete": "已更新至 {{version}}",
+      "failedRestored": "更新失敗，已恢復舊版本：{{error}}",
+      "rollbackIncomplete": "更新失敗，回滾未完成：{{error}}",
+      "notInstalled": "更新未安裝：{{error}}",
+      "databaseRestoreIncomplete": "更新失敗，資料庫恢復未完成：{{error}}"
+    },
+    "webFollow": {
+      "resolveDone": "查詢關注來源：{{total}} 個來源已查完",
+      "resolvePreparing": "正在準備查詢關注來源",
+      "resolveProgress": "查詢關注來源：來源 {{current}}/{{total}} · {{provider}}",
+      "resolveProgressLines": "查詢關注來源：來源 {{current}}/{{total}} · {{provider}}（第 {{line}}/{{lines}} 行）"
+    },
+    "webJavDiscovery": {
+      "byteBudget": "已達到本次讀取的流量上限",
+      "cancelled": "已取消作品資料讀取",
+      "cancelling": "正在取消作品資料讀取",
+      "complete": "作品資料讀取完成",
+      "reading": "正在讀取作品資料",
+      "requestBudget": "已達到本次讀取的請求次數上限",
+      "sourceCooldown": "來源暫時不可用，已停止讀取",
+      "stopped": "已停止讀取作品資料",
+      "timeBudget": "已達到本次讀取的時間上限",
+      "unfetched": "作品資料採集失敗"
+    },
+    "webLinks": {
+      "prunePreparing": "正在核對失效連結清單",
+      "recheckDone": "重驗結束：準備處理 {{confirmed}} 條，保留 {{recovered}} 條",
+      "recheckProgress": "重驗失效連結：已檢查 {{checked}} / {{total}} 條"
+    },
+    "webResourceSync": {
+      "checkingCache": "正在核對可重建快取清單",
+      "cleaningCache": "清理快取：已處理 {{checked}} / {{total}} 個",
+      "processingRecords": "正在處理失效記錄",
+      "recheckingRecords": "正在逐條複核失效記錄",
+      "removingEmptyFolders": "正在刪除空資料夾",
+      "tidyingCache": "正在整理快取目錄並彙總釋放空間"
+    },
+    "libraryProcessing": {
+      "waitingForProcessing": "等待掃描與採集完成後繼續"
+    },
+    "jobs": {
+      "pausedForInstall": "任務已暫停，安裝完成後自動繼續。",
+      "progressKept": "任務進度已保留，安裝完成後自動繼續。"
+    }
+  },
+  "labels": {
+    "listSeparator": "、",
+    "resumeAt": {
+      "earlyToday": "今天凌晨 {{clock}}",
+      "today": "今天 {{clock}}",
+      "tonight": "今晚 {{clock}}",
+      "earlyTomorrow": "明天凌晨 {{clock}}",
+      "tomorrow": "明天 {{clock}}",
+      "tomorrowNight": "明晚 {{clock}}",
+      "dayAfter": "後天 {{clock}}",
+      "date": "{{month}}月{{day}}日 {{clock}}"
+    },
+    "runtimePrepare": {
+      "writer": {
+        "standalone": "replication.enabled = false，按獨立寫者",
+        "noDeviceId": "本機沒有 device-id，判不出是不是寫入端",
+        "noWriter": "沒有可驗證的寫入端",
+        "otherWriter": "寫入端是 {{owner}}，本機是隻讀端",
+        "thisDevice": "本機是寫入端"
+      }
+    },
+    "standaloneUpdate": {
+      "updatePackage": "更新包",
+      "fullPackage": "完整包"
+    },
+    "downloadNamed": "下載 {{name}}",
+    "onboarding": {
+      "hostOption": {
+        "thisDevice": "只有這臺電腦",
+        "lan": "同一區域網的裝置"
+      },
+      "prompt": {
+        "dataRoot": "資料目錄（存放 Vault 資料庫、快取和設定檔案）",
+        "mediaDir": "媒體目錄（必須已經存在，可以在外接硬碟上）",
+        "moreMediaDir": "再加一個媒體目錄（不加就直接Enter）",
+        "host": "誰可以訪問：1 = {{thisDevice}}，2 = {{lan}}",
+        "port": "埠",
+        "mdnsName": "區域網訪問地址（<名字>.local，只在允許區域網訪問時釋出）",
+        "scan": "現在掃描 {{target}}？"
+      },
+      "scanTargetCount": "這 {{count}} 個資料夾",
+      "retryReport": "{{reason}}（還可以再試 {{remaining}} 次）",
+      "requiredMark": "（必填）",
+      "notFilled": "（還沒填）",
+      "mountsExplanation": "Vault 資料庫用 Windows 格式儲存影片路徑，字首為 {{roots}}；實際媒體目錄為 {{shown}}，按相同順序儲存在 [media.mounts] local，讀取檔案前自動轉換。",
+      "answer": {
+        "thisDevice": "本機",
+        "lan": "區域網",
+        "yes": "是",
+        "no": "否"
+      }
+    },
+    "runtimeFacts": {
+      "version": "版本",
+      "os": "作業系統",
+      "dataRoot": "資料目錄",
+      "settingsFile": "設定檔案",
+      "logs": "日誌目錄",
+      "available": "可用",
+      "ffmpegNotInstalled": "未安裝；MP4 可直接播放，轉碼和縮圖需要安裝 FFmpeg。",
+      "untruncNotInstalled": "未安裝；缺索引的 MP4 需要它才修得了。",
+      "untruncExtractTo": "未安裝；缺索引的 MP4 需要它才修得了。解壓到 {{path}}。",
+      "installedVersion": "已安裝，版本 {{version}}",
+      "installedInDataRoot": "已安裝在資料目錄",
+      "ffmpegToolMissing": "未找到 {{tool}}；轉碼、媒體資訊與縮圖需要 FFmpeg 工具包。",
+      "ffmpegToolsMissing": "未找到 {{first}}、{{second}}；轉碼、媒體資訊與縮圖需要 FFmpeg 工具包。"
+    },
+    "configuration": {
+      "fileManagedNotice": "請在執行 Vault 的裝置上編輯服務配置檔案。",
+      "sectionUnavailable": "無法讀取{{section}}",
+      "sectionRetry": "請重新讀取；持續失敗時匯出診斷報告。",
+      "tunnelStoppedUnsaved": "臨時遠端連結已停止；設定檔案未能寫入，請在本機檢查設定檔案。",
+      "tunnelStopped": "已停止臨時遠端連結：沒有訪問密碼時不保留公網入口。",
+      "section": {
+        "remoteReporting": "錯誤診斷設定",
+        "startup": "開機啟動設定",
+        "uninstall": "解除安裝資訊",
+        "storage": "儲存空間",
+        "peachProxy": "Vault 代理",
+        "entryLinks": "外部入口",
+        "updates": "版本更新",
+        "updateJob": "更新任務",
+        "access": "訪問設定",
+        "mediaSources": "媒體目錄",
+        "libraryCount": "媒體庫狀態",
+        "mountDependencies": "掛載依賴",
+        "facts": "執行資訊",
+        "network": "訪問地址",
+        "apiToken": "訪問口令",
+        "certificate": "HTTPS 證書",
+        "tunnel": "公網入口",
+        "automaticUpdates": "自動更新",
+        "pushDiscovery": "推送發現",
+        "downloads": "下載設定"
+      }
+    },
+    "coverRepair": {
+      "runLabel": "重判封面版式",
+      "stoppedByUser": "使用者停止任務",
+      "serviceStopped": "服務關閉，下次啟動接著做"
+    },
+    "followScheduler": {
+      "runtimeUnavailable": "無法讀取上次自動檢查的執行狀態",
+      "sourcesFailed": "{{count}} 個來源檢查失敗"
+    },
+    "webAutoLandings": {
+      "fieldOriginalTitle": "原標題",
+      "fieldPerformers": "演員",
+      "fieldReleaseDate": "發行日期",
+      "fieldSeries": "系列",
+      "fieldStudio": "廠牌",
+      "fieldTags": "內容標籤",
+      "fieldTitle": "標題",
+      "fieldUnionTags": "標籤",
+      "ruleVerifiedReplace": "官方來源一致，覆蓋原值",
+      "ruleVerifiedUnion": "補上來源多給的標籤"
+    },
+    "webBatch": {
+      "changedDuringDelete": "刪除期間這一條已經變了",
+      "stillOnDisk": "檔案仍在盤上"
+    },
+    "webFeeds": {
+      "cooling": "已暫時停止訪問來源，本次未檢查更新",
+      "deferredRest": "其餘 {{count}} 個來源將在恢復訪問後檢查更新",
+      "sourceCooling": "已暫時停止訪問 {{source}}，本次未檢查更新"
+    },
+    "webFollow": {
+      "nameContainsEvidence": "規範化名稱存在包含關係，僅供人工確認",
+      "profileLinkEvidence": "{{provider}} 首樓的創作者主頁連結指向 {{service}}/{{handle}}",
+      "sharedOfflineNote": "共享盤不在，只撤掉了本機這份。等盤迴來要再撤一次，否則會被同步回來。",
+      "suggestArchive": "歸檔站的創作者",
+      "suggestFollowed": "已關注",
+      "suggestTag": "Rule34.xxx 標籤",
+      "suggestTagArtist": "Rule34.xxx 的創作者"
+    },
+    "webJavDetail": {
+      "anonymousUser": "匿名使用者"
+    },
+    "webLinks": {
+      "unreachable": "取不到：{{reason}}"
+    },
+    "webReview": {
+      "commentVotes": "評論標記 {{votes}}",
+      "coverNoCandidates": "所有已查渠道都沒有封面候選",
+      "coverUnfetched": "封面採集失敗：{{reason}}",
+      "currentNone": "當前值：尚無",
+      "currentNoneOwned": "當前值：尚無（{{owner}}）",
+      "currentValue": "當前值：{{value}}",
+      "currentValueOwned": "當前值：{{value}}（{{owner}}）",
+      "durationDelta": "時長差 {{seconds}} 秒",
+      "equivalents": "等同於 {{codes}}",
+      "evidenceInsufficient": "所選資料缺少足夠依據",
+      "evidenceKinds": "證據 {{kinds}}",
+      "fc2Collection": "合集，{{count}} 個分片各自獨立；封面不下發，分片回落到自己的縮圖",
+      "matchedAssets": "{{count}} 個匹配資產",
+      "metadataSources": "{{count}} 個資料來源",
+      "sameCodeAssets": "{{count}} 個同番號資產",
+      "seller": "賣家 {{seller}}",
+      "separator": "；",
+      "sharedPerformers": "共同演員 {{names}}",
+      "sizeDelta": "體積差 {{percent}}%",
+      "tokenOverlap": "詞元重合 {{overlap}}",
+      "videos": "{{count}} 部作品",
+      "westernMatch": "{{verdict}} → {{name}}",
+      "westernMatchSpelling": "{{verdict}} → {{name}}（寫法 {{variant}}）",
+      "westernVerdict": {
+        "matched": "命中",
+        "needs-review": "需人工確認",
+        "no-profile": "確認無檔案",
+        "rate-limited": "來源限流"
+      }
+    },
+    "webScraping": {
+      "compareIncompleteMobileHint": "，未能完成封面比較；中國移動寬頻直連 DMM 圖片主機常在握手後被斷開，請把 DMM / FANZA 的連線方式設成 Vault 代理。",
+      "coverSaved": "高畫質封面已儲存",
+      "diagnosticDimensionMismatch": "完整圖片尺寸與探測結果不一致 {{count}} 張",
+      "diagnosticDownloadFailed": "完整下載失敗 {{count}} 張",
+      "diagnosticInvalidImage": "圖片無法解碼 {{count}} 張",
+      "diagnosticPlaceholder": "「準備中」佔位圖 {{count}} 張",
+      "diagnosticProbeFailed": "圖片頭請求失敗 {{count}} 張",
+      "diagnosticSeparator": "；",
+      "diagnosticTooSmall": "圖片寬度不足 700px {{count}} 張",
+      "instagramPending": "Instagram 自動頭像定位尚待獨立登入會話驗證",
+      "kept": "已有圖片保留。",
+      "keptAfterDetails": "。已有圖片保留。",
+      "keptLocalNoBetter": "本機封面 {{localWidth}} × {{localHeight}}，來源可用封面 {{width}} × {{height}}；保留本機封面。沒有找到更大或更合適的封面。",
+      "keptLocalPartial": "本機封面 {{localWidth}} × {{localHeight}}，來源可用封面 {{width}} × {{height}}；保留本機封面。部分來源連線失敗，未能完成全部來源比較。",
+      "keptUserCover": "這部片用的是你換上的封面，沒有聯網替換。要換回刮削封面，在編輯資料裡恢復。",
+      "period": "。",
+      "reusedCover": "複用 24 小時核心驗過的本機封面（{{width}} × {{height}}），沒有再向來源請求。"
+    },
+    "downloads": {
+      "postprocessRetrying": "等待自動重試（{{retries}}/{{limit}}）",
+      "postprocessRetriesExhausted": "自動重試 {{retries}} 次後仍未完成；{{detail}}",
+      "postprocessRequeued": "等待重新處理",
+      "reconcileUnexpected": "對賬時出現未預期的錯誤，稍後再試",
+      "settingsUnreadable": "雲下載設定無法讀取，請檢查設定檔案或重新填寫。",
+      "settingsMalformed": "雲下載設定格式不符，請檢查設定檔案或重新填寫。",
+      "settingsInvalid": "雲下載設定含有無效值，請檢查目標目錄和等待上限。"
+    },
+    "downloadsClouddrive": {
+      "permission": {
+        "addOffline": "提交離線任務",
+        "listOffline": "檢視離線任務與配額",
+        "modifyOffline": "取消離線任務"
+      },
+      "no115Prefix": "還沒有填 115 目標目錄，「推送發現」登記的字首（{{known}}）裡也沒有 115 網盤上的。在「推送發現」卡里加上 CloudDrive2 裡 115 的掛載根，再點檢查；也可以直接填目標目錄",
+      "noPrefixes": "還沒有填 115 目標目錄，「推送發現」裡也沒有登記雲端路徑字首。在「推送發現」卡里登記 CloudDrive2 裡 115 的掛載根和它對應的媒體目錄，再點檢查；也可以直接填目標目錄",
+      "noPikpakRootPrefix": "還沒有選 PikPak 根目錄對應的媒體目錄，「推送發現」裡也沒有 PikPak 雲盤根那條字首可以推。在下拉框裡直接選，或在「推送發現」卡里登記 PikPak 的掛載根",
+      "action": {
+        "verifyToken": "核對 API 令牌",
+        "findTarget": "查詢目標目錄",
+        "refreshLanding": "重新整理下載目錄",
+        "readQuota": "查離線配額",
+        "listOffline": "查離線任務",
+        "createFolder": "新建目錄",
+        "submitOffline": "提交離線任務",
+        "cancelOffline": "取消離線任務",
+        "findLandedFile": "查目標目錄裡的檔案",
+        "findPrefix": "查推送發現的雲端路徑字首",
+        "readProxy": "讀取網盤代理",
+        "readAccounts": "讀取網盤賬號",
+        "saveProxy": "儲存網盤代理",
+        "readMountPoints": "讀取掛載點",
+        "readLibraryMounts": "讀取媒體庫掛載點",
+        "readCacheDir": "讀取快取目錄"
+      }
+    },
+    "downloadsChannels": {
+      "clouddriveTokenUnreadable": "CloudDrive2 令牌無法讀取，請重新填寫。",
+      "pikpakSignInUnreadable": "PikPak 登入資訊無法讀取，請重新登入。",
+      "tokenNeedsOffline": "CloudDrive2 令牌需要提交和檢視離線任務許可權。",
+      "libraryCapabilityUnavailable": "無法確認「{{name}}」是否支援雲下載。",
+      "libraryCapabilityCheckFailed": "「{{name}}」的雲下載檢查失敗：{{reason}}",
+      "clouddriveCapabilityUnavailable": "無法確認 CloudDrive2 是否支援雲下載，請檢查連線與令牌。",
+      "libraryNotMapped": "{{name}}尚未關聯雲端目錄，請檢查掛載或推送發現配置。",
+      "qbittorrentCredentialsUnreadable": "qBittorrent 登入資訊無法讀取，請重新填寫。",
+      "qbittorrentCredentialsMissing": "qBittorrent 還沒有填寫使用者名稱和密碼。"
+    },
+    "downloadsPikpakBrowser": {
+      "waiting": "瀏覽器視窗已開啟，在裡面登入 PikPak",
+      "cancelled": "已取消瀏覽器登入",
+      "notOpened": "瀏覽器沒有開啟：{{error}}",
+      "failed": "瀏覽器登入出錯：{{type}}",
+      "windowClosed": "瀏覽器視窗已關閉，登入沒有完成",
+      "done": "已用瀏覽器登入 PikPak",
+      "timeout": "{{minutes}} 分鐘內沒有完成登入，視窗已關閉。可以再點一次「用瀏覽器登入」"
+    },
+    "folderRules": {
+      "conflict": {
+        "differentOwner": "已有不同的歸屬",
+        "perItemConfirmed": "已有逐件確認",
+        "differentIdentity": "已有不同的身份關係",
+        "ownerRejected": "已有歸屬否定",
+        "childRule": "由子目錄規則管理"
+      }
+    },
+    "routesMedia": {
+      "defaultPlayer": "系統預設播放器",
+      "customPlayer": "自定義播放器…",
+      "choosePlayer": "選擇播放器",
+      "subtitle": {
+        "outsideFolder": "不在正片所在目錄",
+        "tooLarge": "檔案過大",
+        "notFound": "檔案未找到",
+        "imageBased": "圖形字幕，播放器裡不顯示",
+        "encodingUnknown": "編碼未識別"
+      }
+    },
+    "avatarPicker": {
+      "source": {
+        "gallery": "相簿",
+        "expoDirectory": "展會名錄",
+        "socialProfile": "社交主頁",
+        "onlineVideo": "線上作品",
+        "videoCover": "作品封面",
+        "coverFace": "封面人臉",
+        "officialSite": "官網",
+        "picked": "自己挑的",
+        "fetched": "取過的圖",
+        "videoStill": "作品畫面",
+        "codeCover": "番號封面",
+        "address": "地址",
+        "thisDevice": "本機"
+      },
+      "sourceUnknown": "來源未記錄",
+      "named": "{{name}}",
+      "galleryCategory": "相簿 · {{category}}",
+      "imageAddress": "圖片地址 · {{host}}",
+      "cropped": "{{label}} · 已裁剪",
+      "assetFallback": "作品 {{id}}",
+      "standIn": "代表作畫面，非本人",
+      "standInWithTitle": "代表作畫面，非本人 · {{title}}"
+    },
+    "mediaTools": {
+      "unknownVersion": "未知版本",
+      "toolPackage": "工具包"
+    },
+    "taskResults": {
+      "kind": {
+        "check": "檢查失敗",
+        "backfill": "補查失敗"
+      },
+      "noResult": "來源未返回檢查結果"
+    },
+    "desktopStartup": {
+      "noDesktop": "此係統未提供桌面快捷方式",
+      "desktopFailed": "{{error}}",
+      "desktopUnknown": "無法確認桌面快捷方式狀態",
+      "noLoginItem": "此係統未提供登入自啟入口",
+      "trayMissing": "未找到本機托盤入口",
+      "startupUnknown": "無法確認啟動項狀態"
+    },
+    "desktopUninstall": {
+      "manual": "這個系統上先退出 Vault，再手動移除程式與資料目錄",
+      "macos": "先關閉開機自啟並退出 Vault，再把「應用程式」中的 Vault 移到廢紙簍；完全解除安裝時一併刪除下列資料目錄",
+      "accepted": "正在解除安裝，Vault 將退出。完成後可關閉此頁。"
+    },
+    "backgroundIssues": {
+      "mediaCapacity": {
+        "title": "儲存容量不足，媒體修復已暫停",
+        "link": "開啟修復設定"
+      },
+      "sourceAuth": {
+        "title": "來源需要重新驗證 · {{source}}",
+        "link": "開啟來源設定"
+      },
+      "pushDiscovery": {
+        "title": "自動發現新檔案入庫失敗",
+        "link": "開啟推送設定"
+      },
+      "pushDiscoveryWatch": {
+        "title": "本機資料夾監視沒有執行",
+        "link": "開啟推送設定"
+      },
+      "downloads": {
+        "title": "{{count}} 個雲下載任務對賬暫時失敗",
+        "link": "檢視雲下載"
+      },
+      "followSchedule": {
+        "title": "關注自動檢查失敗",
+        "link": "開啟關注排程"
+      },
+      "feedSchedule": {
+        "title": "訂閱源自動拉取失敗",
+        "link": "開啟訂閱源排程"
+      },
+      "tunnel": {
+        "title": "公網入口連線失敗",
+        "link": "開啟公網入口設定"
+      },
+      "automaticUpdates": {
+        "title": "自動更新出錯",
+        "link": "開啟自動更新設定"
+      },
+      "amaneBridge": {
+        "title": "amane 橋未安裝",
+        "link": "開啟 amane 設定"
+      },
+      "network": {
+        "title": "網路不通",
+        "link": "開啟 Vault 代理設定"
+      },
+      "faceModels": {
+        "title": "人臉模型下載失敗",
+        "link": "檢視失敗記錄"
+      }
+    },
+    "metadataAmane": {
+      "rebuilt": "amane 橋已按 {{revision}} 重建",
+      "bundled": "採集工具已隨 Vault 安裝，無需另行準備",
+      "ready": "amane 執行環境已就緒",
+      "auth": {
+        "ageVerification": "站方要求年齡驗證",
+        "loginRequired": "站點要求登入，憑據缺失或已失效",
+        "geoRestricted": "站方按地區拒絕了這個出口",
+        "cloudflareChallenge": "撞上 Cloudflare 挑戰頁",
+        "cloudflareBlocked": "被 Cloudflare 攔下",
+        "ipBanned": "出口 IP 已被站方封禁",
+        "httpError": "站方拒絕了這個出口"
+      },
+      "latestUnfetched": "查詢失敗",
+      "trafficUnmetered": "獨立採集工具的網路傳輸未提供逐任務計量",
+      "trafficUnobserved": "外部採集器流量未觀測"
+    },
+    "regions": {
+      "jp": "日本",
+      "kr": "韓國",
+      "cn": "國產",
+      "west": "歐美",
+      "other": "其他",
+      "none": "未判定"
+    },
+    "webCatalog": {
+      "editionGroup": "多版本作品",
+      "partGroup": "分卷作品",
+      "unknownYear": "未知年份"
+    },
+    "related": {
+      "sameCreator": "同創作者",
+      "sameSeries": "同系列",
+      "samePerformer": "同出演者",
+      "similarTags": "標籤接近",
+      "sameStudio": "同廠牌"
+    },
+    "webEntity": {
+      "suggestGroup": {
+        "performer": "女優",
+        "creator": "創作者",
+        "studio": "廠牌",
+        "agency": "事務所",
+        "series": "系列",
+        "tag": "標籤",
+        "asset": "影片"
+      }
+    },
+    "fieldOwners": {
+      "user": "手動填寫",
+      "review": "複核批准 {{identifier}}",
+      "auto": "{{identifier}} 免複核落庫",
+      "scan": "檔名推導",
+      "script": "維護指令碼 {{identifier}}"
+    },
+    "performerHeader": {
+      "current": "現名",
+      "former": "舊名義",
+      "other": "其它"
+    },
+    "catalogVersions": {
+      "multipart": "分卷版",
+      "singleFile": "完整檔案"
+    },
+    "catalogEdition": {
+      "censored": "有碼",
+      "chinese-subtitles": "中字",
+      "uncensored": "無碼",
+      "uncensored-leak": "無碼流出",
+      "uncensored-crack": "無碼破解"
+    },
+    "catalogParts": {
+      "main": "本篇",
+      "bonus": "特典 {{number}}"
+    },
+    "photoSet": {
+      "untitled": "未命名圖集"
+    },
+    "organizeTemplates": {
+      "placeholder": {
+        "code": "番號",
+        "title": "標題",
+        "studio": "廠牌",
+        "series": "系列",
+        "year": "發行年",
+        "actors": "出演者",
+        "cd": "分片號",
+        "mosaic": "有碼無碼",
+        "definition": "畫質"
+      },
+      "example": {
+        "title": "標題",
+        "studio": "廠牌",
+        "series": "系列",
+        "actors": "甲、乙"
+      }
+    },
+    "organize": {
+      "preset": {
+        "codeOnly": "僅番號",
+        "codeTitle": "番號和標題",
+        "codeDefinition": "番號和畫質",
+        "codeActors": "番號和出演者",
+        "byStudio": "按廠牌建資料夾",
+        "bySeries": "按系列建資料夾",
+        "byActors": "按出演者建資料夾",
+        "byYear": "按發行年建資料夾",
+        "studioThenCode": "廠牌下按番號建資料夾"
+      },
+      "skip": {
+        "offline": "來源未掛載",
+        "missingField": "欄位缺失",
+        "outsideRoot": "不在來源根內",
+        "targetExists": "目標已存在",
+        "crossVolume": "跨盤",
+        "tooLong": "路徑過長"
+      },
+      "failure": {
+        "sourceMissing": "原始檔不存在",
+        "renameFailed": "改名失敗：{{error}}",
+        "ledgerRolledBack": "資料庫寫入失敗，已改回原名：{{error}}",
+        "ledgerStuck": "資料庫寫入失敗且改不回原名，需要人工處理：{{error}}",
+        "moveUnverified": "移動中斷後無法確認檔案身份，請核對兩個路徑再重試",
+        "assetGone": "資產已不在館藏，未執行整理"
+      }
+    },
+    "junk": {
+      "installerAttachment": "媒體目錄中的安裝附件",
+      "pageArchiveAsset": "網頁存檔的指令碼或樣式附件",
+      "promoPageImage": "推廣網頁存檔的橫幅、標誌或導航圖片",
+      "shortAttachmentCluster": "同目錄長正片旁有 {{count}} 條極短小附件，須核驗內容",
+      "shortAttachmentSpread": "同體積、時長與解析度的極短附件散佈在 {{count}} 個發行目錄，須核驗內容",
+      "downloadShortVideo": "{{code}} 下載包裡的附帶短影片，正片長 {{minutes}} 分",
+      "downloadArchive": "{{code}} 下載包裡的附帶壓縮包，須核驗內容",
+      "downloadFile": "{{code}} 下載包裡的附帶檔案，名字不帶本片番號",
+      "repeatedCopies": "同名同體積的副本散佈在 {{count}} 個目錄",
+      "fullVersionExists": "同番號有 {{minutes}} 分完整版",
+      "underFourMinutes": "不足 4 分鐘",
+      "under120Mb": "小於 120 MB",
+      "promoDirectory": "住在推廣目錄",
+      "numberedSourceVideo": "編號影片可能只有來源水印，須核驗內容",
+      "internetShortcut": "網址快捷方式",
+      "pageArchive": "網頁存檔",
+      "wholeNamePromo": "整個名字都是推廣語",
+      "mostlyPromo": "推廣語佔了名字主體",
+      "promoNeighbours": "同目錄另有 {{count}} 個同類推廣名",
+      "promoCreator": "創作者位是推廣站域名",
+      "promoDirectoryPack": "目錄是「域名+番號」的推廣打包",
+      "decoratedImage": "裝飾符小圖",
+      "promoBrand": "推廣品牌名"
+    },
+    "classification": {
+      "settledCode": "{{reason}}；只移除創作者投影，番號不改寫",
+      "siteRelease": "目錄與媒體檔案同為站點作品號 {{site}}；官網目錄 {{catalog}}",
+      "versionedDirectory": "目錄名是發行標識 {{identity}} 與畫質版本字尾；不作為賬號，也不推斷目錄內檔案的番號",
+      "gachincoPpv": "目錄與分段檔案使用 Gachinco PPV 作品號及畫質字尾；不作為賬號",
+      "matchingIdentity": "目錄與媒體檔案的發行標識 {{identity}} 一致；畫質與版本字尾不作為賬號",
+      "matchingProduct": "目錄商品標識與媒體檔案 {{product}} 一致；番號不改寫",
+      "matchingDmmProduct": "目錄番號 {{identifier}} 與檔案 DMM 商品標識一致；番號不改寫"
+    },
+    "studioIcons": {
+      "undecodable": "解不開",
+      "wordmarkAspect": "內容比 {{aspect}} 是字標",
+      "onlySize": "只有 {{size}}",
+      "faceFound": "{{size}} 裡檢出一張臉（{{score}}）",
+      "hostIcon": "{{url}} 是 {{host}} 的主機級圖示（sha256 {{digest}}）",
+      "originSiteWordmark": "站點自己的字標",
+      "originBiggest": "這一趟取到的最大一枚",
+      "originIconMark": "與 icon 位同一枚方標",
+      "bakedFrom": "{{origin}}（{{size}}）烤成方圖",
+      "allTooSmall": "這一趟取到的都不到 {{edge}}：{{items}}",
+      "noLinks": "資料庫裡這個廠牌沒有能取圖的連結（存檔快照不算）",
+      "originLedgerAvatar": "資料庫裡登記的社媒頭像",
+      "originDeclared": "官網宣告的圖示",
+      "originHeaderImage": "站點 header 裡的 <img>",
+      "originNamedAvatar": "人指定的社媒頭像",
+      "originProfileAvatar": "{{profile}} 的頭像",
+      "paddedWordmark": "沒有可用的方形標識，已將字標補邊成方圖（{{size}}／內容比 {{aspect}}）",
+      "sameAsIcon": "與 icon 位同一份方圖（原字標 {{size}}）",
+      "triedNothing": "試過 {{tried}}，一份位元組都沒取回來",
+      "tried": "試過 {{tried}}：{{details}}",
+      "noCandidates": "沒有候選",
+      "namedLogoNothing": "指定的 logo 來源一份位元組都沒取回來",
+      "namedLogoUndecodable": "指定的 logo 來源解不開",
+      "shortEdge": "短邊 {{edge}} < {{minimum}}",
+      "namedLogo": "使用者指定的 logo 來源",
+      "namedLogoNotSquare": "指定的 logo 來源烤不成方圖",
+      "sameAsNamedLogo": "與 logo 位同一份指定來源（{{size}}）烤成方圖",
+      "namedWordmarkNothing": "指定的字標來源一份位元組都沒取回來",
+      "namedWordmarkUndecodable": "指定的字標來源解不開",
+      "namedWordmarkNotSquare": "指定的字標來源烤不成方圖",
+      "namedWordmarkBaked": "指定的字標來源（{{origin}}）烤成方圖",
+      "namedSquareNothing": "指定的方標來源一份位元組都沒取回來",
+      "namedSquareUndecodable": "指定的方標來源解不開",
+      "namedSquareNotSquare": "指定的方標來源烤不成方圖",
+      "croppedShortEdge": "裁出來的方標短邊 {{edge}} < {{minimum}}",
+      "namedSquareCropped": "指定的方標來源（{{size}}）裁出方標",
+      "faceDetected": "{{evidence}}；檢出人臉"
+    },
+    "studioSites": {
+      "parked": "停放頁",
+      "parkedTitle": "{{parked}}（標題自述在出售域名：{{title}}）",
+      "parkedOrForSale": "{{parked}}或域名出售頁",
+      "parkingHost": {
+        "finalUrl": "{{parked}}（最終地址指向 {{host}}）",
+        "headers": "{{parked}}（響應頭指向 {{host}}）",
+        "body": "{{parked}}（正文指向 {{host}}）"
+      },
+      "certificateInvalid": "{{reason}}；HTTPS 證書無效",
+      "emptyShell": "頁面只有 {{bytes}} 位元組，疑似空殼",
+      "forSaleTitle": "標題自述在出售域名（{{title}}）",
+      "unavailableTitle": "站點自述不可用（{{title}}）",
+      "domainEcho": "標題只是域名回顯，沒有自述身份（{{title}}）",
+      "confirmed": "{{confirmed}}；實測標題：{{title}}",
+      "none": "無",
+      "nothingToCompare": "廠牌名與別名裡都沒有可比對的字元",
+      "matchedAlias": "（對上的是別名「{{alias}}」）",
+      "titleNamesAdult": "標題自述廠牌名{{matched}}，且頁面是成人站",
+      "titleNamesNotAdult": "標題有廠牌名但頁面不像成人站；需人工確認（{{title}}）",
+      "derivedHostAdult": "域名由廠牌名推出，且頁面是成人站（標題用假名寫品牌名）",
+      "bodyNames": "標題未自述，但正文出現廠牌名；需人工看圖確認",
+      "noName": "標題與正文都沒有廠牌名（標題：{{title}}）",
+      "noCandidates": "沒有可推導的候選域名",
+      "platform": "發行平臺不是廠牌，沒有「廠牌官網」可查；連結按平臺登記，有實際賣主的賬號才是 creator（docs/dev/IDENTITY.md）",
+      "unreachable": "取不到：{{error}}"
+    },
+    "webLibraryShortcuts": {
+      "representativeImage": "{{name}} · 代表作"
+    },
+    "libraryProcessing": {
+      "issues": "{{count}} 項需要處理，可重試未完成的部分。",
+      "issuesAllPaused": "{{count}} 項都卡在來源限流上，等一會兒再跑一次。",
+      "issuesSomePaused": "{{count}} 項需要處理，其中 {{paused}} 項是來源限流，等一會兒再跑；其餘可重試未完成的部分。",
+      "budgetSkipped": "{{head}}，還有 {{count}} 部沒問外部來源，再跑一次接著採。",
+      "budget": {
+        "requests": "本趟採集次數已用完",
+        "seconds": "本趟採集時間已用完",
+        "bytes": "本趟下載量已用完"
+      },
+      "budgetAndIssues": "{{budget}} {{issues}}",
+      "step": {
+        "scanFiles": "掃描檔案",
+        "checkFolders": "檢查媒體目錄",
+        "checkJunk": "檢查垃圾檔案",
+        "probeAndCheckJunk": "讀取媒體屬性與檢查垃圾",
+        "checkCompanions": "檢查配套檔案",
+        "makePreviews": "生成影片預覽",
+        "checkPreviewSettings": "檢查媒體預覽設定",
+        "fetchMetadataAndCovers": "採集外部資料與封面",
+        "fetchCovers": "採集缺失封面"
+      },
+      "source": {
+        "onePondo": "一本道",
+        "localNfo": "本地 NFO",
+        "makers": "片商官網"
+      }
+    },
+    "feedFollowup": {
+      "cover": {
+        "fetching": "正在取這一部的封面",
+        "queuedCover": "排在新作封面採集的隊裡",
+        "queuedAfterScrape": "排在新作資料採集後面，資料取完就取封面",
+        "coverGone": "取到過的封面已不在本機，到了重試時間再取",
+        "lastAttemptFailed": "上次沒取到：{{reason}}",
+        "ignored": "已標為不想看，後臺不再替它取圖",
+        "scrapeFailed": "資料沒取到，到了重試時間連同封面再試",
+        "nextCheck": "等下一輪訂閱檢查分批取圖",
+        "unfinished": "封面處理未完成",
+        "connectFailed": "來源連線失敗"
+      },
+      "chainLink": "{{first}}、{{rest}}",
+      "sourceAddress": "來源地址"
+    },
+    "codeCreators": {
+      "reason": {
+        "urlIdentity": "存在 URL 身份（如 pixiv 畫師），不是發行目錄",
+        "notCodeShaped": "名字不是番號形態",
+        "embeddedCode": "目錄名裡嵌著番號 {{code}}，與目錄內檔案對得上",
+        "noMatchingFile": "名字像番號，但目錄內沒有同番號檔案；可能是真實賬號名",
+        "sitePost": "目錄與檔案同為站點作品號 {{identity}}",
+        "matchingCode": "目錄與檔案同為番號 {{identity}}"
+      }
+    },
+    "metadataCreatorAttributions": {
+      "shapePrefix": "「{{prefix}}+編號+出演者」",
+      "shapeCastNumberTitle": "「出演者組合-編號-標題」",
+      "labelShape": "檔名是{{shape}}的發行命名，{{total}} 部裡 {{files}} 部命中、出演者 {{performers}} 位輪換；疑似廠牌或系列，需查資料站或使用者確認",
+      "sourceIdentity": "保留獨立來源的創作者關係",
+      "protected": "相容欄位屬於使用者或複核判斷",
+      "onlineAccount": "線上賬號身份，不參與本地目錄判定",
+      "identityConflict": "實體有外部身份引用或使用者判斷，需逐項複核",
+      "verifiedStudio": "公開發行來源確認其為廠牌；作品不歸屬真人釋出賬號",
+      "platform": "名稱是發行平臺；實際賣主或賬號才是創作者",
+      "repostSite": "名稱是轉載站水印或站點日期目錄",
+      "studio": "同作品發行廠牌為 {{studio}}，與創作者名稱或其別名一致",
+      "studioRelease": "已登記廠牌名稱與同作品發行檔案的廠牌 token 一致",
+      "structural": "名稱是已核定的結構目錄",
+      "releaseTitle": "名稱與帶廠牌、發行日期的場景標題一致",
+      "catalogTitle": "名稱與同作品的發行標題完全一致",
+      "performerOverlap": "與出演者姓名或別名一致，尚無賣主身份或同人確認",
+      "legacyProjection": "只有歷史目錄投影；需賬號、水印、發行來源或使用者確認",
+      "collectionIdentity": "目錄的月份或畫質字尾與已存在的完整賬號名對應"
+    },
+    "avatarOnline": {
+      "cached": "已快取的社交頭像",
+      "cachedOn": "已快取的社交頭像 · {{date}}"
+    },
+    "seedFollowup": {
+      "conflict": "包裡說的與本機不一致；本機這條不是種子寫的，種子不動它",
+      "duplicate": "包裡一條對上本機兩位，可能是重複身份；合併不可逆，由人決定",
+      "withdrawalConflict": "{{detail}}；{{reason}}"
+    },
+    "seedCorrections": {
+      "anchorAmbiguous": "身份錨點未唯一命中，保留斷言",
+      "anchorMissing": "身份錨點未匹配，找不到可撤銷的實體",
+      "profileDiffers": "現有資料與精確撤銷值不一致，保留斷言",
+      "pointerDiffers": "現有歸屬與精確撤銷值不一致，保留斷言",
+      "otherWriter": "斷言歸其他寫入者所有，保留斷言"
+    },
+    "westernArtwork": {
+      "noSoloCovers": "沒有單人作品封面可比，只留候選",
+      "noCoverMatch": "沒有比上封面的圖，只留候選"
+    },
+    "avatarProvider": {
+      "missingHash": "缺少內容雜湊，不能進入複核候選",
+      "duplicateOf": "與 {{entity}} 的頭像內容完全相同"
+    },
+    "portraitArtwork": {
+      "fullCover": "完整封面",
+      "frame": "高畫質幀 {{name}}",
+      "evidence": "單人作品 {{work}} {{label}}"
+    },
+    "compositeAliasRepair": {
+      "collision": "撞 entity {{entity}}（{{kind}}）{{name}}",
+      "notComposite": "不是羅馬字複合人名",
+      "notStageName": "{{kind}} 的括號不是藝名",
+      "canonicalNeedsReview": "規範名要人工定留哪一個"
+    },
+    "entityIdentityResearch": {
+      "unencodable": "{{wiki}}「{{key}}」（寫不成站上編碼）",
+      "pageMissing": "{{wiki}}「{{key}}」（頁不存在）",
+      "notListing": "{{wiki}}「{{key}}」（不是作品一覽）",
+      "labelPage": "{{wiki}}「{{key}}」頁是作品一覽：{{works}} 部、出演者 {{performers}} 位；名稱指向廠牌或系列，不是個人賬號",
+      "labelPageWithPrefix": "{{wiki}}「{{key}}」頁是作品一覽：{{works}} 部、出演者 {{performers}} 位，番號字首 {{prefix}}；名稱指向廠牌或系列，不是個人賬號",
+      "unresolved": "公開來源未能確認身份，已嘗試按頁名 {{queried}} 查詢。同名命中不構成唯一身份依據。",
+      "fullCredit": "發行檔案完整署名與公開出演者身份一致",
+      "labelCredit": "廠牌發行檔案完整署名"
+    },
+    "studioFollowup": {
+      "evidence": "{{note}}；標題「{{title}}」"
+    },
+    "performerAliasFollowup": {
+      "site": {
+        "missed": "未命中",
+        "gone": "未命中：檔案已不存在",
+        "failed": "查詢失敗：{{error}}",
+        "missedBecause": "未命中：{{note}}",
+        "notInCast": "女優欄裡沒有她",
+        "hit": "命中 {{pages}}",
+        "noSearchName": "未命中：沒有能拿去檢索的名字",
+        "nameNotOnPage": "頁面上沒有資料庫裡她的名字"
+      },
+      "reject": {
+        "empty": "空名",
+        "uncertain": "帶不確定標記",
+        "romaji": "羅馬字寫法",
+        "shortSingle": "短單名，會命中別人",
+        "oneOff": "一次性稱呼",
+        "descriptive": "描述性稱呼",
+        "romajiSingle": "羅馬字單名，會命中別人"
+      },
+      "note": {
+        "manyPeople": "「{{key}}」對上多個人",
+        "searchMissed": "「{{key}}」檢索未命中",
+        "separator": "；",
+        "unencodable": "「{{key}}」寫不成站上的編碼",
+        "manyPages": "「{{key}}」有 {{count}} 張人物頁都列著",
+        "noPage": "「{{key}}」沒有人物頁列著",
+        "castIs": "{{code}} 的女優欄是 {{cast}}",
+        "castEmpty": "{{code}} 的女優欄是空的",
+        "castMany": "女優欄裡不止一位列著她：{{pages}}",
+        "list": "、"
+      },
+      "detail": {
+        "gone": "實體不在或不是女優",
+        "renamed": "資料庫裡這條實體現在叫 {{name}}",
+        "have": "已經有這個寫法",
+        "taken": "{{owner}}（實體 {{entity}}）已經用著這個寫法",
+        "listed": "{{site}} 頁面列著資料庫裡她的名字",
+        "merged": "{{sites}} 名字欄把兩條實體列成同一個人：{{absorbed}}（實體 {{source}}）併入 {{kept}}（實體 {{target}}），遷 {{assets}} 部作品"
+      }
+    },
+    "performerProfileFollowup": {
+      "action": {
+        "write": "寫入",
+        "fresh": "未過期",
+        "miss": "未命中",
+        "unfetched": "採集失敗",
+        "taken": "佔用",
+        "bind": "繫結",
+        "conflict": "衝突"
+      },
+      "note": {
+        "separator": "；",
+        "list": "、",
+        "comma": "，",
+        "notOnSite": "站上沒有 {{key}}",
+        "nameNotOnTalentPage": "{{key}} 的頁上沒有資料庫裡她的名字：{{names}}",
+        "sameNameMany": "站上叫 {{key}} 的不止一位",
+        "loginPage": "{{key}} 回的是登入頁",
+        "notFound": "{{key}} 搜不到她",
+        "noWorkCode": "沒有能進作品頁的番號",
+        "castMany": "{{code}} 的出演表裡不止一位對得上：{{names}}",
+        "castIs": "{{code}} 的出演表是 {{cast}}",
+        "castEmpty": "{{code}} 的出演表是空的"
+      },
+      "detail": {
+        "conflict": "{{field}}：{{values}}；資料表不改",
+        "fetchedRecently": "資料取回不到 30 天",
+        "manyPages": "{{count}} 張資料頁都列著她",
+        "nameNotOnPage": "資料頁上沒有資料庫裡她的名字",
+        "listed": "資料頁列著資料庫裡她的名字",
+        "handWritten": "這一行是人寫的，不覆蓋",
+        "minnanoId": "minnano-av 編號 {{id}}",
+        "minnanoIdTaken": "minnano-av 編號 {{id}} 已屬另一條實體",
+        "boundPageFresh": "編號已綁，女優頁取回不到 30 天",
+        "talentListed": "talent {{id}} 的名義裡有她",
+        "idTakenNoWrite": "編號已屬另一條實體，資料不寫",
+        "backfilled": "資料表裡沒有別的來源，按這頁補寫",
+        "boundFresh": "編號已綁，資料取回不到 30 天",
+        "castMatched": "{{work}} 的出演表裡對得上她",
+        "refetch": "編號已綁，重取女優頁",
+        "noActorPage": "{{detail}}。無法讀取女優頁，相關資料留空",
+        "idTaken": "編號已屬另一條實體",
+        "sameNameMany": "站上同名不止一位：{{ids}}",
+        "card": "演員卡 {{id}} 列著她的名字",
+        "cardWithRecord": "演員卡 {{id}}（{{record}}）列著她的名字",
+        "cardTaken": "演員 id {{id}} 已屬另一條實體"
+      },
+      "site": {
+        "failed": "查詢失敗：{{error}}",
+        "fresh": "資料未過期",
+        "noSearchName": "未命中：沒有能拿去檢索的名字",
+        "missedBecause": "未命中：{{note}}",
+        "entityChanged": "未命中：資料庫裡這條實體已經變了",
+        "hit": "命中 {{page}}",
+        "talentTaken": "佔用：talent {{id}} 已屬另一條實體",
+        "pageTaken": "佔用：{{page}} 已屬另一條實體",
+        "notJav": "不查：JAV 目錄站裡沒有她",
+        "bound": "編號已綁",
+        "cardHit": "命中 {{id}}",
+        "cardTaken": "佔用 {{id}}"
+      }
+    },
+    "cli": {
+      "libraryProcessing": "資料處理"
+    },
+    "devCopyRuntime": {
+      "trayMissing": "未連線原始碼托盤，啟動托盤後可重試生效",
+      "interrupted": "生效任務已中斷，可以重試",
+      "building": "已儲存，正在構建…",
+      "waitingRestart": "已儲存，等待過載服務…",
+      "refreshing": "已儲存，正在重新整理…",
+      "built": "構建完成，正在重新整理…",
+      "reloading": "已儲存，正在過載服務…",
+      "reloaded": "服務已過載，正在重新整理…"
+    },
+    "tunnel": {
+      "stateUnreadable": "Tunnel 狀態檔案不可讀",
+      "stateInvalid": "Tunnel 狀態檔案格式錯誤",
+      "notSettled": "上次 Tunnel 執行意外中斷，結果無法確認",
+      "exited": "cloudflared 已退出"
+    },
+    "pushDiscovery": {
+      "localOff": "本地通道沒有開啟",
+      "noLocalRoots": "本地來源在這臺機器上沒有可監視的目錄",
+      "watchUnavailable": "檔案監視不可用：{{error}}",
+      "watchFailed": "檔案監視啟動失敗：{{error}}"
+    },
+    "supportBundle": {
+      "cliDescription": "儲存本機脫敏診斷包，無需啟動 Vault 服務"
+    },
+    "folderPicker": {
+      "prompt": "選擇媒體目錄"
+    },
+    "scan": {
+      "summary": "✓ {{location}}: {{files}} 檔案 / {{size}} TB / 耗時 {{seconds}}s；附屬檔案未登記 {{sidecars}} 個；清單中已消失 {{gone}} 個；字幕 {{subtitles}} 條（孤立 {{orphans}} 條）；垃圾移入回收站 {{junk}} 個，待複核 {{junkReview}} 個；路徑重複待複核 {{conflicts}} 組",
+      "progress": "  {{seconds}}s  {{files}} 檔案  {{size}} TB"
+    },
+    "reviewCsv": {
+      "moreFiles": "{{names}} 等 {{count}} 份"
+    },
+    "upgradeRepairs": {
+      "video": "影片 {{id}}",
+      "manualAliasKept": "人工別名保持原樣",
+      "item": {
+        "receipt": "更新後自動處理",
+        "existing": "更新已有資料",
+        "background": "後臺更新進度"
+      },
+      "receiptUnreadable": "更新後的處理記錄無法讀取",
+      "receiptRetry": "處理記錄無法讀取，請重試",
+      "mediaPaused": "{{error}}；影片自動補全已暫停，請檢查快取後顯式重試",
+      "displayProbeRetired": "已停用自動顯示尺寸重探，保留已有測量和預覽"
+    },
+    "processingControl": {
+      "scope": {
+        "knownFiles": "本趟處理（已登記檔案，未含未知新增）",
+        "thisRun": "本趟處理",
+        "wholeTask": "整趟任務"
+      },
+      "basis": {
+        "registeredHistory": "根據已登記的 {{count}} 個影片、{{size}} GiB及本機同類歷史耗時粗估",
+        "registeredRough": "根據已登記的 {{count}} 個影片、{{size}} GiB粗估，執行後校準",
+        "counting": "正在統計新目錄的檔案數量和大小",
+        "stageRough": "根據當前階段待處理數量粗估，執行後校準",
+        "allStages": "彙總當前階段與所有待執行階段的剩餘耗時",
+        "measured": "根據當前階段最近完成的 {{count}} 個影片耗時校準"
+      }
+    },
+    "taskResources": {
+      "ownersMissing": "這輪任務尚未登記資源歸屬",
+      "meterMissing": "這輪任務尚未登記傳輸計量",
+      "cpuCounter": "任務 CPU 計數器讀取失敗：{{error}}",
+      "cpuCapacity": "執行端 CPU 可用容量讀取失敗：{{error}}",
+      "readingMissing": "執行端沒有返回資源讀數",
+      "transferMissing": "執行端沒有返回傳輸讀數",
+      "network": {
+        "smb": "SMB 的快取與預讀無法按任務取得實際網速",
+        "fingerprint": "瀏覽器指紋傳輸流量未觀測"
+      }
+    },
+    "processingTraffic": {
+      "metadata": "影片資料",
+      "previews": "預覽與封面",
+      "temporary": "臨時檔案",
+      "mountUnobserved": "掛載快取與預讀未觀測",
+      "mediaReadMissing": "媒體讀取量未知"
+    },
+    "remoteReporting": {
+      "field": {
+        "usage": "Vault 版本、分發方式（Windows／macOS 應用、Docker、wheel 或原始碼）、作業系統型別與版本、CPU 架構與核數、記憶體檔位、Python 版本、執行環境與公開構建編號；每天最多一條活躍日誌和一條日聯絡會話彙總。開啟後自動生成隨機技術例項標識，用於統計受影響例項和升級路徑，與研究標識獨立；關閉後移除本機標識，再開啟生成新值。連續執行時按 UTC 日統計，代表執行中的例項，不代表人數、真實會話或當天有人操作。",
+        "errors": "診斷補充：故障環節、異常鏈、Vault 與白名單框架的程式碼檔名/函式名/行號、結構化錯誤碼、媒體工具故障類別、瀏覽器白名單異常型別與正式指令碼構建對映、客戶端瀏覽器品牌及主要版本與系統大類、HTTP 方法/路由模板/關聯錯誤編號、同類故障次數與統計日期；同一版本的同類故障只上傳一次完整診斷，每天最多 5 條，全部發生次數每 6 小時或退出時合併為計數日誌。盤掉線、媒體缺失或損壞、磁碟滿、超時與資料庫忙等環境條件只統計類別、程式碼位置與次數，不上傳完整診斷。"
+      },
+      "notice": "傳送至 Sentry。不上報錯誤原文、完整日誌、診斷 ZIP、媒體名稱、路徑、網址、觀看記錄或憑據。接收服務會接觸連線 IP；關閉後停止新發送，已傳送的資訊無法撤回。"
+    },
+    "sync": {
+      "sameFile": "本機直接使用共享副本，不需要複製",
+      "sharedOffline": "共享副本所在的盤不可達，本地照常讀寫",
+      "bothMissing": "兩側都沒有資料庫",
+      "sharedMissing": "共享副本不存在，用本地副本播種",
+      "localMissing": "本地副本不存在，從共享副本拉取",
+      "markerMissing": "缺少同步標記，無法判斷兩份資料庫的先後",
+      "writerMismatch": "同一世代的寫入端標記不一致",
+      "diverged": "共享副本已到第 {{shared}} 代，本地仍是第 {{local}} 代且有未回寫的改動",
+      "sharedNewer": "共享副本更新",
+      "localNewer": "本地副本更新",
+      "localDirty": "本地有待回寫的改動",
+      "inSync": "兩側一致",
+      "otherWriter": "當前寫入端是 {{owner}}，本機不能推送",
+      "thisWriter": "本機是寫入端；{{reason}}",
+      "writerIs": "寫入端是 {{owner}}；{{reason}}",
+      "noWriter": "沒有可驗證的寫入端",
+      "takeOverNeedsSync": "接管前必須兩側一致；當前是 {{action}}：{{reason}}",
+      "tookOver": "本機已成為唯一寫入端",
+      "readOnlyConflict": "資料庫處於衝突狀態（{{detail}}），本機暫時只讀。請在托盤執行「同步資料庫」；若提示仍衝突，需按日誌人工處理。",
+      "readOnlyWriter": "資料庫由 {{owner}} 負責寫入，本機當前只能瀏覽。請改在該機器上操作，或在托盤執行「由本機接管資料庫寫入」（要求兩側資料一致）後再試。",
+      "readOnlyOtherMachine": "資料庫由 另一臺機器 負責寫入，本機當前只能瀏覽。請改在該機器上操作，或在托盤執行「由本機接管資料庫寫入」（要求兩側資料一致）後再試。"
+    },
+    "dataStorage": {
+      "cleaned": "已清理{{labels}}，釋放 {{size}}",
+      "cleanedInUse": "已清理{{labels}}，釋放 {{size}}；{{failed}} 個檔案正在使用，未能刪除",
+      "cleanedThenFailed": "已清理{{labels}}，釋放 {{size}}；{{error}}",
+      "cleanedInUseThenFailed": "已清理{{labels}}，釋放 {{size}}；{{failed}} 個檔案正在使用，未能刪除；{{error}}",
+      "relocation": {
+        "unmanaged": "遷移要由托盤或無桌面服務（python -m peach.server）停止並重新啟動 Vault，當前服務是直接啟動的。請改用其中一種方式啟動後再遷移；也可以退出 Vault，手動行動數據目錄，再將 PEACH_DATA_ROOT 設為新位置",
+        "outsideRoot": "部分資料設定在資料目錄之外，請退出 Vault 後手動遷移",
+        "linked": "部分資料使用了目錄連結，請退出 Vault 後手動遷移"
+      },
+      "relocating": "正在遷移資料目錄，Vault 將暫時退出，完成後自動重新開啟。",
+      "relocatingHeadless": "正在遷移資料目錄，服務會暫停，完成後自動恢復，稍後重新整理頁面。",
+      "startFailed": "未能開始遷移：{{error}}",
+      "notRelocated": "資料目錄未能遷移：{{error}}",
+      "notMoved": "資料目錄未遷移，仍在原位置：{{error}}",
+      "moved": "資料目錄已遷移",
+      "startupNotUpdated": "開機自啟與桌面圖示未能更新（{{error}}），請在設定頁重新開啟",
+      "leftovers": "原位置還有檔案未能刪除，確認新位置一切正常後可手動刪除：{{path}}",
+      "copyTitle": "正在遷移 Vault 資料"
+    },
+    "ledgerBackups": {
+      "integrity": {
+        "openFailed": "無法開啟：{{error}}",
+        "foreignKeys": "外部索引鍵檢查發現 {{count}} 條失效引用",
+        "checkFailed": "檢查失敗：{{error}}"
+      },
+      "refused": {
+        "ledgerMissing": "當前資料庫不存在，不清退任何備份",
+        "integrity": "當前資料庫 integrity_check 不是 ok：{{check}}"
+      },
+      "settle": {
+        "interrupted": "上次從備份恢復被中斷",
+        "restoreIncomplete": "恢復沒有完成（{{error}}）",
+        "kept": "{{reason}}；當前賬本完整性檢查通過，保持不變",
+        "completed": "{{reason}}；已用遷好的備份完成恢復",
+        "rolledBack": "{{reason}}；已退回恢復前的賬本",
+        "unresolved": "{{reason}}；當前賬本和恢復前的另存都沒有通過完整性檢查，請從備份列表另選一份恢復",
+        "savedAs": "{{message}}，恢復前的賬本另存在 {{name}}"
+      }
+    },
+    "updateTasks": {
+      "unnamedTask": "後臺任務",
+      "stateUnknown": "任務狀態未知",
+      "libraryProcessing": "館藏資料與預覽處理"
+    },
+    "storageBudget": {
+      "reason": {
+        "diskLow": "{{path}} 可用空間 {{free}} GiB，低於保留值 {{reserve}} GiB",
+        "afterWrite": "{{path}} 預計寫入後",
+        "limitReached": "{{name}} {{amount}} GiB，達到上限 {{limit}} GiB"
+      },
+      "part": {
+        "data": "Vault 資料",
+        "cache": "Vault 快取",
+        "external": "外部快取"
+      },
+      "reasonList": "{{first}}；{{rest}}",
+      "statusUnreadable": "容量檢查記錄讀取失敗：{{error}}",
+      "layoutUnreadable": "容量目錄讀取失敗：{{error}}"
+    },
+    "diagnostics": {
+      "separator": "；",
+      "label": {
+        "configuration": "配置",
+        "database": "資料庫",
+        "schema": "資料庫遷移",
+        "tools": "FFmpeg／OpenSSL",
+        "security": "訪問安全",
+        "dataRoot": "資料目錄",
+        "port": "服務埠",
+        "tasks": "後臺任務",
+        "version": "版本"
+      },
+      "reason": {
+        "configurationUnreadable": "配置檔案無法讀取",
+        "setupIncomplete": "尚未完成首次配置",
+        "configurationReadable": "配置可讀取",
+        "databaseMissing": "資料庫不存在",
+        "databaseEmpty": "資料庫尚未初始化",
+        "databaseUnreadable": "資料庫無法讀取",
+        "databaseSchemaUnreadable": "資料庫結構無法讀取",
+        "databaseReadable": "資料庫可讀取",
+        "schemaCurrent": "遷移校驗通過",
+        "schemaPending": "存在待執行遷移",
+        "schemaMismatch": "遷移記錄與當前程式不一致",
+        "schemaUnavailable": "無法校驗資料庫遷移狀態",
+        "toolsMissing": "未找到：{{names}}",
+        "toolsUnusable": "無法執行：{{names}}",
+        "av1Missing": "FFmpeg 缺少 AV1 軟體解碼器",
+        "toolsUsable": "媒體工具可執行，AV1 軟體解碼器可用",
+        "toolsFound": "工具路徑已找到",
+        "accessUnreadable": "訪問密碼配置無法讀取",
+        "passwordOff": "區域網或公網入口未開啟訪問密碼",
+        "passwordOn": "已開啟訪問密碼",
+        "loopbackOnly": "僅監聽本機",
+        "dataRootDenied": "沒有許可權寫入資料目錄",
+        "dataRootUnwritable": "資料目錄無法寫入",
+        "dataRootWritable": "臨時寫入與清理通過",
+        "hostNotIp": "監聽地址不是 IP，無法檢查埠狀態",
+        "portInUse": "埠正在使用",
+        "portUnknown": "無法確認埠狀態",
+        "portAvailable": "埠當前可用",
+        "taskFailuresUnknown": "任務失敗記錄讀取失敗",
+        "noTaskFailures": "沒有已記錄的任務失敗",
+        "taskFailures": "存在已記錄的任務失敗",
+        "versions": "Vault {{peach}} · Python {{python}}",
+        "databaseMigrating": "正在更新本地資料庫"
+      },
+      "action": {
+        "repairConfiguration": "在本機修復配置檔案",
+        "completeSetup": "完成首次配置",
+        "checkDatabase": "檢查本機資料庫與備份",
+        "checkSchema": "在本機核對資料庫遷移與備份",
+        "updateTools": "更新媒體工具",
+        "checkAccess": "在本機檢查訪問密碼配置",
+        "enablePassword": "在配置中開啟訪問密碼",
+        "fixDataRootPermission": "調整資料目錄的寫入許可權",
+        "checkDataRoot": "檢查資料目錄與可用空間",
+        "viewFailedTasks": "在任務中心檢視失敗任務"
+      }
+    },
+    "libraryDiagnostics": {
+      "group": {
+        "identification": "識別失敗",
+        "metadata": "補資料失敗",
+        "cover": "缺封面",
+        "duration": "缺時長"
+      },
+      "source": {
+        "proxy": "代理連線失敗",
+        "timeout": "來源連線超時",
+        "network": "無法連線來源",
+        "authRequired": "來源要求登入或拒絕當前出口",
+        "challenge": "來源要求人機驗證",
+        "blocked": "來源攔截當前出口",
+        "accountSuspended": "來源臨時停用了登入賬號",
+        "geoRestricted": "來源限制當前地區",
+        "rateLimited": "來源正在限流",
+        "serverError": "來源服務異常",
+        "parseError": "資料解析失敗",
+        "notFound": "上次查詢未命中",
+        "cooling": "已暫時停止訪問來源",
+        "failed": "來源資料讀取失敗",
+        "parsed": "資料解析通過",
+        "parsedBefore": "曾解析成功，近期解析狀態待複查",
+        "connectedOnly": "連線成功，尚未檢查資料解析",
+        "checkedBefore": "已有檢查記錄，解析狀態待複查",
+        "unchecked": "尚無檢查或解析記錄，可在來源和憑證中檢查連線"
+      }
+    },
+    "settingsFile": {
+      "comment": {
+        "header": "Vault 設定檔案。優先順序：環境變數 > 本檔案 > 程式預設值；手動修改後重啟服務生效。\n本檔案儲存在 Vault 資料目錄中；該目錄由 PEACH_DATA_ROOT 或專案旁的 peach-data 決定。\nDocker：本檔案位於 /data/config.toml；將 /data 放在資料卷中，重建容器時保留該卷。\nDocker 中的 /media 是容器內的媒體目錄，宿主機目錄由 Compose 掛載到這裡。\nDocker 部署說明：https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md\n生成入口：peach init（Vault 資料目錄：{{dataRoot}}）",
+        "directories": "Vault 資料目錄下的子目錄，例如 database、logs；省略時使用同名目錄。\n也可填寫絕對路徑。Docker 中相對目錄位於 /data 下；其他目錄需要單獨掛載並保留資料。",
+        "locations": "通常在網頁的媒體目錄中填寫實際目錄即可；Vault 儲存時自動維護本表和 [media.mounts]。\n以下說明供手動編輯配置參考；已有影片按本表查詢檔案，改成不匹配的值會使影片無法讀取。\nlocal、115、pikpak 等鍵表示媒體來源；值是資料庫中影片路徑的目錄字首。\nVault 資料庫在所有系統上都儲存 Windows 格式的路徑，例如 R:\\media\\a.mp4。\n因此 Docker / Linux / macOS 也使用本表；R:\\media 無需在這些系統上實際存在。\n例：本表 local = 'R:\\media'，[media.mounts] local = '/media'。\nVault 會把資料庫中的 R:\\media\\a.mp4 轉換為 /media/a.mp4，再讀取檔案。\n本表必須匹配資料庫中的路徑；Docker / Linux / macOS 搬動實際目錄時保留本表，修改 [media.mounts]。\nWindows 示例：local = ['D:\\Videos', 'E:\\Movies']，直接使用本機媒體目錄。",
+        "libraries": "[media.locations] 中的目錄字首 -> 介面顯示的媒體庫名稱；不寫時取目錄名。\n名稱與路徑表是身份配置的相容投影；媒體庫歸屬以 library_catalog 和 storage_roots 為準。",
+        "libraryIcons": "[media.locations] 中的目錄字首 -> 媒體庫圖示。取值是 peach.media_libraries.LIBRARY_ICONS 裡的圖示名，\n不認識的值忽略：只含一個來源的館藏回落到該來源的圖示，跨來源的用 database。",
+        "costs": "[media.locations] 中的目錄字首 -> 代理流量保護。free 關閉，metered 開啟。",
+        "mounts": "與 [media.locations] 使用相同的媒體來源鍵；值是 Vault 實際讀取檔案的目錄。\nDocker 填容器內路徑，例如 local = '/media'；宿主機目錄在 Compose 的 volumes 中配置。\nLinux / macOS 也使用本機絕對路徑，例如 /mnt/media 或 /Volumes/Media。\n一個來源有多個目錄時，兩表都寫陣列，目錄數量和順序必須相同。\nDocker / Linux / macOS 必須提供實際目錄，否則無法讀取該來源的媒體檔案；媒體記錄仍保留。\nWindows 直接讀取 [media.locations] 中的目錄，無需填寫本表。",
+        "server": "Docker 服務固定監聽 0.0.0.0:8900；宿主機訪問地址與埠由 Compose 配置。\n此處 host、port 用於直接執行 peach serve；Docker 入口引數優先。\nmdns_name 在區域網裡必須唯一：兩臺機器同名會互相搶佔。\nreview_writer_origin 是允許修改資料庫的裝置的地址；只讀裝置通過它獲取待確認資料。\n留空表示本機不顯示另一臺裝置的待確認資料。",
+        "replication": "兩臺電腦之間的資料庫複製設定（ADR-0017）；只有一臺允許修改資料庫，另一臺只讀。\n單機與獨立 Docker 部署保持 enabled = false。\n關閉時不啟動同步觀察器、不探測 SMB；桌面托盤不顯示 Ledger 選單項。\nshared_root 是兩臺電腦交換資料庫副本的目錄；留空時使用 Vault 資料目錄旁的 peach-sync。\nsmb_* 用於連線另一臺電腦的共享目錄；留空時不連線共享目錄。",
+        "tunnel": "Cloudflare Tunnel 預設關閉；開啟前必須先設定訪問密碼。\n按環境變數 PEACH_CLOUDFLARED、binary、內建包、PATH 的順序尋找 cloudflared；\n設了環境變數時不讀 binary。\nmode = \"quick\" 是隨機地址的臨時連結；\"named\" 用自建命名隧道，只在原始碼開發\n環境可用，需要 hostname（Cloudflare 後臺繫結的公開主機名）和 token（隧道令牌）。\ntoken 是憑據：這個檔案是它唯一的存放處，不要複製到別處，也不要提交進 Git。"
+      }
+    },
+    "followDiscovery": {
+      "idExact": "站內 id 精確匹配",
+      "nameExact": "創作者名精確匹配",
+      "namePrefix": "創作者名以該詞開頭",
+      "nameContains": "創作者名包含該詞",
+      "fanboxOfficial": "FANBOX 官方資料與歸檔身份一致",
+      "authorPage": "作者頁存在",
+      "tagHasWorks": "站內標籤 {{tag}} 下有作品",
+      "tagExists": "站記憶體在標籤 {{tag}}",
+      "tagCount": "站內標籤 {{tag}} 下有 {{count}} 件作品",
+      "tagPrefixCount": "站內標籤以該詞開頭：{{tag}} 下有 {{count}} 件作品",
+      "tagPrefixExists": "站記憶體在以該詞開頭的標籤 {{tag}}",
+      "withTagType": "{{evidence}}，站上歸為{{kind}}",
+      "tagType": {
+        "artist": "作者",
+        "character": "角色",
+        "copyright": "作品",
+        "metadata": "後設資料",
+        "general": "標籤"
+      },
+      "googleSearch": "用 Google 繼續查詢 F95zone",
+      "googleSearchReason": "F95zone 站內索引未命中，請核對搜尋結果裡的真實執行緒連結",
+      "threadTitle": "執行緒 {{thread}}",
+      "searchTitle": "站內搜尋按標題命中「{{query}}」",
+      "searchTitlePrefix": "站內搜尋按標題開頭命中「{{query}}」",
+      "withForumLabels": "{{evidence}}，版塊標籤 {{labels}}",
+      "threadExists": "執行緒存在",
+      "categoryHit": "{{category}} 分類命中",
+      "withVersion": "{{evidence}}，當前版本 {{version}}",
+      "profileHandle": "F95 首樓名片上的手柄 {{handle}}：{{evidence}}"
+    },
+    "followSecrets": {
+      "why": {
+        "fanbox": "公開列表不需要登入；帖子詳情被 FANBOX 驗證頁攔住時，可用瀏覽器會話取得正文、多圖和外部資源連結。",
+        "gofile": "用於展開 Gofile 檔案頁，取得其中的圖片和影片列表；Gofile 當前要求 Premium 才能讀取 contents API，不配置仍會保留檔案頁連結。",
+        "iwara": "公開作者影片無需登入；有訪問限制的影片需要賬號訪問權及有效登入憑據。",
+        "rule34xxx": "網頁版掛了 Cloudflare 驗證碼，Vault 不繞驗證碼，只能走官方 API。",
+        "f95zone": "發現更新不需要登入；只有取附件和 masked 下載連結才需要會話。",
+        "simpcity": "站點不讓遊客讀帖，檢查更新必須帶登入會話；前面的 DDoS-Guard 對標準桌面瀏覽器標識不出質詢，Vault 也不解任何質詢，cookie 失效就原樣報錯。"
+      },
+      "howto": {
+        "fanbox": "登入 FANBOX 後，從一次成功的 api.fanbox.cc/post.info 請求複製整條 Cookie 請求頭。",
+        "gofile": "登入 Premium Gofile 賬戶後，在個人資料頁複製 API token。",
+        "iwara": "登入 Iwara 後，從成功的 apiq.iwara.tv/video 請求複製 Authorization 中 Bearer 後的值，填寫 access_token。令牌過期後需重新複製。",
+        "rule34xxx": "登入後在賬號設定頁生成 API key，把 user_id 和 api_key 寫進憑據檔案。",
+        "f95zone": "登入後從瀏覽器複製整條 Cookie 請求頭，寫進憑據檔案的 cookie 欄位。",
+        "simpcity": "登入後從瀏覽器複製整條 Cookie 請求頭，寫進憑據檔案的 cookie 欄位。"
+      }
+    },
+    "subtitles": {
+      "language": {
+        "zh-Hans": "簡體中文",
+        "zh-Hant": "繁體中文",
+        "zh": "中文",
+        "en": "英語",
+        "ja": "日語",
+        "ko": "韓語"
+      }
+    },
+    "metadata": {
+      "authWall": {
+        "credentialAdvice": "換一份憑據後重跑",
+        "status": "來源返回 {{status}}，{{advice}}",
+        "redirect": "重定向終點落在 {{path}}，{{advice}}",
+        "loginPage": "{{page}}，{{advice}}",
+        "javdbLoginPage": "javdb 登入頁",
+        "ambiguous": "來源返回 {{status}}：可能是憑據失效，也可能是出口 IP 被封，先看站點是否要求登入再決定換憑據還是等"
+      },
+      "warning": {
+        "performerRepeated": "來源演員名含重複片段，已規範化：{{original}} → {{name}}",
+        "releaseDateInvalid": "來源發行日期無效，已忽略：{{value}}",
+        "releaseDateNormalized": "來源發行時間已規範化為日期：{{value}} → {{normalized}}",
+        "tooManyLinks": "來源返回 {{count}} 個連結；候選只保留前 {{limit}} 個，完整值仍在原始快照",
+        "valueRepeated": "來源值含重複片段，已規範化：{{original}} → {{name}}"
+      },
+      "evidence": {
+        "runtime": "{{minutes}} 分鐘",
+        "poster": "海報（{{host}}）",
+        "cover": "封面（{{host}}）",
+        "trailer": "預告片（{{host}}）",
+        "screenshots": "{{count}} 張截圖（{{hosts}}）",
+        "screenshotsMore": "{{count}} 張截圖（{{hosts}} 等）",
+        "externalSource": "外部來源"
+      }
+    },
+    "javdbBrowserLogin": {
+      "waiting": "請在開啟的瀏覽器視窗中登入 JavDB。登入後會自動儲存會話。",
+      "done": "已連線 JavDB，登入會話已儲存。",
+      "cancelled": "已取消 JavDB 登入。",
+      "windowClosed": "JavDB 登入視窗已關閉。",
+      "timeout": "在 {{minutes}} 分鐘內未完成 JavDB 登入，請重新開啟登入視窗。",
+      "failed": "未能儲存 JavDB 登入會話。請重新連線或手動匯入 Cookie。",
+      "browserMissing": "未找到可用的本機瀏覽器，請手動匯入 JavDB Cookie。",
+      "proxyWithCredentials": "瀏覽器無法使用帶認證的來源代理。請檢查連線方式或手動匯入 JavDB Cookie。"
+    },
+    "sourceBrowserLogin": {
+      "waiting": "請在開啟的瀏覽器視窗中登入。確認會話後會自動儲存。",
+      "done": "已連線，登入會話已儲存。",
+      "cancelled": "已取消登入。",
+      "windowClosed": "登入視窗已關閉。",
+      "timeout": "在 {{minutes}} 分鐘內未確認登入會話。請重新開啟登入視窗。",
+      "failed": "未能儲存登入會話。請重新連線或手動配置憑據。",
+      "browserMissing": "未找到可用的本機瀏覽器，請手動配置憑據。",
+      "proxyWithCredentials": "瀏覽器無法使用帶認證的代理。請檢查連線方式或手動配置憑據。"
+    },
+    "sourceChecks": {
+      "sampleMatched": "已查詢並核對樣本 {{code}}。",
+      "sampleMissing": "未找到樣本 {{code}}，請檢查來源查詢是否可用。",
+      "sampleIncomplete": "樣本 {{code}} 的身份或標題未能核對。",
+      "mobileBroadbandHint": "中國移動寬頻直連 DMM 圖片主機常在握手後被斷開，請把 DMM / FANZA 的連線方式設成 Vault 代理。",
+      "target": {
+        "page": "來源頁面",
+        "lookup": "作品樣本查詢",
+        "session": "登入會話",
+        "cdn": "圖片 CDN"
+      },
+      "cooldown": "已暫時停止訪問來源，請稍後重試。",
+      "proxy": "代理連線失敗，請檢查 Vault 代理。",
+      "timeout": "來源連線超時，請稍後重試或檢查連線方式。",
+      "cdnUnreachable": "無法連線來源。{{hint}}",
+      "unreachable": "無法連線來源，請檢查連線方式。",
+      "challenge": "來源返回人機驗證頁，請檢查來源驗證狀態或更換出口。",
+      "rateLimited": "來源正在限流，請稍後重試。",
+      "notFound": "來源檢查地址不存在，請核對站點地址。",
+      "signIn": "來源要求登入或驗證，請在官網完成登入後重試。",
+      "sessionMissing": "請先儲存 JavDB Cookie。",
+      "sessionRejected": "JavDB 要求重新登入。請在官網登入後更新 Cookie。",
+      "sessionVerified": "JavDB 登入會話有效。",
+      "sessionUnconfirmed": "未能確認 JavDB 登入狀態。請檢視官網個人資料頁是否能開啟。",
+      "reason": "{{reason}}。",
+      "unavailable": "來源暫不可用，請稍後重試。",
+      "needsCode": "片商官網按番號選擇，請輸入館藏番號檢查高畫質封面。",
+      "noImageHost": "這個來源沒有固定的圖片主機，圖片這一跳未檢查。"
+    },
+    "sourcePreflight": {
+      "outcome": {
+        "ok": "可連線",
+        "auth": "登入或人機驗證",
+        "http": "HTTP 錯誤",
+        "cooldown": "暫時停止訪問",
+        "network": "網路失敗",
+        "skipped": "未檢查"
+      }
+    },
+    "scrapingAccess": {
+      "makers": "片商官網",
+      "unreachable": "無法連線來源，請檢查該來源的網路設定"
+    },
+    "feeds": {
+      "kind": {
+        "javdbActor": "JAV 訂閱",
+        "dmmActress": "JAV 訂閱 · DMM"
+      }
+    },
+    "followCheck": {
+      "coolingDown": "本次跳過 {{provider}}。來源限制了請求頻率，請在 {{seconds}} 秒後重試"
+    },
+    "followEvidence": {
+      "runLabel": "刪除舊快照",
+      "stoppedByUser": "使用者停止任務"
+    },
+    "followStore": {
+      "evidenceUnwritable": "無法寫入證據目錄 {{path}}：{{error}}"
+    },
+    "timelineSheets": {
+      "stoppedByUser": "已按停"
+    },
+    "fc2Similarity": {
+      "commentOnly": "匿名評論等價標記只作候選",
+      "collection": "涉及合集，只能複核分片關係，不能整體合併",
+      "notInLedger": "其中一個番號尚不在本地 ledger",
+      "partConflict": "本地檔案分片標記不同",
+      "reason": "{{left}} ↔ {{right}}；證據：{{kinds}}"
+    },
+    "fc2Sellers": {
+      "nameMatchesAccounts": "同名命中多個賬號",
+      "nameOtherAccount": "同名對應不同 FC2 賬號",
+      "sharedName": "不同 FC2 賬號使用相同賣家名稱",
+      "conflictingAccounts": "作品來源給出不同賣家賬號",
+      "evidence": "作品 {{code}} 的販売者：{{name}}；賬號 {{account}}",
+      "rejectedName": "攝取判定不收這個賣家名"
+    },
+    "westernProfiles": {
+      "conflict": {
+        "officialExists": "已有官網",
+        "otherAccount": "{{site}} 已登記另一個賬號",
+        "otherPage": "{{host}} 已登記另一頁"
+      }
+    },
+    "resourceIdentification": {
+      "onlineCandidate": "聯網識別候選，需核對來源頁"
+    },
+    "followSources": {
+      "linkEvidence": "連結直接指明",
+      "iwaraExternalPlayer": "Iwara 此條目使用外部播放器，請開啟來源頁面觀看",
+      "postTitle": "{{site}} 帖子 {{post}}"
+    },
+    "fanbox": {
+      "cover": "封面",
+      "image": "圖片 {{number}}",
+      "file": "檔案 {{number}}"
+    },
+    "seesaa": {
+      "reviewCast": "社群 Wiki 的出演斷言需要人工複核；人物頁連結不自動合併藝名",
+      "incompleteCast": "出演欄含未識別或不確定內容，無法確認完整出演名單"
+    },
+    "resourceSearch": {
+      "requestTimedOut": "請求超時",
+      "connectionFailed": "無法訪問",
+      "unauthorized": "需要身份驗證（HTTP 401）",
+      "accessDenied": "拒絕訪問（HTTP 403）",
+      "rateLimited": "請求被限流（HTTP 429）",
+      "httpFailure": "請求失敗（HTTP {{status}}）",
+      "invalidResponse": "響應格式無效",
+      "indexerRejected": "索引器返回錯誤",
+      "requestFailed": "請求失敗",
+      "reject": {
+        "code": "番號不符",
+        "size": "體積不在區間",
+        "seeders": "沒有人做種",
+        "hash": "取不到 infohash"
+      },
+      "rejectedCount": "{{reason}} {{count}} 條",
+      "allRejected": "索引器返回了 {{total}} 條結果，都沒通過篩選：{{counts}}",
+      "noIndexer": "沒有啟用備用索引器",
+      "busy": "資源搜尋正在進行，請稍後重試",
+      "indexerFailed": "{{indexer}}：請求失敗或響應格式不正確，請檢查索引器",
+      "indexerError": "{{indexer}}：{{error}}",
+      "allFailed": "所有索引器都未能完成搜尋"
+    },
+    "javdbPublic": {
+      "magnetsUnfetched": "JavDB 磁鏈區查詢失敗：{{error}}",
+      "reviewPagesQueried": "已查詢前 {{pages}} 頁評論資源。",
+      "commentsUnfetched": "JavDB 評論區查詢失敗：{{error}}"
+    },
+    "javdb": {
+      "commentSource": "JavDB 評論"
+    },
+    "magnetChain": {
+      "staleReused": "已沿用上次結果：{{error}}",
+      "sourceFailed": "{{source}}：{{error}}",
+      "sourceUnfetched": "{{source}}：搜尋失敗",
+      "incomplete": "部分來源搜尋失敗，請稍後重試。"
+    },
+    "wantsMagnets": {
+      "linksUnfetched": "資源連結查詢失敗，請稍後重試。",
+      "chainUnfetched": "資源搜尋失敗，請稍後重試。"
+    },
+    "javBrowser": {
+      "sourceFailures": "{{failures}}",
+      "sourceFailuresWaiting": "{{error}}，等待自動重試",
+      "searchRetriesExhausted": "自動重試 {{attempts}} 次後搜尋仍失敗。{{error}}",
+      "noMatchWithSourceFailure": "其餘來源沒找到。{{error}}。來源恢復後自動補查",
+      "idle": "可以加入 Vault 館藏",
+      "queued": "等待搜尋磁力",
+      "searching": "正在搜尋磁力",
+      "submitted": "雲下載進行中",
+      "ingested": "已加入 Vault 館藏",
+      "owned": "館藏已有該番號影片",
+      "failed": "新增失敗，可重試",
+      "noMatch": "未找到可自動下載的磁力，可重試",
+      "noMatchSourcesPaused": "其餘來源沒找到。{{sources}} 搜尋失敗，恢復後自動補查",
+      "searchFailedWith": "資源搜尋失敗：{{error}}",
+      "noOtherMagnet": "沒有其他可用磁力，可在 Vault 手動選擇資源",
+      "disabled": "瀏覽器新增已關閉",
+      "searchUnavailable": "資源搜尋暫不可用，請在 Vault 檢查來源後重試",
+      "retriesExhausted": "自動重試 {{attempts}} 次後仍未完成；搜尋或雲下載提交失敗，請在 Vault 檢查來源和下載渠道後重試",
+      "submitFailed": "搜尋或雲下載提交失敗，請在 Vault 檢查來源和下載渠道後重試",
+      "retryWaiting": "暫時不可用，等待自動重試",
+      "sourcesWaiting": "{{sources}} 搜尋失敗，等待自動重試",
+      "sourcesUnfetched": "{{sources}} 搜尋失敗",
+      "searchFailedWaiting": "資源搜尋失敗：{{error}}；等待自動重試",
+      "sourcesExhausted": "{{sources}} 自動重試 {{attempts}} 次後仍無法完成搜尋"
+    },
+    "followCreators": {
+      "evidence": {
+        "source": "{{provider}} 關注來源本身",
+        "archived": "{{provider}} 歸檔的原站賬號 {{account}}",
+        "profileCard": "{{provider}} 名片 {{account}}"
+      },
+      "hold": {
+        "sameKeyFiled": "同一名字鍵的來源已建檔",
+        "sameKeySplit": "同一名字鍵的來源分屬幾個實體",
+        "notAName": "名字是平臺、目錄或轉載站",
+        "nameTaken": "資料庫裡已有同名創作者",
+        "namesCollide": "幾組關注作者歸一成同一個名字"
+      },
+      "held": "{{name}}（{{reason}}）"
+    },
+    "downloadPostprocess": {
+      "waiting": "等待識別正片並整理",
+      "noTemplate": "未配置整理模板",
+      "keepTorrentFiles": "保留 qBittorrent 檔案的原路徑，以便繼續做種",
+      "noVerifiedRename": "{{location}} 缺少官方核驗改名通道",
+      "nothingToOrganize": "無需整理",
+      "recognizing": "正在識別正片",
+      "doneSkipped": "正片已繫結，資料已採集；整理跳過：{{reason}}",
+      "done": "正片已繫結，資料已採集並完成整理",
+      "donePending": "{{summary}}；部分資料等來源恢復後重新採集：{{pending}}"
+    },
+    "browserTransport": {
+      "trafficUnobserved": "瀏覽器採集流量未觀測"
+    },
+    "followBackfill": {
+      "rule34-details": "補齊 rule34.xxx 細節",
+      "rule34video-characters": "補記 rule34video 角色"
+    },
+    "downloadsQbittorrent": {
+      "addressMissing": "還沒有填寫 qBittorrent 地址",
+      "credentialsMissing": "還沒有填寫 qBittorrent 使用者名稱和密碼",
+      "savePathMissing": "還沒有填寫 qBittorrent 儲存目錄",
+      "mediaRootMissing": "還沒有選擇對應的媒體庫目錄",
+      "savePathUnavailable": "預設儲存目錄讀取失敗：{{details}}",
+      "action": {
+        "login": "登入",
+        "readVersion": "讀取版本",
+        "readWebapiVersion": "讀取 WebAPI 版本",
+        "readPreferences": "讀取 qBittorrent 設定",
+        "readTorrents": "讀取 qBittorrent 任務",
+        "addTorrent": "提交任務",
+        "deleteTorrent": "取消任務"
+      }
+    }
+  },
+  "taste": {
+    "items": "{{items}}",
+    "category": {
+      "feet": "足系",
+      "animation": "3D/動畫",
+      "cosplay": "制服/角色扮演",
+      "breasts": "乳系",
+      "oral": "口交",
+      "glans": "馬眼/尿道/龜頭",
+      "asmr": "ASMR/音聲",
+      "gameDoujin": "遊戲同人",
+      "leaks": "反差/洩密/探花"
+    },
+    "evidence": {
+      "watched": "觀看與反饋",
+      "collection": "館藏積累",
+      "browsing": "瀏覽記錄",
+      "downloads": "主動下載",
+      "bookmarks": "瀏覽器書籤",
+      "follows": "關注",
+      "peach": "Vault"
+    },
+    "headline": {
+      "browserAndPeach": "瀏覽興趣以{{category}}為主，Vault 中穩定出現{{tags}}。",
+      "browserOnly": "瀏覽興趣目前以{{category}}為主，Vault 觀看證據仍偏少。",
+      "peachOnly": "Vault 觀看行為目前更集中在{{tags}}。",
+      "notEnough": "證據還不足以形成穩定口味結論。"
+    },
+    "point": {
+      "browsing": "瀏覽主線",
+      "peach": "Vault 印證",
+      "shared": "共同訊號",
+      "unverified": "待驗證"
+    },
+    "confidence": {
+      "high": "可信度較高",
+      "medium": "可信度中等",
+      "early": "仍在學習"
+    },
+    "explore": {
+      "title": "探索 {{tag}}",
+      "corroborated": "瀏覽訊號 {{signals}} 次 · 館藏 {{items}} 部 · 已有觀看印證",
+      "uncorroborated": "瀏覽訊號 {{signals}} 次 · 館藏 {{items}} 部 · 尚無觀看印證"
+    },
+    "next": {
+      "follow": "追蹤常訪創作者",
+      "review": "補齊館藏證據",
+      "reviewDetail": "{{untagged}} 項待補 Tag · {{unidentified}} 項待補身份",
+      "feedback": "去館藏評價作品",
+      "feedbackDetail": "當前喜歡 {{liked}} · 不合口味 {{disliked}}"
+    },
+    "flow": {
+      "otherSites": "其他網站",
+      "otherCreators": "其他創作者"
+    },
+    "dimension": {
+      "performer": "出演者偏好",
+      "creator": "創作者偏好",
+      "tag": "標籤偏好",
+      "studio": "廠牌偏好",
+      "series": "系列偏好",
+      "era": "發行年代偏好",
+      "length": "時長偏好"
+    },
+    "reason": {
+      "line": "{{dimension}}：{{names}}（{{sources}}）",
+      "nearDistribution": "與你的館藏和觀看分佈接近"
+    },
+    "refreshWarning": "{{browser}} · {{profile}}：{{reason}}",
+    "bookmarkProfile": "{{profile}} · 書籤",
+    "volume": {
+      "115": {
+        "name": "115 網盤",
+        "numbered": "115 網盤 {{index}}"
+      },
+      "system": {
+        "name": "系統盤",
+        "numbered": "系統盤 {{index}}"
+      },
+      "local": {
+        "name": "資源盤",
+        "numbered": "資源盤 {{index}}"
+      },
+      "pikpak": {
+        "name": "PikPak 網盤",
+        "numbered": "PikPak 網盤 {{index}}"
+      }
+    },
+    "qualityBand": {
+      "low": "低畫質"
+    },
+    "report": {
+      "title": "瀏覽記錄口味分析",
+      "generatedAt": "生成時間：{{time}}",
+      "range": "範圍：{{start}} 至 {{end}}",
+      "none": "無",
+      "visits": "訪問記錄：{{count}}",
+      "bookmarks": "瀏覽器書籤：{{count}}",
+      "sources": "資料來源：{{count}}",
+      "privacy": "隱私：報告不含完整 URL、頁面標題或原始搜尋記錄；所有結論均為 candidate。",
+      "candidate": "候選",
+      "signals": "訊號數",
+      "nothingExtracted": "未提取到",
+      "section": {
+        "categories": "口味維度候選",
+        "tags": "Tag 候選",
+        "creators": "創作者候選",
+        "domains": "高頻域名"
+      }
+    }
+  },
+  "tray": {
+    "desktopAlerts": {
+      "startup": "Vault 啟動遇到問題，請檢視啟動診斷。",
+      "service": "Vault 服務持續不可用，請檢視系統診斷。",
+      "database": "Vault 無法讀取媒體庫資料庫，請檢視系統診斷。",
+      "capacity": "容量保護已暫停部分後臺處理，請檢視容量設定。"
+    },
+    "listSeparator": "、",
+    "clauseSeparator": "；",
+    "menu": {
+      "tooltip": "Vault",
+      "open": "開啟 Vault",
+      "reopenSetup": "重新開啟設定頁",
+      "configure": "配置 Vault",
+      "status": "狀態：{{status}}",
+      "address": "地址：{{url}}",
+      "fullConfiguration": "檢視完整配置",
+      "syncSource": "同步開發進度",
+      "syncLedger": "同步資料庫",
+      "takeOwnership": "由本機接管資料庫寫入",
+      "restart": "重啟服務",
+      "logs": "檢視日誌",
+      "diagnostics": "匯出診斷報告",
+      "versions": "版本與更新",
+      "checkUpdates": "檢查更新",
+      "quit": "退出 Vault"
+    },
+    "title": {
+      "ledger": "Vault 資料庫",
+      "ledgerFailed": "Vault 資料庫同步失敗",
+      "diagnostics": "Vault 診斷報告",
+      "versions": "Vault 版本與更新",
+      "sourceSync": "Vault 開發進度",
+      "sourceSyncFailed": "Vault 開發進度失敗",
+      "startFailed": "Vault 啟動失敗"
+    },
+    "health": {
+      "notChecked": "未檢測",
+      "statusCode": "狀態碼 {{code}}",
+      "noResponse": "無響應",
+      "stopped": "已停止",
+      "ok": "正常",
+      "okDetail": "正常（{{detail}}）",
+      "failed": "異常",
+      "failedDetail": "異常（{{detail}}）",
+      "starting": "啟動中"
+    },
+    "status": {
+      "running": "執行中",
+      "partial": "部分服務異常",
+      "down": "服務未執行",
+      "waitingSetup": "等待完成首次設定"
+    },
+    "readiness": {
+      "configured": "未初始化",
+      "web": "頁面檔案缺失",
+      "database": "資料庫打不開",
+      "schema": "資料庫結構與遷移不一致",
+      "noResponse": "{{service}} 就緒檢查無響應（{{error}}）",
+      "notReady": "{{service}} 未就緒：{{detail}}"
+    },
+    "ledger": {
+      "undecidable": "未同步：無法判定資料庫狀態（{{error}}）",
+      "notTakenOver": "未接管：{{reason}}；先掛上共享副本所在的盤。",
+      "notSynced": "未同步：{{reason}}",
+      "result": "資料庫同步：{{action}} · {{reason}}",
+      "replicationOff": "未同步：replication.enabled = false，這臺機器不做資料庫複製",
+      "external": "未同步：{{services}} 服務不歸本托盤管理",
+      "noOutput": "資料庫同步沒有輸出",
+      "startFailed": "資料庫同步啟動失敗：{{error}}",
+      "timedOut": "資料庫同步超過 {{seconds}} 秒沒有結束，已終止",
+      "notRecovered": "{{output}}；服務未能在 20 秒內恢復",
+      "stoppingForSync": "正在安全停止服務並同步…",
+      "stoppingForTakeover": "正在安全停止服務並接管寫入…",
+      "decidingForSync": "正在判定資料庫狀態並同步…",
+      "decidingForTakeover": "正在判定資料庫狀態並接管寫入…"
+    },
+    "setup": {
+      "loaded": "配置已載入，正在啟動服務：{{url}}",
+      "scanFailed": "首次掃描沒能啟動：{{error}}",
+      "scanStarted": "首次掃描已在後臺開始，進度寫在 {{path}}"
+    },
+    "prepare": {
+      "noOutput": "退出碼 {{code}}，沒有輸出",
+      "timedOut": "{{command}} 超過 {{seconds}} 秒沒有結束，已終止",
+      "frozen": "打包程序不載入專案 venv，依賴由重啟指令碼核對",
+      "noLock": "沒有 uv.lock：{{path}}",
+      "noVenv": "沒有專案 venv：{{path}}",
+      "noUv": "PATH 和 winget 安裝目錄裡都找不到 uv",
+      "uvFailed": "uv 沒能執行：{{error}}",
+      "dependenciesCurrent": "專案 venv 與 uv.lock 一致",
+      "checkFailed": "核對依賴失敗：{{output}}",
+      "stale": "專案 venv 與 uv.lock 不一致，要裝 {{count}} 個包",
+      "staleListed": "專案 venv 與 uv.lock 不一致，要裝 {{count}} 個包：{{packages}}",
+      "staleMore": "專案 venv 與 uv.lock 不一致，要裝 {{count}} 個包：{{packages}}等",
+      "syncFailed": "uv sync 失敗：{{output}}",
+      "synced": "已按 uv.lock 同步依賴（{{check}}，用時 {{seconds}} 秒）",
+      "databaseMissing": "資料庫不存在：{{path}}",
+      "notMigrating": "不遷移：{{reason}}",
+      "migrateStartFailed": "遷移沒能啟動：{{error}}",
+      "statusFailed": "migrate status 失敗：{{output}}",
+      "statusNoPending": "migrate status 沒有報待遷移數：{{output}}",
+      "migrationsCurrent": "資料庫結構已是最新",
+      "upgradeFailed": "執行 {{count}} 個待遷移時失敗，資料庫目錄裡有遷移前備份：{{output}}",
+      "appliedVersions": "已執行遷移 {{versions}}，遷移前備份 {{backup}}",
+      "appliedCount": "已執行遷移 {{count}} 個，遷移前備份 {{backup}}",
+      "notObtained": "未知",
+      "tasksUnreadable": "拒絕重啟：讀不了任務表（{{error}}）；確認沒有任務在跑後加 --force",
+      "tasksBlocking": "拒絕重啟：這些任務重啟後續跑不了：{{tasks}}；等它們結束，或加 --force",
+      "noTaskTable": "資料庫裡還沒有可判的任務表：{{error}}",
+      "venvInUse": "拒絕重啟：{{reason}}，但這些程序還在用專案 venv：PID {{pids}}；先停掉它們再重啟",
+      "ready": "服務已就緒",
+      "stillStarting": "服務仍在啟動，請檢視托盤狀態",
+      "notStarted": "服務未能啟動，請檢視托盤狀態和日誌",
+      "staleHint": "{{message}}；點托盤「重啟服務」會整體重啟托盤並同步依賴"
+    },
+    "restart": {
+      "syncing": "{{reason}}，正在整體重啟托盤以同步依賴…",
+      "spawnFailed": "整體重啟托盤沒能啟動（{{error}}），只重啟子服務。",
+      "pending": "整體重啟托盤還沒有結果，詳情見 tray-restart.out.log。",
+      "exitCode": "退出碼 {{code}}",
+      "incomplete": "整體重啟托盤沒有完成：{{message}}。只重啟子服務。",
+      "stillStarting": "服務仍在啟動，請檢視托盤狀態。",
+      "notRecovered": "服務未能在 20 秒內恢復，請檢視日誌。",
+      "notRecoveredProblems": "服務未能在 20 秒內恢復，請檢視日誌；{{problems}}。",
+      "withProblems": "服務已重啟，但{{problems}}",
+      "strayServices": "拒絕重啟：舊托盤名下只有 {{count}} 個子服務，埠由不歸它管的 serve 程序佔著（PID {{pids}}），重啟托盤換不掉它們",
+      "stopMessageFailed": "托盤停止訊息傳送失敗",
+      "oldTrayStillRunning": "托盤未在期限內正常退出；未強殺、未另啟",
+      "oldServicesStillRunning": "舊托盤已退出，但它的子服務未在期限內退出；未另啟",
+      "newTrayExited": "新托盤退出，程式碼 {{code}}",
+      "newTrayMissing": "新托盤視窗未在期限內出現",
+      "newTrayServices": "新托盤（PID {{pid}}）已起，但名下只有 {{count}} 個子服務：埠可能被不歸它管的程序佔著",
+      "rollbackFailed": "{{reason}}；回滾失敗，生產入口停在新二進位制：{{error}}",
+      "rolledBackNotStarted": "{{reason}}；已回滾到備份，但舊托盤也沒起來",
+      "rolledBack": "{{reason}}；已回滾到備份並重開舊托盤",
+      "notPrepared": "{{result}}，但執行環境沒有備齊：{{note}}",
+      "targetInvalid": "拒絕重啟：入口不存在或不是 Peach.exe：{{path}}",
+      "serviceMissing": "拒絕重啟：服務入口不存在：{{path}}",
+      "windowNotUnique": "拒絕重啟：沒有找到唯一且路徑匹配的 Vault 托盤視窗",
+      "swapFailed": "換二進位制失敗，已按原樣重開舊托盤：{{error}}",
+      "swapFailedNotStarted": "換二進位制失敗，且舊托盤未能重開：{{error}}",
+      "restarted": "托盤已正常重啟並重新擁有 HTTP/HTTPS 子服務",
+      "sourceWindowNotUnique": "拒絕重啟：沒有找到唯一且命令列匹配的原始碼托盤視窗",
+      "notSourceTray": "拒絕重啟：托盤視窗的命令列裡沒有 peach.tray，照原樣重啟會起錯東西",
+      "sourceServiceMissing": "拒絕重啟：原始碼托盤旁沒有服務入口 {{path}}",
+      "sourceRestarted": "原始碼托盤已正常重啟並重新擁有 HTTP/HTTPS 子服務"
+    },
+    "diagnostics": {
+      "savedOpenFailed": "診斷報告已儲存：\n{{path}}\n\n視窗或開啟操作未完成：{{error}}",
+      "saved": "診斷報告已儲存：{{name}}",
+      "savedLine": "Vault 診斷報告：診斷報告已儲存：{{path}}",
+      "savedChoose": "診斷報告已儲存，可開啟目錄或檔案。",
+      "openDirectory": "開啟目錄",
+      "openFile": "開啟檔案",
+      "close": "關閉"
+    },
+    "update": {
+      "checking": "正在檢查更新…"
+    },
+    "sourceSync": {
+      "checking": "正在檢查更新通道…",
+      "notFrozen": "當前不是打包托盤，原始碼已是最新。",
+      "standalone": "獨立測試包不自建托盤；請下載新版並完整解壓替換程式目錄。",
+      "buildCurrent": "托盤構建與檢出一致（{{build}}）。",
+      "notPackaged": "檢出比托盤構建新，但改動不進打包產物，托盤無需重建。",
+      "pendingMismatch": "待應用記錄與當前程式碼不一致，需要人工檢查。",
+      "restarted": "服務已重啟。",
+      "notRecovered": "服務未能恢復，請檢視日誌。",
+      "withProblems": "{{result}}但{{problems}}。",
+      "done": "{{message}}{{result}}",
+      "restartingMenuBar": "{{message}}正在重啟選單欄項…",
+      "menuBarRestartFailed": "程式碼已同步，但選單欄項重啟失敗；服務已恢復。",
+      "menuBarManual": "{{message}}服務已重啟；選單欄項本身要手動退出重開才會生效。",
+      "noPowerShell": "程式碼已快進，但找不到 PowerShell，未執行測試或重啟服務。",
+      "inputsKeptChanging": "測試期間程式碼或依賴持續變化，三次驗證都沒有生成有效記錄，請稍後重試。",
+      "testsFailed": "程式碼已快進，但完整測試失敗；服務與托盤均未重啟，請檢視日誌。",
+      "testsTimedOut": "程式碼已快進，但完整測試超時未結束，已終止；服務與托盤均未重啟，請檢視日誌。",
+      "testsPassed": "程式碼與完整測試已通過。",
+      "manualTray": "程式碼與完整測試已通過；當前不是打包托盤，托盤程序需手動重開。",
+      "trayExeMissing": "程式碼與測試已通過，但找不到當前托盤 EXE，未執行替換。",
+      "buildFailed": "程式碼與測試已通過，但新托盤構建失敗；舊托盤和服務保持執行。",
+      "packagedMigrationsFailed": "新托盤未通過打包遷移資源檢查；舊托盤和服務保持執行。",
+      "helperIncomplete": "新托盤已構建，但替換助手不完整；舊托盤和服務保持執行。",
+      "helperFailed": "新托盤已構建，但替換助手啟動失敗；舊托盤和服務保持執行。",
+      "replacing": "程式碼、完整測試和新托盤檢查均已通過；正在安全替換並重啟。"
+    },
+    "startup": {
+      "handoffFailed": "無法獨立啟動托盤：{{details}}"
+    },
+    "installer": {
+      "toolsFailed": "媒體工具準備失敗：{{error}}"
+    },
+    "uninstallFailed": "解除安裝未能啟動：{{error}}",
+    "sparkle": {
+      "noMigrationHead": "本機不能遷移賬本：{{reason}}；更新源未給出新版本的遷移號，請先在寫入端更新並同步",
+      "needsMigration": "本機不能遷移賬本：{{reason}}；請先在寫入端更新並同步",
+      "checkFailed": "未能核對賬本遷移：{{error}}",
+      "available": "Vault {{version}} 可以安裝，在選單欄「版本與更新」中點「檢查更新」"
+    },
+    "uninstallScript": {
+      "linkInside": "解除安裝目標含有連結：",
+      "isLink": "解除安裝目標是連結：",
+      "deleteFailed": "刪除失敗：",
+      "separator": "：",
+      "reason": "原因：",
+      "logged": "詳情記錄在 ",
+      "incomplete": "解除安裝未完成，請手動檢查："
+    },
+    "failure": {
+      "report": "{{error}}\n\n診斷報告：{{path}}",
+      "log": "{{error}}\n\n錯誤日誌：{{path}}",
+      "noLog": "{{error}}\n\n錯誤日誌未能寫入，請保留此彈窗。"
+    },
+    "versions": {
+      "dirty": "{{base}} · 有未提交修改",
+      "buildUnknown": "{{base}} · 托盤構建版本未知",
+      "buildBehind": "{{base}} · 托盤構建 {{build}}，落後 {{count}} 個提交",
+      "buildForeign": "{{base}} · 托盤構建 {{build}} 不在本檢出歷史裡",
+      "channelRelease": "更新通道 · GitHub 測試版",
+      "channelLocal": "本地開發版 · 未配置更新源",
+      "channelUntracked": "已配置更新源 · 未跟蹤分支",
+      "channel": "更新通道 · {{upstream}}",
+      "testPackage": "測試包",
+      "release": "當前版本：{{current}}。{{message}}",
+      "releaseLatest": "當前版本：{{current}}。最新測試版：{{latest}}。{{message}}",
+      "unconfigured": "Vault {{version}}（{{build}}）\n未配置更新源；當前為本地開發版。",
+      "fetchFailed": "無法連線更新源；本地版本未改變。",
+      "untracked": "更新源已連線，但當前分支沒有對應的跟蹤分支。",
+      "compareFailed": "更新源已連線，但無法比較版本。",
+      "diverged": "本地領先 {{ahead}} 個提交，遠端領先 {{behind}} 個提交；需要人工合併。",
+      "available": "發現 {{behind}} 個新提交。為保護並行工作樹，只檢查、不自動安裝。",
+      "ahead": "當前已比更新通道領先 {{ahead}} 個提交。",
+      "current": "Vault {{version}} 已是當前更新通道的最新版本。",
+      "dirtyBlocked": "更新通道有 {{behind}} 個新提交，但本地檢出有未提交修改；先處理掉再同步。",
+      "fastForwardFailed": "無法快進到 {{upstream}}；本地檢出未改變，需要人工處理。",
+      "updated": "已同步 {{count}} 個提交：{{before}} → {{after}}。"
+    }
+  },
+  "pages": {
+    "setup": {
+      "title": "Vault · 首次執行",
+      "question": {
+        "dataRoot": {
+          "label": "資料目錄",
+          "help": "Vault 資料庫、封面、預覽圖和快取都放在這裡，館藏較大時會佔用數十 GB。系統盤空間緊張時，請選擇其他磁碟上的資料夾；之後也可在設定頁遷移。"
+        },
+        "mediaDir": {
+          "label": "媒體目錄",
+          "help": "選擇存放影片和圖片的現有資料夾，也可以使用外接硬碟。"
+        },
+        "host": {
+          "label": "誰可以訪問"
+        },
+        "port": {
+          "label": "埠",
+          "help": "瀏覽器地址裡冒號後面的數字，一般不用改。"
+        },
+        "mdnsName": {
+          "label": "區域網訪問地址",
+          "help": "選了「同一區域網的裝置」之後，其他裝置在瀏覽器裡輸入這個地址就能開啟 Vault。",
+          "standaloneHelp": "其他裝置訪問時需帶上 Vault 的服務埠，例如 http://peach.local:8900。",
+          "standaloneWindowsHelp": "其他裝置訪問時需帶上 Vault 的服務埠，例如 http://peach.local:8900。若 Windows 防火牆彈出提示，請允許 Vault 在專用網路上通訊。"
+        }
+      },
+      "posixMediaNote": "填寫這臺裝置實際讀取媒體的資料夾；Docker 部署填寫容器內目錄，例如 /media。"
+    },
+    "login": {
+      "title": "登入 Vault"
+    },
+    "userscriptBridge": {
+      "title": "Vault 使用者指令碼連線"
+    }
+  },
+  "helpGuide": {
+    "library": {
+      "excerpt": "先在「Vault 配置 → 媒體庫與入庫」新增執行 Vault 的裝置能讀取的目錄。Docker 使用容器內路徑。然後開啟「管理 → 資料管理 → 掃描與採集」同步，新增檔案可選「同步新增檔案」。"
+    },
+    "settings": {
+      "excerpt": "從管理選單或設定彈窗開啟「Vault 配置」。媒體目錄在「媒體庫與入庫」，採集來源和登入在「來源與訂閱」，監聽埠和 Vault 代理在「網路與訪問」。桌面版配置請在執行 Vault 的電腦上操作。"
+    },
+    "playback": {
+      "excerpt": "先確認執行 Vault 的裝置仍能讀取影片檔案。需要轉碼時，在「Vault 配置 → 媒體庫與入庫 → 影片播放」檢查轉碼方式和畫質上限。硬體轉碼失敗時可以切到軟體轉碼再試。"
+    },
+    "scraping": {
+      "excerpt": "先在「全部內容」確認檔案已入庫，再檢視識別出的番號和「掃描與採集」的問題清單。需要補文字資料或封面時，可在「更多同步方式」只補資料；九宮格等預覽圖可單獨生成。來源顯示超時、拒絕訪問或限流時，先檢查來源連線和登入狀態，再重試未完成項。"
+    },
+    "proxy": {
+      "excerpt": "在「Vault 配置 → 網路與訪問 → Vault 代理」選擇跟隨系統、直接連線或自定義代理，並從執行 Vault 的裝置檢查連線。來源可單獨設為直連，在「來源與訂閱」檢查該來源的連線方式和登入狀態。自定義代理地址必須能從執行 Vault 的裝置訪問。遇到來源限流，等待冷卻後再重試未完成項。"
+    },
+    "install": {
+      "excerpt": "在 compose.yaml 同目錄配置 .env。把 PEACH_MEDIA_ROOT 指向宿主機的媒體目錄。如果要從同一區域網的其它裝置訪問，把 PEACH_BIND 設為 NAS 的區域網 IP。執行 docker compose up -d，再用瀏覽器開啟宿主機地址的 8900 埠。Vault 預設使用持久卷儲存 /data，媒體單獨掛到 /media。"
+    },
+    "install_overview": {
+      "excerpt": "- **Windows**：從釋出頁選擇 x64 安裝包或免安裝 ZIP。\n- **macOS**：按晶片選擇 Apple Silicon 或 Intel 版 DMG。\n- **NAS 和 VPS**：使用 Docker Compose。"
+    },
+    "install_windows": {
+      "excerpt": "從釋出頁下載 Windows x64 安裝包或免安裝 ZIP，並核對 SHA-256。使用免安裝 ZIP 時，完整解壓後在解壓目錄內執行 Peach.exe。開啟首次設定頁後新增媒體目錄，再按需掃描。"
+    },
+    "install_macos": {
+      "excerpt": "從釋出頁按晶片下載 Apple Silicon 或 Intel 版 DMG。核對 SHA-256 後，開啟映象並把 Vault 拖到「應用程式」。首次開啟後按引導選擇資料目錄和媒體目錄。"
+    },
+    "mobile": {
+      "excerpt": "在 Vault 的首次設定或配置中啟用區域網訪問。在同一網路的手機、平板或電腦上開啟設定頁顯示的地址，並按部署方式設定訪問密碼。若 .local 地址打不開，使用設定頁顯示的 IP 地址和埠。"
+    },
+    "storage": {
+      "excerpt": "先確認配置頁「儲存空間」顯示的實際資料目錄。升級前保留資料目錄，遷移時使用應用的遷移入口。Docker 請保留 /data 的持久卷，/media 是單獨的媒體掛載。賬本備份和完整資料目錄備份覆蓋的內容不同，換裝置或遷移時保留完整資料目錄。"
+    },
+    "cloud": {
+      "excerpt": "把網盤用 CloudDrive2 等工具掛載成 Vault 可訪問的目錄，再在 Vault 配置媒體來源。NAS 的 SMB 共享也可作為媒體來源。Docker 裡填寫容器內路徑，CloudDrive2 的動態掛載需要宿主 Linux 支援掛載傳播。"
+    },
+    "troubleshoot": {
+      "excerpt": "- **安裝或啟動失敗**：先核對安裝包是否對應系統和架構，並儲存完整報錯。使用 Windows 免安裝包時，先完整解壓，保留整個 Vault 目錄，再執行 `Peach.exe`。Docker 容器起不來時，先看容器啟動日誌。\n- **影片播放失敗**：確認執行 Vault 的裝置仍能讀取原檔案，再用一部已知能播放的影片對照。需要轉碼時，檢查 FFmpeg 和「媒體庫與入庫 → 影片播放」的轉碼方式。硬體轉碼失敗時，可以切到軟體轉碼再試。"
+    },
+    "feedback": {
+      "excerpt": "用頁面右下角的「反饋」提交問題，附上 Vault 版本、部署方式、復現步驟和完整報錯。需要進一步排查時，可以匯出診斷報告。公開分享前，請遮蓋令牌、Cookie、資料庫和帶簽名的私有連結。"
+    },
+    "app_home": {
+      "excerpt": "如果首次設定頁空白，先從執行 Vault 的電腦重新開啟應用，再訪問首次設定頁。看到報錯時保留報錯文字，並記下安裝方式。如果開啟的是別的裝置上的地址，先在執行 Vault 的電腦上完成首次設定。"
+    },
+    "library_home": {
+      "excerpt": "側欄還在但作品區空白時，先切換到「全部媒體庫」並清除篩選。仍沒有作品時，在「管理 → 資料管理 → 掃描與採集」檢視媒體目錄和入庫結果。如果側欄也一起消失，先重新整理一次，仍空白時保留截圖或報錯。"
+    },
+    "site_home": {
+      "excerpt": "如果 peach.video 官網首頁空白，可以重新整理一次，再用無痕視窗開啟同一個網址。如果只有官網打不開，下載和文件也可從 Vault 的 GitHub 倉庫進入。仍然空白時，可記錄訪問網址和瀏覽器報錯。"
+    }
+  }
+}

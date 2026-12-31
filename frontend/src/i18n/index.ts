@@ -24,13 +24,23 @@ import zhOnboarding from '../../../resources/locales/zh-CN/onboarding.json' with
 import zhSettings from '../../../resources/locales/zh-CN/settings.json' with { type: 'json' };
 import zhServer from '../../../resources/locales/zh-CN/server.json' with { type: 'json' };
 import zhShell from '../../../resources/locales/zh-CN/shell.json' with { type: 'json' };
+import hantCatalog from '../../../resources/locales/zh-Hant/catalog.json' with { type: 'json' };
+import hantCleanup from '../../../resources/locales/zh-Hant/cleanup.json' with { type: 'json' };
+import hantFollow from '../../../resources/locales/zh-Hant/follow.json' with { type: 'json' };
+import hantManage from '../../../resources/locales/zh-Hant/manage.json' with { type: 'json' };
+import hantNavigation from '../../../resources/locales/zh-Hant/navigation.json' with { type: 'json' };
+import hantOnboarding from '../../../resources/locales/zh-Hant/onboarding.json' with { type: 'json' };
+import hantSettings from '../../../resources/locales/zh-Hant/settings.json' with { type: 'json' };
+import hantServer from '../../../resources/locales/zh-Hant/server.json' with { type: 'json' };
+import hantShell from '../../../resources/locales/zh-Hant/shell.json' with { type: 'json' };
 
-export const INTERFACE_LANGUAGES = ['zh-CN', 'en'] as const;
+export const INTERFACE_LANGUAGES = ['zh-CN', 'zh-Hant', 'en'] as const;
 export type InterfaceLanguage = typeof INTERFACE_LANGUAGES[number];
 export const SOURCE_LANGUAGE: InterfaceLanguage = 'zh-CN';
 
 export const resources = {
   'zh-CN': { navigation: zhNavigation, shell: zhShell, settings: zhSettings, cleanup: zhCleanup, manage: zhManage, follow: zhFollow, catalog: zhCatalog, onboarding: zhOnboarding, server: zhServer },
+  'zh-Hant': { navigation: hantNavigation, shell: hantShell, settings: hantSettings, cleanup: hantCleanup, manage: hantManage, follow: hantFollow, catalog: hantCatalog, onboarding: hantOnboarding, server: hantServer },
   en: { navigation: enNavigation, shell: enShell, settings: enSettings, cleanup: enCleanup, manage: enManage, follow: enFollow, catalog: enCatalog, onboarding: enOnboarding, server: enServer },
 } as const;
 
@@ -38,7 +48,7 @@ export const resources = {
 export const INTERFACE_LANGUAGE_CHOICES = ['auto', ...INTERFACE_LANGUAGES] as const;
 export type InterfaceLanguageChoice = typeof INTERFACE_LANGUAGE_CHOICES[number];
 /** 语言名写成各自语言的自称，不随界面语言翻译：看不懂当前界面的人也要认得出自己那一项。 */
-export const LANGUAGE_SELF_NAMES: Record<InterfaceLanguage, string> = { 'zh-CN': '简体中文', en: 'English' }; // i18n-exempt: 语言名用各自语言的自称
+export const LANGUAGE_SELF_NAMES: Record<InterfaceLanguage, string> = { 'zh-CN': '简体中文', 'zh-Hant': '繁體中文', en: 'English' }; // i18n-exempt: 语言名用各自语言的自称
 /** 都对不上时用英文：既读不懂中文、也没有自己语言译文的人，英文比中文更可能读得懂。 */
 const UNMATCHED_LANGUAGE: InterfaceLanguage = 'en';
 
@@ -47,10 +57,11 @@ export const isInterfaceLanguage = (value: unknown): value is InterfaceLanguage 
 export const isInterfaceLanguageChoice = (value: unknown): value is InterfaceLanguageChoice =>
   INTERFACE_LANGUAGE_CHOICES.includes(value as InterfaceLanguageChoice);
 
-/** 一个语言标签对应哪种界面语言：中文的各种写法（zh、zh-TW、zh-Hant…）都给简体中文。 */
+/** 一个语言标签对应哪种界面语言：zh-Hant、zh-TW、zh-HK、zh-MO 给繁体中文，其余中文写法给简体中文。 */
 export function matchInterfaceLanguage(tag: unknown): InterfaceLanguage | null {
-  const primary = typeof tag === 'string' ? tag.trim().toLowerCase().split(/[-_]/)[0] : '';
-  return primary === 'zh' ? 'zh-CN' : primary === 'en' ? 'en' : null;
+  const parts = typeof tag === 'string' ? tag.trim().toLowerCase().split(/[-_]/) : [];
+  if (parts[0] === 'zh') return parts.slice(1).some(part => ['hant', 'tw', 'hk', 'mo'].includes(part)) ? 'zh-Hant' : 'zh-CN';
+  return parts[0] === 'en' ? 'en' : null;
 }
 
 /** 浏览器给出的语言，按用户的偏好顺序；最后是 Intl 的默认区域，它跟着浏览器界面或系统区域走。 */

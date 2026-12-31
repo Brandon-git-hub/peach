@@ -8,7 +8,7 @@
     "readAndHidden": "已将 {{read, number}} 条通知标为已读，已隐藏 {{hidden, number}} 张卡片",
     "actionNeeded": "待处理",
     "settingsSuggestion": "设置建议",
-    "lanPassword": "局域网设备访问 Peach 时无需密码。设置访问密码后，连接时需要登录。",
+    "lanPassword": "局域网设备访问 Vault 时无需密码。设置访问密码后，连接时需要登录。",
     "openNetwork": "打开访问设置",
     "empty": "此分类暂无通知。",
     "partUnavailable": "部分结果未能加载。",
@@ -39,9 +39,9 @@
   },
   "accessSetup": {
     "lanPasswordHint": "局域网访问建议设置密码，否则同一网络中的设备可直接进入。",
-    "passwordHelp": "开启后，访问 Peach 需要先登录。",
+    "passwordHelp": "开启后，访问 Vault 需要先登录。",
     "passwordLength": "请输入 8–256 个字符。",
-    "unreachable": "连接不到 Peach，请确认它仍在运行后重试"
+    "unreachable": "连接不到 Vault，请确认它仍在运行后重试"
   },
   "artworkGap": {
     "coverFileMissing": "封面文件缺失",
@@ -69,7 +69,7 @@
     "previewsOff": "请先在媒体库设置中开启视频预览生成",
     "probeFailed": "探查失败，没能抽帧",
     "serverStatus": "服务返回 {{status}}",
-    "serviceUnreachable": "连不上 Peach 服务",
+    "serviceUnreachable": "连不上 Vault 服务",
     "siteNoImage": "来源站点没有返回图片"
   },
   "batchCatalog": {
@@ -162,12 +162,12 @@
     "migratingApply": "正在更新本地数据库 · 正在应用迁移",
     "migratingBackup": "正在更新本地数据库 · 备份 {{percent}}%",
     "refreshPage": "刷新页面",
-    "refreshReady": "Peach 已更新，刷新页面即可使用。",
+    "refreshReady": "Vault 已更新，刷新页面即可使用。",
     "restartReady": "更新已准备好，可重启安装。",
-    "updating": "正在更新 Peach {{version}} · {{step}} {{percent}}%",
-    "updatingUnversioned": "正在更新 Peach · {{step}} {{percent}}%",
-    "updatingStep": "正在更新 Peach {{version}} · {{step}}",
-    "updatingStepUnversioned": "正在更新 Peach · {{step}}",
+    "updating": "正在更新 Vault {{version}} · {{step}} {{percent}}%",
+    "updatingUnversioned": "正在更新 Vault · {{step}} {{percent}}%",
+    "updatingStep": "正在更新 Vault {{version}} · {{step}}",
+    "updatingStepUnversioned": "正在更新 Vault · {{step}}",
     "viewProgress": "查看进度",
     "viewUpdate": "查看更新"
   },
@@ -213,7 +213,7 @@
     "removeTagNamed": "删除标签 {{tag}}"
   },
   "documentTitle": {
-    "fallback": "Peach · 蜜桃"
+    "fallback": "Vault"
   },
   "downloadChannels": {
     "notConfigured": "尚未配置下载渠道。",
@@ -286,7 +286,7 @@
     "applyToSelected": "对所选 {{count}} 部新作执行「{{action}}」。",
     "batchDone": "已处理 {{count}} 部新作",
     "configureConnection": "配置连接方式",
-    "dmmUnreachable": "{{count, number}} 部新作的封面连不上 DMM 图片主机。把 DMM / FANZA 的连接方式设成 Peach 代理，下一轮会自动重取。",
+    "dmmUnreachable": "{{count, number}} 部新作的封面连不上 DMM 图片主机。把 DMM / FANZA 的连接方式设成 Vault 代理，下一轮会自动重取。",
     "ignore": "不想看",
     "ignoreNamed": "不想看 {{name}}",
     "ignoreSelectedConfirm": "忽略所选 {{count}} 部新作，并移除其中已有的想要标记。",
@@ -336,9 +336,9 @@
     "title": "配色"
   },
   "browserNotice": {
-    "title": "Peach",
+    "title": "Vault",
     "completed": "后台任务已完成。",
-    "failed": "后台任务失败，请打开 Peach 查看。",
+    "failed": "后台任务失败，请打开 Vault 查看。",
     "multiple": "{{count}} 项后台结果已就绪。",
     "multipleFailed": "有 {{count}} 项后台结果，其中有任务需要处理。"
   },
@@ -359,7 +359,7 @@
     "accessToken": "访问口令",
     "signIn": "登录",
     "staySignedIn": "保持登录",
-    "tokenHintLocal": "在运行 Peach 的环境中执行 {{command}} 查看。",
+    "tokenHintLocal": "在运行 Vault 的环境中执行 {{command}} 查看。",
     "wrongPassword": "访问密码不正确",
     "wrongToken": "访问口令不正确"
   },
@@ -435,9 +435,9 @@
     "syncFailed": "顺序已保存到本机，同步失败。{{error}}"
   },
   "networkBanner": {
-    "checkProxy": "检查 Peach 代理",
+    "checkProxy": "检查 Vault 代理",
     "dismiss": "关闭",
-    "offline": "Peach 连不上外网，资料采集、关注更新和在线来源暂不可用；本地媒体照常使用。"
+    "offline": "Vault 连不上外网，资料采集、关注更新和在线来源暂不可用；本地媒体照常使用。"
   },
   "objectOrder": {
     "save": "保存顺序"
@@ -499,21 +499,21 @@
     "western": "欧美"
   },
   "requestError": {
-    "badGateway": "Peach 服务没有取回结果，请稍后重试；持续失败时查看 Peach 运行日志。",
+    "badGateway": "Vault 服务没有取回结果，请稍后重试；持续失败时查看 Vault 运行日志。",
     "badRequest": "提交内容有误，请检查输入后重试。",
     "clientTimeout": "等待服务响应超时，请检查连接后重试。",
     "conflict": "当前状态不允许此操作，请刷新后重试。",
-    "fallback": "未取得具体原因。请重试，持续失败时查看 Peach 运行日志。",
-    "forbidden": "当前设备没有执行此操作的权限，请在运行 Peach 的设备上操作。",
+    "fallback": "未取得具体原因。请重试，持续失败时查看 Vault 运行日志。",
+    "forbidden": "当前设备没有执行此操作的权限，请在运行 Vault 的设备上操作。",
     "gatewayTimeout": "等待服务响应超时，请稍后重试。",
     "notFound": "请求的内容已不存在，请刷新列表。",
     "rateLimited": "请求过于频繁，请稍后重试。",
-    "serverError": "Peach 服务处理失败，请重试；持续失败时查看 Peach 运行日志。",
+    "serverError": "Vault 服务处理失败，请重试；持续失败时查看 Vault 运行日志。",
     "sessionExpired": "登录已失效，请刷新页面重新登录。",
     "timeout": "请求超时，请稍后重试。",
     "tooLarge": "提交内容过大，请减少数量后重试。",
-    "unavailable": "Peach 服务暂时不可用，请稍后重试。",
-    "unreachable": "无法连接到 Peach 服务，请确认网络连接正常、Peach 正在运行。"
+    "unavailable": "Vault 服务暂时不可用，请稍后重试。",
+    "unreachable": "无法连接到 Vault 服务，请确认网络连接正常、Vault 正在运行。"
   },
   "routeTitle": {
     "album": "相簿",
@@ -532,7 +532,7 @@
     "repair": "修复与迁移",
     "review": "人工复核",
     "sellers": "卖家",
-    "settings": "Peach 配置",
+    "settings": "Vault 配置",
     "sources": "来源和凭证",
     "stats": "统计",
     "subscriptions": "关注管理",
@@ -557,16 +557,16 @@
   },
   "setupDone": {
     "addMediaLater": "可在「媒体库与入库」添加媒体目录并开始扫描。",
-    "documentTitle": "Peach · 设置完成",
-    "enter": "进入 Peach",
+    "documentTitle": "Vault · 设置完成",
+    "enter": "进入 Vault",
     "eyebrow": "设置完成",
     "importHistory": "导入浏览器历史记录",
     "installInSettings": "可在配置页「应用与维护」里安装。",
-    "ready": "你的 Peach 已准备就绪。",
+    "ready": "你的 Vault 已准备就绪。",
     "restored": "已连接已有数据目录。",
     "runtime": "运行信息",
     "scanLater": "稍后在配置页开始扫描媒体库。",
-    "scanQueued": "首次扫描已排队，在后台进行，期间可照常使用 Peach。",
+    "scanQueued": "首次扫描已排队，在后台进行，期间可照常使用 Vault。",
     "title": "可以开始使用了"
   },
   "setupErrors": {
@@ -579,7 +579,7 @@
   "setupForm": {
     "accessLede": "选择访问范围，也可以为馆藏设置密码。",
     "accessScope": "访问范围",
-    "accessTitle": "在哪里使用 Peach？",
+    "accessTitle": "在哪里使用 Vault？",
     "addDirectoryTo": "给 {{name}} 添加文件夹",
     "addFolder": "添加文件夹",
     "addLater": "稍后添加",
@@ -588,7 +588,7 @@
     "addLibrary": "添加媒体库",
     "address": "访问地址：{{address}}",
     "advanced": "高级设置",
-    "confirmLede": "确认这些选择，剩下的交给 Peach。",
+    "confirmLede": "确认这些选择，剩下的交给 Vault。",
     "confirmTitle": "准备好开始了",
     "connectionMode": "连接方式",
     "continue": "继续",
@@ -609,13 +609,13 @@
     "libraryName": "媒体库名称",
     "libraryNameNamed": "{{name}} 名称",
     "libraryNumbered": "媒体库 {{number}}",
-    "localOnlyHint": "只有运行 Peach 的电脑能访问；设了密码仍需登录。",
+    "localOnlyHint": "只有运行 Vault 的电脑能访问；设了密码仍需登录。",
     "mediaDirectories": "媒体目录",
     "mediaLede": "连接已有文件夹，或先进入界面看看。",
     "mediaTitle": "你的媒体，放在哪里？",
     "moveToLibrary": "移到媒体库",
     "notFilled": "尚未填写",
-    "peachProxy": "Peach 代理",
+    "peachProxy": "Vault 代理",
     "pickDataDirectory": "选择数据目录",
     "presetPassword": "已按 PEACH_ACCESS_PASSWORD 设置访问密码，可在配置页「网络与访问」修改。",
     "progress": "首次设置，第 {{step}} 步，共 4 步",
@@ -629,7 +629,7 @@
     "scanFoldersAfterSetup": "完成设置后扫描 {{count, number}} 个文件夹",
     "scanLaterHint": "先保存处理方式，稍后在「媒体库与入库」开始扫描。",
     "scanManually": "稍后手动开始",
-    "scanNowHint": "扫描会在后台开始，期间可以进入 Peach。",
+    "scanNowHint": "扫描会在后台开始，期间可以进入 Vault。",
     "scopeLan": "同一局域网的设备",
     "scopeLocal": "只有这台电脑",
     "scopePasswordOff": "未设置访问密码",
@@ -640,16 +640,16 @@
     "useExistingData": "使用已有数据",
     "welcomeFind": "更快找到想看的",
     "welcomeFindBody": "用搜索、标签和收藏浏览馆藏。",
-    "welcomeLede": "花一点时间，让 Peach 更适合你。",
+    "welcomeLede": "花一点时间，让 Vault 更适合你。",
     "welcomeLibraries": "连接你的媒体库",
     "welcomeLibrariesBody": "本地文件夹与已挂载的网盘，都可以整理。",
     "welcomePlay": "按你的习惯播放",
     "welcomePlayBody": "播放与外观偏好，可以随时在设置里调整。",
-    "welcomeTitle": "欢迎使用 Peach"
+    "welcomeTitle": "欢迎使用 Vault"
   },
   "setupPage": {
     "loading": "正在读取设置",
-    "openOnServer": "请在运行 Peach 的这台电脑上打开设置。"
+    "openOnServer": "请在运行 Vault 的这台电脑上打开设置。"
   },
   "setupProcessing": {
     "auto": "自动补全",
@@ -663,15 +663,15 @@
     "dataDirectory": "已有数据目录",
     "dataDirectoryHint": "选择包含 config.toml 和 database 文件夹的数据目录。",
     "eyebrow": "连接已有数据",
-    "lede": "连接 Peach 数据目录，继续使用原来的配置与馆藏。",
+    "lede": "连接 Vault 数据目录，继续使用原来的配置与馆藏。",
     "useDirectory": "使用此目录"
   },
   "setupScene": {
-    "accessBody": "电脑与手机，连接同一套 Peach。",
+    "accessBody": "电脑与手机，连接同一套 Vault。",
     "accessTitle": "从书桌，到手边。",
     "confirmBody": "确认后保存，扫描按你的选择开始。",
     "confirmTitle": "全都准备好了。",
-    "doneBody": "进入 Peach，开始探索你的收藏。",
+    "doneBody": "进入 Vault，开始探索你的收藏。",
     "doneTitle": "馆藏，准备开启。",
     "libraryBadge": "你的媒体库",
     "mediaBody": "按媒体库归类，文件保留在原来的位置。",
@@ -756,7 +756,7 @@
     "fileMissing": "找不到源文件；点右侧的扫描按钮重新检查目录。",
     "libraryOffline": "媒体库无法访问，暂时无法核对文件；恢复连接后重试",
     "noChanges": "目录核对完成，无需改动",
-    "notMapped": "运行 Peach 的设备上没有挂载这个来源",
+    "notMapped": "运行 Vault 的设备上没有挂载这个来源",
     "reattached": "{{count, number}} 项的记录已接到库里的另一个版本",
     "resultSeparator": "，",
     "revealFailed": "打开文件管理器失败，请重试",
@@ -905,12 +905,12 @@
     "next": "下一页",
     "previous": "上一页",
     "pathDetails": "查看并复制位置",
-    "pathHelp": "这是运行 Peach 的设备上的路径。选中文字即可复制。"
+    "pathHelp": "这是运行 Vault 的设备上的路径。选中文字即可复制。"
   },
   "serverPath": {
     "dataTitle": "数据目录",
     "dataField": "服务端数据目录",
-    "dataManual": "请填写运行 Peach 的服务器上的数据目录；保存时会检查目录是否可用。",
+    "dataManual": "请填写运行 Vault 的服务器上的数据目录；保存时会检查目录是否可用。",
     "useFolder": "使用此目录",
     "close": "关闭",
     "cancel": "取消",
@@ -927,7 +927,7 @@
     "noRoots": "尚未配置媒体挂载目录，请先手动填写容器内的路径。",
     "choose": "选择此目录",
     "locationTitle": "查看文件位置",
-    "locationServer": "文件位于运行 Peach 的服务器上，可以复制路径后在服务器中查找。",
+    "locationServer": "文件位于运行 Vault 的服务器上，可以复制路径后在服务器中查找。",
     "serverPath": "服务端路径",
     "locationField": "服务端文件位置",
     "mediaRoot": "媒体目录",

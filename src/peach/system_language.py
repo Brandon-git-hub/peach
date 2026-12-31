@@ -14,8 +14,10 @@ import sys
 
 def interface_language(tag: object) -> str | None:
     """一个语言标签（zh_TW、en-US、zh-Hant…）对应哪种界面语言。"""
-    primary = tag.strip().lower().replace("_", "-").split("-")[0] if isinstance(tag, str) else ""
-    return {"zh": "zh-CN", "en": "en"}.get(primary)
+    parts = tag.strip().lower().replace("_", "-").split("-") if isinstance(tag, str) else [""]
+    if parts[0] == "zh":
+        return "zh-Hant" if {"hant", "tw", "hk", "mo"} & set(parts[1:]) else "zh-CN"
+    return "en" if parts[0] == "en" else None
 
 
 def _candidates() -> Iterator[str]:

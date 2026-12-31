@@ -1,1 +1,16 @@
-{}
+{
+  "addCreatorSource": {
+    "findingSuggestions": "正在查詢建議",
+    "noSuggestions": "沒有匹配的建議",
+    "suggestionsFailed": "無法獲取建議，仍可直接查詢"
+  },
+  "addJavFeed": {
+    "actressName": "女優名"
+  },
+  "shared": {
+    "search": "查詢"
+  },
+  "searchResults": {
+    "source": "來源"
+  }
+}

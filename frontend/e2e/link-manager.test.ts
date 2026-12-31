@@ -47,7 +47,7 @@ describe('链接检查身份与断链动效', () => {
             assert.equal(cue.decoration, 'none');
             assert.notEqual(cue.fill, 'rgba(0, 0, 0, 0)');
           }
-          assert.ok((await table.innerText()).includes('Peach 资料'));
+          assert.ok((await table.innerText()).includes('Vault 资料'));
           assert.ok((await table.innerText()).includes('链接名称'));
           await verifyColumnContentWidth(table, 'url', '[data-link-address]');
           await verifyColumnContentWidth(table, 'note', '[data-link-result]');

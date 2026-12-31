@@ -247,7 +247,7 @@ export function ClientUpdateBanner({ navigate }: { navigate(path: string): void 
       <div>{meter !== null ? <ProgressRing label={message} value={meter} />
         : busy ? <ActivityMotion kind={bannerActivity(kind, snapshot)} /> : <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info" /></svg>}
         <p><span data-copy-key={`clientUpdates.${kind}.${copy}`}>{message}</span>
-          {(kind === 'ready' || kind === 'available') && version ? <span data-copy-ignore=""> Peach {version}</span> : null}</p></div>
+          {(kind === 'ready' || kind === 'available') && version ? <span data-copy-ignore=""> Vault {version}</span> : null}</p></div>
       <div className="flex-wrap">
         {kind === 'migrating' ? null : kind === 'refresh'
           ? <Button variant="secondary" size="xs" onClick={() => window.location.reload()} data-copy-key="clientUpdates.refresh.action">

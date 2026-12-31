@@ -67,7 +67,7 @@
     "settingsFile": "Settings file: {{path}}",
     "interviewIntro": "First-run questions: press Enter to accept the default in brackets.",
     "aborted": "{{reason}} Exited without writing any files.",
-    "dataRoot": "Peach data directory: {{path}}",
+    "dataRoot": "Vault data directory: {{path}}",
     "scanSkipped": "{{reason}} Skipped scanning; run `peach scan local` later.",
     "scanResult": "  Scan result: {{summary}}"
   },
@@ -132,7 +132,7 @@
     "mediaRead": "Read a media directory and companion files with a time limit",
     "init": "First run: with no options, asks questions in the terminal; any option or --no-input runs non-interactively",
     "noInput": "Skip the questions and generate from options and built-in defaults",
-    "dataRoot": "Peach data directory; defaults to the one currently discovered",
+    "dataRoot": "Vault data directory; defaults to the one currently discovered",
     "fromExisting": "Only create a settings file for a running deployment; create no directories or database",
     "force": "Overwrite an existing settings file",
     "host": "Service listen address",
@@ -146,7 +146,7 @@
     "smbUser": "Account used to mount the share",
     "mountMetavar": "STORAGE_ID=PATH",
     "mount": "Map a storage ID to a local media directory, e.g. local=/mnt/media; repeatable",
-    "setup": "Serve only the first-run form: ignore the discovered Peach data directory and require no token",
+    "setup": "Serve only the first-run form: ignore the discovered Vault data directory and require no token",
     "noAuth": "Skip the login page; only allowed for local access, and never reads or changes the token file",
     "scan": "Scan the directories of one storage and save file details to the database",
     "scanLocation": "Storage ID (asset.location), declared in [media.locations]",
@@ -166,17 +166,17 @@
     "doctorStartupDiagnostics": "Read startup diagnostics or retain the next report for a script"
   },
   "server": {
-    "description": "Run the Peach service managed from the browser",
+    "description": "Run the Vault service managed from the browser",
     "accessIgnored": "Access is already set up, ignoring {{env}}; change the access password in Settings under Network and access.",
-    "accessRejected": "{{env}} was not used: {{error}}. Opening Peach in a browser leads to the access setup.",
+    "accessRejected": "{{env}} was not used: {{error}}. Opening Vault in a browser leads to the access setup.",
     "accessWriteFailed": "{{env}} could not be saved: {{error}}",
     "accessSet": "Access password set from {{env}}.",
     "processFailed": "Library processing failed with exit code {{code}}",
-    "listening": "Peach is listening on {{host}}:{{port}}. Access from outside the container follows the host port mapping.",
-    "firstSignIn": "First sign-in: run peach token where Peach runs to see the access token, then set an access password after signing in."
+    "listening": "Vault is listening on {{host}}:{{port}}. Access from outside the container follows the host port mapping.",
+    "firstSignIn": "First sign-in: run peach token where Vault runs to see the access token, then set an access password after signing in."
   },
   "trayCommand": {
-    "description": "Start the Peach tray (the menu bar item on macOS) and manage services on this device; usually run without arguments.",
+    "description": "Start the Vault tray (the menu bar item on macOS) and manage services on this device; usually run without arguments.",
     "silent": "Show only the tray after starting",
     "show": "Open the browser after starting"
   }

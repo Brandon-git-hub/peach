@@ -250,7 +250,7 @@
     "reveal": "定位源文件",
     "revealTip": "在文件管理器里打开源文件所在目录",
     "syncDeletions": "同步删除",
-    "syncDeletionsTip": "核对该目录：磁盘上已删除的移入 Peach 回收站，带个人记录的标为已消失"
+    "syncDeletionsTip": "核对该目录：磁盘上已删除的移入 Vault 回收站，带个人记录的标为已消失"
   },
   "detailSpecs": {
     "openRegion": "打开同产地的作品",
@@ -416,7 +416,7 @@
     "redetect": "重新检测播放器",
     "schemeHint": "没有反应说明这台设备没装该播放器，可复制地址改用其他播放器；链接 6 小时内有效。",
     "streamUrl": "网络播放地址",
-    "streamUrlHint": "链接 6 小时内有效，播放设备需要能访问当前 Peach 地址。",
+    "streamUrlHint": "链接 6 小时内有效，播放设备需要能访问当前 Vault 地址。",
     "streamUrlVr": "网络播放地址 / VR"
   },
   "feedCover": {
@@ -849,8 +849,8 @@
   "playerMemory": {
     "loadFailed": "播放记忆未读取，请重试",
     "saveFailed": "播放记忆未保存，请重试",
-    "resumeSyncFailed": "续播位置尚未同步到 Peach。{{reason}}",
-    "resumeSyncUnconfirmed": "Peach 未确认保存结果。"
+    "resumeSyncFailed": "续播位置尚未同步到 Vault。{{reason}}",
+    "resumeSyncUnconfirmed": "Vault 未确认保存结果。"
   },
   "playerMenu": {
     "copyFailed": "复制失败，请手动复制地址栏",

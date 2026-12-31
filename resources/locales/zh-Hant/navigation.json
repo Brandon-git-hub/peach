@@ -1,1 +1,120 @@
-{}
+{
+  "configurationSections": {
+    "diagnostics": "系統診斷",
+    "library": "媒體庫與入庫",
+    "maintenance": "應用與維護",
+    "network": "網路與訪問",
+    "sources": "採集來源"
+  },
+  "durationFilter": {
+    "invalid": "請輸入有效的非負時長，上限須大於 0",
+    "maximum": "最長時長（分鐘）",
+    "maximumLabel": "最長（分）",
+    "minimum": "最短時長（分鐘）",
+    "minimumLabel": "最短（分）",
+    "minutes": "{{count, number}} 分鐘",
+    "noLimit": "不限"
+  },
+  "favoritesTabs": {
+    "agencies": "事務所",
+    "creators": "創作者",
+    "savedFilters": "儲存的篩選",
+    "series": "系列",
+    "studios": "片商與廠牌"
+  },
+  "followTabs": {
+    "follows": "關注列表",
+    "manageTags": "標籤管理",
+    "newFollow": "新增關注"
+  },
+  "javTabs": {
+    "collection": "館藏",
+    "discover": "發現",
+    "newReleases": "新作",
+    "online": "線上目錄",
+    "wanted": "想要"
+  },
+  "manage": {
+    "activity": "任務中心",
+    "cleanup": "資料管理",
+    "configuration": "Vault 配置",
+    "quality": "高畫質版",
+    "review": "人工複核",
+    "stats": "統計",
+    "subscriptions": "關注管理",
+    "taste": "口味",
+    "trash": "回收站"
+  },
+  "navigationGroups": {
+    "favorites": "我的收藏",
+    "jav": "JAV 分割槽",
+    "preferences": "個人設定",
+    "review": "複核分類",
+    "sidebar": "左側導航",
+    "tagVocabulary": "標籤詞表"
+  },
+  "pageTitle": {
+    "portrait": "豎屏",
+    "search": "搜尋 {{term}}"
+  },
+  "preferenceSections": {
+    "appearance": "外觀與導航",
+    "content": "內容顯示",
+    "jav": "JAV 與新作",
+    "playback": "瀏覽與播放",
+    "search": "搜尋與推薦"
+  },
+  "reviewCategories": {
+    "actressAvatars": "女優頭像",
+    "codeDirectories": "番號目錄存疑",
+    "creatorTags": "創作者標籤",
+    "endCardEvidence": "片尾/出處證據",
+    "fc2CommentFlags": "FC2 評論標記",
+    "fc2SimilarCodes": "FC2 跨號相似",
+    "labelLogos": "廠牌 Logo",
+    "metadataFields": "後設資料欄位",
+    "westernIdentities": "西方身份回配"
+  },
+  "shared": {
+    "all": "全部"
+  },
+  "sidebar": {
+    "flagged": "已標記",
+    "following": "關注",
+    "home": "首頁",
+    "immerse": "沉浸模式",
+    "jav": "JAV",
+    "manage": "管理",
+    "performers": "藝人",
+    "playlists": "播放列表",
+    "studios": "廠牌",
+    "tags": "標籤",
+    "downloads": "下載"
+  },
+  "sidebarFilters": {
+    "collapseGroup": "收起{{title}}",
+    "contentTags": "內容標籤",
+    "duration": "時長",
+    "expandGroup": "展開全部{{title}}",
+    "followingTags": "關注標籤",
+    "orientation": "畫幅",
+    "region": "產地",
+    "releaseYear": "發行年份",
+    "storage": "來源",
+    "videoProperties": "影片屬性"
+  },
+  "sidebarWidth": {
+    "label": "調整側欄寬度，雙擊或按Enter重置",
+    "pixels": "{{count}} px",
+    "resetHint": "雙擊重置"
+  },
+  "sidebarReorder": {
+    "canceled": "已取消排序",
+    "moved": "{{label}}，已移動到第 {{position}} 項",
+    "unchanged": "順序未變"
+  },
+  "tagTabs": {
+    "online": "線上",
+    "localLabel": "本地"
+  }
+}

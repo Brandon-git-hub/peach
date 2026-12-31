@@ -26,7 +26,7 @@ export function SetupScene({ step }: { step: SceneStep }) {
     : step === 3 ? t('shell:setupScene.confirmBody')
     : step === 'restore' ? t('shell:setupScene.restoreBody') : t('shell:setupScene.doneBody');
   return <aside data-setup-scene="">
-    <div data-setup-scene-brand=""><PeachSilhouette variant="brand" /><span>Peach</span></div>
+    <div data-setup-scene-brand=""><PeachSilhouette variant="brand" /><span>Vault</span></div>
     <div data-setup-scene-art="" key={step} aria-hidden="true">
       {step === 0 ? <PeachSilhouette variant="welcome" />
         : step === 3 || step === 'done' ? <img data-setup-original-mark="" src="/peach-logo.png" alt="" width={148} height={148} />

@@ -1125,7 +1125,7 @@ class SetupGate:
         )
         self.manager.start_missing(reason="first-run setup finished, switching to the regular service")
         reload_path.unlink(missing_ok=True)
-        self.notify(tray_text("tray.setup.loaded", url=normal_url(config)), "Peach")
+        self.notify(tray_text("tray.setup.loaded", url=normal_url(config)), "Vault")
         self.start_first_scan(config)
         return True
 
@@ -1157,9 +1157,9 @@ class SetupGate:
                     env=environment,
                 )
         except (OSError, subprocess.SubprocessError) as exc:
-            self.notify(tray_text("tray.setup.scanFailed", error=exc), "Peach")
+            self.notify(tray_text("tray.setup.scanFailed", error=exc), "Vault")
             return None
-        self.notify(tray_text("tray.setup.scanStarted", path=log_dir / "tray-scan.out.log"), "Peach")
+        self.notify(tray_text("tray.setup.scanStarted", path=log_dir / "tray-scan.out.log"), "Vault")
         return process
 
 
@@ -1214,7 +1214,7 @@ def _announce_desktop_faults(manager: ServiceManager, gate: SetupGate, alerts: d
         return
     allowed = not gate.waiting and desktop_alerts.enabled(gate.config.directory("state"))
     for issue in alerts.observe(manager.desktop_faults(), allowed=allowed):
-        notify(tray_text(f"tray.desktopAlerts.{issue}"), "Peach")
+        notify(tray_text(f"tray.desktopAlerts.{issue}"), "Vault")
 
 
 class PeachTray:
@@ -1359,23 +1359,23 @@ class PeachTray:
         返回 True 表示交给了重启脚本（它会停掉本托盘，或者迟迟没有结果）；False 表示
         脚本没起来或拒绝了这次重启，调用方照常只重启子服务。
         """
-        tray_icon.notify(tray_text("tray.restart.syncing", reason=reason.message), "Peach")
+        tray_icon.notify(tray_text("tray.restart.syncing", reason=reason.message), "Vault")
         try:
             process = self.preparation.spawn_restart()
         except OSError as exc:
             LOGGER.error("Full tray restart could not start: %s", exc)
-            tray_icon.notify(tray_text("tray.restart.spawnFailed", error=exc), "Peach")
+            tray_icon.notify(tray_text("tray.restart.spawnFailed", error=exc), "Vault")
             return False
         try:
             process.wait(timeout=TRAY_RESTART_WAIT)
         except subprocess.TimeoutExpired:
-            tray_icon.notify(tray_text("tray.restart.pending"), "Peach")
+            tray_icon.notify(tray_text("tray.restart.pending"), "Vault")
             return True
         # 走到这里说明脚本已经退出、本托盘却还活着：重启被拒，或在停托盘之前就失败了。
         message = (last_reported_message(self.preparation.restart_log)
                    or tray_text("tray.restart.exitCode", code=process.returncode))
         LOGGER.error("Full tray restart did not finish: %s", message)
-        tray_icon.notify(tray_text("tray.restart.incomplete", message=message), "Peach")
+        tray_icon.notify(tray_text("tray.restart.incomplete", message=message), "Vault")
         return False
 
     def _restart_services(
@@ -1424,12 +1424,12 @@ class PeachTray:
                     return
                 tray_icon.update_menu()
                 if self._pending_startup is not None:
-                    tray_icon.notify(tray_text("tray.restart.stillStarting"), "Peach")
+                    tray_icon.notify(tray_text("tray.restart.stillStarting"), "Vault")
                 elif not ready:
                     tray_icon.notify(tray_text("tray.restart.notRecoveredProblems", problems=_clauses(problems))
-                                     if problems else tray_text("tray.restart.notRecovered"), "Peach")
+                                     if problems else tray_text("tray.restart.notRecovered"), "Vault")
                 elif problems:
-                    tray_icon.notify(tray_text("tray.restart.withProblems", problems=_clauses(problems)), "Peach")
+                    tray_icon.notify(tray_text("tray.restart.withProblems", problems=_clauses(problems)), "Vault")
             finally:
                 self._action_lock.release()
 
@@ -1492,7 +1492,7 @@ class PeachTray:
         if not self._action_lock.acquire(blocking=False):
             return
         tray_icon = icon or self.icon
-        tray_icon.notify(tray_text("tray.update.checking"), "Peach")
+        tray_icon.notify(tray_text("tray.update.checking"), "Vault")
 
         def work() -> None:
             try:
@@ -1656,7 +1656,7 @@ class PeachTray:
     def _notify_startup_problem(self) -> None:
         if desktop_alerts.enabled(self.gate.config.directory("state")):
             self._desktop_alerts.remember(self.manager.desktop_faults())
-            self.icon.notify(tray_text("tray.desktopAlerts.startup"), "Peach")
+            self.icon.notify(tray_text("tray.desktopAlerts.startup"), "Vault")
 
     def revive_services(self) -> bool:
         """有服务不健康、又不在本托盘手里跑着，就补拉一份。返回这一轮有没有动手。
@@ -1822,7 +1822,7 @@ class MacUpdateEntry:
 
     def _check_versions(self) -> None:
         try:
-            self.notify(tray_text("tray.update.checking"), "Peach")
+            self.notify(tray_text("tray.update.checking"), "Vault")
             result = self.versions.check()
             self.state["snapshot"] = result.snapshot
             self.notify(result.message, tray_text("tray.title.versions"))

@@ -900,7 +900,7 @@ class CapacityProtectionTests(unittest.TestCase):
         with patch.object(self.budget, 'GIB', 1024), \
                 patch.object(self.budget, 'allocated_bytes', side_effect=lambda path, info: info.st_size):
             self.budget.refresh_usage(self.config)
-            with self.assertRaisesRegex(DiskSpaceDenied, 'Peach 数据'):
+            with self.assertRaisesRegex(DiskSpaceDenied, 'Vault 数据'):
                 guard.check(force=True)
             # 只改上限数值不作废读数，新上限立刻按原读数生效。
             self.policy(data_max_gib=64)
@@ -924,7 +924,7 @@ class CapacityProtectionTests(unittest.TestCase):
             self.assertEqual(self.background.call_count, 1)
             self.budget.refresh_usage(self.config)
             with patch.object(self.budget, '_files', side_effect=AssertionError('请求不能展开目录')), \
-                    self.assertRaisesRegex(DiskSpaceDenied, 'Peach 数据'):
+                    self.assertRaisesRegex(DiskSpaceDenied, 'Vault 数据'):
                 guard.check(force=True)
 
     def test_background_count_publishes_a_reading_and_reruns_after_the_interval(self):
@@ -1007,7 +1007,7 @@ class CapacityProtectionTests(unittest.TestCase):
             self.assertFalse(cached.exists())
             self.assertTrue(result['paused'])
             self.assertFalse((self.root / 'state' / self.budget.STATUS_NAME).exists())
-            with self.assertRaisesRegex(DiskSpaceDenied, 'Peach 数据'):
+            with self.assertRaisesRegex(DiskSpaceDenied, 'Vault 数据'):
                 self.budget.CapacityGuard(self.config).check(force=True)
         with patch.object(self.budget, '_disks', return_value=[('data', 1, 200 * self.budget.GIB)]), \
                 self.assertRaisesRegex(DiskSpaceDenied, '磁盘空间不足'):
@@ -1023,7 +1023,7 @@ class CapacityProtectionTests(unittest.TestCase):
             self.budget.refresh_usage(self.config)
             with patch.object(self.budget, '_clean_rebuildable', return_value=0) as cleaned:
                 for _ in range(3):
-                    with self.assertRaisesRegex(DiskSpaceDenied, 'Peach 数据'):
+                    with self.assertRaisesRegex(DiskSpaceDenied, 'Vault 数据'):
                         guard.check(force=True)
         cleaned.assert_called_once()
 

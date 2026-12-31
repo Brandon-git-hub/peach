@@ -129,7 +129,7 @@
     "pruneStatusFailed": "Couldn't load the link cleanup status",
     "checking": "Checking",
     "checkingLinks": "Checking links",
-    "columnEntry": "Peach entry",
+    "columnEntry": "Vault entry",
     "columnName": "Link name",
     "columnResult": "Result",
     "copyLink": "Copy link",

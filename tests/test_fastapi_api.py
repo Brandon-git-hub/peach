@@ -3512,8 +3512,8 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
     async def test_reveal_by_path_stays_inside_peach_own_data_root(self):
         """页面上印着全路径的那几处（凭据文件、问题日志、要删的数据目录）按 `path` 定位。
 
-        递回来的那一串只是候选：服务端拿同一份设置把 Peach 数据目录重算一遍再比对，所以往上爬
-        出去的、Peach 数据目录外面的一律不开。媒体文件不走这条——它的路径压根没发给过前端。
+        递回来的那一串只是候选：服务端拿同一份设置把 Vault 数据目录重算一遍再比对，所以往上爬
+        出去的、Vault 数据目录外面的一律不开。媒体文件不走这条——它的路径压根没发给过前端。
         """
         from peach import settings_file
 
@@ -3537,11 +3537,11 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(opened.status_code, 200)
         reveal.assert_called_once_with(log.resolve())
         self.assertEqual(refused.status_code, 403)
-        self.assertEqual(climbing.status_code, 403, "`..` 爬出 Peach 数据目录的一样不开")
+        self.assertEqual(climbing.status_code, 403, "`..` 爬出 Vault 数据目录的一样不开")
         self.assertEqual(gone.status_code, 410)
         # 410 与 403 在页面那层的通用错误映射里都没有说法，原因得由这条自己写成中文。
         self.assertEqual(gone.json()["message"], "这个位置已经不在了")
-        self.assertIn("不归 Peach 管", refused.json()["message"])
+        self.assertIn("不归 Vault 管", refused.json()["message"])
 
     async def test_headless_reveal_returns_the_server_resolved_asset_path(self):
         source = self._seed_photo()
