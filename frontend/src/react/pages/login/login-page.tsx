@@ -34,7 +34,7 @@ export function LoginPage({ data }: { data: PageData }) {
   const token = data.mode === 'legacy';
   const [reason, setReason] = useState(data.error || (data.invalid === 'true' ? (token ? WRONG_TOKEN : WRONG_PASSWORD) : ''));
   return (
-    <AuthCard title="Peach">
+    <AuthCard title="Vault">
       <form method="post" action={`/login?${new URLSearchParams({ next: data.next || '/' })}`}
         aria-labelledby="auth-card-title" className="flex flex-col gap-6">
         <Input id="login-token" label={token ? t('shell:login.accessToken') : t('shell:shared.accessPassword')} name="token" type="password" maxLength={256}

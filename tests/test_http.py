@@ -21,7 +21,7 @@ class PeachProxyTests(unittest.TestCase):
         with patch.object(peach_proxy, 'client_options', side_effect=UserValueError('errors.peachProxy.conflict')):
             for transport in (HttpxTransport(), CurlCffiTransport(impersonate='chrome')):
                 try:
-                    with self.assertRaisesRegex(ValueError, '选择 Peach 代理'):
+                    with self.assertRaisesRegex(ValueError, '选择 Vault 代理'):
                         transport(HttpRequest('GET', 'https://example.invalid', {}), 2, 100)
                 finally:
                     transport.close()

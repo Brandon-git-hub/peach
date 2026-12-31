@@ -11,7 +11,7 @@
     "readAndHidden": "Marked {{read, number}} as read and hid {{hidden, number}}",
     "actionNeeded": "Needs attention",
     "settingsSuggestion": "Settings suggestion",
-    "lanPassword": "Devices on your local network can access Peach without a password. Set a password to require sign-in.",
+    "lanPassword": "Devices on your local network can access Vault without a password. Set a password to require sign-in.",
     "openNetwork": "Open access settings",
     "empty": "No notifications in this category.",
     "partUnavailable": "Some updates could not be loaded.",
@@ -45,7 +45,7 @@
   },
   "accessSetup": {
     "lanPasswordHint": "Recommended for LAN access. Without one, any device on the same network can get in.",
-    "passwordHelp": "When on, Peach requires sign-in.",
+    "passwordHelp": "When on, Vault requires sign-in.",
     "passwordLength": "Use 8–256 characters.",
     "unreachable": "Can't reach Peach. Make sure it's still running, then try again."
   },
@@ -75,7 +75,7 @@
     "previewsOff": "Turn on preview generation in library settings first",
     "probeFailed": "Probe failed, no frames extracted",
     "serverStatus": "Server returned {{status}}",
-    "serviceUnreachable": "Can't reach the Peach service",
+    "serviceUnreachable": "Can't reach the Vault service",
     "siteNoImage": "The source site returned no image"
   },
   "batchCatalog": {
@@ -196,12 +196,12 @@
     "migratingApply": "Updating the local database · Applying migrations",
     "migratingBackup": "Updating the local database · Backing up {{percent}}%",
     "refreshPage": "Refresh page",
-    "refreshReady": "Peach has been updated. Refresh the page to use it.",
+    "refreshReady": "Vault has been updated. Refresh the page to use it.",
     "restartReady": "An update is ready. Restart to install it.",
-    "updating": "Updating to Peach {{version}} · {{step}} {{percent}}%",
-    "updatingUnversioned": "Updating Peach · {{step}} {{percent}}%",
-    "updatingStep": "Updating to Peach {{version}} · {{step}}",
-    "updatingStepUnversioned": "Updating Peach · {{step}}",
+    "updating": "Updating to Vault {{version}} · {{step}} {{percent}}%",
+    "updatingUnversioned": "Updating Vault · {{step}} {{percent}}%",
+    "updatingStep": "Updating to Vault {{version}} · {{step}}",
+    "updatingStepUnversioned": "Updating Vault · {{step}}",
     "viewProgress": "View progress",
     "viewUpdate": "View update"
   },
@@ -251,7 +251,7 @@
     "removeTagNamed": "Remove tag {{tag}}"
   },
   "documentTitle": {
-    "fallback": "Peach"
+    "fallback": "Vault"
   },
   "downloadChannels": {
     "notConfigured": "No download channels yet.",
@@ -328,8 +328,8 @@
     "batchDone_one": "Updated {{count}} new release",
     "batchDone_other": "Updated {{count}} new releases",
     "configureConnection": "Configure connection",
-    "dmmUnreachable_one": "The cover for {{count, number}} new release can't reach the DMM image host. Set DMM / FANZA to use the Peach proxy and it'll be fetched again next round.",
-    "dmmUnreachable_other": "Covers for {{count, number}} new releases can't reach the DMM image host. Set DMM / FANZA to use the Peach proxy and they'll be fetched again next round.",
+    "dmmUnreachable_one": "The cover for {{count, number}} new release can't reach the DMM image host. Set DMM / FANZA to use the Vault proxy and it'll be fetched again next round.",
+    "dmmUnreachable_other": "Covers for {{count, number}} new releases can't reach the DMM image host. Set DMM / FANZA to use the Vault proxy and they'll be fetched again next round.",
     "ignore": "Not interested",
     "ignoreNamed": "Not interested in {{name}}",
     "ignoreSelectedConfirm_one": "Hide {{count}} selected new release and remove its Want mark.",
@@ -380,9 +380,9 @@
     "title": "Glow colors"
   },
   "browserNotice": {
-    "title": "Peach",
+    "title": "Vault",
     "completed": "A background task completed.",
-    "failed": "A background task failed. Open Peach for details.",
+    "failed": "A background task failed. Open Vault for details.",
     "multiple": "{{count}} background results are ready.",
     "multipleFailed": "{{count}} background results are ready. A task needs attention."
   },
@@ -403,7 +403,7 @@
     "accessToken": "Access token",
     "signIn": "Sign in",
     "staySignedIn": "Stay signed in",
-    "tokenHintLocal": "Run {{command}} where Peach is running to view it.",
+    "tokenHintLocal": "Run {{command}} where Vault is running to view it.",
     "wrongPassword": "Incorrect access password",
     "wrongToken": "Incorrect access token"
   },
@@ -487,9 +487,9 @@
     "syncFailed": "Order saved on this device, but sync failed. {{error}}"
   },
   "networkBanner": {
-    "checkProxy": "Check Peach proxy",
+    "checkProxy": "Check Vault proxy",
     "dismiss": "Dismiss",
-    "offline": "Peach can't reach the internet. Fetching, Following updates, and online sources are unavailable; local media still works."
+    "offline": "Vault can't reach the internet. Fetching, Following updates, and online sources are unavailable; local media still works."
   },
   "objectOrder": {
     "save": "Save order"
@@ -557,21 +557,21 @@
     "western": "Western"
   },
   "requestError": {
-    "badGateway": "The Peach service didn't return a result. Try again later; if it keeps failing, check the Peach log.",
+    "badGateway": "The Vault service didn't return a result. Try again later; if it keeps failing, check the Vault log.",
     "badRequest": "The submitted data is invalid. Check your input and try again.",
     "clientTimeout": "Timed out waiting for the service. Check your connection and try again.",
     "conflict": "This action isn't allowed right now. Refresh and try again.",
-    "fallback": "No specific cause was reported. Try again. If it keeps failing, check the Peach log.",
+    "fallback": "No specific cause was reported. Try again. If it keeps failing, check the Vault log.",
     "forbidden": "This device isn't allowed to do this. Use the device running Peach.",
     "gatewayTimeout": "Timed out waiting for the service. Try again later.",
     "notFound": "The requested item no longer exists. Refresh the list.",
     "rateLimited": "Too many requests. Try again later.",
-    "serverError": "The Peach service couldn't process this. Try again; if it keeps failing, check the Peach log.",
+    "serverError": "The Vault service couldn't process this. Try again; if it keeps failing, check the Vault log.",
     "sessionExpired": "Your session has expired. Refresh the page to sign in again.",
     "timeout": "The request timed out. Try again later.",
     "tooLarge": "The submission is too large. Select fewer items and try again.",
-    "unavailable": "The Peach service is temporarily unavailable. Try again later.",
-    "unreachable": "Can't connect to the Peach service. Check your network connection and make sure Peach is running."
+    "unavailable": "The Vault service is temporarily unavailable. Try again later.",
+    "unreachable": "Can't connect to the Vault service. Check your network connection and make sure Vault is running."
   },
   "routeTitle": {
     "album": "Album",
@@ -615,16 +615,16 @@
   },
   "setupDone": {
     "addMediaLater": "Add media directories and start a scan in Settings > Library.",
-    "documentTitle": "Peach · Setup complete",
-    "enter": "Open Peach",
+    "documentTitle": "Vault · Setup complete",
+    "enter": "Open Vault",
     "eyebrow": "Setup complete",
     "importHistory": "Import browser history",
     "installInSettings": "Install it in Settings > Maintenance.",
-    "ready": "Your Peach is ready.",
+    "ready": "Your Vault is ready.",
     "restored": "Connected to your existing data directory.",
     "runtime": "Runtime",
     "scanLater": "Start a library scan later in Settings.",
-    "scanQueued": "The first scan is queued and runs in the background. You can keep using Peach meanwhile.",
+    "scanQueued": "The first scan is queued and runs in the background. You can keep using Vault meanwhile.",
     "title": "You're all set"
   },
   "setupErrors": {
@@ -635,9 +635,9 @@
     "submitFailed": "Couldn't finish setup"
   },
   "setupForm": {
-    "accessLede": "Choose who can access Peach, and optionally set a password.",
+    "accessLede": "Choose who can access Vault, and optionally set a password.",
     "accessScope": "Access",
-    "accessTitle": "Where will you use Peach?",
+    "accessTitle": "Where will you use Vault?",
     "addDirectoryTo": "Add a directory to {{name}}",
     "addFolder": "Add directory",
     "addLater": "Add later",
@@ -646,7 +646,7 @@
     "addLibrary": "Add library",
     "address": "Address: {{address}}",
     "advanced": "Advanced",
-    "confirmLede": "Confirm your choices and Peach handles the rest.",
+    "confirmLede": "Confirm your choices and Vault handles the rest.",
     "confirmTitle": "Ready to go",
     "connectionMode": "Connection mode",
     "continue": "Continue",
@@ -669,13 +669,13 @@
     "libraryName": "Library name",
     "libraryNameNamed": "{{name}} name",
     "libraryNumbered": "Library {{number}}",
-    "localOnlyHint": "Only the computer running Peach can access it. With a password, opening Peach still requires sign-in.",
+    "localOnlyHint": "Only the computer running Vault can access it. With a password, opening Vault still requires sign-in.",
     "mediaDirectories": "Media directories",
     "mediaLede": "Connect existing directories, or look around first.",
     "mediaTitle": "Where's your media?",
     "moveToLibrary": "Move to library",
     "notFilled": "Not set",
-    "peachProxy": "Peach proxy",
+    "peachProxy": "Vault proxy",
     "pickDataDirectory": "Choose data directory",
     "presetPassword": "Access password set from PEACH_ACCESS_PASSWORD. Change it in Settings > Network.",
     "progress": "Setup, step {{step}} of 4",
@@ -690,9 +690,9 @@
     "scanFoldersAfterSetup_other": "Scan {{count, number}} directories after setup",
     "scanLaterHint": "Processing choices are saved; start a scan later in Settings > Library.",
     "scanManually": "Start manually later",
-    "scanNowHint": "The scan starts in the background; you can use Peach meanwhile.",
+    "scanNowHint": "The scan starts in the background; you can use Vault meanwhile.",
     "scopeLan": "Devices on the same LAN",
-    "scopeLocal": "Only the computer running Peach",
+    "scopeLocal": "Only the computer running Vault",
     "scopePasswordOff": "No access password",
     "scopePasswordOn": "Access password on",
     "scopePresetPassword": "Access password set from PEACH_ACCESS_PASSWORD",
@@ -701,12 +701,12 @@
     "useExistingData": "Use existing data",
     "welcomeFind": "Find what you want faster",
     "welcomeFindBody": "Browse your collection with search, tags, and favorites.",
-    "welcomeLede": "Take a moment to make Peach yours.",
+    "welcomeLede": "Take a moment to make Vault yours.",
     "welcomeLibraries": "Connect your libraries",
     "welcomeLibrariesBody": "Local directories and mounted cloud drives both work.",
     "welcomePlay": "Play your way",
     "welcomePlayBody": "Adjust playback and appearance anytime in Preferences.",
-    "welcomeTitle": "Welcome to Peach"
+    "welcomeTitle": "Welcome to Vault"
   },
   "setupPage": {
     "loading": "Loading setup",
@@ -724,7 +724,7 @@
     "dataDirectory": "Existing data directory",
     "dataDirectoryHint": "Choose the data directory that contains config.toml and the database directory.",
     "eyebrow": "Connect existing data",
-    "lede": "Connect a Peach data directory to keep your settings and collection.",
+    "lede": "Connect a Vault data directory to keep your settings and collection.",
     "useDirectory": "Use this directory"
   },
   "setupScene": {
@@ -732,7 +732,7 @@
     "accessTitle": "From your desk to your pocket.",
     "confirmBody": "Confirm to save; scanning starts as you chose.",
     "confirmTitle": "All set.",
-    "doneBody": "Open Peach and start exploring your collection.",
+    "doneBody": "Open Vault and start exploring your collection.",
     "doneTitle": "Your collection, ready to open.",
     "libraryBadge": "Your library",
     "mediaBody": "Grouped by library; files stay where they are.",

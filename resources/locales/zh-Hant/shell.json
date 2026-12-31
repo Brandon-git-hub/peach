@@ -1,1 +1,940 @@
-{}
+{
+  "notifications": {
+    "title": "通知中心",
+    "unread": "通知中心，{{count}} 條未讀通知",
+    "readAll": "全部標為已讀",
+    "markedRead": "已將 {{count, number}} 條通知標為已讀",
+    "cardsHidden": "已隱藏 {{count, number}} 張卡片",
+    "readAndHidden": "已將 {{read, number}} 條通知標為已讀，已隱藏 {{hidden, number}} 張卡片",
+    "actionNeeded": "待處理",
+    "settingsSuggestion": "設定建議",
+    "lanPassword": "區域網裝置訪問 Vault 時無需密碼。設定訪問密碼後，連線時需要登入。",
+    "openNetwork": "開啟訪問設定",
+    "empty": "此分類暫無通知。",
+    "partUnavailable": "部分結果未能載入。",
+    "all": "全部",
+    "updates": "更新",
+    "watch": "觀看",
+    "categories": "通知分類",
+    "resume": "繼續觀看",
+    "playbackProgress": "播放進度",
+    "recommendation": "推薦",
+    "recommendationReason": "根據館藏口味推薦",
+    "summary": "{{total}} · {{unread}}",
+    "totalCount": "{{count, number}} 條通知",
+    "unreadCount": "{{count, number}} 條未讀",
+    "markItem": "將這條標為已讀",
+    "hideItem": "隱藏這條",
+    "loading": "正在載入通知…",
+    "issuesUnavailable": "待處理事項未能載入",
+    "castByline": "{{name}} 等 {{count, number}} 人",
+    "viewWork": "檢視作品",
+    "viewTask": "檢視任務",
+    "viewPost": "檢視帖子",
+    "viewStartup": "檢視診斷"
+  },
+  "holdToConfirm": {
+    "label": "按住{{action}}",
+    "instruction": "按住滑鼠、空格鍵或Enter鍵 2 秒確認，提前鬆開取消。"
+  },
+  "accessSetup": {
+    "lanPasswordHint": "區域網訪問建議設定密碼，否則同一網路中的裝置可直接進入。",
+    "passwordHelp": "開啟後，訪問 Vault 需要先登入。",
+    "passwordLength": "請輸入 8–256 個字元。",
+    "unreachable": "連線不到 Vault，請確認它仍在執行後重試"
+  },
+  "artworkGap": {
+    "coverFileMissing": "封面檔案缺失",
+    "coverNotFound": "封面無法顯示",
+    "coverPending": "還沒取到官方封面",
+    "fetchCover": "抓取封面",
+    "fetching": "抓取中",
+    "ffmpegMissing": "沒找到 FFmpeg",
+    "fillInIncomplete": "補全未完成",
+    "fillInPreviews": "補全預覽",
+    "fillingIn": "補全中",
+    "frameFilesMissing": "預覽幀檔案缺失",
+    "framesPending": "還沒抽幀",
+    "framesUpdating": "預覽幀正在更新",
+    "isoSkipped": "ISO 不抽幀",
+    "loadInterrupted": "圖片載入中斷",
+    "meteredSkipped": "流量保護 · 同步時不抽幀",
+    "noCover": "無封面",
+    "noOfficialCover": "沒有找到可用的官方封面",
+    "noPreview": "無預覽",
+    "onlineSkipped": "線上來源不抽幀",
+    "previewFailed": "生成預覽圖失敗",
+    "previewNotFound": "預覽無法顯示",
+    "previewsBusy": "當前處理任務結束後可補全",
+    "previewsOff": "請先在媒體庫設定中開啟影片預覽生成",
+    "probeFailed": "探查失敗，沒能抽幀",
+    "serverStatus": "服務返回 {{status}}",
+    "serviceUnreachable": "連不上 Vault 服務",
+    "siteNoImage": "來源站點沒有返回圖片"
+  },
+  "batchCatalog": {
+    "addToWatchLater": "加入稍後看",
+    "confirmDelete": "將永久刪除選中 {{count, number}} 項的檔案和館藏記錄。",
+    "confirmDispose": "將選中的 {{count, number}} 項移入回收站，檔案保留在原處。",
+    "confirmLater": "將選中的 {{count, number}} 項加入稍後看。",
+    "confirmLike": "將選中的 {{count, number}} 項標為喜歡，已寫的喜歡理由保留。",
+    "confirmRestore": "將選中的 {{count, number}} 項從回收站還原到館藏。",
+    "confirmSeen": "將選中的 {{count, number}} 項標為看過。",
+    "deleteSelected": "永久刪除所選專案",
+    "doneDelete": "已徹底刪除 {{count, number}} 項",
+    "doneDispose": "已移入回收站 {{count, number}} 項",
+    "doneLater": "已加入稍後看 {{count, number}} 項",
+    "doneLike": "已喜歡 {{count, number}} 項",
+    "doneRestore": "已還原 {{count, number}} 項",
+    "doneSeen": "已標為看過 {{count, number}} 項",
+    "likeSelected": "喜歡所選專案",
+    "markWatched": "標記為已看",
+    "restoreSelected": "還原所選專案"
+  },
+  "batchFollow": {
+    "confirmIgnore": "將忽略選中的 {{count, number}} 項關注作品，已加入想要但未入庫的會移出想要。",
+    "confirmSave": "將選中的 {{count, number}} 項關注作品儲存到資料庫。",
+    "confirmSeen": "將選中的 {{count, number}} 項關注作品標為已看。",
+    "doneIgnored": "已忽略 {{count, number}} 項",
+    "doneSave": "已儲存到資料庫 {{count, number}} 項",
+    "doneSeen": "已標為已看 {{count, number}} 項",
+    "ignoreRecovery": "完成後可撤銷，移出的想要不會加回。",
+    "ignoreSelected": "忽略所選作品",
+    "saveSelected": "儲存所選作品"
+  },
+  "batchJunk": {
+    "confirmDispose": "將選中的 {{count, number}} 個檔案移入回收站，檔案保留在原處。",
+    "confirmDisposeAll": "將這一類待判斷的 {{count, number}} 個檔案全部移入回收站，檔案保留在原處。",
+    "confirmNotJunk": "將選中的 {{count, number}} 個檔案標為不是垃圾，移出待判斷。",
+    "confirmRecheck": "將選中的 {{count, number}} 個檔案放回待判斷。",
+    "dismissed": "已標記為不是垃圾",
+    "disposeAll": "全部移入回收站",
+    "doneDispose": "已批次移入回收站：{{count, number}} 項",
+    "doneNotJunk": "已批次標為不是垃圾：{{count, number}} 項",
+    "doneRecheck": "已批次重新判斷：{{count, number}} 項",
+    "markNotJunk": "標記為非垃圾",
+    "queueChanged": "待判斷的檔案剛有變化，已重新讀取，請再確認一次。",
+    "recheckFiles": "重新檢查檔案",
+    "reconsidered": "已重新加入垃圾判斷"
+  },
+  "batchRegion": {
+    "cleared": "已撤回 {{count, number}} 項的產地判定",
+    "hint": "選中的 {{count, number}} 項歸為同一產地，之後刮削和自動推斷不再改寫。",
+    "pickFirst": "先選一個產地",
+    "set": "已判為{{region}}：{{count, number}} 項",
+    "title": "判定產地"
+  },
+  "boardTabs": {
+    "defaultLabel": "頁面檢視"
+  },
+  "cardLayout": {
+    "home": "首頁卡片版式",
+    "jav": "JAV 卡片版式"
+  },
+  "catalogFilter": {
+    "credit": "歸屬",
+    "uncreditedChip": "{{label}} 未歸屬",
+    "unknownYear": "未知年份",
+    "yearChip": "發行年份 {{years}}"
+  },
+  "catalogView": {
+    "flagged": "已標記",
+    "junkFiles": "垃圾檔案",
+    "unwatched": "沒看過",
+    "watchLater": "稍後看"
+  },
+  "chrome": {
+    "densityToggle": "切換卡片密度",
+    "exitSearch": "退出搜尋",
+    "immersiveTitle": "沉浸模式 · 隨機連播",
+    "navigationTitle": "導航與篩選",
+    "openPreferences": "開啟設定",
+    "openWall": "進入播放牆",
+    "searchLabel": "搜尋作品、女優、廠牌或標籤",
+    "selectMode": "多選模式",
+    "selectTitle": "多選（Ctrl 單項，Shift 連續）",
+    "skipToContent": "跳到正文"
+  },
+  "clientUpdate": {
+    "available": "有可用更新。",
+    "later": "稍後",
+    "migrating": "正在更新本地資料庫。",
+    "migratingApply": "正在更新本地資料庫 · 正在應用遷移",
+    "migratingBackup": "正在更新本地資料庫 · 備份 {{percent}}%",
+    "refreshPage": "重新整理頁面",
+    "refreshReady": "Vault 已更新，重新整理頁面即可使用。",
+    "restartReady": "更新已準備好，可重啟安裝。",
+    "updating": "正在更新 Vault {{version}} · {{step}} {{percent}}%",
+    "updatingUnversioned": "正在更新 Vault · {{step}} {{percent}}%",
+    "updatingStep": "正在更新 Vault {{version}} · {{step}}",
+    "updatingStepUnversioned": "正在更新 Vault · {{step}}",
+    "viewProgress": "檢視進度",
+    "viewUpdate": "檢視更新"
+  },
+  "codeBlock": {
+    "label": "程式碼塊",
+    "copyAll": "複製完整內容",
+    "copyCode": "複製程式碼",
+    "copyFailed": "複製失敗，請選中文本複製。"
+  },
+  "confirmModal": {
+    "actionFailed": "操作未完成",
+    "selectedItems": "所選記錄"
+  },
+  "connectionStatus": {
+    "notChecked": "未檢測",
+    "offline": "離線"
+  },
+  "coverQueue": {
+    "prioritizeAll": "全部優先處理",
+    "progress": "正在取封面 · {{done}} / {{count, number}} 部。離開本頁後，沒取的仍在後臺排隊。",
+    "waiting": "{{scope}} {{count, number}} 部新作的封面還在排隊，可以現在一起取。"
+  },
+  "dataTable": {
+    "bulkActions": "{{label}}批次操作",
+    "clearSelection": "取消選擇",
+    "contextActions": "快捷操作",
+    "empty": "沒有記錄",
+    "recordUnit": "條記錄",
+    "selectAll": "全選{{label}}",
+    "selectColumn": "選擇",
+    "selectRow": "選擇 {{name}}",
+    "selectedCount": "已選 {{count, number}} {{unit}}",
+    "spacerColumn": "行空白區域",
+    "toolbar": "{{label}}工具欄"
+  },
+  "detailFailure": {
+    "title": "詳情載入失敗"
+  },
+  "detailTags": {
+    "hideTag": "從此內容隱藏該標籤",
+    "moreCount": "還有 {{count, number}} 個",
+    "optionsLoadFailed": "無法讀取標籤候選",
+    "removeTagNamed": "刪除標籤 {{tag}}"
+  },
+  "documentTitle": {
+    "fallback": "Vault"
+  },
+  "downloadChannels": {
+    "notConfigured": "尚未配置下載渠道。",
+    "settingsLink": "下載渠道設定"
+  },
+  "duration": {
+    "days": "{{count, number}} 天",
+    "daysHours": "{{days}} 天 {{count, number}} 小時"
+  },
+  "entityAlias": {
+    "add": "新增別名",
+    "added": "已新增別名 {{alias}}",
+    "addedByYou": "自己添過的",
+    "exists": "{{alias}} 已經是這份檔案中的名字",
+    "fieldLabel": "別名",
+    "hint": "別名能幫相簿找到更多圖片，也可以設為顯示名稱。",
+    "placeholder": "另一種寫法，或另一個藝名",
+    "removeAction": "撤銷別名",
+    "removeNamed": "撤銷別名 {{alias}}",
+    "removed": "已撤銷別名 {{alias}}"
+  },
+  "entityMerge": {
+    "title": "合併重複檔案",
+    "menu": "合併重複檔案…",
+    "bodyTaken": "「{{alias}}」已是另一份檔案的名字。合併後保留「{{keep}}」（{{keepWorks}} 部作品），併入「{{absorb}}」（{{absorbWorks}} 部作品）的作品與別名；不能撤銷，合併前會備份賬本。",
+    "bodyShared": "已新增別名「{{alias}}」，它也是「{{other}}」的別名。兩份如果重複，合併後保留「{{keep}}」（{{keepWorks}} 部作品），併入「{{absorb}}」（{{absorbWorks}} 部作品）；不能撤銷，合併前會備份賬本。",
+    "summary": "合併後保留「{{keep}}」（{{keepWorks}} 部作品），併入「{{absorb}}」（{{absorbWorks}} 部作品）的作品與別名；不能撤銷，合併前會備份賬本。",
+    "pickLabel": "另一份檔案",
+    "pickPlaceholder": "搜尋名字或別名",
+    "pickFirst": "先選要合併的另一份檔案",
+    "confirm": "合併",
+    "done": "已把「{{source}}」合併到「{{target}}」"
+  },
+  "entityMissing": {
+    "agency": "找不到這個事務所",
+    "backToList": "返回{{title}}列表",
+    "hint": "名字可能拼錯了，或者已經合併到別的名字下；回列表裡重新找。",
+    "item": "找不到這個條目",
+    "performer": "找不到這個藝人",
+    "seller": "找不到這個賣家",
+    "series": "找不到這個系列",
+    "studio": "找不到這個廠牌",
+    "tag": "找不到這個標籤"
+  },
+  "entitySort": {
+    "ariaLabel": "按{{label}}{{direction}}排序"
+  },
+  "errorPage": {
+    "conflict": "現在不能這樣做",
+    "forbidden": "無權訪問此頁",
+    "generic": "頁面無法開啟",
+    "surfaceFailed": "頁面有一部分未能顯示。請重新整理頁面重試。",
+    "surfaceReload": "重新整理頁面",
+    "goHome": "返回首頁",
+    "notFound": "四〇四"
+  },
+  "errorReport": {
+    "appUnmounted": "應用已解除安裝",
+    "browserSnapshot": "瀏覽器環境資訊",
+    "cleanupIncomplete": "應用資源清理未全部完成",
+    "hostMissing": "主介面宿主缺失",
+    "mediaPlaybackFailed": "媒體播放失敗（{{code}}）",
+    "unhandledRejection": "Promise 未處理的異常"
+  },
+  "expandableRanking": {
+    "collapse": "收起排名",
+    "expand": "展開更多排名"
+  },
+  "feedNew": {
+    "applyToSelected": "對所選 {{count}} 部新作執行「{{action}}」。",
+    "batchDone": "已處理 {{count}} 部新作",
+    "configureConnection": "配置連線方式",
+    "dmmUnreachable": "{{count, number}} 部新作的封面連不上 DMM 圖片主機。把 DMM / FANZA 的連線方式設成 Vault 代理，下一輪會自動重取。",
+    "ignore": "不想看",
+    "ignoreNamed": "不想看 {{name}}",
+    "ignoreSelectedConfirm": "忽略所選 {{count}} 部新作，並移除其中已有的想要標記。",
+    "markRead": "標為已看過",
+    "markReadNamed": "標為已看過 {{name}}",
+    "metadataPending": "資料還沒取到",
+    "openDetails": "開啟 {{name}} 的作品詳情",
+    "sectionLabel": "未入庫的新作",
+    "selectNamed": "選擇 {{name}}",
+    "selectionActions": "所選新作操作",
+    "untitled": "未命名新作",
+    "viewAll": "檢視全部新作",
+    "wantNamed": "想要 {{name}}"
+  },
+  "fileSize": {
+    "unknown": "大小未知"
+  },
+  "followRange": {
+    "anyTime": "不限時間",
+    "last30Days": "最近 30 天",
+    "last7Days": "最近 7 天",
+    "last90Days": "最近 90 天"
+  },
+  "followSort": {
+    "duration": "時長",
+    "popular": "熱度",
+    "updated": "更新時間"
+  },
+  "followTable": {
+    "lastChecked": "上次檢查",
+    "site": "站點",
+    "source": "來源",
+    "status": "狀態"
+  },
+  "format": {
+    "clauseSeparator": "，",
+    "labelPrefix": "{{label}}：",
+    "labelValue": "{{label}}：{{value}}",
+    "listSeparator": "、",
+    "period": "。",
+    "quoted": "「{{text}}」",
+    "semicolonSeparator": "；",
+    "sentenceGap": "",
+    "withNote": "{{text}}（{{note}}）"
+  },
+  "glowPicker": {
+    "title": "配色"
+  },
+  "browserNotice": {
+    "title": "Vault",
+    "completed": "後臺任務已完成。",
+    "failed": "後臺任務失敗，請開啟 Vault 檢視。",
+    "multiple": "{{count}} 項後臺結果已就緒。",
+    "multipleFailed": "有 {{count}} 項後臺結果，其中有任務需要處理。"
+  },
+  "keyboardShortcut": {
+    "needsModifier": "至少要帶一個修飾鍵，單獨的字母會和播放器快捷鍵衝突",
+    "reservedByBrowser": "這個組合被瀏覽器佔用，頁面收不到",
+    "unsupportedKey": "只支援字母、數字和 F1–F12 作主鍵"
+  },
+  "libraryPicker": {
+    "allLibraries": "全部媒體庫",
+    "choose": "選擇媒體庫"
+  },
+  "loadingSkeleton": {
+    "content": "正在讀取內容",
+    "index": "正在讀取索引"
+  },
+  "login": {
+    "accessToken": "訪問口令",
+    "signIn": "登入",
+    "staySignedIn": "保持登入",
+    "tokenHintLocal": "在執行 Vault 的環境中執行 {{command}} 檢視。",
+    "wrongPassword": "訪問密碼不正確",
+    "wrongToken": "訪問口令不正確"
+  },
+  "managedPage": {
+    "readOnly": "本機當前只能瀏覽"
+  },
+  "mediaCard": {
+    "checkingCause": "正在查原因",
+    "disposalDuplicate": "重複",
+    "disposalJunk": "垃圾",
+    "disposalManual": "手動",
+    "disposalMissing": "檔案缺失",
+    "disposalReason": "歸入原因：{{reason}}",
+    "disposalUnknown": "原因未記錄",
+    "editionCount": "{{count, number}} 個版本",
+    "flagLiked": "喜歡",
+    "flaggedBy": "已標記：{{reasons}}",
+    "hasOCount": "有高潮記錄",
+    "movingToTrash": "正在移入回收站",
+    "openActressNamed": "開啟女優頁：{{name}}",
+    "openActressPage": "開啟女優頁",
+    "openDetails": "開啟詳情",
+    "openDetailsNamed": "開啟 {{name}}詳情",
+    "openEditionsNamed": "開啟 {{name}}版本",
+    "openPartsNamed": "開啟 {{name}}分卷",
+    "openPerformerNamed": "開啟藝人頁：{{name}}",
+    "openPerformerPage": "開啟藝人頁",
+    "openPreview": "開啟預覽",
+    "openProfile": "開啟資料頁",
+    "operationFailed": "操作失敗，請重試",
+    "partCount": "{{count, number}} 卷",
+    "performerTotal": "等 {{count, number}} 人",
+    "resourceArchive": "壓縮包",
+    "resourceAudio": "音訊",
+    "resourceImage": "圖片",
+    "resourceOther": "其它檔案",
+    "restoring": "正在還原",
+    "seekBack": "後退 {{count, number}} 秒",
+    "seekForward": "前進 {{count, number}} 秒",
+    "untitledResource": "未命名資源",
+    "untitledVideo": "未命名影片",
+    "urlShortcut": "網址快捷方式",
+    "watchProgress": "觀看進度"
+  },
+  "mediaCarousel": {
+    "imageCount": "{{count, number}} 張圖片",
+    "mediaCount": "{{count, number}} 項媒體",
+    "next": "下一張",
+    "nextImage": "下一張圖片",
+    "nextItem": "下一項媒體",
+    "position": "第 {{index}} 張",
+    "positionOfTotal": "第 {{index}} 張，共 {{total}} 張",
+    "previous": "上一張",
+    "previousImage": "上一張圖片",
+    "previousItem": "上一項媒體",
+    "switchToNamed": "切換到{{name}}",
+    "switchToPosition": "切換到第 {{index}} 張",
+    "thumbnails": "媒體縮圖"
+  },
+  "mixCard": {
+    "openProfile": "開啟資料頁：{{name}}",
+    "videoCount": "{{count, number}} 個影片"
+  },
+  "navigationOrder": {
+    "group": "導航分組",
+    "librarySyncFailed": "媒體庫順序同步失敗。{{error}}",
+    "manageMenu": "管理頂部選單",
+    "menuLabel": "{{group}}排序設定",
+    "moveDown": "下移 {{name}}",
+    "moveUp": "上移 {{name}}",
+    "resetDone": "已恢復{{group}}預設順序",
+    "resetGroup": "恢復{{group}}預設順序",
+    "syncFailed": "順序已儲存到本機，同步失敗。{{error}}"
+  },
+  "networkBanner": {
+    "checkProxy": "檢查 Vault 代理",
+    "dismiss": "關閉",
+    "offline": "Vault 連不上外網，資料採集、關注更新和線上來源暫不可用；本地媒體照常使用。"
+  },
+  "objectOrder": {
+    "save": "儲存順序"
+  },
+  "orientation": {
+    "landscape": "橫屏",
+    "portrait": "豎屏"
+  },
+  "pathLine": {
+    "reveal": "檢視檔案位置"
+  },
+  "pendingWork": {
+    "running": "正在補全：{{tasks}}",
+    "waiting": "等待補全：{{tasks}}"
+  },
+  "playlistDialog": {
+    "addHint": "勾選要加入的列表，或者填個名稱新建一份。",
+    "addTitle": "加入播放列表",
+    "added": "已加入 {{count, number}} 個播放列表",
+    "emptyHint": "還沒有播放列表，填個名稱就能新建一份。",
+    "existingLists": "已有播放列表",
+    "nameLabel": "名稱",
+    "nameRequired": "播放列表名稱不能為空",
+    "saveAsTitle": "儲存為播放列表",
+    "saveMixHint": "這個 Mix 的 {{count, number}} 個影片會存成一份可以繼續播放的列表。",
+    "saved": "已儲存為播放列表"
+  },
+  "rating": {
+    "clearCurrent": "取消評分（當前 {{count, number}} 星）",
+    "clearHint": "再點一次取消評分",
+    "rateStars": "評為 {{count, number}} 星",
+    "saving": "正在儲存評分",
+    "stars": "{{count, number}} 星",
+    "unrated": "未評分"
+  },
+  "ratingAction": {
+    "cleared": "已取消評分",
+    "label": "評分",
+    "rated": "已評 {{count, number}} 星"
+  },
+  "receipt": {
+    "actionFailed": "{{action}}失敗：{{message}}",
+    "genericAction": "操作",
+    "tryAgain": "請重試",
+    "undoFailed": "撤銷失敗：{{message}}",
+    "undone": "已撤銷"
+  },
+  "recommendationReason": {
+    "sharedTags": "共同標籤：{{tags}}",
+    "title": "推薦理由",
+    "viewReason": "檢視推薦理由：{{reason}}"
+  },
+  "region": {
+    "china": "國產",
+    "clear": "撤回判定",
+    "japan": "日本",
+    "korea": "韓國",
+    "other": "其他",
+    "western": "歐美"
+  },
+  "requestError": {
+    "badGateway": "Vault 服務沒有取回結果，請稍後重試；持續失敗時檢視 Vault 執行日誌。",
+    "badRequest": "提交內容有誤，請檢查輸入後重試。",
+    "clientTimeout": "等待服務響應超時，請檢查連線後重試。",
+    "conflict": "當前狀態不允許此操作，請重新整理後重試。",
+    "fallback": "未取得具體原因。請重試，持續失敗時檢視 Vault 執行日誌。",
+    "forbidden": "當前裝置沒有執行此操作的許可權，請在執行 Vault 的裝置上操作。",
+    "gatewayTimeout": "等待服務響應超時，請稍後重試。",
+    "notFound": "請求的內容已不存在，請重新整理列表。",
+    "rateLimited": "請求過於頻繁，請稍後重試。",
+    "serverError": "Vault 服務處理失敗，請重試；持續失敗時檢視 Vault 執行日誌。",
+    "sessionExpired": "登入已失效，請重新整理頁面重新登入。",
+    "timeout": "請求超時，請稍後重試。",
+    "tooLarge": "提交內容過大，請減少數量後重試。",
+    "unavailable": "Vault 服務暫時不可用，請稍後重試。",
+    "unreachable": "無法連線到 Vault 服務，請確認網路連線正常、Vault 正在執行。"
+  },
+  "routeTitle": {
+    "album": "相簿",
+    "agencies": "事務所",
+    "duplicates": "重複檔案",
+    "following": "關注",
+    "hdUpgrades": "高畫質版",
+    "immersive": "沉浸模式",
+    "javVideo": "JAV 作品",
+    "libraryTools": "資料管理",
+    "mediaDetails": "媒體記錄",
+    "performers": "藝人",
+    "playlists": "播放列表",
+    "preferences": "設定",
+    "profileFallback": "資料",
+    "repair": "修復與遷移",
+    "review": "人工複核",
+    "sellers": "賣家",
+    "settings": "Vault 配置",
+    "sources": "來源和憑證",
+    "stats": "統計",
+    "subscriptions": "關注管理",
+    "tags": "標籤",
+    "tasks": "任務中心",
+    "taste": "口味",
+    "videoWall": "播放牆",
+    "downloads": "下載"
+  },
+  "router": {
+    "chunkNotLoaded": "頁面程式碼還沒裝載",
+    "unknownRoute": "路由樹裡沒有這一頁：{{path}}"
+  },
+  "scroller": {
+    "defaultLabel": "可滾動內容"
+  },
+  "searchTitle": {
+    "results": "搜尋結果：「{{query}}」"
+  },
+  "selectionPopover": {
+    "empty": "暫無可選項"
+  },
+  "setupDone": {
+    "addMediaLater": "可在「媒體庫與入庫」新增媒體目錄並開始掃描。",
+    "documentTitle": "Vault · 設定完成",
+    "enter": "進入 Vault",
+    "eyebrow": "設定完成",
+    "importHistory": "匯入瀏覽器歷史記錄",
+    "installInSettings": "可在配置頁「應用與維護」裡安裝。",
+    "ready": "你的 Vault 已準備就緒。",
+    "restored": "已連線已有資料目錄。",
+    "runtime": "執行資訊",
+    "scanLater": "稍後在配置頁開始掃描媒體庫。",
+    "scanQueued": "首次掃描已排隊，在後臺進行，期間可照常使用 Vault。",
+    "title": "可以開始使用了"
+  },
+  "setupErrors": {
+    "pickFolderFailed": "沒能開啟資料夾對話方塊",
+    "questionsFailed": "沒能讀取設定題目",
+    "requestFailed": "請求失敗，請重試",
+    "restoreFailed": "沒能使用此資料目錄",
+    "submitFailed": "沒能完成設定"
+  },
+  "setupForm": {
+    "accessLede": "選擇訪問範圍，也可以為館藏設定密碼。",
+    "accessScope": "訪問範圍",
+    "accessTitle": "在哪裡使用 Vault？",
+    "addDirectoryTo": "給 {{name}} 新增資料夾",
+    "addFolder": "新增資料夾",
+    "addLater": "稍後新增",
+    "addLibrariesLater": "稍後新增媒體庫",
+    "addLibrariesLaterHint": "完成設定後，可在「媒體庫與入庫」新增自己的媒體目錄。",
+    "addLibrary": "新增媒體庫",
+    "address": "訪問地址：{{address}}",
+    "advanced": "進階設定",
+    "confirmLede": "確認這些選擇，剩下的交給 Vault。",
+    "confirmTitle": "準備好開始了",
+    "connectionMode": "連線方式",
+    "continue": "繼續",
+    "dataDirectory": "資料目錄",
+    "fieldRequired": "請填寫此項。",
+    "dataSaverHint": "開啟流量保護的目錄不會自動讀取影片或生成預覽，播放時才讀取。",
+    "defaultLibraryName": "我的媒體庫",
+    "diagnostics": "診斷反饋",
+    "directoryCount": "{{count, number}} 個資料夾",
+    "directoryLibrary": "目錄所屬媒體庫 {{index}}",
+    "eyebrow": "首次設定",
+    "finish": "完成設定",
+    "firstScan": "首次掃描",
+    "firstScanSkipped": "新增媒體目錄後，再選擇處理方式並開始掃描。",
+    "libraryCount": "{{count, number}} 個媒體庫",
+    "libraryDirectoriesNamed": "{{name}} 的資料夾",
+    "libraryIconNamed": "{{name}} 圖示",
+    "libraryName": "媒體庫名稱",
+    "libraryNameNamed": "{{name}} 名稱",
+    "libraryNumbered": "媒體庫 {{number}}",
+    "localOnlyHint": "只有執行 Vault 的電腦能訪問；設了密碼仍需登入。",
+    "mediaDirectories": "媒體目錄",
+    "mediaLede": "連線已有資料夾，或先進入介面看看。",
+    "mediaTitle": "你的媒體，放在哪裡？",
+    "moveToLibrary": "移到媒體庫",
+    "notFilled": "尚未填寫",
+    "peachProxy": "Vault 代理",
+    "pickDataDirectory": "選擇資料目錄",
+    "presetPassword": "已按 PEACH_ACCESS_PASSWORD 設定訪問密碼，可在配置頁「網路與訪問」修改。",
+    "progress": "首次設定，第 {{step}} 步，共 4 步",
+    "proxyHelp": "用於資料採集、封面和工具下載，可在配置頁修改。",
+    "proxySelectionBody": "已有來源的代理地址不同，請選擇公共連線方式。",
+    "proxySelectionTitle": "需要選擇連線方式",
+    "readPolicyRequired": "請選擇媒體讀取策略",
+    "reportingOn": "已開啟",
+    "scanAfterFinish": "完成設定後開始",
+    "scanAfterSetup": "完成設定後掃描媒體目錄",
+    "scanFoldersAfterSetup": "完成設定後掃描 {{count, number}} 個資料夾",
+    "scanLaterHint": "先儲存處理方式，稍後在「媒體庫與入庫」開始掃描。",
+    "scanManually": "稍後手動開始",
+    "scanNowHint": "掃描會在後臺開始，期間可以進入 Vault。",
+    "scopeLan": "同一區域網的裝置",
+    "scopeLocal": "只有這臺電腦",
+    "scopePasswordOff": "未設定訪問密碼",
+    "scopePasswordOn": "使用訪問密碼",
+    "scopePresetPassword": "已按 PEACH_ACCESS_PASSWORD 設定訪問密碼",
+    "start": "開始設定",
+    "summaryTitle": "確認設定",
+    "useExistingData": "使用已有資料",
+    "welcomeFind": "更快找到想看的",
+    "welcomeFindBody": "用搜索、標籤和收藏瀏覽館藏。",
+    "welcomeLede": "花一點時間，讓 Vault 更適合你。",
+    "welcomeLibraries": "連線你的媒體庫",
+    "welcomeLibrariesBody": "本地資料夾與已掛載的網盤，都可以整理。",
+    "welcomePlay": "按你的習慣播放",
+    "welcomePlayBody": "播放與外觀偏好，可以隨時在設定裡調整。",
+    "welcomeTitle": "歡迎使用 Vault"
+  },
+  "setupPage": {
+    "loading": "正在讀取設定",
+    "openOnServer": "請在執行 Vault 的這臺電腦上開啟設定。"
+  },
+  "setupProcessing": {
+    "auto": "自動補全",
+    "custom": "自定義：{{stages}}",
+    "customLocalOnly": "自定義：只讀取本地 NFO 和圖片",
+    "localOnly": "僅使用本地資料"
+  },
+  "setupRestore": {
+    "backToSetup": "返回首次設定",
+    "connecting": "正在連線資料目錄…",
+    "dataDirectory": "已有資料目錄",
+    "dataDirectoryHint": "選擇包含 config.toml 和 database 資料夾的資料目錄。",
+    "eyebrow": "連線已有資料",
+    "lede": "連線 Vault 資料目錄，繼續使用原來的配置與館藏。",
+    "useDirectory": "使用此目錄"
+  },
+  "setupScene": {
+    "accessBody": "電腦與手機，連線同一套 Vault。",
+    "accessTitle": "從書桌，到手邊。",
+    "confirmBody": "確認後儲存，掃描按你的選擇開始。",
+    "confirmTitle": "全都準備好了。",
+    "doneBody": "進入 Vault，開始探索你的收藏。",
+    "doneTitle": "館藏，準備開啟。",
+    "libraryBadge": "你的媒體庫",
+    "mediaBody": "按媒體庫歸類，檔案保留在原來的位置。",
+    "mediaTitle": "讓檔案成為館藏。",
+    "restoreBody": "沿用原來的配置與記錄，接著使用。",
+    "restoreTitle": "從熟悉的地方繼續。",
+    "welcomeBody": "把喜歡的內容，整理成自己的收藏。",
+    "welcomeTitle": "你的私人媒體空間。"
+  },
+  "shared": {
+    "accessPassword": "訪問密碼",
+    "all": "全部",
+    "back": "返回",
+    "cancel": "取消",
+    "clearFind": "清除查詢詞",
+    "close": "關閉",
+    "collapse": "收起",
+    "completed": "已完成",
+    "copied": "已複製",
+    "creators": "創作者",
+    "find": "查詢",
+    "home": "首頁",
+    "library": "媒體庫",
+    "moveToTrash": "移入回收站",
+    "notFound": "未知",
+    "off": "已關閉",
+    "open": "開啟",
+    "processing": "正在處理",
+    "restore": "還原",
+    "retry": "重試",
+    "retryNow": "立即重試",
+    "save": "儲存",
+    "series": "系列",
+    "sort": "排序",
+    "studios": "廠牌",
+    "trash": "回收站",
+    "undo": "撤銷",
+    "untitledLibrary": "未命名媒體庫",
+    "view": "檢視"
+  },
+  "sidebar": {
+    "collapse": "收起側欄",
+    "expand": "展開側欄"
+  },
+  "skeleton": {
+    "loadingCollection": "正在讀取館藏",
+    "loadingFollowing": "正在讀取關注內容",
+    "loadingJunkFiles": "正在讀取垃圾檔案",
+    "loadingRecommendations": "正在讀取推薦",
+    "loadingSettings": "正在讀取配置",
+    "loadingVideos": "正在讀取作品"
+  },
+  "sourceLink": {
+    "blog": "部落格",
+    "catalogList": "{{name}} 作品列表",
+    "catalogPage": "{{name}} 作品頁",
+    "fanCommunity": "粉絲社群 {{name}}",
+    "labelPage": "{{name}} 廠牌頁",
+    "linkHub": "連結集（{{name}}）",
+    "namedBlog": "部落格 {{name}}",
+    "officialArchive": "官網存檔（{{name}}）",
+    "officialBlog": "官方部落格",
+    "officialChannel": "官方頻道頁",
+    "officialShop": "官方商店",
+    "officialSite": "官方網站",
+    "recruiting": "{{name}}（招募）",
+    "seriesPage": "{{name}} 系列頁"
+  },
+  "sourcePicture": {
+    "coverAlt": "{{code}} 封面",
+    "imageNotFound": "圖片載入失敗",
+    "loadingImage": "正在讀取圖片",
+    "loadingPreview": "正在讀取預覽",
+    "previewAlt": "{{code}} 預覽 {{index}}"
+  },
+  "sourceTools": {
+    "allPresent": "目錄內 {{count, number}} 項都還在，無需改動",
+    "checkAction": "核對目錄",
+    "checkedSummary": "{{summary}}（核對 {{count, number}} 項）",
+    "checkedSummaryUnreadable": "{{summary}}（核對 {{count, number}} 項，{{unreadable, number}} 項未能讀取）",
+    "checking": "正在核對目錄…",
+    "fileMissing": "找不到原始檔；點右側的掃描按鈕重新檢查目錄。",
+    "libraryOffline": "媒體庫無法訪問，暫時無法核對檔案；恢復連線後重試",
+    "noChanges": "目錄核對完成，無需改動",
+    "notMapped": "執行 Vault 的裝置上沒有掛載這個來源",
+    "reattached": "{{count, number}} 項的記錄已接到庫裡的另一個版本",
+    "resultSeparator": "，",
+    "revealFailed": "開啟檔案管理器失敗，請重試",
+    "revealed": "已在檔案管理器中顯示",
+    "trashed": "已把 {{count, number}} 項移入回收站",
+    "unreadable": "目錄有 {{count, number}} 項暫時無法讀取，本次未改動",
+    "unsupportedPlatform": "當前服務端系統不支援直接定位檔案",
+    "vanished": "{{count, number}} 項帶個人記錄，已標為已消失"
+  },
+  "spinner": {
+    "loading": "載入中",
+    "loadingMore": "載入中"
+  },
+  "storageLabel": {
+    "metered": "{{label}} · 計費",
+    "online": "線上",
+    "localLabel": "本地"
+  },
+  "tableColumns": {
+    "columns": "顯示列",
+    "defaultLabel": "表格",
+    "layout": "列布局",
+    "layoutForTable": "{{table}}的列布局",
+    "reset": "恢復預設顯示",
+    "resetOrder": "重置列順序",
+    "resetWidths": "重置列寬",
+    "resize": "調整{{column}}列寬",
+    "saveFailed": "未能把列布局儲存到例項（{{error}}）",
+    "settings": "{{table}}列設定",
+    "showAll": "顯示全部列",
+    "visibleColumns": "{{table}}顯示列"
+  },
+  "tablePagination": {
+    "followingDefault": "關注列表分頁",
+    "label": "{{table}}分頁",
+    "next": "下一頁",
+    "page": "第 {{page}} 頁",
+    "pageSize": "每頁顯示數量",
+    "pageUnit": "條",
+    "perPage": "每頁 {{count, number}} {{unit}}",
+    "previous": "上一頁"
+  },
+  "tableSort": {
+    "defaultOrder": "預設順序",
+    "label": "{{table}}排序",
+    "toAscending": "{{table}}改為升序",
+    "toDescending": "{{table}}改為降序"
+  },
+  "tagPicker": {
+    "addTag": "新增標籤",
+    "allTags": "全部標籤",
+    "createNamed": "新建“{{tag}}”",
+    "loading": "正在讀取標籤",
+    "recent": "最近使用",
+    "results": "搜尋結果",
+    "searchPlaceholder": "搜尋或輸入新標籤"
+  },
+  "themeToggle": {
+    "dark": "深色主題",
+    "group": "明暗主題",
+    "light": "淺色主題"
+  },
+  "toaster": {
+    "backgroundTasks": "後臺任務",
+    "closeTaskToast": "關閉任務提示",
+    "closeToast": "關閉提示",
+    "notifications": "通知"
+  },
+  "trash": {
+    "blockedItem": "{{path}}（{{reason}}）",
+    "empty": "清空回收站",
+    "emptyConfirm": "回收站裡 {{count, number}} 項的檔案和館藏記錄將永久刪除。",
+    "emptyHint": "清空回收站會永久刪除其中的內容。",
+    "emptyTitle": "回收站是空的",
+    "movedToTrash": "已移入回收站",
+    "partlyPurged": "已永久刪除 {{purged, number}} 項；{{count, number}} 項未能刪除，仍在回收站：",
+    "purged": "已永久刪除 {{count, number}} 項",
+    "restored": "已還原"
+  },
+  "uiSounds": {
+    "unknownSound": "沒有「{{name}}」這種介面音效"
+  },
+  "upNext": {
+    "backToFollowing": "返回關注",
+    "browseCollection": "瀏覽館藏",
+    "emptyHint": "可以回到列表挑選其他作品。",
+    "emptyTitle": "暫無接著看的內容",
+    "title": "接著看"
+  },
+  "watchLater": {
+    "added": "已加入稍後看",
+    "removed": "已移出稍後看",
+    "updateAction": "更新稍後看"
+  },
+  "mediaDirectory": {
+    "mountPath": "掛載路徑",
+    "modifiedAt": "修改時間",
+    "createdAt": "建立時間",
+    "up": "返回上級目錄",
+    "name": "名稱",
+    "type": "型別",
+    "folder": "資料夾",
+    "file": "檔案",
+    "readOnlyShort": "只讀",
+    "title": "瀏覽檔案",
+    "libraries": "媒體目錄",
+    "readOnly": "媒體只讀，仍可在影片詳情中編輯評分和標籤。",
+    "help": "檢視並管理已配置媒體目錄中的檔案。瀏覽目錄不會自動收錄檔案。",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "search": "搜尋當前目錄",
+    "noMatches": "沒有匹配的檔案或資料夾",
+    "createFolder": "新建資料夾",
+    "rename": "重新命名",
+    "move": "移動",
+    "moveHere": "移動到此處",
+    "chooseMoveTarget": "為選中的 {{count}} 項選擇目標資料夾",
+    "moveToTrash": "移入檔案回收站",
+    "trashConfirm": "將選中的 {{count}} 項移入當前媒體目錄的檔案回收站。可在檔案瀏覽器中還原。",
+    "trash": "回收站",
+    "exitSelection": "退出多選",
+    "catalogTrash": "館藏標記",
+    "refreshTrash": "重新整理回收站",
+    "trashRefreshed": "回收站已重新整理",
+    "refreshed": "目錄已重新整理",
+    "backToFiles": "返回檔案",
+    "restore": "還原所選項",
+    "originalFolder": "原目錄",
+    "trashedAt": "移入時間",
+    "trashEmpty": "回收站為空",
+    "trashPending": "狀態待核對",
+    "refresh": "重新整理目錄",
+    "copyPaths": "複製路徑",
+    "pathsCopied": "已複製 {{count}} 條路徑",
+    "operationDone": "已處理 {{count}} 項",
+    "batchLimit": "一次最多處理 100 項",
+    "retry": "重試",
+    "unmapped": "來源尚未掛載。路徑為賬本中記錄的位置。",
+    "denied": "沒有讀取這個目錄的許可權，請檢查 NAS 的目錄許可權。",
+    "missing": "目錄已不存在或掛載已斷開。路徑為最後記錄的位置。",
+    "timeout": "目錄讀取超時，網盤或掛載暫時沒有響應，可以重試。",
+    "unreachable": "來源暫不可用，請檢查掛載後重試。",
+    "fileMissing": "目錄中沒有找到“{{name}}”，檔案可能已被移動或刪除。",
+    "entries": "實際目錄內容",
+    "empty": "這個目錄沒有檔案或子目錄",
+    "next": "下一頁",
+    "previous": "上一頁",
+    "pathDetails": "檢視並複製位置",
+    "pathHelp": "這是執行 Vault 的裝置上的路徑。選中文字即可複製。"
+  },
+  "serverPath": {
+    "dataTitle": "資料目錄",
+    "dataField": "服務端資料目錄",
+    "dataManual": "請填寫執行 Vault 的伺服器上的資料目錄；儲存時會檢查目錄是否可用。",
+    "useFolder": "使用此目錄",
+    "close": "關閉",
+    "cancel": "取消",
+    "readFailed": "目錄讀取失敗，請重試",
+    "pickTitle": "選擇服務端目錄",
+    "pickHelp": "輸入 NAS 或容器內的路徑，按Enter讀取。新掛載的目錄也可直接填入媒體目錄輸入框。",
+    "pathField": "服務端目錄路徑",
+    "roots": "掛載目錄",
+    "parent": "上一級",
+    "reading": "正在讀取目錄",
+    "noSubfoldersYet": "本批條目中沒有子目錄，可以繼續讀取。",
+    "noSubfolders": "這個目錄下沒有可選擇的子目錄。",
+    "readMore": "繼續讀取",
+    "noRoots": "尚未配置媒體掛載目錄，請先手動填寫容器內的路徑。",
+    "choose": "選擇此目錄",
+    "locationTitle": "檢視檔案位置",
+    "locationServer": "檔案位於執行 Vault 的伺服器上，可以複製路徑後在伺服器中查詢。",
+    "serverPath": "服務端路徑",
+    "locationField": "服務端檔案位置",
+    "mediaRoot": "媒體目錄",
+    "relativePath": "目錄內位置"
+  },
+  "bulkAction": {
+    "canUndo": "完成後可在結果提示中撤銷。",
+    "cannotUndo": "不能撤銷。"
+  }
+}

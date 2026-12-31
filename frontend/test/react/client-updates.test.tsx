@@ -82,7 +82,7 @@ it('首次读取只保存运行基线，发行版可更新时提供现有设置�
   const { slot, fetcher, navigate } = await render(available());
   expect(slot.querySelector('[data-client-update]')?.getAttribute('data-client-update')).toBe('available');
   expect(slot.textContent).toContain('有可用更新。');
-  expect(slot.textContent).toContain('Peach 0.10.0');
+  expect(slot.textContent).toContain('Vault 0.10.0');
   expect(linkNamed('查看更新', slot)?.getAttribute('href')).toBe(RELEASE_UPDATES_PATH);
   await click(linkNamed('查看更新', slot));
   expect(navigate).toHaveBeenCalledWith(RELEASE_UPDATES_PATH);
@@ -112,7 +112,7 @@ it('稍后隐藏相同更新，发行版本和准备状态变化时重新提示'
   expect(slot.childElementCount).toBe(0);
   fetcher.mockResolvedValue(response(available('0.11.0')));
   await tick();
-  expect(slot.textContent).toContain('Peach 0.11.0');
+  expect(slot.textContent).toContain('Vault 0.11.0');
   await click(buttonNamed('稍后', slot));
   fetcher.mockResolvedValue(response({ ...available('0.11.0'), update_job: { state: 'ready', progress: 100, version: '0.11.0' } }));
   await tick();
@@ -130,7 +130,7 @@ it('同一版本关掉后重开页面也不再提示，出了新版本再提示'
   expect(again.slot.childElementCount).toBe(0);
   again.fetcher.mockResolvedValue(response(available('0.11.0')));
   await tick();
-  expect(again.slot.textContent).toContain('Peach 0.11.0');
+  expect(again.slot.textContent).toContain('Vault 0.11.0');
 });
 
 it('刷新提示稍后保持关闭，新运行标记重新提示', async () => {
@@ -270,12 +270,12 @@ it('启动迁移期间显示正在更新本地数据库，迁移结束后换成�
   const { slot, fetcher } = await render(migrating);
   expect(slot.querySelector('[data-client-update="migrating"]')?.textContent).toContain('正在更新本地数据库。');
   expect(loading(slot)).toBe(true);
-  expect(slot.textContent).not.toContain('Peach 0.9.0');
+  expect(slot.textContent).not.toContain('Vault 0.9.0');
   expect(linkNamed('查看进度', slot)).toBeNull();
   fetcher.mockResolvedValue(response({ ...current, ledger_migration: { state: 'idle' } }));
   await advance(PROGRESS_INTERVAL);
   expect(slot.querySelector('[data-client-update="refresh"]')).not.toBeNull();
-  expect(slot.textContent).toContain('Peach 已更新，刷新页面即可使用。');
+  expect(slot.textContent).toContain('Vault 已更新，刷新页面即可使用。');
   expect(loading(slot)).toBe(false);
 });
 
@@ -311,7 +311,7 @@ it('没有百分比时按那一步的语义画：等服务回来是 Clock，下�
 it('Windows 更新器迁移账本时显示当前步骤；安装阶段的数值只是里程碑，不报百分比', async () => {
   const { slot } = await render({ ...available(), update_job: { state: 'installing', progress: 10, version: '0.10.0',
     message: '正在更新本地数据库', message_code: 'jobMessage.standaloneUpdate.updatingDatabase' } });
-  expect(slot.querySelector('[data-client-update="migrating"] [data-copy-key]')?.textContent).toBe('正在更新 Peach 0.10.0 · 正在更新本地数据库');
+  expect(slot.querySelector('[data-client-update="migrating"] [data-copy-key]')?.textContent).toBe('正在更新 Vault 0.10.0 · 正在更新本地数据库');
   expect(ring(slot)).toBeNull();
   expect(activity(slot), '迁移账本是整理').toBe('blocks');
 });
@@ -329,18 +329,18 @@ it('更新进行中显示当前步骤与百分比，换步骤时跟着刷新', a
     message: '正在下载', message_code: 'jobMessage.standaloneUpdate.downloading' } };
   const { slot, fetcher } = await render(downloading);
   const banner = () => slot.querySelector('[data-client-update="preparing"] [data-copy-key]')?.textContent;
-  expect(banner()).toBe('正在更新 Peach 0.10.0 · 正在下载 42%');
+  expect(banner()).toBe('正在更新 Vault 0.10.0 · 正在下载 42%');
   expect(ring(slot)).toBe(42);
   expect(linkNamed('查看进度', slot)).not.toBeNull();
   fetcher.mockResolvedValue(response({ ...downloading, update_job: { ...downloading.update_job, state: 'verifying', progress: 66,
     message: '正在校验', message_code: 'jobMessage.standaloneUpdate.verifying' } }));
   await advance(PROGRESS_INTERVAL);
-  expect(banner()).toBe('正在更新 Peach 0.10.0 · 正在校验 66%');
+  expect(banner()).toBe('正在更新 Vault 0.10.0 · 正在校验 66%');
   // 刚开始连接发布源时任务还没有版本号，发行版检查也没取得版本。
   fetcher.mockResolvedValue(response({ ...current, release: { ...current.release, latest_version: '' },
     update_job: { state: 'downloading', progress: 0, message: '正在连接发布源', message_code: 'jobMessage.standaloneUpdate.connecting' } }));
   await advance(PROGRESS_INTERVAL);
-  expect(banner(), '还不知道包多大，不报 0%').toBe('正在更新 Peach · 正在连接发布源');
+  expect(banner(), '还不知道包多大，不报 0%').toBe('正在更新 Vault · 正在连接发布源');
   expect(ring(slot)).toBeNull();
   expect(activity(slot)).toBe('linear-dots');
 });
@@ -352,7 +352,7 @@ it('可更新与准备好时仍是信息图标，不显示加载动画', async (
   fetcher.mockResolvedValue(response({ ...available(), update_job: { state: 'ready', progress: 100, version: '0.10.0' } }));
   await tick();
   expect(slot.querySelector('[data-client-update="ready"] svg use[href="#i-info"]')).not.toBeNull();
-  expect(slot.textContent).toContain('Peach 0.10.0');
+  expect(slot.textContent).toContain('Vault 0.10.0');
 });
 
 it('迁移或更新进行中每 2 秒查一次，结束后回到每 2 分钟一次', async () => {
@@ -471,7 +471,7 @@ it('英文界面显示英文的迁移与更新进度', async () => {
     await mountRoot(<Banner navigate={vi.fn()} />);
     await settle();
     const banner = () => slot.querySelector('[data-client-update] [data-copy-key]')?.textContent;
-    expect(banner()).toBe('Updating to Peach 0.10.0 · Extracting 70%');
+    expect(banner()).toBe('Updating to Vault 0.10.0 · Extracting 70%');
     expect(buttonNamed('Later', slot)).toBeNull();
     expect(linkNamed('View progress', slot)).not.toBeNull();
     const steps: [ClientUpdates, string][] = [

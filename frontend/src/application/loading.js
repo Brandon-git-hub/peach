@@ -153,6 +153,6 @@ function writePageTitle(path){
   const url=new URL(path,location.origin);
   const pathname=decodeURIComponent(url.pathname);
   const label=mediaRouteLabel(pathname,presentedItem)||postRouteLabel(pathname)||homeRouteLabel(pathname,url.search)||routeMetaOf(pathname)?.title;
-  document.title=label?`${label} · Peach`:t('shell:documentTitle.fallback');
+  document.title=label?`${label} · Vault`:t('shell:documentTitle.fallback');
   return url;
 }

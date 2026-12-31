@@ -120,10 +120,11 @@ describe('界面语言', () => {
     expect(storedInterfaceLanguage(storage({ interfaceLanguage: 'zh-CN' }), ['en-US'])).toBe('zh-CN');
   });
 
-  it('自动：按浏览器语言的顺序取第一个有译文的，中文各种写法都给简体中文', () => {
-    expect(resolveInterfaceLanguage('auto', null, ['ja-JP', 'zh-TW', 'en-US'])).toBe('zh-CN');
+  it('自动：按浏览器语言的顺序取第一个有译文的，台港澳与 Hant 写法给繁体中文，其余中文给简体中文', () => {
+    expect(resolveInterfaceLanguage('auto', null, ['ja-JP', 'zh-TW', 'en-US'])).toBe('zh-Hant');
     expect(resolveInterfaceLanguage('auto', 'zh-CN', ['en-GB', 'zh-CN'])).toBe('en');
-    expect(resolveInterfaceLanguage('auto', null, ['zh-Hant-HK'])).toBe('zh-CN');
+    expect(resolveInterfaceLanguage('auto', null, ['zh-Hant-HK'])).toBe('zh-Hant');
+    expect(resolveInterfaceLanguage('auto', null, ['zh-SG'])).toBe('zh-CN');
   });
 
   it('自动：浏览器语言都没有译文时看系统语言，再没有就用英文', () => {
@@ -144,7 +145,7 @@ describe('界面语言', () => {
     expect(en.t('navigation:sidebar.home')).toBe('Home');
     en.addResource('zh-CN', 'navigation', 'onlySource', '仅源文');
     expect(en.t('navigation:onlySource')).toBe('仅源文');
-    expect(createTranslator('zh-CN').t('navigation:manage.configuration')).toBe('Peach 配置');
+    expect(createTranslator('zh-CN').t('navigation:manage.configuration')).toBe('Vault 配置');
   });
 
   it('数字 count 选单复数并按语言加千位分隔', () => {

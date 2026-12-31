@@ -31,7 +31,7 @@ const HEADS = [
   ['/sources', '来源和凭证', '来源和凭证'],
   ['/trash', '回收站', '回收站'],
   ['/tasks', '任务中心', ''],
-  ['/settings/library', 'Peach 配置', ''],
+  ['/settings/library', 'Vault 配置', ''],
 ] as const;
 
 const BLOCKS = '[data-manage-header] > :is([data-manage-bar], [data-manage-crumb], [data-manage-title])';

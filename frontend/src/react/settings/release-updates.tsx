@@ -47,7 +47,7 @@ function InlineText({ text }: { text: string }) {
 /** 新版本的重点，取自 GitHub Release 正文的重点分组（即那一版的升级公告）：中文界面读折叠的简体中文段，
  * 其余语言读英文正文；完整变更去发布页看。默认收起。 */
 export function ReleaseChangelog({ notes }: { notes: ReleaseNotes[] }) {
-  const language = interfaceLanguage === 'zh-CN' ? 'zh-CN' : 'en';
+  const language = interfaceLanguage.startsWith('zh') ? 'zh-CN' : 'en';
   return (
     <Disclosure summary={t('settings:releaseUpdates.changelogTitle', { versions: joinList(notes.map(row => row.version)) })}>
       <div className="flex flex-col gap-5 pt-3">

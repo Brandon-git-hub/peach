@@ -687,7 +687,7 @@ class ScrapingAccessTests(unittest.TestCase):
         transport.transports["fc2ppvdb"] = unsolved
         with self.assertRaises(SourcePaused) as caught:
             transport(request, 1, 100)
-        self.assertIn("在运行 Peach 的电脑上切换到采集浏览器", str(caught.exception))
+        self.assertIn("在运行 Vault 的电脑上切换到采集浏览器", str(caught.exception))
         self.assertTrue(cooldown.exists())
         cooldown.unlink()
 
@@ -941,7 +941,7 @@ class ScrapingAccessTests(unittest.TestCase):
                           for part in result["error_parts"])
         self.assertEqual(english, "Can't connect to any official image host, so the cover comparison didn't finish. "
                                   "On China Mobile broadband, direct connections to DMM image hosts are often dropped "
-                                  "after the handshake; set the DMM / FANZA connection to the Peach proxy. "
+                                  "after the handshake; set the DMM / FANZA connection to the Vault proxy. "
                                   "The existing image was kept.")
         with patch("peach.source_checks.SourceTransport") as factory:
             factory.return_value.side_effect = httpx.ConnectError("EOF occurred in violation of protocol")
@@ -954,7 +954,7 @@ class ScrapingAccessTests(unittest.TestCase):
         self.assertEqual(interface_text.text(f"server:{cdn['label_code']}", language="en"), "Image CDN")
         self.assertEqual(interface_text.text(f"server:{cdn['message_code']}", cdn["message_params"], language="en"),
                          "Can't connect. On China Mobile broadband, direct connections to DMM image hosts are often "
-                         "dropped after the handshake; set the DMM / FANZA connection to the Peach proxy.")
+                         "dropped after the handshake; set the DMM / FANZA connection to the Vault proxy.")
 
 
     def test_the_dmm_check_asks_the_catalog_api_instead_of_the_age_gated_home_page(self):

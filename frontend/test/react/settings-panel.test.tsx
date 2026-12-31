@@ -272,7 +272,7 @@ describe('设置面板与壳的接缝', () => {
     expect(synced).toEqual(success ? ['en'] : []);
     expect(failure).toHaveBeenCalledTimes(success ? 0 : 1);
   });
-  it('五个分区按使用场景组织，Peach 配置入口遵守设备权限', async () => {
+  it('五个分区按使用场景组织，Vault 配置入口遵守设备权限', async () => {
     const current = await setup();
     const openConfiguration = vi.fn();
     current.host.openConfiguration = openConfiguration;
@@ -294,7 +294,7 @@ describe('设置面板与壳的接缝', () => {
       .map(selector => panel.querySelector(selector)?.closest('[data-setting-card]'));
     expect(playbackCards.filter(Boolean)).toHaveLength(4);
     expect(new Set(playbackCards).size).toBe(4);
-    /* 转码方式是运行 Peach 那台电脑的服务配置，在 Peach 配置里，弹窗里没有这一行（ADR-0103）。 */
+    /* 转码方式是运行 Vault 那台电脑的服务配置，在 Vault 配置里，弹窗里没有这一行（ADR-0103）。 */
     expect(panel.querySelector('#playbackAccelerationSetting')).toBeNull();
     const entry = panel.querySelector<HTMLButtonElement>('[data-settings-service] button')!;
     expect(entry.disabled).toBe(true);
@@ -428,7 +428,7 @@ describe('设置面板与壳的接缝', () => {
     current.save.mockClear();
     await choose(field(), '浏览器画中画');
     expect(current.value.pictureInPictureMode).toBe('browser');
-    await choose(field(), 'Peach 站内小窗');
+    await choose(field(), 'Vault 站内小窗');
     expect(current.value.pictureInPictureMode).toBe('inline');
     expect(current.value.miniplayer).toBe(true);
     expect(current.save.mock.calls.length).toBe(2);

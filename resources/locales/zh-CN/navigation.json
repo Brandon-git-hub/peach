@@ -37,7 +37,7 @@
   "manage": {
     "activity": "任务中心",
     "cleanup": "数据管理",
-    "configuration": "Peach 配置",
+    "configuration": "Vault 配置",
     "quality": "高清版",
     "review": "人工复核",
     "stats": "统计",

@@ -143,7 +143,7 @@
       "empty": "暂未找到可下载的测试版。",
       "error": "未能取得版本信息，请重试。",
       "imageAvailable": "有新镜像可拉取。",
-      "imagePending": "Peach {{version}} 的镜像尚未发布，请稍后再检查。",
+      "imagePending": "Vault {{version}} 的镜像尚未发布，请稍后再检查。",
       "staleListing": "GitHub 版本查询失败，镜像清单可能过期，请重试。",
       "unchecked": "尚未检查"
     }
@@ -340,7 +340,7 @@
       "other": {
         "description": "数据目录中未归类的文件",
         "label": "其他",
-        "note": "Peach 无法判断它们的用途，请自行确认后手动处理"
+        "note": "Vault 无法判断它们的用途，请自行确认后手动处理"
       },
       "playback": {
         "description": "浏览器不能直接播放的影片转码后的副本",
@@ -370,7 +370,7 @@
       "sources": {
         "description": "从其他软件导入的资料和本机保存的浏览记录",
         "label": "导入资料与浏览记录",
-        "note": "Peach 无法重新生成这些原始记录"
+        "note": "Vault 无法重新生成这些原始记录"
       },
       "thumbnails": {
         "description": "封面与头像的小尺寸副本，列表和网格里显示的就是它",
@@ -678,7 +678,7 @@
       "loginFormInvalid": "登录表单字段过多",
       "loginFormTooLarge": "登录表单过大",
       "sessionNotSaved": "登录设备未能记下，请检查数据目录能否写入后重试",
-      "submitFromSettings": "Peach 无法确认请求来自当前页面。请直接打开此 Peach 实例的页面，再重试原操作。",
+      "submitFromSettings": "Vault 无法确认请求来自当前页面。请直接打开此 Vault 实例的页面，再重试原操作。",
       "tooManyAttempts": "尝试次数较多，请一分钟后重试",
       "assetTokenRequired": "需要 ?t=口令"
     },
@@ -701,7 +701,7 @@
       "configurationChanged": "配置已变更，请刷新后再保存",
       "configurationSaveFailed": "配置保存失败：{{error}}",
       "confirmDisablePassword": "关闭访问密码前先勾选确认",
-      "confirmUninstall": "请确认卸载 Peach",
+      "confirmUninstall": "请确认卸载 Vault",
       "currentPasswordWrong": "当前访问密码不正确",
       "deviceGone": "这台设备已经不在列表里了",
       "enabledNotBoolean": "enabled 必须是 true 或 false",
@@ -717,9 +717,9 @@
       "needsChanges": "有几项需要修改",
       "noLocalCertificate": "这台电脑没有提供 HTTPS 的本机证书",
       "noUpgradeReview": "暂无升级复核记录",
-      "openDiagnosticsOnHost": "请在运行 Peach 的电脑上打开系统诊断",
+      "openDiagnosticsOnHost": "请在运行 Vault 的电脑上打开系统诊断",
       "startupCaptureUnavailable": "无法更新本机启动诊断",
-      "openOnHost": "请在运行 Peach 的电脑上打开配置",
+      "openOnHost": "请在运行 Vault 的电脑上打开配置",
       "passwordNotText": "密码需要是文字",
       "passwordRequired": "请输入访问密码",
       "portManagedByTray": "访问端口由托盘管理",
@@ -749,7 +749,7 @@
       "errorReportInvalid": "错误记录格式无效",
       "errorReportTooLong": "错误记录过长",
       "primaryOnly": "浏览器添加只在允许修改数据库的设备上可用",
-      "tokenRequired": "请在 Peach 下载渠道启用浏览器添加并配置专用令牌"
+      "tokenRequired": "请在 Vault 下载渠道启用浏览器添加并配置专用令牌"
     },
     "pages": {
       "bodyNotObject": "请求正文要是 JSON 对象",
@@ -760,14 +760,14 @@
       "restoreMissingDatabase": "此目录中没有数据库，请选择保存原配置和数据库的数据目录",
       "restoreNeedsAbsolutePath": "请选择已有数据目录的绝对路径",
       "restoreRejected": "无法使用此数据目录",
-      "submitFromSetup": "请从 Peach 设置页提交"
+      "submitFromSetup": "请从 Vault 设置页提交"
     },
     "routes": {
       "importEmpty": "导出文件为空",
       "importTooLarge": "导出文件超过 1 GB",
       "revealFailed": "打开文件管理器失败，请重试",
       "revealMissing": "这个位置已经不在了",
-      "revealOutsideDataRoot": "这个位置不归 Peach 管，只能自己打开",
+      "revealOutsideDataRoot": "这个位置不归 Vault 管，只能自己打开",
       "revealUnreachable": "这个位置所在的盘没有及时响应，请稍后再试",
       "revealUnsupported": "这台机器上打不开文件管理器",
       "taskAlreadyRunning": "{{task}}已有一轮在进行，等它跑完再试",
@@ -1027,7 +1027,7 @@
       "nameMissing": "没有读到这位女优的名字",
       "javdbUnconfirmed": "JavDB 上按「{{name}}」没能确认是同一位女优，请到她的 JavDB 演员页订阅",
       "invalidEnabled": "enabled 只能是 true 或 false",
-      "notInLibrary": "Peach 里没有这位女优"
+      "notInLibrary": "Vault 里没有这位女优"
     },
     "playlists": {
       "nameRequired": "播放列表名称不能为空",
@@ -1141,7 +1141,7 @@
       "externalPathNotString": "外部缓存目录必须是路径",
       "externalPathNotAbsoluteDirectory": "外部缓存目录必须是本机可读取的绝对目录",
       "policyUnreadable": "容量设置读取失败：{{error}}",
-      "externalPathOverlaps": "外部缓存目录必须独立于 Peach 数据及各配置目录",
+      "externalPathOverlaps": "外部缓存目录必须独立于 Vault 数据及各配置目录",
       "hardLinkIdentityMissing": "文件系统未提供硬链接身份，无法计算实际占用空间",
       "externalPathForeign": "外部缓存路径不适用于当前系统，请更新路径",
       "externalDirectoryInaccessible": "外部缓存目录不可访问",
@@ -1213,7 +1213,7 @@
       "emptyLevel": "目录模板里有空的一层"
     },
     "desktopUninstall": {
-      "deleteDataChoiceRequired": "请选择是否删除 Peach 数据",
+      "deleteDataChoiceRequired": "请选择是否删除 Vault 数据",
       "sourceInstall": "源码安装请先退出托盘，再手动移除项目目录",
       "programDirectoryUnsuitable": "程序目录不适合自动卸载",
       "programDataOverlap": "程序与数据目录重叠，请手动卸载",
@@ -1304,7 +1304,7 @@
     "downloads": {
       "infohashInvalid": "磁力链接里的 infohash 不是 40 位十六进制或 32 位 base32",
       "magnetRequired": "请粘贴磁力链接",
-      "magnetNotBittorrent": "磁力链接里没有 urn:btih，Peach 只接受 BitTorrent 磁力",
+      "magnetNotBittorrent": "磁力链接里没有 urn:btih，Vault 只接受 BitTorrent 磁力",
       "targetIsRoot": "目标目录要写成网盘里的一个具体文件夹，不能是网盘根目录",
       "addressFormat": "{{label}} 地址只写协议、主机和端口，例如 http://127.0.0.1:19798",
       "addressPortInvalidIpv6": "{{label}} 地址的端口必须是 1–65535 的整数，IPv6 地址须放在方括号内",
@@ -1335,7 +1335,7 @@
       "targetNotMapped": "目标目录对应不到媒体目录，请检查媒体库挂载和云端路径前缀关联",
       "notLanded": "远端已完成，但挂载目录里一直没有出现 {{path}}",
       "localNotAccepted": "下载器没有收下这个任务：提交后列表里始终没有它",
-      "localRemoved": "下载器里的任务已删除，Peach 尚未确认下载完成；残留文件不会按完成任务入库",
+      "localRemoved": "下载器里的任务已删除，Vault 尚未确认下载完成；残留文件不会按完成任务入库",
       "localTargetInvalid": "保存目录要写成下载器里的一个具体文件夹，例如 /vol1/media/Peach",
       "notLocalRoot": "{{root}} 不是已声明的本地媒体根；已知：{{known}}",
       "notLocalRootNoneDeclared": "{{root}} 不是已声明的本地媒体根；已知：（设置文件里没有 local 来源）",
@@ -1442,10 +1442,10 @@
       "officialCoverInvalid": "官方封面接口未返回有效资料"
     },
     "peachProxy": {
-      "modeRequired": "请选择 Peach 代理的连接方式",
-      "websiteModeRequired": "请选择 Peach 官网搜索的连接方式",
+      "modeRequired": "请选择 Vault 代理的连接方式",
+      "websiteModeRequired": "请选择 Vault 官网搜索的连接方式",
       "addressInvalid": "请填写带端口的 HTTP 或 SOCKS 代理地址",
-      "conflict": "来源代理设置不同，请先在配置页选择 Peach 代理",
+      "conflict": "来源代理设置不同，请先在配置页选择 Vault 代理",
       "requestFailed": "外部请求失败（{{kind}}）"
     },
     "wants": {
@@ -1547,14 +1547,14 @@
       "redirectNotHttps": "采集重定向必须使用 HTTPS",
       "redirectOutsideSource": "来源请求重定向到了其他站点",
       "tooManyRedirects": "采集重定向次数超过上限",
-      "accountSuspended": "{{label}} 账号被临时停用（站方判定浏览太快），{{time}} 自动恢复；停的是账号，换出口没用，Peach 先暂停向它请求",
+      "accountSuspended": "{{label}} 账号被临时停用（站方判定浏览太快），{{time}} 自动恢复；停的是账号，换出口没用，Vault 先暂停向它请求",
       "geoRestricted": "{{label}} 不对当前出口所在的地区开放，请在代理里给它换一个它接受的地区的出口；暂停向它请求 {{minutes}} 分钟",
       "ipBanned": "{{label}} 封禁了当前出口 IP，暂停向它请求一段时间，也可以在代理里给它换一个出口",
       "requestBudgetSpent": "已达到本次查询次数上限。重新运行可继续，已有图片会保留。",
       "timeBudgetSpent": "已达到本次查询的时间上限。重新运行可继续，已有图片会保留。",
       "downloadBudgetSpent": "已达到本次下载流量上限。重新运行可继续，已有图片会保留。",
       "coolingDown": "已暂时停止访问来源，请稍后重试。已有图片会保留。",
-      "challengeTimedOut": "来源的人机验证超时，已有图片保留。等来源恢复后再试。若需手动验证，请先选「保留窗口」，再在运行 Peach 的电脑上切换到采集浏览器",
+      "challengeTimedOut": "来源的人机验证超时，已有图片保留。等来源恢复后再试。若需手动验证，请先选「保留窗口」，再在运行 Vault 的电脑上切换到采集浏览器",
       "rateLimited": "来源限制了请求频率，请稍后重试。已有图片会保留。",
       "coolingDownNamed": "{{label}} 暂停中，约 {{minutes}} 分钟后再试",
       "rateLimitedNamed": "{{label}} 限流，约 {{minutes}} 分钟后再试",
@@ -1658,7 +1658,7 @@
       "invalidCache": "本地文件身份缓存格式无效"
     },
     "releaseUpdates": {
-      "toolPackageNotFound": "未能从发布页取得工具包信息，请检查网络与 Peach 代理后重试"
+      "toolPackageNotFound": "未能从发布页取得工具包信息，请检查网络与 Vault 代理后重试"
     },
     "sourcePreflight": {
       "unknownSource": "请选择已登记的资料源 ID"
@@ -1688,7 +1688,7 @@
       "shapeTaskPhaseEmpty": "PikPak 接口回包形状不对（任务状态 为空），接口可能已经变了。可以先复制磁力手动添加",
       "unreachable": "连不上 PikPak：{{error}}",
       "serverUnavailable": "PikPak 暂时不可用（HTTP {{status}}）",
-      "unknownWebClient": "PikPak 网页端的客户端标识是 {{client}}，Peach 没有它的签名常量，提交不了离线任务。可以先复制磁力手动添加",
+      "unknownWebClient": "PikPak 网页端的客户端标识是 {{client}}，Vault 没有它的签名常量，提交不了离线任务。可以先复制磁力手动添加",
       "webSignatureRejected": "PikPak 拒绝了网页端的请求签名：{{description}}（{{code}}）。网页端的签名常量可能已经更新，可以先复制磁力手动添加",
       "notSignedIn": "还没有登录 PikPak",
       "signInExpired": "PikPak 登录已过期，请在设置页重新登录：{{description}}（{{code}}）",
@@ -1728,7 +1728,7 @@
       "accessLocked": "访问设置损坏，不能启动公网 Tunnel",
       "passwordRequired": "启动公网 Tunnel 前必须先设置访问密码",
       "unsupportedAccessMode": "访问设置不是受支持的密码模式",
-      "internalTokenMissing": "缺少 Peach 内部访问令牌，不能启动公网 Tunnel",
+      "internalTokenMissing": "缺少 Vault 内部访问令牌，不能启动公网 Tunnel",
       "invalidMode": "tunnel.mode 只能是 quick 或 named：{{value}}",
       "hostnameRequired": "命名隧道需要填写公开主机名",
       "invalidHostname": "公开主机名不是有效的域名：{{value}}",
@@ -1772,7 +1772,7 @@
       "tokenUnreadable": "CloudDrive2 API 令牌无法读取，请在下载设置中重新填写"
     },
     "customMetadata": {
-      "chooseNetwork": "请选择直连或 Peach 代理",
+      "chooseNetwork": "请选择直连或 Vault 代理",
       "chooseSource": "请选择来源",
       "codeMismatch": "来源返回的番号与查询番号不一致",
       "codePathRequired": "请填写响应中番号字段的路径",
@@ -1791,7 +1791,7 @@
       "invalidJson": "来源响应不是有效 JSON",
       "invalidSavedConfig": "自定义来源配置无效",
       "nameLength": "来源名称需要 1–80 个字符",
-      "proxyConfigMissing": "缺少 Peach 代理配置",
+      "proxyConfigMissing": "缺少 Vault 代理配置",
       "responseTooLarge": "来源响应超过 1 MiB",
       "sourceMissing": "来源不存在，请刷新",
       "timedOut": "来源查询已超时",
@@ -1827,7 +1827,7 @@
     },
     "desktopInstaller": {
       "cachedToolInvalid": "本地工具包校验失败：{{name}}。请重新下载或移走此文件后重试。",
-      "peachStillRunning": "Peach 尚未退出，安装未完成。请稍后重试。"
+      "peachStillRunning": "Vault 尚未退出，安装未完成。请稍后重试。"
     },
     "devCopyRuntime": {
       "applying": "文案正在生效，请稍后再编辑",
@@ -1900,7 +1900,7 @@
     "javBrowser": {
       "channelNotConfigured": "请先在下载渠道配置网盘账号和目标目录",
       "chooseAction": "请选择启用、更新令牌或关闭",
-      "codeNotRecognized": "未识别到作品番号，请选中页面的完整番号后加入 Peach",
+      "codeNotRecognized": "未识别到作品番号，请选中页面的完整番号后加入 Vault",
       "codeProductMismatch": "页面番号与商品号不一致，请核对作品详情",
       "codeRequired": "请提供一个明确的 JAV 番号",
       "deviceNotAllowed": "浏览器添加只在允许修改数据库的设备上可用",
@@ -1912,7 +1912,7 @@
       "nothingToRetry": "这个番号没有失败的整理可以重试",
       "queueFull": "添加队列已满，请等待当前任务结束",
       "unsupportedPage": "请从支持的 JAV 影片详情页添加",
-      "searchUnavailable": "资源搜索暂不可用，请在 Peach 检查来源后重试"
+      "searchUnavailable": "资源搜索暂不可用，请在 Vault 检查来源后重试"
     },
     "localPlayback": {
       "deploymentUnsupported": "此部署请使用网络播放地址或 M3U 播放列表",
@@ -1949,7 +1949,7 @@
       "tagsNotArray": "标签候选必须是数组",
       "tooManyAssets": "同番号资产 {{count}} 条，超过单次批准上限 {{limit}}",
       "undecodableText": "来源文字含无法解码的字符，请重新采集资料",
-      "unmappedField": "该元数据字段没有 Peach 写入映射",
+      "unmappedField": "该元数据字段没有 Vault 写入映射",
       "unnormalizedName": "候选仍含重复或未规范化的实体名，拒绝写入"
     },
     "metadataCreatorAttributions": {
@@ -2134,8 +2134,8 @@
       "restoringBusy": "正在从备份恢复账本，暂时不能启动新任务。"
     },
     "onboarding": {
-      "dataRootEmpty": "Peach 数据目录不能为空",
-      "dataRootIsFile": "{{path}} 是一个文件，Peach 数据目录要是目录",
+      "dataRootEmpty": "Vault 数据目录不能为空",
+      "dataRootIsFile": "{{path}} 是一个文件，Vault 数据目录要是目录",
       "mediaDirEmpty": "媒体目录不能为空",
       "mediaDirMissing": "目录不存在，或者不是目录：{{path}}。先建好再填。",
       "mediaDirNotDrive": "{{path}} 不是盘符路径；网络位置先映射成盘符再来",
@@ -2174,8 +2174,8 @@
     "desktopStartup": {
       "shortcutTimeout": "Windows 快捷方式操作超时（等待 {{seconds}} 秒），请稍后重试。",
       "shortcutNotSaved": "启动项未能保存，请检查当前用户的启动文件夹权限（PowerShell：{{reason}}）",
-      "desktopShortcutForeign": "桌面快捷方式属于另一份 Peach 安装",
-      "startupEntryForeign": "启动项属于另一份 Peach 安装",
+      "desktopShortcutForeign": "桌面快捷方式属于另一份 Vault 安装",
+      "startupEntryForeign": "启动项属于另一份 Vault 安装",
       "optionsNotBoolean": "启动选项必须为开或关",
       "desktopShortcutUnsupported": "此系统未提供桌面快捷方式",
       "trayMissing": "未找到本机托盘入口",
@@ -2228,7 +2228,7 @@
       "missingBody": "FANBOX 公开正文缺少 body"
     },
     "storageExternalCache": {
-      "remoteNeedsManualPath": "远程 CloudDrive 请手动填写 Peach 可访问的缓存映射目录",
+      "remoteNeedsManualPath": "远程 CloudDrive 请手动填写 Vault 可访问的缓存映射目录",
       "tokenNeedsPermission": "自动读取需要 CloudDrive API 令牌的“查看系统设置”权限",
       "noCacheDirectory": "CloudDrive 未返回缓存目录，请手动填写"
     },
@@ -2463,7 +2463,7 @@
       "addressMissing": "还没有填 CloudDrive2 地址，先在设置页「检查」探测本机端口后保存",
       "offlineUnsupported": "{{target}} 所在的网盘不支持离线下载",
       "quotaUsedUp": "云下载配额已用完（{{used}}/{{total}}）",
-      "cancelUnsupported": "这个网盘不支持从 Peach 取消云下载，请到网盘中处理",
+      "cancelUnsupported": "这个网盘不支持从 Vault 取消云下载，请到网盘中处理",
       "offlineFailed": "远端拒绝了这个任务：115 报告离线失败，多半是资源无人做种或被拒"
     },
     "routesMedia": {
@@ -2588,7 +2588,7 @@
       "unavailableDetail": "{{label}} 资料查询失败（{{reason}}）：{{detail}}",
       "unavailableWithStatusDetail": "{{label}} 资料查询失败（{{reason}}，HTTP {{status}}）：{{detail}}",
       "runtimeUnavailable": "amane 运行环境不可用",
-      "packagedRuntimeProblem": "安装包中的采集工具缺失或版本不匹配，请重新安装 Peach",
+      "packagedRuntimeProblem": "安装包中的采集工具缺失或版本不匹配，请重新安装 Vault",
       "bridgeMissing": "amane 桥未安装：在「来源和凭证」页重建，或放到 {{python}}",
       "bridgeScriptMissing": "amane 桥脚本缺失：{{path}}",
       "stdioDecode": "amane 桥编码错误（bridge_stdio_decode，{{code}}，{{sites}}，runtime={{runtime}}，expected=utf-8，bytes={{bytes}}，offset={{start}}:{{end}}，sha256={{sha256}}）",
@@ -2600,7 +2600,7 @@
       "productMismatch": "{{label}} 返回的商品不是 {{code}}：content_id={{contentId}}",
       "preparing": "amane 运行环境正在准备，请稍后重试",
       "installDirUnwritable": "amane 安装目录无法读写：{{error}}",
-      "bundleFileMissing": "安装包里缺少 amane 桥的文件：{{path}}；重新安装 Peach 后可用",
+      "bundleFileMissing": "安装包里缺少 amane 桥的文件：{{path}}；重新安装 Vault 后可用",
       "manifestUnreadable": "amane 桥的清单读不出来：{{error}}",
       "uvMissing": "未找到 uv，请先安装 uv 再重建 amane 桥",
       "rebuildTimeout": "重建 amane 桥超过 {{timeout}} 秒未完成",
@@ -2805,7 +2805,7 @@
     "webStats": {
       "partialHistory": "部分浏览记录读取失败",
       "analysisUpdated": "口味分析已更新",
-      "findingProfiles": "正在查找 Peach 主机上的浏览器资料",
+      "findingProfiles": "正在查找 Vault 主机上的浏览器资料",
       "summarizing": "正在汇总口味分布、标签与创作者排名"
     },
     "standaloneUpdate": {
@@ -2904,7 +2904,7 @@
         "lan": "同一局域网的设备"
       },
       "prompt": {
-        "dataRoot": "数据目录（存放 Peach 数据库、缓存和设置文件）",
+        "dataRoot": "数据目录（存放 Vault 数据库、缓存和设置文件）",
         "mediaDir": "媒体目录（必须已经存在，可以在外置硬盘上）",
         "moreMediaDir": "再加一个媒体目录（不加就直接回车）",
         "host": "谁可以访问：1 = {{thisDevice}}，2 = {{lan}}",
@@ -2916,7 +2916,7 @@
       "retryReport": "{{reason}}（还可以再试 {{remaining}} 次）",
       "requiredMark": "（必填）",
       "notFilled": "（还没填）",
-      "mountsExplanation": "Peach 数据库用 Windows 格式保存影片路径，前缀为 {{roots}}；实际媒体目录为 {{shown}}，按相同顺序保存在 [media.mounts] local，读取文件前自动转换。",
+      "mountsExplanation": "Vault 数据库用 Windows 格式保存影片路径，前缀为 {{roots}}；实际媒体目录为 {{shown}}，按相同顺序保存在 [media.mounts] local，读取文件前自动转换。",
       "answer": {
         "thisDevice": "本机",
         "lan": "局域网",
@@ -2940,7 +2940,7 @@
       "ffmpegToolsMissing": "未找到 {{first}}、{{second}}；转码、媒体信息与缩略图需要 FFmpeg 工具包。"
     },
     "configuration": {
-      "fileManagedNotice": "请在运行 Peach 的设备上编辑服务配置文件。",
+      "fileManagedNotice": "请在运行 Vault 的设备上编辑服务配置文件。",
       "sectionUnavailable": "无法读取{{section}}",
       "sectionRetry": "请重新读取；持续失败时导出诊断报告。",
       "tunnelStoppedUnsaved": "临时远程链接已停止；设置文件未能写入，请在本机检查设置文件。",
@@ -2950,7 +2950,7 @@
         "startup": "开机启动设置",
         "uninstall": "卸载信息",
         "storage": "存储空间",
-        "peachProxy": "Peach 代理",
+        "peachProxy": "Vault 代理",
         "entryLinks": "外部入口",
         "updates": "版本更新",
         "updateJob": "更新任务",
@@ -3045,7 +3045,7 @@
       }
     },
     "webScraping": {
-      "compareIncompleteMobileHint": "，未能完成封面比较；中国移动宽带直连 DMM 图片主机常在握手后被断开，请把 DMM / FANZA 的连接方式设成 Peach 代理。",
+      "compareIncompleteMobileHint": "，未能完成封面比较；中国移动宽带直连 DMM 图片主机常在握手后被断开，请把 DMM / FANZA 的连接方式设成 Vault 代理。",
       "coverSaved": "高清封面已保存",
       "diagnosticDimensionMismatch": "完整图片尺寸与探测结果不一致 {{count}} 张",
       "diagnosticDownloadFailed": "完整下载失败 {{count}} 张",
@@ -3186,9 +3186,9 @@
       "startupUnknown": "无法确认启动项状态"
     },
     "desktopUninstall": {
-      "manual": "这个系统上先退出 Peach，再手动移除程序与数据目录",
-      "macos": "先关闭开机自启并退出 Peach，再把「应用程序」中的 Peach 移到废纸篓；完全卸载时一并删除下列数据目录",
-      "accepted": "正在卸载，Peach 将退出。完成后可关闭此页。"
+      "manual": "这个系统上先退出 Vault，再手动移除程序与数据目录",
+      "macos": "先关闭开机自启并退出 Vault，再把「应用程序」中的 Vault 移到废纸篓；完全卸载时一并删除下列数据目录",
+      "accepted": "正在卸载，Vault 将退出。完成后可关闭此页。"
     },
     "backgroundIssues": {
       "mediaCapacity": {
@@ -3233,7 +3233,7 @@
       },
       "network": {
         "title": "网络不通",
-        "link": "打开 Peach 代理设置"
+        "link": "打开 Vault 代理设置"
       },
       "faceModels": {
         "title": "人脸模型下载失败",
@@ -3242,7 +3242,7 @@
     },
     "metadataAmane": {
       "rebuilt": "amane 桥已按 {{revision}} 重建",
-      "bundled": "采集工具已随 Peach 安装，无需另行准备",
+      "bundled": "采集工具已随 Vault 安装，无需另行准备",
       "ready": "amane 运行环境已就绪",
       "auth": {
         "ageVerification": "站方要求年龄验证",
@@ -3720,7 +3720,7 @@
       "watchFailed": "文件监视启动失败：{{error}}"
     },
     "supportBundle": {
-      "cliDescription": "保存本机脱敏诊断包，无需启动 Peach 服务"
+      "cliDescription": "保存本机脱敏诊断包，无需启动 Vault 服务"
     },
     "folderPicker": {
       "prompt": "选择媒体目录"
@@ -3781,8 +3781,8 @@
     },
     "remoteReporting": {
       "field": {
-        "usage": "Peach 版本、分发方式（Windows／macOS 应用、Docker、wheel 或源码）、操作系统类型与版本、CPU 架构与核数、内存档位、Python 版本、运行环境与公开构建编号；每天最多一条活跃日志和一条日联系会话汇总。开启后自动生成随机技术实例标识，用于统计受影响实例和升级路径，与研究标识独立；关闭后移除本机标识，再开启生成新值。连续运行时按 UTC 日统计，代表运行中的实例，不代表人数、真实会话或当天有人操作。",
-        "errors": "诊断补充：故障环节、异常链、Peach 与白名单框架的代码文件名/函数名/行号、结构化错误码、媒体工具故障类别、浏览器白名单异常类型与正式脚本构建映射、客户端浏览器品牌及主要版本与系统大类、HTTP 方法/路由模板/关联错误编号、同类故障次数与统计日期；同一版本的同类故障只上传一次完整诊断，每天最多 5 条，全部发生次数每 6 小时或退出时合并为计数日志。盘掉线、媒体缺失或损坏、磁盘满、超时与数据库忙等环境条件只统计类别、代码位置与次数，不上传完整诊断。"
+        "usage": "Vault 版本、分发方式（Windows／macOS 应用、Docker、wheel 或源码）、操作系统类型与版本、CPU 架构与核数、内存档位、Python 版本、运行环境与公开构建编号；每天最多一条活跃日志和一条日联系会话汇总。开启后自动生成随机技术实例标识，用于统计受影响实例和升级路径，与研究标识独立；关闭后移除本机标识，再开启生成新值。连续运行时按 UTC 日统计，代表运行中的实例，不代表人数、真实会话或当天有人操作。",
+        "errors": "诊断补充：故障环节、异常链、Vault 与白名单框架的代码文件名/函数名/行号、结构化错误码、媒体工具故障类别、浏览器白名单异常类型与正式脚本构建映射、客户端浏览器品牌及主要版本与系统大类、HTTP 方法/路由模板/关联错误编号、同类故障次数与统计日期；同一版本的同类故障只上传一次完整诊断，每天最多 5 条，全部发生次数每 6 小时或退出时合并为计数日志。盘掉线、媒体缺失或损坏、磁盘满、超时与数据库忙等环境条件只统计类别、代码位置与次数，不上传完整诊断。"
       },
       "notice": "发送至 Sentry。不上报错误原文、完整日志、诊断 ZIP、媒体名称、路径、网址、观看记录或凭据。接收服务会接触连接 IP；关闭后停止新发送，已发送的信息无法撤回。"
     },
@@ -3815,11 +3815,11 @@
       "cleanedThenFailed": "已清理{{labels}}，释放 {{size}}；{{error}}",
       "cleanedInUseThenFailed": "已清理{{labels}}，释放 {{size}}；{{failed}} 个文件正在使用，未能删除；{{error}}",
       "relocation": {
-        "unmanaged": "迁移要由托盘或无桌面服务（python -m peach.server）停止并重新启动 Peach，当前服务是直接启动的。请改用其中一种方式启动后再迁移；也可以退出 Peach，手动移动数据目录，再将 PEACH_DATA_ROOT 设为新位置",
-        "outsideRoot": "部分数据设置在数据目录之外，请退出 Peach 后手动迁移",
-        "linked": "部分数据使用了目录链接，请退出 Peach 后手动迁移"
+        "unmanaged": "迁移要由托盘或无桌面服务（python -m peach.server）停止并重新启动 Vault，当前服务是直接启动的。请改用其中一种方式启动后再迁移；也可以退出 Vault，手动移动数据目录，再将 PEACH_DATA_ROOT 设为新位置",
+        "outsideRoot": "部分数据设置在数据目录之外，请退出 Vault 后手动迁移",
+        "linked": "部分数据使用了目录链接，请退出 Vault 后手动迁移"
       },
-      "relocating": "正在迁移数据目录，Peach 将暂时退出，完成后自动重新打开。",
+      "relocating": "正在迁移数据目录，Vault 将暂时退出，完成后自动重新打开。",
       "relocatingHeadless": "正在迁移数据目录，服务会暂停，完成后自动恢复，稍后刷新页面。",
       "startFailed": "未能开始迁移：{{error}}",
       "notRelocated": "数据目录未能迁移：{{error}}",
@@ -3827,7 +3827,7 @@
       "moved": "数据目录已迁移",
       "startupNotUpdated": "开机自启与桌面图标未能更新（{{error}}），请在设置页重新打开",
       "leftovers": "原位置还有文件未能删除，确认新位置一切正常后可手动删除：{{path}}",
-      "copyTitle": "正在迁移 Peach 数据"
+      "copyTitle": "正在迁移 Vault 数据"
     },
     "ledgerBackups": {
       "integrity": {
@@ -3861,8 +3861,8 @@
         "limitReached": "{{name}} {{amount}} GiB，达到上限 {{limit}} GiB"
       },
       "part": {
-        "data": "Peach 数据",
-        "cache": "Peach 缓存",
+        "data": "Vault 数据",
+        "cache": "Vault 缓存",
         "external": "外部缓存"
       },
       "reasonList": "{{first}}；{{rest}}",
@@ -3914,7 +3914,7 @@
         "taskFailuresUnknown": "任务失败记录读取失败",
         "noTaskFailures": "没有已记录的任务失败",
         "taskFailures": "存在已记录的任务失败",
-        "versions": "Peach {{peach}} · Python {{python}}",
+        "versions": "Vault {{peach}} · Python {{python}}",
         "databaseMigrating": "正在更新本地数据库"
       },
       "action": {
@@ -3961,15 +3961,15 @@
     },
     "settingsFile": {
       "comment": {
-        "header": "Peach 设置文件。优先级：环境变量 > 本文件 > 程序默认值；手动修改后重启服务生效。\n本文件保存在 Peach 数据目录中；该目录由 PEACH_DATA_ROOT 或项目旁的 peach-data 决定。\nDocker：本文件位于 /data/config.toml；将 /data 放在数据卷中，重建容器时保留该卷。\nDocker 中的 /media 是容器内的媒体目录，宿主机目录由 Compose 挂载到这里。\nDocker 部署说明：https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md\n生成入口：peach init（Peach 数据目录：{{dataRoot}}）",
-        "directories": "Peach 数据目录下的子目录，例如 database、logs；省略时使用同名目录。\n也可填写绝对路径。Docker 中相对目录位于 /data 下；其他目录需要单独挂载并保留数据。",
-        "locations": "通常在网页的媒体目录中填写实际目录即可；Peach 保存时自动维护本表和 [media.mounts]。\n以下说明供手动编辑配置参考；已有影片按本表查找文件，改成不匹配的值会使影片无法读取。\nlocal、115、pikpak 等键表示媒体来源；值是数据库中影片路径的目录前缀。\nPeach 数据库在所有系统上都保存 Windows 格式的路径，例如 R:\\media\\a.mp4。\n因此 Docker / Linux / macOS 也使用本表；R:\\media 无需在这些系统上实际存在。\n例：本表 local = 'R:\\media'，[media.mounts] local = '/media'。\nPeach 会把数据库中的 R:\\media\\a.mp4 转换为 /media/a.mp4，再读取文件。\n本表必须匹配数据库中的路径；Docker / Linux / macOS 搬动实际目录时保留本表，修改 [media.mounts]。\nWindows 示例：local = ['D:\\Videos', 'E:\\Movies']，直接使用本机媒体目录。",
+        "header": "Vault 设置文件。优先级：环境变量 > 本文件 > 程序默认值；手动修改后重启服务生效。\n本文件保存在 Vault 数据目录中；该目录由 PEACH_DATA_ROOT 或项目旁的 peach-data 决定。\nDocker：本文件位于 /data/config.toml；将 /data 放在数据卷中，重建容器时保留该卷。\nDocker 中的 /media 是容器内的媒体目录，宿主机目录由 Compose 挂载到这里。\nDocker 部署说明：https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md\n生成入口：peach init（Vault 数据目录：{{dataRoot}}）",
+        "directories": "Vault 数据目录下的子目录，例如 database、logs；省略时使用同名目录。\n也可填写绝对路径。Docker 中相对目录位于 /data 下；其他目录需要单独挂载并保留数据。",
+        "locations": "通常在网页的媒体目录中填写实际目录即可；Vault 保存时自动维护本表和 [media.mounts]。\n以下说明供手动编辑配置参考；已有影片按本表查找文件，改成不匹配的值会使影片无法读取。\nlocal、115、pikpak 等键表示媒体来源；值是数据库中影片路径的目录前缀。\nVault 数据库在所有系统上都保存 Windows 格式的路径，例如 R:\\media\\a.mp4。\n因此 Docker / Linux / macOS 也使用本表；R:\\media 无需在这些系统上实际存在。\n例：本表 local = 'R:\\media'，[media.mounts] local = '/media'。\nVault 会把数据库中的 R:\\media\\a.mp4 转换为 /media/a.mp4，再读取文件。\n本表必须匹配数据库中的路径；Docker / Linux / macOS 搬动实际目录时保留本表，修改 [media.mounts]。\nWindows 示例：local = ['D:\\Videos', 'E:\\Movies']，直接使用本机媒体目录。",
         "libraries": "[media.locations] 中的目录前缀 -> 界面显示的媒体库名称；不写时取目录名。\n名称与路径表是身份配置的兼容投影；媒体库归属以 library_catalog 和 storage_roots 为准。",
         "libraryIcons": "[media.locations] 中的目录前缀 -> 媒体库图标。取值是 peach.media_libraries.LIBRARY_ICONS 里的图标名，\n不认识的值忽略：只含一个来源的馆藏回落到该来源的图标，跨来源的用 database。",
         "costs": "[media.locations] 中的目录前缀 -> 代理流量保护。free 关闭，metered 开启。",
-        "mounts": "与 [media.locations] 使用相同的媒体来源键；值是 Peach 实际读取文件的目录。\nDocker 填容器内路径，例如 local = '/media'；宿主机目录在 Compose 的 volumes 中配置。\nLinux / macOS 也使用本机绝对路径，例如 /mnt/media 或 /Volumes/Media。\n一个来源有多个目录时，两表都写数组，目录数量和顺序必须相同。\nDocker / Linux / macOS 必须提供实际目录，否则无法读取该来源的媒体文件；媒体记录仍保留。\nWindows 直接读取 [media.locations] 中的目录，无需填写本表。",
+        "mounts": "与 [media.locations] 使用相同的媒体来源键；值是 Vault 实际读取文件的目录。\nDocker 填容器内路径，例如 local = '/media'；宿主机目录在 Compose 的 volumes 中配置。\nLinux / macOS 也使用本机绝对路径，例如 /mnt/media 或 /Volumes/Media。\n一个来源有多个目录时，两表都写数组，目录数量和顺序必须相同。\nDocker / Linux / macOS 必须提供实际目录，否则无法读取该来源的媒体文件；媒体记录仍保留。\nWindows 直接读取 [media.locations] 中的目录，无需填写本表。",
         "server": "Docker 服务固定监听 0.0.0.0:8900；宿主机访问地址与端口由 Compose 配置。\n此处 host、port 用于直接运行 peach serve；Docker 入口参数优先。\nmdns_name 在局域网里必须唯一：两台机器同名会互相抢占。\nreview_writer_origin 是允许修改数据库的设备的地址；只读设备通过它获取待确认资料。\n留空表示本机不显示另一台设备的待确认资料。",
-        "replication": "两台电脑之间的数据库复制设置（ADR-0017）；只有一台允许修改数据库，另一台只读。\n单机与独立 Docker 部署保持 enabled = false。\n关闭时不启动同步观察器、不探测 SMB；桌面托盘不显示 Ledger 菜单项。\nshared_root 是两台电脑交换数据库副本的目录；留空时使用 Peach 数据目录旁的 peach-sync。\nsmb_* 用于连接另一台电脑的共享目录；留空时不连接共享目录。",
+        "replication": "两台电脑之间的数据库复制设置（ADR-0017）；只有一台允许修改数据库，另一台只读。\n单机与独立 Docker 部署保持 enabled = false。\n关闭时不启动同步观察器、不探测 SMB；桌面托盘不显示 Ledger 菜单项。\nshared_root 是两台电脑交换数据库副本的目录；留空时使用 Vault 数据目录旁的 peach-sync。\nsmb_* 用于连接另一台电脑的共享目录；留空时不连接共享目录。",
         "tunnel": "Cloudflare Tunnel 默认关闭；打开前必须先设置访问密码。\n按环境变量 PEACH_CLOUDFLARED、binary、内置包、PATH 的顺序寻找 cloudflared；\n设了环境变量时不读 binary。\nmode = \"quick\" 是随机地址的临时链接；\"named\" 用自建命名隧道，只在源码开发\n环境可用，需要 hostname（Cloudflare 后台绑定的公开主机名）和 token（隧道令牌）。\ntoken 是凭据：这个文件是它唯一的存放处，不要复制到别处，也不要提交进 Git。"
       }
     },
@@ -4009,9 +4009,9 @@
         "fanbox": "公开列表不需要登录；帖子详情被 FANBOX 验证页拦住时，可用浏览器会话取得正文、多图和外部资源链接。",
         "gofile": "用于展开 Gofile 文件页，取得其中的图片和视频列表；Gofile 当前要求 Premium 才能读取 contents API，不配置仍会保留文件页链接。",
         "iwara": "公开作者视频无需登录；有访问限制的视频需要账号访问权及有效登录凭据。",
-        "rule34xxx": "网页版挂了 Cloudflare 验证码，Peach 不绕验证码，只能走官方 API。",
+        "rule34xxx": "网页版挂了 Cloudflare 验证码，Vault 不绕验证码，只能走官方 API。",
         "f95zone": "发现更新不需要登录；只有取附件和 masked 下载链接才需要会话。",
-        "simpcity": "站点不让游客读帖，检查更新必须带登录会话；前面的 DDoS-Guard 对标准桌面浏览器标识不出质询，Peach 也不解任何质询，cookie 失效就原样报错。"
+        "simpcity": "站点不让游客读帖，检查更新必须带登录会话；前面的 DDoS-Guard 对标准桌面浏览器标识不出质询，Vault 也不解任何质询，cookie 失效就原样报错。"
       },
       "howto": {
         "fanbox": "登录 FANBOX 后，从一次成功的 api.fanbox.cc/post.info 请求复制整条 Cookie 请求头。",
@@ -4082,7 +4082,7 @@
       "sampleMatched": "已查询并核对样本 {{code}}。",
       "sampleMissing": "未找到样本 {{code}}，请检查来源查询是否可用。",
       "sampleIncomplete": "样本 {{code}} 的身份或标题未能核对。",
-      "mobileBroadbandHint": "中国移动宽带直连 DMM 图片主机常在握手后被断开，请把 DMM / FANZA 的连接方式设成 Peach 代理。",
+      "mobileBroadbandHint": "中国移动宽带直连 DMM 图片主机常在握手后被断开，请把 DMM / FANZA 的连接方式设成 Vault 代理。",
       "target": {
         "page": "来源页面",
         "lookup": "作品样本查询",
@@ -4090,7 +4090,7 @@
         "cdn": "图片 CDN"
       },
       "cooldown": "已暂时停止访问来源，请稍后重试。",
-      "proxy": "代理连接失败，请检查 Peach 代理。",
+      "proxy": "代理连接失败，请检查 Vault 代理。",
       "timeout": "来源连接超时，请稍后重试或检查连接方式。",
       "cdnUnreachable": "无法连接来源。{{hint}}",
       "unreachable": "无法连接来源，请检查连接方式。",
@@ -4226,21 +4226,21 @@
       "sourceFailuresWaiting": "{{error}}，等待自动重试",
       "searchRetriesExhausted": "自动重试 {{attempts}} 次后搜索仍失败。{{error}}",
       "noMatchWithSourceFailure": "其余来源没找到。{{error}}。来源恢复后自动补查",
-      "idle": "可以加入 Peach 馆藏",
+      "idle": "可以加入 Vault 馆藏",
       "queued": "等待搜索磁力",
       "searching": "正在搜索磁力",
       "submitted": "云下载进行中",
-      "ingested": "已加入 Peach 馆藏",
+      "ingested": "已加入 Vault 馆藏",
       "owned": "馆藏已有该番号影片",
       "failed": "添加失败，可重试",
       "noMatch": "未找到可自动下载的磁力，可重试",
       "noMatchSourcesPaused": "其余来源没找到。{{sources}} 搜索失败，恢复后自动补查",
       "searchFailedWith": "资源搜索失败：{{error}}",
-      "noOtherMagnet": "没有其他可用磁力，可在 Peach 手动选择资源",
+      "noOtherMagnet": "没有其他可用磁力，可在 Vault 手动选择资源",
       "disabled": "浏览器添加已关闭",
-      "searchUnavailable": "资源搜索暂不可用，请在 Peach 检查来源后重试",
-      "retriesExhausted": "自动重试 {{attempts}} 次后仍未完成；搜索或云下载提交失败，请在 Peach 检查来源和下载渠道后重试",
-      "submitFailed": "搜索或云下载提交失败，请在 Peach 检查来源和下载渠道后重试",
+      "searchUnavailable": "资源搜索暂不可用，请在 Vault 检查来源后重试",
+      "retriesExhausted": "自动重试 {{attempts}} 次后仍未完成；搜索或云下载提交失败，请在 Vault 检查来源和下载渠道后重试",
+      "submitFailed": "搜索或云下载提交失败，请在 Vault 检查来源和下载渠道后重试",
       "retryWaiting": "暂时不可用，等待自动重试",
       "sourcesWaiting": "{{sources}} 搜索失败，等待自动重试",
       "sourcesUnfetched": "{{sources}} 搜索失败",
@@ -4317,17 +4317,17 @@
       "downloads": "主动下载",
       "bookmarks": "浏览器书签",
       "follows": "关注",
-      "peach": "Peach"
+      "peach": "Vault"
     },
     "headline": {
-      "browserAndPeach": "浏览兴趣以{{category}}为主，Peach 中稳定出现{{tags}}。",
-      "browserOnly": "浏览兴趣目前以{{category}}为主，Peach 观看证据仍偏少。",
-      "peachOnly": "Peach 观看行为目前更集中在{{tags}}。",
+      "browserAndPeach": "浏览兴趣以{{category}}为主，Vault 中稳定出现{{tags}}。",
+      "browserOnly": "浏览兴趣目前以{{category}}为主，Vault 观看证据仍偏少。",
+      "peachOnly": "Vault 观看行为目前更集中在{{tags}}。",
       "notEnough": "证据还不足以形成稳定口味结论。"
     },
     "point": {
       "browsing": "浏览主线",
-      "peach": "Peach 印证",
+      "peach": "Vault 印证",
       "shared": "共同信号",
       "unverified": "待验证"
     },
@@ -4410,18 +4410,18 @@
   },
   "tray": {
     "desktopAlerts": {
-      "startup": "Peach 启动遇到问题，请查看启动诊断。",
-      "service": "Peach 服务持续不可用，请查看系统诊断。",
-      "database": "Peach 无法读取媒体库数据库，请查看系统诊断。",
+      "startup": "Vault 启动遇到问题，请查看启动诊断。",
+      "service": "Vault 服务持续不可用，请查看系统诊断。",
+      "database": "Vault 无法读取媒体库数据库，请查看系统诊断。",
       "capacity": "容量保护已暂停部分后台处理，请查看容量设置。"
     },
     "listSeparator": "、",
     "clauseSeparator": "；",
     "menu": {
-      "tooltip": "Peach · 蜜桃",
-      "open": "打开 Peach",
+      "tooltip": "Vault",
+      "open": "打开 Vault",
       "reopenSetup": "重新打开设置页",
-      "configure": "配置 Peach",
+      "configure": "配置 Vault",
       "status": "状态：{{status}}",
       "address": "地址：{{url}}",
       "fullConfiguration": "查看完整配置",
@@ -4433,16 +4433,16 @@
       "diagnostics": "导出诊断报告",
       "versions": "版本与更新",
       "checkUpdates": "检查更新",
-      "quit": "退出 Peach"
+      "quit": "退出 Vault"
     },
     "title": {
-      "ledger": "Peach 数据库",
-      "ledgerFailed": "Peach 数据库同步失败",
-      "diagnostics": "Peach 诊断报告",
-      "versions": "Peach 版本与更新",
-      "sourceSync": "Peach 开发进度",
-      "sourceSyncFailed": "Peach 开发进度失败",
-      "startFailed": "Peach 启动失败"
+      "ledger": "Vault 数据库",
+      "ledgerFailed": "Vault 数据库同步失败",
+      "diagnostics": "Vault 诊断报告",
+      "versions": "Vault 版本与更新",
+      "sourceSync": "Vault 开发进度",
+      "sourceSyncFailed": "Vault 开发进度失败",
+      "startFailed": "Vault 启动失败"
     },
     "health": {
       "notChecked": "未检测",
@@ -4547,7 +4547,7 @@
       "notPrepared": "{{result}}，但运行环境没有备齐：{{note}}",
       "targetInvalid": "拒绝重启：入口不存在或不是 Peach.exe：{{path}}",
       "serviceMissing": "拒绝重启：服务入口不存在：{{path}}",
-      "windowNotUnique": "拒绝重启：没有找到唯一且路径匹配的 Peach 托盘窗口",
+      "windowNotUnique": "拒绝重启：没有找到唯一且路径匹配的 Vault 托盘窗口",
       "swapFailed": "换二进制失败，已按原样重开旧托盘：{{error}}",
       "swapFailedNotStarted": "换二进制失败，且旧托盘未能重开：{{error}}",
       "restarted": "托盘已正常重启并重新拥有 HTTP/HTTPS 子服务",
@@ -4559,7 +4559,7 @@
     "diagnostics": {
       "savedOpenFailed": "诊断报告已保存：\n{{path}}\n\n窗口或打开操作未完成：{{error}}",
       "saved": "诊断报告已保存：{{name}}",
-      "savedLine": "Peach 诊断报告：诊断报告已保存：{{path}}",
+      "savedLine": "Vault 诊断报告：诊断报告已保存：{{path}}",
       "savedChoose": "诊断报告已保存，可打开目录或文件。",
       "openDirectory": "打开目录",
       "openFile": "打开文件",
@@ -4606,7 +4606,7 @@
       "noMigrationHead": "本机不能迁移账本：{{reason}}；更新源未给出新版本的迁移号，请先在写入端更新并同步",
       "needsMigration": "本机不能迁移账本：{{reason}}；请先在写入端更新并同步",
       "checkFailed": "未能核对账本迁移：{{error}}",
-      "available": "Peach {{version}} 可以安装，在菜单栏「版本与更新」中点「检查更新」"
+      "available": "Vault {{version}} 可以安装，在菜单栏「版本与更新」中点「检查更新」"
     },
     "uninstallScript": {
       "linkInside": "卸载目标含有链接：",
@@ -4634,14 +4634,14 @@
       "testPackage": "测试包",
       "release": "当前版本：{{current}}。{{message}}",
       "releaseLatest": "当前版本：{{current}}。最新测试版：{{latest}}。{{message}}",
-      "unconfigured": "Peach {{version}}（{{build}}）\n未配置更新源；当前为本地开发版。",
+      "unconfigured": "Vault {{version}}（{{build}}）\n未配置更新源；当前为本地开发版。",
       "fetchFailed": "无法连接更新源；本地版本未改变。",
       "untracked": "更新源已连接，但当前分支没有对应的跟踪分支。",
       "compareFailed": "更新源已连接，但无法比较版本。",
       "diverged": "本地领先 {{ahead}} 个提交，远端领先 {{behind}} 个提交；需要人工合并。",
       "available": "发现 {{behind}} 个新提交。为保护并行工作树，只检查、不自动安装。",
       "ahead": "当前已比更新通道领先 {{ahead}} 个提交。",
-      "current": "Peach {{version}} 已是当前更新通道的最新版本。",
+      "current": "Vault {{version}} 已是当前更新通道的最新版本。",
       "dirtyBlocked": "更新通道有 {{behind}} 个新提交，但本地检出有未提交修改；先处理掉再同步。",
       "fastForwardFailed": "无法快进到 {{upstream}}；本地检出未改变，需要人工处理。",
       "updated": "已同步 {{count}} 个提交：{{before}} → {{after}}。"
@@ -4649,11 +4649,11 @@
   },
   "pages": {
     "setup": {
-      "title": "Peach · 首次运行",
+      "title": "Vault · 首次运行",
       "question": {
         "dataRoot": {
           "label": "数据目录",
-          "help": "Peach 数据库、封面、预览图和缓存都放在这里，馆藏较大时会占用数十 GB。系统盘空间紧张时，请选择其他磁盘上的文件夹；之后也可在设置页迁移。"
+          "help": "Vault 数据库、封面、预览图和缓存都放在这里，馆藏较大时会占用数十 GB。系统盘空间紧张时，请选择其他磁盘上的文件夹；之后也可在设置页迁移。"
         },
         "mediaDir": {
           "label": "媒体目录",
@@ -4668,38 +4668,38 @@
         },
         "mdnsName": {
           "label": "局域网访问地址",
-          "help": "选了「同一局域网的设备」之后，其他设备在浏览器里输入这个地址就能打开 Peach。",
-          "standaloneHelp": "其他设备访问时需带上 Peach 的服务端口，例如 http://peach.local:8900。",
-          "standaloneWindowsHelp": "其他设备访问时需带上 Peach 的服务端口，例如 http://peach.local:8900。若 Windows 防火墙弹出提示，请允许 Peach 在专用网络上通信。"
+          "help": "选了「同一局域网的设备」之后，其他设备在浏览器里输入这个地址就能打开 Vault。",
+          "standaloneHelp": "其他设备访问时需带上 Vault 的服务端口，例如 http://peach.local:8900。",
+          "standaloneWindowsHelp": "其他设备访问时需带上 Vault 的服务端口，例如 http://peach.local:8900。若 Windows 防火墙弹出提示，请允许 Vault 在专用网络上通信。"
         }
       },
       "posixMediaNote": "填写这台设备实际读取媒体的文件夹；Docker 部署填写容器内目录，例如 /media。"
     },
     "login": {
-      "title": "登录 Peach"
+      "title": "登录 Vault"
     },
     "userscriptBridge": {
-      "title": "Peach 用户脚本连接"
+      "title": "Vault 用户脚本连接"
     }
   },
   "helpGuide": {
     "library": {
-      "excerpt": "先在「Peach 配置 → 媒体库与入库」添加运行 Peach 的设备能读取的目录。Docker 使用容器内路径。然后打开「管理 → 数据管理 → 扫描与采集」同步，新增文件可选「同步新增文件」。"
+      "excerpt": "先在「Vault 配置 → 媒体库与入库」添加运行 Vault 的设备能读取的目录。Docker 使用容器内路径。然后打开「管理 → 数据管理 → 扫描与采集」同步，新增文件可选「同步新增文件」。"
     },
     "settings": {
-      "excerpt": "从管理菜单或设置弹窗打开「Peach 配置」。媒体目录在「媒体库与入库」，采集来源和登录在「来源与订阅」，监听端口和 Peach 代理在「网络与访问」。桌面版配置请在运行 Peach 的电脑上操作。"
+      "excerpt": "从管理菜单或设置弹窗打开「Vault 配置」。媒体目录在「媒体库与入库」，采集来源和登录在「来源与订阅」，监听端口和 Vault 代理在「网络与访问」。桌面版配置请在运行 Vault 的电脑上操作。"
     },
     "playback": {
-      "excerpt": "先确认运行 Peach 的设备仍能读取视频文件。需要转码时，在「Peach 配置 → 媒体库与入库 → 视频播放」检查转码方式和画质上限。硬件转码失败时可以切到软件转码再试。"
+      "excerpt": "先确认运行 Vault 的设备仍能读取视频文件。需要转码时，在「Vault 配置 → 媒体库与入库 → 视频播放」检查转码方式和画质上限。硬件转码失败时可以切到软件转码再试。"
     },
     "scraping": {
       "excerpt": "先在「全部内容」确认文件已入库，再查看识别出的番号和「扫描与采集」的问题清单。需要补文字资料或封面时，可在「更多同步方式」只补资料；九宫格等预览图可单独生成。来源显示超时、拒绝访问或限流时，先检查来源连接和登录状态，再重试未完成项。"
     },
     "proxy": {
-      "excerpt": "在「Peach 配置 → 网络与访问 → Peach 代理」选择跟随系统、直接连接或自定义代理，并从运行 Peach 的设备检查连接。来源可单独设为直连，在「来源与订阅」检查该来源的连接方式和登录状态。自定义代理地址必须能从运行 Peach 的设备访问。遇到来源限流，等待冷却后再重试未完成项。"
+      "excerpt": "在「Vault 配置 → 网络与访问 → Vault 代理」选择跟随系统、直接连接或自定义代理，并从运行 Vault 的设备检查连接。来源可单独设为直连，在「来源与订阅」检查该来源的连接方式和登录状态。自定义代理地址必须能从运行 Vault 的设备访问。遇到来源限流，等待冷却后再重试未完成项。"
     },
     "install": {
-      "excerpt": "在 compose.yaml 同目录配置 .env。把 PEACH_MEDIA_ROOT 指向宿主机的媒体目录。如果要从同一局域网的其它设备访问，把 PEACH_BIND 设为 NAS 的局域网 IP。运行 docker compose up -d，再用浏览器打开宿主机地址的 8900 端口。Peach 默认使用持久卷保存 /data，媒体单独挂到 /media。"
+      "excerpt": "在 compose.yaml 同目录配置 .env。把 PEACH_MEDIA_ROOT 指向宿主机的媒体目录。如果要从同一局域网的其它设备访问，把 PEACH_BIND 设为 NAS 的局域网 IP。运行 docker compose up -d，再用浏览器打开宿主机地址的 8900 端口。Vault 默认使用持久卷保存 /data，媒体单独挂到 /media。"
     },
     "install_overview": {
       "excerpt": "- **Windows**：从发布页选择 x64 安装包或免安装 ZIP。\n- **macOS**：按芯片选择 Apple Silicon 或 Intel 版 DMG。\n- **NAS 和 VPS**：使用 Docker Compose。"
@@ -4708,31 +4708,31 @@
       "excerpt": "从发布页下载 Windows x64 安装包或免安装 ZIP，并核对 SHA-256。使用免安装 ZIP 时，完整解压后在解压目录内运行 Peach.exe。打开首次设置页后添加媒体目录，再按需扫描。"
     },
     "install_macos": {
-      "excerpt": "从发布页按芯片下载 Apple Silicon 或 Intel 版 DMG。核对 SHA-256 后，打开镜像并把 Peach 拖到「应用程序」。首次打开后按引导选择数据目录和媒体目录。"
+      "excerpt": "从发布页按芯片下载 Apple Silicon 或 Intel 版 DMG。核对 SHA-256 后，打开镜像并把 Vault 拖到「应用程序」。首次打开后按引导选择数据目录和媒体目录。"
     },
     "mobile": {
-      "excerpt": "在 Peach 的首次设置或配置中启用局域网访问。在同一网络的手机、平板或电脑上打开设置页显示的地址，并按部署方式设置访问密码。若 .local 地址打不开，使用设置页显示的 IP 地址和端口。"
+      "excerpt": "在 Vault 的首次设置或配置中启用局域网访问。在同一网络的手机、平板或电脑上打开设置页显示的地址，并按部署方式设置访问密码。若 .local 地址打不开，使用设置页显示的 IP 地址和端口。"
     },
     "storage": {
       "excerpt": "先确认配置页「存储空间」显示的实际数据目录。升级前保留数据目录，迁移时使用应用的迁移入口。Docker 请保留 /data 的持久卷，/media 是单独的媒体挂载。账本备份和完整数据目录备份覆盖的内容不同，换设备或迁移时保留完整数据目录。"
     },
     "cloud": {
-      "excerpt": "把网盘用 CloudDrive2 等工具挂载成 Peach 可访问的目录，再在 Peach 配置媒体来源。NAS 的 SMB 共享也可作为媒体来源。Docker 里填写容器内路径，CloudDrive2 的动态挂载需要宿主 Linux 支持挂载传播。"
+      "excerpt": "把网盘用 CloudDrive2 等工具挂载成 Vault 可访问的目录，再在 Vault 配置媒体来源。NAS 的 SMB 共享也可作为媒体来源。Docker 里填写容器内路径，CloudDrive2 的动态挂载需要宿主 Linux 支持挂载传播。"
     },
     "troubleshoot": {
-      "excerpt": "- **安装或启动失败**：先核对安装包是否对应系统和架构，并保存完整报错。使用 Windows 免安装包时，先完整解压，保留整个 Peach 目录，再运行 `Peach.exe`。Docker 容器起不来时，先看容器启动日志。\n- **视频播放失败**：确认运行 Peach 的设备仍能读取原文件，再用一部已知能播放的视频对照。需要转码时，检查 FFmpeg 和「媒体库与入库 → 视频播放」的转码方式。硬件转码失败时，可以切到软件转码再试。"
+      "excerpt": "- **安装或启动失败**：先核对安装包是否对应系统和架构，并保存完整报错。使用 Windows 免安装包时，先完整解压，保留整个 Vault 目录，再运行 `Peach.exe`。Docker 容器起不来时，先看容器启动日志。\n- **视频播放失败**：确认运行 Vault 的设备仍能读取原文件，再用一部已知能播放的视频对照。需要转码时，检查 FFmpeg 和「媒体库与入库 → 视频播放」的转码方式。硬件转码失败时，可以切到软件转码再试。"
     },
     "feedback": {
-      "excerpt": "用页面右下角的「反馈」提交问题，附上 Peach 版本、部署方式、复现步骤和完整报错。需要进一步排查时，可以导出诊断报告。公开分享前，请遮盖令牌、Cookie、数据库和带签名的私有链接。"
+      "excerpt": "用页面右下角的「反馈」提交问题，附上 Vault 版本、部署方式、复现步骤和完整报错。需要进一步排查时，可以导出诊断报告。公开分享前，请遮盖令牌、Cookie、数据库和带签名的私有链接。"
     },
     "app_home": {
-      "excerpt": "如果首次设置页空白，先从运行 Peach 的电脑重新打开应用，再访问首次设置页。看到报错时保留报错文字，并记下安装方式。如果打开的是别的设备上的地址，先在运行 Peach 的电脑上完成首次设置。"
+      "excerpt": "如果首次设置页空白，先从运行 Vault 的电脑重新打开应用，再访问首次设置页。看到报错时保留报错文字，并记下安装方式。如果打开的是别的设备上的地址，先在运行 Vault 的电脑上完成首次设置。"
     },
     "library_home": {
       "excerpt": "侧栏还在但作品区空白时，先切换到「全部媒体库」并清除筛选。仍没有作品时，在「管理 → 数据管理 → 扫描与采集」查看媒体目录和入库结果。如果侧栏也一起消失，先刷新一次，仍空白时保留截图或报错。"
     },
     "site_home": {
-      "excerpt": "如果 peach.video 官网首页空白，可以刷新一次，再用无痕窗口打开同一个网址。如果只有官网打不开，下载和文档也可从 Peach 的 GitHub 仓库进入。仍然空白时，可记录访问网址和浏览器报错。"
+      "excerpt": "如果 peach.video 官网首页空白，可以刷新一次，再用无痕窗口打开同一个网址。如果只有官网打不开，下载和文档也可从 Vault 的 GitHub 仓库进入。仍然空白时，可记录访问网址和浏览器报错。"
     }
   }
 }

@@ -43,7 +43,7 @@
   "http": {
     "methodNotAllowed": "This address doesn't accept this kind of request.",
     "notFound": "There's no page at this address.",
-    "serverError": "Peach couldn't process this. Export a diagnostic report."
+    "serverError": "Vault couldn't process this. Export a diagnostic report."
   },
   "identity": {
     "category": {
@@ -143,7 +143,7 @@
       "empty": "No downloadable test build found yet.",
       "error": "Couldn't get version info. Try again.",
       "imageAvailable": "A new image is ready to pull.",
-      "imagePending": "The Peach {{version}} image isn't published yet. Check again later.",
+      "imagePending": "The Vault {{version}} image isn't published yet. Check again later.",
       "staleListing": "Couldn't get version info from GitHub, so the mirror listing may be out of date. Try again.",
       "unchecked": "Not checked"
     }
@@ -328,7 +328,7 @@
         "note": "They'll be downloaded again. Sources that were taken down can't be fetched again"
       },
       "follow_snapshots": {
-        "description": "Original responses saved when Peach checks followed sources",
+        "description": "Original responses saved when Vault checks followed sources",
         "label": "Follow source snapshots",
         "note": "Cleanup keeps the 3 latest snapshots per source and any snapshots still referenced by items"
       },
@@ -340,7 +340,7 @@
       "other": {
         "description": "Uncategorized files in the data directory",
         "label": "Other",
-        "note": "Peach can't tell what they're for. Check them and handle them yourself"
+        "note": "Vault can't tell what they're for. Check them and handle them yourself"
       },
       "playback": {
         "description": "Transcoded copies of videos the browser can't play directly",
@@ -365,12 +365,12 @@
       "source_snapshots": {
         "description": "Original pages, responses, and files saved while fetching metadata",
         "label": "Metadata source snapshots",
-        "note": "Peach reuses these files and may need to fetch them again if they're deleted"
+        "note": "Vault reuses these files and may need to fetch them again if they're deleted"
       },
       "sources": {
         "description": "Data imported from other apps and browsing history saved locally",
         "label": "Imported data & browsing history",
-        "note": "Peach can't recreate these original records"
+        "note": "Vault can't recreate these original records"
       },
       "thumbnails": {
         "description": "Small copies of covers and avatars shown in lists and grids",
@@ -678,7 +678,7 @@
       "loginFormInvalid": "The sign-in form has too many fields.",
       "loginFormTooLarge": "The sign-in form is too large.",
       "sessionNotSaved": "Couldn't remember this device. Check that the data directory is writable, then try again.",
-      "submitFromSettings": "Peach could not verify where this request came from. Open this Peach instance directly and try the original action again.",
+      "submitFromSettings": "Vault could not verify where this request came from. Open this Vault instance directly and try the original action again.",
       "tooManyAttempts": "Too many attempts. Try again in a minute.",
       "assetTokenRequired": "?t=<access token> required"
     },
@@ -749,7 +749,7 @@
       "errorReportInvalid": "Invalid error report format.",
       "errorReportTooLong": "The error report is too long.",
       "primaryOnly": "Browser adding is only available on devices allowed to change the database.",
-      "tokenRequired": "Turn on browser adding in Peach download channels and set up a dedicated token."
+      "tokenRequired": "Turn on browser adding in Vault download channels and set up a dedicated token."
     },
     "pages": {
       "bodyNotObject": "The request body must be a JSON object.",
@@ -760,14 +760,14 @@
       "restoreMissingDatabase": "This directory has no database. Choose the data directory that holds the original settings and database.",
       "restoreNeedsAbsolutePath": "Choose the absolute path of an existing data directory.",
       "restoreRejected": "Can't use this data directory.",
-      "submitFromSetup": "Submit from the Peach setup page."
+      "submitFromSetup": "Submit from the Vault setup page."
     },
     "routes": {
       "importEmpty": "The export file is empty.",
       "importTooLarge": "The export file is larger than 1 GB.",
       "revealFailed": "Couldn't open the file manager. Try again.",
       "revealMissing": "This location no longer exists.",
-      "revealOutsideDataRoot": "Peach doesn't manage this location. Open it yourself.",
+      "revealOutsideDataRoot": "Vault doesn't manage this location. Open it yourself.",
       "revealUnreachable": "The drive holding this location didn't respond in time. Try again later.",
       "revealUnsupported": "Can't open a file manager on this device.",
       "taskAlreadyRunning": "{{task}} is already running. Try again after it finishes.",
@@ -1141,7 +1141,7 @@
       "externalPathNotString": "External cache directory must be a path",
       "externalPathNotAbsoluteDirectory": "External cache directory must be an absolute directory readable on this device",
       "policyUnreadable": "Could not read capacity settings: {{error}}",
-      "externalPathOverlaps": "External cache directory must be separate from Peach data and every configured directory",
+      "externalPathOverlaps": "External cache directory must be separate from Vault data and every configured directory",
       "hardLinkIdentityMissing": "The file system does not report hard link identity, so allocated size is unknown",
       "externalPathForeign": "The external cache path does not apply to this system. Update the path.",
       "externalDirectoryInaccessible": "External cache directory is not accessible",
@@ -1213,7 +1213,7 @@
       "emptyLevel": "The directory template has an empty level"
     },
     "desktopUninstall": {
-      "deleteDataChoiceRequired": "Choose whether to delete Peach data",
+      "deleteDataChoiceRequired": "Choose whether to delete Vault data",
       "sourceInstall": "For a source install, quit the tray and remove the project directory manually",
       "programDirectoryUnsuitable": "This program directory is not suitable for automatic uninstall",
       "programDataOverlap": "Program and data directories overlap. Uninstall manually.",
@@ -1299,12 +1299,12 @@
       "webdavSourceNotFound": "WebDAV source not found",
       "webdavTargetExists": "The WebDAV target already exists",
       "cloudParentMissing": "The official parent directory doesn't list the required directory",
-      "moveUnconfirmed": "Couldn't confirm whether the files moved. Peach stopped and saved a record of the attempt, without moving the files again or updating the library"
+      "moveUnconfirmed": "Couldn't confirm whether the files moved. Vault stopped and saved a record of the attempt, without moving the files again or updating the library"
     },
     "downloads": {
       "infohashInvalid": "The infohash in the magnet link is not 40 hex characters or 32 base32 characters",
       "magnetRequired": "Paste a magnet link",
-      "magnetNotBittorrent": "The magnet link has no urn:btih; Peach only accepts BitTorrent magnet links",
+      "magnetNotBittorrent": "The magnet link has no urn:btih; Vault only accepts BitTorrent magnet links",
       "targetIsRoot": "The target directory must be a specific directory in the cloud drive, not its root",
       "addressFormat": "Enter only the scheme, host, and port for the {{label}} address, for example http://127.0.0.1:19798",
       "addressPortInvalidIpv6": "The {{label}} port must be an integer from 1 to 65535; put IPv6 addresses in square brackets",
@@ -1335,7 +1335,7 @@
       "targetNotMapped": "The target directory does not map to a library directory. Check the library mounts and the cloud path mapping",
       "notLanded": "Finished on the remote side, but {{path}} never appeared in the mounted directory",
       "localNotAccepted": "The downloader did not accept this task: it never appeared in the list after submission",
-      "localRemoved": "The task was removed before Peach confirmed completion; remaining files will not be imported as a completed download",
+      "localRemoved": "The task was removed before Vault confirmed completion; remaining files will not be imported as a completed download",
       "localTargetInvalid": "Enter a specific directory in the downloader as the save path, for example /vol1/media/Peach",
       "notLocalRoot": "{{root}} is not a declared local media root; known roots: {{known}}",
       "notLocalRootNoneDeclared": "{{root}} is not a declared local media root; the settings file has no local storage",
@@ -1388,7 +1388,7 @@
       "curlExit": "curl exited with {{code}}: {{detail}}",
       "curlExitNoDetail": "curl exited with {{code}}: no error details",
       "responseMissingKey": "The review response from the primary computer is missing {{key}}",
-      "queuesMissing": "The primary computer did not provide review state; update Peach on the primary computer",
+      "queuesMissing": "The primary computer did not provide review state; update Vault on the primary computer",
       "queueMissing": "Review state {{key}} from the primary computer was not found",
       "strictHttpsMissing": "No primary computer HTTPS address that can be strictly verified is set"
     },
@@ -1442,10 +1442,10 @@
       "officialCoverInvalid": "Official cover not found: the API did not return valid metadata"
     },
     "peachProxy": {
-      "modeRequired": "Choose a connection mode for the Peach proxy",
-      "websiteModeRequired": "Choose a connection mode for Peach website search",
+      "modeRequired": "Choose a connection mode for the Vault proxy",
+      "websiteModeRequired": "Choose a connection mode for Vault website search",
       "addressInvalid": "Enter an HTTP or SOCKS proxy address with a port",
-      "conflict": "The source proxy settings differ; choose the Peach proxy in Settings first",
+      "conflict": "The source proxy settings differ; choose the Vault proxy in Settings first",
       "requestFailed": "External request failed ({{kind}})"
     },
     "wants": {
@@ -1471,9 +1471,9 @@
       "empty": "No retention settings to save."
     },
     "server": {
-      "databaseMissing": "Settings exist but the database is missing; restore the database, then start Peach",
+      "databaseMissing": "Settings exist but the database is missing; restore the database, then start Vault",
       "migrateFailed": "The database upgrade failed with exit code {{code}}; the service did not start",
-      "settingsMissing": "The database exists but the settings file is missing; restore config.toml, then start Peach",
+      "settingsMissing": "The database exists but the settings file is missing; restore config.toml, then start Vault",
       "initFailed": "Initialization failed with exit code {{code}}"
     },
     "entryLinks": {
@@ -1547,14 +1547,14 @@
       "redirectNotHttps": "Fetch redirects must use HTTPS",
       "redirectOutsideSource": "The source request redirected to another site",
       "tooManyRedirects": "Too many fetch redirects",
-      "accountSuspended": "{{label}} temporarily suspended the account for browsing too fast. It resumes {{time}}; the account is blocked, not the exit, so Peach pauses requests to it until then",
+      "accountSuspended": "{{label}} temporarily suspended the account for browsing too fast. It resumes {{time}}; the account is blocked, not the exit, so Vault pauses requests to it until then",
       "geoRestricted": "{{label}} isn't available in the region of your current exit. In your proxy, route it through an exit in a region it accepts; requests to it are paused for {{minutes}} minutes",
       "ipBanned": "{{label}} has banned your current exit IP. Requests to it are paused for a while; you can also route it through a different exit in your proxy",
       "requestBudgetSpent": "This run's fetch request limit is used up. Run it again to continue; existing images are kept",
       "timeBudgetSpent": "This run's fetch time limit is used up. Run it again to continue; existing images are kept",
       "downloadBudgetSpent": "This run's download limit is used up. Run it again to continue; existing images are kept",
-      "coolingDown": "Peach has temporarily paused requests to the source. Try again later. Existing images are kept",
-      "challengeTimedOut": "Verification timed out. Existing images are kept. Retry after the source recovers. For manual verification, select Keep a window and switch to the scraping browser on the computer running Peach",
+      "coolingDown": "Vault has temporarily paused requests to the source. Try again later. Existing images are kept",
+      "challengeTimedOut": "Verification timed out. Existing images are kept. Retry after the source recovers. For manual verification, select Keep a window and switch to the scraping browser on the computer running Vault",
       "rateLimited": "The source is limiting requests. Try again later. Existing images are kept",
       "coolingDownNamed": "{{label}} is paused. Try again in about {{minutes}} min",
       "rateLimitedNamed": "{{label}} is rate limiting. Try again in about {{minutes}} min",
@@ -1567,7 +1567,7 @@
       "noLandingPath": "The download service did not provide a location for the files",
       "noVideoInLanding": "No recognizable video in the download directory",
       "mainBoundToOtherCode": "The full video is already linked to another code: {{code}}",
-      "configMismatchProbe": "The current collection doesn't match the storage settings, so Peach can't read information about the downloaded files",
+      "configMismatchProbe": "The current collection doesn't match the storage settings, so Vault can't read information about the downloaded files",
       "configMismatchCollect": "The current collection doesn't match the storage settings, so metadata for the download can't be fetched",
       "collectFailed": "Fetching metadata failed",
       "organizeIncomplete": "Organizing files didn't finish: {{reasons}}",
@@ -1658,7 +1658,7 @@
       "invalidCache": "The local file identity cache is invalid"
     },
     "releaseUpdates": {
-      "toolPackageNotFound": "Couldn't get tool package details from the releases page. Check your network and the Peach proxy, then try again"
+      "toolPackageNotFound": "Couldn't get tool package details from the releases page. Check your network and the Vault proxy, then try again"
     },
     "sourcePreflight": {
       "unknownSource": "Choose a supported metadata source ID"
@@ -1688,7 +1688,7 @@
       "shapeTaskPhaseEmpty": "PikPak returned an unexpected response (empty task phase); its API may have changed. You can copy the magnet link and add it manually for now",
       "unreachable": "Cannot reach PikPak: {{error}}",
       "serverUnavailable": "PikPak is temporarily unavailable (HTTP {{status}})",
-      "unknownWebClient": "PikPak's web client ID is {{client}}, and Peach has no signing constants for it, so it cannot submit cloud download tasks. You can copy the magnet link and add it manually for now",
+      "unknownWebClient": "PikPak's web client ID is {{client}}, and Vault has no signing constants for it, so it cannot submit cloud download tasks. You can copy the magnet link and add it manually for now",
       "webSignatureRejected": "PikPak rejected the web client's request signature: {{description}} ({{code}}). The web signing constants may have changed. You can copy the magnet link and add it manually for now",
       "notSignedIn": "Not signed in to PikPak yet",
       "signInExpired": "PikPak sign-in has expired. Sign in again in Settings: {{description}} ({{code}})",
@@ -1728,7 +1728,7 @@
       "accessLocked": "Access settings are damaged, so the public Tunnel can't start",
       "passwordRequired": "Set an access password before starting the public Tunnel",
       "unsupportedAccessMode": "Access settings aren't in a supported password mode",
-      "internalTokenMissing": "The Peach internal access token is missing, so the public Tunnel can't start",
+      "internalTokenMissing": "The Vault internal access token is missing, so the public Tunnel can't start",
       "invalidMode": "tunnel.mode must be quick or named: {{value}}",
       "hostnameRequired": "A named tunnel needs a public hostname",
       "invalidHostname": "The public hostname isn't a valid domain: {{value}}",
@@ -1772,7 +1772,7 @@
       "tokenUnreadable": "The CloudDrive2 API token can't be read. Enter it again in download settings."
     },
     "customMetadata": {
-      "chooseNetwork": "Choose direct connection or Peach proxy",
+      "chooseNetwork": "Choose direct connection or Vault proxy",
       "chooseSource": "Choose a source",
       "codeMismatch": "The code returned by the source doesn't match the requested code",
       "codePathRequired": "Enter the path of the code field in the response",
@@ -1791,7 +1791,7 @@
       "invalidJson": "The source response isn't valid JSON",
       "invalidSavedConfig": "Custom source settings are invalid",
       "nameLength": "Source name must be 1–80 characters",
-      "proxyConfigMissing": "Peach proxy settings not found",
+      "proxyConfigMissing": "Vault proxy settings not found",
       "responseTooLarge": "The source response is larger than 1 MiB",
       "sourceMissing": "The source doesn't exist. Refresh the page.",
       "timedOut": "The source query timed out",
@@ -1827,7 +1827,7 @@
     },
     "desktopInstaller": {
       "cachedToolInvalid": "Local tool package failed verification: {{name}}. Download it again or move this file away, then try again.",
-      "peachStillRunning": "Peach hasn't exited yet, so the installation didn't finish. Try again later."
+      "peachStillRunning": "Vault hasn't exited yet, so the installation didn't finish. Try again later."
     },
     "devCopyRuntime": {
       "applying": "Copy changes are being applied. Edit again later.",
@@ -1912,7 +1912,7 @@
       "nothingToRetry": "This code has no failed organizing to retry",
       "queueFull": "The adding queue is full. Wait for current tasks to finish.",
       "unsupportedPage": "Add from a supported JAV video detail page",
-      "searchUnavailable": "Torrent search is unavailable right now. Check the sources in Peach and try again"
+      "searchUnavailable": "Torrent search is unavailable right now. Check the sources in Vault and try again"
     },
     "localPlayback": {
       "invalidCustomPlayer": "The selected player is unavailable. Choose another application.",
@@ -1949,7 +1949,7 @@
       "tagsNotArray": "Tag candidates must be an array",
       "tooManyAssets": "{{count}} assets share this code, more than the limit of {{limit}} per approval",
       "undecodableText": "Source text has characters that can't be decoded. Fetch the metadata again.",
-      "unmappedField": "This metadata field has no Peach write mapping",
+      "unmappedField": "This metadata field has no Vault write mapping",
       "unnormalizedName": "The candidate still has a duplicated or unnormalized name, so it wasn't written"
     },
     "metadataCreatorAttributions": {
@@ -2121,7 +2121,7 @@
       "chooseBackup": "Choose a backup from the list.",
       "backupGone": "This backup no longer exists. Refresh the list.",
       "thisBackupIntegrityFailed": "This backup failed the integrity check: {{check}}",
-      "schemaMismatch": "This backup's schema doesn't match this version of Peach: {{error}}",
+      "schemaMismatch": "This backup's schema doesn't match this version of Vault: {{error}}",
       "migratedIntegrityFailed": "The backup failed the integrity check after migrating to the current schema: {{check}}",
       "pageSizeMismatch": "This backup's page size differs from the current database, so it can't be restored while the server is running.",
       "savedCopyIntegrityFailed": "The saved copy of the current database failed the integrity check. Nothing was restored.",
@@ -2134,8 +2134,8 @@
       "restoringBusy": "Restoring the database from a backup. New tasks can't start until it's done."
     },
     "onboarding": {
-      "dataRootEmpty": "The Peach data directory can't be empty.",
-      "dataRootIsFile": "{{path}} is a file. The Peach data directory must be a directory.",
+      "dataRootEmpty": "The Vault data directory can't be empty.",
+      "dataRootIsFile": "{{path}} is a file. The Vault data directory must be a directory.",
       "mediaDirEmpty": "The media directory can't be empty.",
       "mediaDirMissing": "The directory doesn't exist or isn't a directory: {{path}}. Create it first.",
       "mediaDirNotDrive": "{{path}} isn't a drive-letter path. Map network locations to a drive letter first.",
@@ -2174,8 +2174,8 @@
     "desktopStartup": {
       "shortcutTimeout": "The Windows shortcut operation timed out (waited {{seconds}} seconds). Try again later.",
       "shortcutNotSaved": "Couldn't save the startup entry. Check permissions on the current user's Startup folder (PowerShell: {{reason}})",
-      "desktopShortcutForeign": "The desktop shortcut belongs to another Peach installation.",
-      "startupEntryForeign": "The startup entry belongs to another Peach installation.",
+      "desktopShortcutForeign": "The desktop shortcut belongs to another Vault installation.",
+      "startupEntryForeign": "The startup entry belongs to another Vault installation.",
       "optionsNotBoolean": "Startup options must be on or off.",
       "desktopShortcutUnsupported": "This system doesn't offer desktop shortcuts.",
       "trayMissing": "The tray app wasn't found on this device.",
@@ -2200,7 +2200,7 @@
       "fileNotReady": "The export file isn't ready. Generate it again"
     },
     "migrations": {
-      "unsupportedMigrations": "The database contains migrations this version of Peach doesn't support. Use a matching version or the backup from before the upgrade.",
+      "unsupportedMigrations": "The database contains migrations this version of Vault doesn't support. Use a matching version or the backup from before the upgrade.",
       "checksumChanged": "The checksum of applied migration {{version}} has changed."
     },
     "followScheduler": {
@@ -2228,7 +2228,7 @@
       "missingBody": "The public FANBOX post is missing its body."
     },
     "storageExternalCache": {
-      "remoteNeedsManualPath": "For a remote CloudDrive, enter a cache mapping directory that Peach can reach.",
+      "remoteNeedsManualPath": "For a remote CloudDrive, enter a cache mapping directory that Vault can reach.",
       "tokenNeedsPermission": "Reading it automatically needs the “View system settings” permission on the CloudDrive API token.",
       "noCacheDirectory": "CloudDrive didn't return a cache directory. Enter it manually."
     },
@@ -2244,7 +2244,7 @@
       "emptyGenre": "The genre to add is empty."
     },
     "mediaProbe": {
-      "isoNotProbed": "Peach skips reading video information from ISO files."
+      "isoNotProbed": "Vault skips reading video information from ISO files."
     },
     "platform": {
       "windowsDirectoryUnavailable": "Couldn't get the Windows system directory."
@@ -2498,8 +2498,8 @@
       "hostsUnreachable": "Can't connect to any official image host",
       "deadline": "The request to the source timed out. Try again later",
       "dmmFailed": "DMM: {{error}}",
-      "coolingDown": "Peach has temporarily paused requests to the cover source. Try again later. Existing images are kept",
-      "catalogUnfinished": "The official catalog lookup didn't finish, so Peach couldn't confirm whether a usable cover is available",
+      "coolingDown": "Vault has temporarily paused requests to the cover source. Try again later. Existing images are kept",
+      "catalogUnfinished": "The official catalog lookup didn't finish, so Vault couldn't confirm whether a usable cover is available",
       "allAnimated": "All official candidates are animated images",
       "downloadsFailed": "Every usable candidate failed to download in full",
       "sizeChanged": "Size changed: log says {{expectedWidth}}x{{expectedHeight}}, now {{width}}x{{height}}",
@@ -2517,7 +2517,7 @@
     },
     "javOfficialPreview": {
       "dmmUnavailable": "DMM preview not found. Try again later",
-      "dmmUnrecognized": "DMM returned a preview address Peach doesn't recognize ({{host}}); retrying won't help",
+      "dmmUnrecognized": "DMM returned a preview address Vault doesn't recognize ({{host}}); retrying won't help",
       "javdbUnavailable": "JavDB preview not found. Try again later",
       "officialUnavailable": "Official preview not found. Try again later"
     },
@@ -2588,7 +2588,7 @@
       "unavailableDetail": "Metadata not found on {{label}} ({{reason}}): {{detail}}",
       "unavailableWithStatusDetail": "Metadata not found on {{label}} ({{reason}}, HTTP {{status}}): {{detail}}",
       "runtimeUnavailable": "The amane runtime isn't available",
-      "packagedRuntimeProblem": "The fetch tool in the installer is missing or the wrong version. Reinstall Peach",
+      "packagedRuntimeProblem": "The fetch tool in the installer is missing or the wrong version. Reinstall Vault",
       "bridgeMissing": "The amane bridge isn't installed. Rebuild it on the Sources page, or place it at {{python}}",
       "bridgeScriptMissing": "The amane bridge script is missing: {{path}}",
       "stdioDecode": "amane bridge encoding error (bridge_stdio_decode, {{code}}, {{sites}}, runtime={{runtime}}, expected=utf-8, bytes={{bytes}}, offset={{start}}:{{end}}, sha256={{sha256}})",
@@ -2600,7 +2600,7 @@
       "productMismatch": "The item returned by {{label}} isn't {{code}}: content_id={{contentId}}",
       "preparing": "The amane runtime is being prepared. Try again later",
       "installDirUnwritable": "Can't read or write the amane install directory: {{error}}",
-      "bundleFileMissing": "The installer is missing an amane bridge file: {{path}}. Reinstall Peach to use it",
+      "bundleFileMissing": "The installer is missing an amane bridge file: {{path}}. Reinstall Vault to use it",
       "manifestUnreadable": "Can't read the amane bridge manifest: {{error}}",
       "uvMissing": "uv wasn't found. Install uv, then rebuild the amane bridge",
       "rebuildTimeout": "Rebuilding the amane bridge didn't finish within {{timeout}} seconds",
@@ -2805,7 +2805,7 @@
     "webStats": {
       "partialHistory": "Some browsing history not found",
       "analysisUpdated": "Taste analysis updated",
-      "findingProfiles": "Looking for browser profiles on the Peach host",
+      "findingProfiles": "Looking for browser profiles on the Vault host",
       "summarizing": "Summarizing taste dimensions, tags, and creator rankings"
     },
     "standaloneUpdate": {
@@ -2904,7 +2904,7 @@
         "lan": "Devices on the same LAN"
       },
       "prompt": {
-        "dataRoot": "Data directory (Peach database, cache, and settings file)",
+        "dataRoot": "Data directory (Vault database, cache, and settings file)",
         "mediaDir": "Media directory (must already exist; can be on an external drive)",
         "moreMediaDir": "Add another media directory (press Enter to skip)",
         "host": "Who can connect: 1 = {{thisDevice}}, 2 = {{lan}}",
@@ -2916,7 +2916,7 @@
       "retryReport": "{{reason}} ({{remaining}} attempts left)",
       "requiredMark": " (required)",
       "notFilled": "(not filled in yet)",
-      "mountsExplanation": "The Peach database stores video paths in Windows format with the prefixes {{roots}}. The actual media directories are {{shown}}, saved in the same order under [media.mounts] local and converted automatically before files are read.",
+      "mountsExplanation": "The Vault database stores video paths in Windows format with the prefixes {{roots}}. The actual media directories are {{shown}}, saved in the same order under [media.mounts] local and converted automatically before files are read.",
       "answer": {
         "thisDevice": "local",
         "lan": "lan",
@@ -2950,7 +2950,7 @@
         "startup": "Startup settings",
         "uninstall": "Uninstall details",
         "storage": "Storage space",
-        "peachProxy": "Peach proxy",
+        "peachProxy": "Vault proxy",
         "entryLinks": "External links",
         "updates": "Updates",
         "updateJob": "Update task",
@@ -3045,7 +3045,7 @@
       }
     },
     "webScraping": {
-      "compareIncompleteMobileHint": ", so the cover comparison didn't finish. On China Mobile broadband, direct connections to DMM image hosts are often dropped after the handshake; set the DMM / FANZA connection to the Peach proxy.",
+      "compareIncompleteMobileHint": ", so the cover comparison didn't finish. On China Mobile broadband, direct connections to DMM image hosts are often dropped after the handshake; set the DMM / FANZA connection to the Vault proxy.",
       "coverSaved": "HD cover saved",
       "diagnosticDimensionMismatch": " Full image size didn't match the probe: {{count}}",
       "diagnosticDownloadFailed": " Full downloads failed: {{count}}",
@@ -3186,9 +3186,9 @@
       "startupUnknown": "Startup item status not found"
     },
     "desktopUninstall": {
-      "manual": "On this system, quit Peach first, then remove the program and data directories manually.",
-      "macos": "Turn off launch at startup and quit Peach, then move Peach from Applications to the Trash. For a full uninstall, also delete the data directories below.",
-      "accepted": "Uninstalling. Peach will quit. You can close this page when it's done."
+      "manual": "On this system, quit Vault first, then remove the program and data directories manually.",
+      "macos": "Turn off launch at startup and quit Vault, then move Vault from Applications to the Trash. For a full uninstall, also delete the data directories below.",
+      "accepted": "Uninstalling. Vault will quit. You can close this page when it's done."
     },
     "backgroundIssues": {
       "mediaCapacity": {
@@ -3233,7 +3233,7 @@
       },
       "network": {
         "title": "Network unreachable",
-        "link": "Open Peach proxy settings"
+        "link": "Open Vault proxy settings"
       },
       "faceModels": {
         "title": "Face model download failed",
@@ -3720,7 +3720,7 @@
       "watchFailed": "File monitoring failed to start: {{error}}"
     },
     "supportBundle": {
-      "cliDescription": "Save a redacted diagnostic bundle for this device without starting the Peach server"
+      "cliDescription": "Save a redacted diagnostic bundle for this device without starting the Vault server"
     },
     "folderPicker": {
       "prompt": "Choose a media directory"
@@ -3781,8 +3781,8 @@
     },
     "remoteReporting": {
       "field": {
-        "usage": "Peach version, distribution (Windows or macOS app, Docker, wheel or source), operating system type and version, CPU architecture and core count, memory tier, Python version, runtime environment and public build number; at most one activity log and one daily session summary per day. Turning it on creates a random technical instance ID, separate from the research ID, to count affected instances and upgrade paths; turning it off removes the ID from this device, and turning it on again creates a new one. Continuous running is counted per UTC day and represents running instances, not people, real sessions, or whether anyone used it that day.",
-        "errors": "Diagnostic details: the failing step, exception chain, file names, function names and line numbers in Peach and allowlisted frameworks, structured error codes, media tool failure categories, allowlisted browser exception types and release script build mapping, client browser brand, major version and OS family, HTTP method, route template and related error ID, and how often the same failure happened with its date. Full diagnostics for the same failure in the same version are uploaded only once, at most 5 a day; all occurrences are merged into a count log every 6 hours or on exit. Environment conditions such as a drive going offline, missing or damaged media, a full disk, timeouts and a busy database only report the category, code location and count, without full diagnostics."
+        "usage": "Vault version, distribution (Windows or macOS app, Docker, wheel or source), operating system type and version, CPU architecture and core count, memory tier, Python version, runtime environment and public build number; at most one activity log and one daily session summary per day. Turning it on creates a random technical instance ID, separate from the research ID, to count affected instances and upgrade paths; turning it off removes the ID from this device, and turning it on again creates a new one. Continuous running is counted per UTC day and represents running instances, not people, real sessions, or whether anyone used it that day.",
+        "errors": "Diagnostic details: the failing step, exception chain, file names, function names and line numbers in Vault and allowlisted frameworks, structured error codes, media tool failure categories, allowlisted browser exception types and release script build mapping, client browser brand, major version and OS family, HTTP method, route template and related error ID, and how often the same failure happened with its date. Full diagnostics for the same failure in the same version are uploaded only once, at most 5 a day; all occurrences are merged into a count log every 6 hours or on exit. Environment conditions such as a drive going offline, missing or damaged media, a full disk, timeouts and a busy database only report the category, code location and count, without full diagnostics."
       },
       "notice": "Sent to Sentry. Error text, full logs, diagnostic ZIPs, media names, paths, URLs, watch history and credentials aren't reported. The receiving service sees the connecting IP. Turning it off stops new sends; information already sent can't be withdrawn."
     },
@@ -3815,11 +3815,11 @@
       "cleanedThenFailed": "Cleaned {{labels}}, freed {{size}}; {{error}}",
       "cleanedInUseThenFailed": "Cleaned {{labels}}, freed {{size}}; {{failed}} files are in use and weren't deleted; {{error}}",
       "relocation": {
-        "unmanaged": "Moving needs the tray or the headless service (python -m peach.server) to stop and restart Peach, but this server was started directly. Start it one of those ways and try again, or quit Peach, move the data directory yourself, and set PEACH_DATA_ROOT to the new location",
-        "outsideRoot": "Some data is set outside the data directory. Quit Peach and move it by hand",
-        "linked": "Some data uses directory links. Quit Peach and move it by hand"
+        "unmanaged": "Moving needs the tray or the headless service (python -m peach.server) to stop and restart Vault, but this server was started directly. Start it one of those ways and try again, or quit Vault, move the data directory yourself, and set PEACH_DATA_ROOT to the new location",
+        "outsideRoot": "Some data is set outside the data directory. Quit Vault and move it by hand",
+        "linked": "Some data uses directory links. Quit Vault and move it by hand"
       },
-      "relocating": "Moving the data directory. Peach will quit for now and reopen when it's done.",
+      "relocating": "Moving the data directory. Vault will quit for now and reopen when it's done.",
       "relocatingHeadless": "Moving the data directory. The server pauses and comes back when it's done; refresh the page in a moment.",
       "startFailed": "Couldn't start moving: {{error}}",
       "notRelocated": "The data directory wasn't moved: {{error}}",
@@ -3827,7 +3827,7 @@
       "moved": "Data directory moved",
       "startupNotUpdated": "Couldn't update start at login and the desktop icon ({{error}}); turn them on again in Settings",
       "leftovers": "Some files in the old location couldn't be deleted. Once everything works in the new location, you can delete them by hand: {{path}}",
-      "copyTitle": "Moving Peach data"
+      "copyTitle": "Moving Vault data"
     },
     "ledgerBackups": {
       "integrity": {
@@ -3861,8 +3861,8 @@
         "limitReached": "{{name}} is {{amount}} GiB, at the {{limit}} GiB limit"
       },
       "part": {
-        "data": "Peach data",
-        "cache": "Peach cache",
+        "data": "Vault data",
+        "cache": "Vault cache",
         "external": "External cache"
       },
       "reasonList": "{{first}}; {{rest}}",
@@ -3914,7 +3914,7 @@
         "taskFailuresUnknown": "Task failure records unavailable",
         "noTaskFailures": "No task failures recorded",
         "taskFailures": "Some task failures were recorded",
-        "versions": "Peach {{peach}} · Python {{python}}",
+        "versions": "Vault {{peach}} · Python {{python}}",
         "databaseMigrating": "Updating the local database"
       },
       "action": {
@@ -3961,15 +3961,15 @@
     },
     "settingsFile": {
       "comment": {
-        "header": "Peach settings file. Priority: environment variables > this file > built-in defaults. Restart the server after editing by hand.\nThis file lives in the Peach data directory, which is set by PEACH_DATA_ROOT or the peach-data directory next to the project.\nDocker: this file is /data/config.toml. Keep /data on a volume and keep that volume when you recreate the container.\nIn Docker, /media is the media directory inside the container; Compose mounts the host directory there.\nDocker deployment guide: https://github.com/peach-mitao/peach/blob/master/docs/en/deploy/DOCKER.md\nCreated by: peach init (Peach data directory: {{dataRoot}})",
-        "directories": "Subdirectories of the Peach data directory, such as database and logs. Omitted keys use a directory of the same name.\nAbsolute paths also work. In Docker, relative directories are under /data; other directories need their own mount to keep their data.",
-        "locations": "Usually you only enter the real directories under Media directories on the web page; Peach keeps this table and [media.mounts] up to date when it saves.\nThe notes below are for editing by hand. Existing videos are found through this table; a value that doesn't match makes them unreadable.\nKeys such as local, 115 and pikpak name the storage; values are the directory prefixes of video paths in the database.\nThe Peach database stores Windows-style paths on every system, for example R:\\media\\a.mp4.\nSo Docker, Linux and macOS use this table too; R:\\media doesn't need to exist on those systems.\nExample: this table has local = 'R:\\media' and [media.mounts] has local = '/media'.\nPeach turns R:\\media\\a.mp4 from the database into /media/a.mp4 before reading the file.\nThis table must match the paths in the database. When you move the real directory on Docker, Linux or macOS, keep this table and change [media.mounts].\nWindows example: local = ['D:\\Videos', 'E:\\Movies'] uses the media directories on this device directly.",
+        "header": "Vault settings file. Priority: environment variables > this file > built-in defaults. Restart the server after editing by hand.\nThis file lives in the Vault data directory, which is set by PEACH_DATA_ROOT or the peach-data directory next to the project.\nDocker: this file is /data/config.toml. Keep /data on a volume and keep that volume when you recreate the container.\nIn Docker, /media is the media directory inside the container; Compose mounts the host directory there.\nDocker deployment guide: https://github.com/peach-mitao/peach/blob/master/docs/en/deploy/DOCKER.md\nCreated by: peach init (Vault data directory: {{dataRoot}})",
+        "directories": "Subdirectories of the Vault data directory, such as database and logs. Omitted keys use a directory of the same name.\nAbsolute paths also work. In Docker, relative directories are under /data; other directories need their own mount to keep their data.",
+        "locations": "Usually you only enter the real directories under Media directories on the web page; Vault keeps this table and [media.mounts] up to date when it saves.\nThe notes below are for editing by hand. Existing videos are found through this table; a value that doesn't match makes them unreadable.\nKeys such as local, 115 and pikpak name the storage; values are the directory prefixes of video paths in the database.\nThe Vault database stores Windows-style paths on every system, for example R:\\media\\a.mp4.\nSo Docker, Linux and macOS use this table too; R:\\media doesn't need to exist on those systems.\nExample: this table has local = 'R:\\media' and [media.mounts] has local = '/media'.\nVault turns R:\\media\\a.mp4 from the database into /media/a.mp4 before reading the file.\nThis table must match the paths in the database. When you move the real directory on Docker, Linux or macOS, keep this table and change [media.mounts].\nWindows example: local = ['D:\\Videos', 'E:\\Movies'] uses the media directories on this device directly.",
         "libraries": "Directory prefix from [media.locations] -> library name shown in the interface. Without an entry, the directory name is used.\nThe name and path tables mirror the identity settings for compatibility; library ownership follows library_catalog and storage_roots.",
         "libraryIcons": "Directory prefix from [media.locations] -> library icon. Values are icon names from peach.media_libraries.LIBRARY_ICONS;\nunknown values are ignored: a library on one storage falls back to that storage's icon, one spanning several uses database.",
         "costs": "Directory prefix from [media.locations] -> proxy traffic protection. free turns it off, metered turns it on.",
-        "mounts": "Uses the same storage keys as [media.locations]; values are the directories Peach actually reads files from.\nIn Docker, use paths inside the container, for example local = '/media'; set the host directory in the Compose volumes.\nLinux and macOS also use absolute paths on this device, for example /mnt/media or /Volumes/Media.\nWhen a storage has several directories, write arrays in both tables with the same number and order of directories.\nDocker, Linux and macOS must provide the real directory, or that storage's media files can't be read; media records are kept.\nWindows reads the directories in [media.locations] directly and doesn't need this table.",
+        "mounts": "Uses the same storage keys as [media.locations]; values are the directories Vault actually reads files from.\nIn Docker, use paths inside the container, for example local = '/media'; set the host directory in the Compose volumes.\nLinux and macOS also use absolute paths on this device, for example /mnt/media or /Volumes/Media.\nWhen a storage has several directories, write arrays in both tables with the same number and order of directories.\nDocker, Linux and macOS must provide the real directory, or that storage's media files can't be read; media records are kept.\nWindows reads the directories in [media.locations] directly and doesn't need this table.",
         "server": "In Docker the server always listens on 0.0.0.0:8900; Compose sets the host address and port.\nhost and port here apply when running peach serve directly; Docker entry arguments take priority.\nmdns_name must be unique on the LAN: two machines with the same name take it from each other.\nreview_writer_origin is the address of the device allowed to change the database; read-only devices get items to review through it.\nLeave it empty to not show the other device's items to review on this device.",
-        "replication": "Database replication between two computers (ADR-0017): only one may change the database, the other is read-only.\nSingle-machine and standalone Docker deployments keep enabled = false.\nWhen off, the sync watcher doesn't start, SMB isn't probed, and the desktop tray hides the database menu items.\nshared_root is where the two computers exchange database copies; empty uses peach-sync next to the Peach data directory.\nsmb_* connects to the other computer's shared directory; leave them empty to not connect.",
+        "replication": "Database replication between two computers (ADR-0017): only one may change the database, the other is read-only.\nSingle-machine and standalone Docker deployments keep enabled = false.\nWhen off, the sync watcher doesn't start, SMB isn't probed, and the desktop tray hides the database menu items.\nshared_root is where the two computers exchange database copies; empty uses peach-sync next to the Vault data directory.\nsmb_* connects to the other computer's shared directory; leave them empty to not connect.",
         "tunnel": "Cloudflare Tunnel is off by default; set an access password before turning it on.\ncloudflared is looked up in this order: the PEACH_CLOUDFLARED environment variable, binary, the bundled\npackage, then PATH. When the variable is set, binary is not read.\nmode = \"quick\" is a temporary link with a random address; \"named\" uses your own named tunnel, only in a source\ncheckout, and needs hostname (the public hostname bound in Cloudflare) and token (the tunnel token).\ntoken is a credential: this file is the only place it's kept. Don't copy it elsewhere or commit it to Git."
       }
     },
@@ -4009,9 +4009,9 @@
         "fanbox": "Public lists work without signing in. When FANBOX's verification page blocks a post, a browser session gets the text, all images, and external links.",
         "gofile": "Used to expand Gofile pages into their image and video lists. Gofile currently requires Premium for the contents API; without it, the page link is still kept.",
         "iwara": "Public videos work without signing in. Restricted videos need an account with access and valid credentials.",
-        "rule34xxx": "The website sits behind a Cloudflare CAPTCHA. Peach doesn't bypass CAPTCHAs, so it uses the official API.",
+        "rule34xxx": "The website sits behind a Cloudflare CAPTCHA. Vault doesn't bypass CAPTCHAs, so it uses the official API.",
         "f95zone": "Finding updates works without signing in. Only attachments and masked download links need a session.",
-        "simpcity": "The site doesn't let guests read threads, so checking for updates needs a signed-in session. DDoS-Guard doesn't challenge a standard desktop browser identity, and Peach solves no challenges: an expired cookie is reported as is."
+        "simpcity": "The site doesn't let guests read threads, so checking for updates needs a signed-in session. DDoS-Guard doesn't challenge a standard desktop browser identity, and Vault solves no challenges: an expired cookie is reported as is."
       },
       "howto": {
         "fanbox": "Sign in to FANBOX, then copy the full Cookie request header from a successful api.fanbox.cc/post.info request.",
@@ -4082,7 +4082,7 @@
       "sampleMatched": "Sample {{code}} was retrieved and matched.",
       "sampleMissing": "Sample {{code}} was not found. Check whether lookup is available for this source.",
       "sampleIncomplete": "The identity or title of sample {{code}} could not be verified.",
-      "mobileBroadbandHint": "On China Mobile broadband, direct connections to DMM image hosts are often dropped after the handshake; set the DMM / FANZA connection to the Peach proxy.",
+      "mobileBroadbandHint": "On China Mobile broadband, direct connections to DMM image hosts are often dropped after the handshake; set the DMM / FANZA connection to the Vault proxy.",
       "target": {
         "page": "Source page",
         "lookup": "Video lookup sample",
@@ -4090,7 +4090,7 @@
         "cdn": "Image CDN"
       },
       "cooldown": "Requests to the source are temporarily paused. Try again later.",
-      "proxy": "The proxy connection failed. Check the Peach proxy.",
+      "proxy": "The proxy connection failed. Check the Vault proxy.",
       "timeout": "The connection to the source timed out. Try again later or check the connection method.",
       "cdnUnreachable": "Can't connect. {{hint}}",
       "unreachable": "Can't connect. This source may need a proxy; check its connection method.",
@@ -4226,21 +4226,21 @@
       "sourceFailuresWaiting": "{{error}}. Waiting to retry automatically",
       "searchRetriesExhausted": "Search still failing after {{attempts}} automatic retries. {{error}}",
       "noMatchWithSourceFailure": "No results from the other sources. {{error}}. Search will resume when the source recovers",
-      "idle": "Can be added to your Peach collection",
+      "idle": "Can be added to your Vault collection",
       "queued": "Waiting to search for magnet links",
       "searching": "Searching for magnet links",
       "submitted": "Cloud download in progress",
-      "ingested": "Added to your Peach collection",
+      "ingested": "Added to your Vault collection",
       "owned": "This code is already in your collection",
       "failed": "Couldn't add it. You can retry",
       "noMatch": "No magnet link to download automatically. You can retry",
       "noMatchSourcesPaused": "No results from the other sources. Search failed on {{sources}} and will be retried when available",
       "searchFailedWith": "Torrent search failed: {{error}}",
-      "noOtherMagnet": "No other magnet link available. Pick one manually in Peach",
+      "noOtherMagnet": "No other magnet link available. Pick one manually in Vault",
       "disabled": "Adding from the browser is turned off",
-      "searchUnavailable": "Torrent search is unavailable right now. Check the sources in Peach, then retry",
-      "retriesExhausted": "Still not done after {{attempts}} automatic retries. The search or cloud download submission failed; check the sources and download channels in Peach, then retry",
-      "submitFailed": "The search or cloud download submission failed. Check the sources and download channels in Peach, then retry",
+      "searchUnavailable": "Torrent search is unavailable right now. Check the sources in Vault, then retry",
+      "retriesExhausted": "Still not done after {{attempts}} automatic retries. The search or cloud download submission failed; check the sources and download channels in Vault, then retry",
+      "submitFailed": "The search or cloud download submission failed. Check the sources and download channels in Vault, then retry",
       "retryWaiting": "Temporarily unavailable. Waiting to retry automatically",
       "sourcesWaiting": "Search failed on {{sources}}. Waiting to retry automatically",
       "sourcesUnfetched": "Search failed on {{sources}}",
@@ -4317,17 +4317,17 @@
       "downloads": "Downloads you added",
       "bookmarks": "Browser bookmarks",
       "follows": "Following",
-      "peach": "Peach"
+      "peach": "Vault"
     },
     "headline": {
       "browserAndPeach": "Your browsing centers on {{category}}, and {{tags}} show up steadily in Peach.",
-      "browserOnly": "Your browsing currently centers on {{category}}; Peach has little watching evidence so far.",
-      "peachOnly": "Your watching in Peach currently centers on {{tags}}.",
+      "browserOnly": "Your browsing currently centers on {{category}}; Vault has little watching evidence so far.",
+      "peachOnly": "Your watching in Vault currently centers on {{tags}}.",
       "notEnough": "Not enough evidence yet for a stable taste conclusion."
     },
     "point": {
       "browsing": "Browsing focus",
-      "peach": "Confirmed in Peach",
+      "peach": "Confirmed in Vault",
       "shared": "Shared signals",
       "unverified": "To verify"
     },
@@ -4410,16 +4410,16 @@
   },
   "tray": {
     "desktopAlerts": {
-      "startup": "Peach ran into a startup problem. Check startup diagnostics.",
-      "service": "The Peach service is still unavailable. Check system diagnostics.",
-      "database": "Peach cannot read the library database. Check system diagnostics.",
+      "startup": "Vault ran into a startup problem. Check startup diagnostics.",
+      "service": "The Vault service is still unavailable. Check system diagnostics.",
+      "database": "Vault cannot read the library database. Check system diagnostics.",
       "capacity": "Storage limits paused some background processing. Check your storage settings."
     },
     "listSeparator": ", ",
     "clauseSeparator": "; ",
     "menu": {
-      "tooltip": "Peach",
-      "open": "Open Peach",
+      "tooltip": "Vault",
+      "open": "Open Vault",
       "reopenSetup": "Reopen setup",
       "configure": "Settings",
       "status": "Status: {{status}}",
@@ -4433,16 +4433,16 @@
       "diagnostics": "Export diagnostics report",
       "versions": "Version and updates",
       "checkUpdates": "Check for updates",
-      "quit": "Quit Peach"
+      "quit": "Quit Vault"
     },
     "title": {
-      "ledger": "Peach database",
-      "ledgerFailed": "Peach database sync failed",
-      "diagnostics": "Peach diagnostics report",
-      "versions": "Peach version and updates",
-      "sourceSync": "Peach development changes",
-      "sourceSyncFailed": "Peach development sync failed",
-      "startFailed": "Peach failed to start"
+      "ledger": "Vault database",
+      "ledgerFailed": "Vault database sync failed",
+      "diagnostics": "Vault diagnostics report",
+      "versions": "Vault version and updates",
+      "sourceSync": "Vault development changes",
+      "sourceSyncFailed": "Vault development sync failed",
+      "startFailed": "Vault failed to start"
     },
     "health": {
       "notChecked": "Not checked",
@@ -4547,7 +4547,7 @@
       "notPrepared": "{{result}}, but the runtime environment is not ready: {{note}}",
       "targetInvalid": "Restart refused: the entry point is missing or is not Peach.exe: {{path}}",
       "serviceMissing": "Restart refused: the service entry point is missing: {{path}}",
-      "windowNotUnique": "Restart refused: no single Peach tray window with a matching path was found",
+      "windowNotUnique": "Restart refused: no single Vault tray window with a matching path was found",
       "swapFailed": "Replacing the binary failed; the old tray was reopened as is: {{error}}",
       "swapFailedNotStarted": "Replacing the binary failed, and the old tray could not be reopened: {{error}}",
       "restarted": "The tray restarted normally and owns the HTTP/HTTPS services again",
@@ -4559,7 +4559,7 @@
     "diagnostics": {
       "savedOpenFailed": "Diagnostics report saved:\n{{path}}\n\nThe window or open action did not finish: {{error}}",
       "saved": "Diagnostics report saved: {{name}}",
-      "savedLine": "Peach diagnostics report: diagnostics report saved: {{path}}",
+      "savedLine": "Vault diagnostics report: diagnostics report saved: {{path}}",
       "savedChoose": "Diagnostics report saved. Open the directory or the file.",
       "openDirectory": "Open directory",
       "openFile": "Open file",
@@ -4606,7 +4606,7 @@
       "noMigrationHead": "This device can't migrate the database: {{reason}}. The update source didn't give the new version's migration number; update and sync on the primary computer first",
       "needsMigration": "This device can't migrate the database: {{reason}}. Update and sync on the primary computer first",
       "checkFailed": "Couldn't check database migrations: {{error}}",
-      "available": "Peach {{version}} is ready to install. In the menu bar, open \"Version and updates\" and choose \"Check for updates\""
+      "available": "Vault {{version}} is ready to install. In the menu bar, open \"Version and updates\" and choose \"Check for updates\""
     },
     "uninstallScript": {
       "linkInside": "The uninstall target contains a link: ",
@@ -4634,14 +4634,14 @@
       "testPackage": "Test build",
       "release": "Current version: {{current}}. {{message}}",
       "releaseLatest": "Current version: {{current}}. Latest test build: {{latest}}. {{message}}",
-      "unconfigured": "Peach {{version}} ({{build}})\nNo update source is set; this is a local development build.",
+      "unconfigured": "Vault {{version}} ({{build}})\nNo update source is set; this is a local development build.",
       "fetchFailed": "Can't reach the update source; the local version is unchanged.",
       "untracked": "Connected to the update source, but the current branch has no tracking branch.",
       "compareFailed": "Connected to the update source, but couldn't compare versions.",
       "diverged": "Local is {{ahead}} commits ahead and the remote is {{behind}} commits ahead; merge by hand.",
       "available": "Found {{behind}} new commits. To protect parallel worktrees, this only checks and doesn't install.",
       "ahead": "Already {{ahead}} commits ahead of the update channel.",
-      "current": "Peach {{version}} is the latest on this update channel.",
+      "current": "Vault {{version}} is the latest on this update channel.",
       "dirtyBlocked": "The update channel has {{behind}} new commits, but the local checkout has uncommitted changes. Deal with them before syncing.",
       "fastForwardFailed": "Can't fast-forward to {{upstream}}; the local checkout is unchanged and needs a manual fix.",
       "updated": "Synced {{count}} commits: {{before}} → {{after}}."
@@ -4649,11 +4649,11 @@
   },
   "pages": {
     "setup": {
-      "title": "Peach · Setup",
+      "title": "Vault · Setup",
       "question": {
         "dataRoot": {
           "label": "Data directory",
-          "help": "Peach keeps its database, covers, previews and cache here. A large collection can take tens of GB. If the system drive is short on space, choose a directory on another disk. You can also move it later in Settings."
+          "help": "Vault keeps its database, covers, previews and cache here. A large collection can take tens of GB. If the system drive is short on space, choose a directory on another disk. You can also move it later in Settings."
         },
         "mediaDir": {
           "label": "Media directory",
@@ -4668,35 +4668,35 @@
         },
         "mdnsName": {
           "label": "LAN address",
-          "help": "After you choose \"Devices on the same LAN\", other devices can open Peach by entering this address in a browser.",
-          "standaloneHelp": "Include the Peach service port when connecting from another device, for example http://peach.local:8900.",
-          "standaloneWindowsHelp": "Include the Peach service port when connecting from another device, for example http://peach.local:8900. If Windows Firewall prompts you, allow Peach on private networks."
+          "help": "After you choose \"Devices on the same LAN\", other devices can open Vault by entering this address in a browser.",
+          "standaloneHelp": "Include the Vault service port when connecting from another device, for example http://peach.local:8900.",
+          "standaloneWindowsHelp": "Include the Vault service port when connecting from another device, for example http://peach.local:8900. If Windows Firewall prompts you, allow Vault on private networks."
         }
       },
       "posixMediaNote": "Enter the directory this device actually reads media from. For Docker deployments, enter the directory inside the container, for example /media."
     },
     "login": {
-      "title": "Sign in to Peach"
+      "title": "Sign in to Vault"
     },
     "userscriptBridge": {
-      "title": "Peach userscript connection"
+      "title": "Vault userscript connection"
     }
   },
   "helpGuide": {
     "library": {
-      "excerpt": "Add a directory that the device running Peach can read under Settings → Library. With Docker, use the path inside the container. Then open Manage → Library tools → Scan & fetch. Use Sync new files for new media."
+      "excerpt": "Add a directory that the device running Vault can read under Settings → Library. With Docker, use the path inside the container. Then open Manage → Library tools → Scan & fetch. Use Sync new files for new media."
     },
     "settings": {
-      "excerpt": "Open Settings from Manage or from Preferences. Find media directories under Library, source connections and sign-in under Feeds, and the listening port and Peach proxy under Network. On desktop, make these changes on the computer running Peach."
+      "excerpt": "Open Settings from Manage or from Preferences. Find media directories under Library, source connections and sign-in under Feeds, and the listening port and Vault proxy under Network. On desktop, make these changes on the computer running Peach."
     },
     "playback": {
-      "excerpt": "Check that the device running Peach can still read the video file. To transcode, review the method and quality limit under Settings → Library → Playback. If hardware transcoding fails, try software transcoding."
+      "excerpt": "Check that the device running Vault can still read the video file. To transcode, review the method and quality limit under Settings → Library → Playback. If hardware transcoding fails, try software transcoding."
     },
     "scraping": {
       "excerpt": "Find the file in All content, then check its identified code and the issue list under Scan & fetch. Use More sync options to fill in missing metadata or covers separately from preview images. If a source reports a timeout, access denial, or rate limit, check its connection and sign-in before retrying unfinished items."
     },
     "proxy": {
-      "excerpt": "Under Settings → Network → Peach proxy, choose the system proxy, a direct connection, or a custom proxy. Check access from the device running Peach. A source can override the proxy with a direct connection. Check its connection and sign-in under Feeds. If the source rate-limits requests, let it cool down before retrying unfinished items."
+      "excerpt": "Under Settings → Network → Vault proxy, choose the system proxy, a direct connection, or a custom proxy. Check access from the device running Peach. A source can override the proxy with a direct connection. Check its connection and sign-in under Feeds. If the source rate-limits requests, let it cool down before retrying unfinished items."
     },
     "install": {
       "excerpt": "Create an .env file alongside compose.yaml and set PEACH_MEDIA_ROOT to your host media directory. For LAN access, set PEACH_BIND to the host LAN IP. Run docker compose up -d and open the host address on port 8900. Keep the persistent /data volume and mount videos separately at /media."
@@ -4708,31 +4708,31 @@
       "excerpt": "Download the Windows x64 installer or portable ZIP from Releases and verify its SHA-256. If you use the ZIP, extract the entire directory before running Peach.exe. In first-time setup, add your media directories and scan them if needed."
     },
     "install_macos": {
-      "excerpt": "Download the Apple Silicon or Intel DMG for your Mac and verify its SHA-256. Open the image and drag Peach into Applications. Open Peach and follow first-time setup to choose your data and media directories."
+      "excerpt": "Download the Apple Silicon or Intel DMG for your Mac and verify its SHA-256. Open the image and drag Vault into Applications. Open Vault and follow first-time setup to choose your data and media directories."
     },
     "mobile": {
       "excerpt": "Enable LAN access in Peach. Connect your phone, tablet, or computer to the same network, open the address shown in Settings, and set an access password if appropriate for your setup. If the .local address does not resolve, try the displayed IP address and port."
     },
     "storage": {
-      "excerpt": "Check Settings → Maintenance → Disk usage for the actual data directory. Keep that directory when upgrading and use Peach's migration action when moving it. In Docker, preserve the persistent /data volume. The media mount at /media is separate. For a move to a new device, keep the full data directory, including the database."
+      "excerpt": "Check Settings → Maintenance → Disk usage for the actual data directory. Keep that directory when upgrading and use Vault's migration action when moving it. In Docker, preserve the persistent /data volume. The media mount at /media is separate. For a move to a new device, keep the full data directory, including the database."
     },
     "cloud": {
-      "excerpt": "Mount the cloud drive as a directory that Peach can read, for example with CloudDrive2, then add it in Peach as a media directory and choose its Storage. Peach can also connect to SMB shares. In Docker, use the path inside the container and check the host requirements for CloudDrive2 mount propagation."
+      "excerpt": "Mount the cloud drive as a directory that Vault can read, for example with CloudDrive2, then add it in Vault as a media directory and choose its Storage. Vault can also connect to SMB shares. In Docker, use the path inside the container and check the host requirements for CloudDrive2 mount propagation."
     },
     "troubleshoot": {
-      "excerpt": "- **Installation or startup fails.** Check that the package matches your OS and architecture and save the full error. With the Windows portable ZIP, extract the entire Peach directory before running `Peach.exe`. If a Docker container fails to start, check its startup logs.\n- **A video won't play.** Confirm that the device running Peach can read the original file, then compare with a video that plays. If transcoding is needed, check FFmpeg and the transcoding method under Library → Playback. Try software transcoding if hardware transcoding fails."
+      "excerpt": "- **Installation or startup fails.** Check that the package matches your OS and architecture and save the full error. With the Windows portable ZIP, extract the entire Vault directory before running `Peach.exe`. If a Docker container fails to start, check its startup logs.\n- **A video won't play.** Confirm that the device running Vault can read the original file, then compare with a video that plays. If transcoding is needed, check FFmpeg and the transcoding method under Library → Playback. Try software transcoding if hardware transcoding fails."
     },
     "feedback": {
-      "excerpt": "Use Feedback in the bottom-right corner to report a problem. Include the Peach version, deployment method, steps to reproduce, and the full error. Export a diagnostic report if more detail is needed. Redact tokens, cookies, databases, and signed private links before sharing publicly."
+      "excerpt": "Use Feedback in the bottom-right corner to report a problem. Include the Vault version, deployment method, steps to reproduce, and the full error. Export a diagnostic report if more detail is needed. Redact tokens, cookies, databases, and signed private links before sharing publicly."
     },
     "app_home": {
-      "excerpt": "If first-time setup is blank, reopen Peach on the computer running it and try setup again. Save any error message and note how you installed Peach. If you opened setup from a different device, complete it on the computer running Peach first."
+      "excerpt": "If first-time setup is blank, reopen Vault on the computer running it and try setup again. Save any error message and note how you installed Peach. If you opened setup from a different device, complete it on the computer running Vault first."
     },
     "library_home": {
       "excerpt": "If the sidebar is visible but the video area is empty, switch to All libraries and clear filters. If videos are still missing, check the media directories and import results under Manage → Library tools → Scan & fetch. If the sidebar is also missing, refresh once and save a screenshot or error if it persists."
     },
     "site_home": {
-      "excerpt": "If peach.video is blank, refresh once and open the same URL in a private window. If only the official website is unavailable, use the Peach GitHub repository for downloads and documentation. Save the URL and any browser error if it persists."
+      "excerpt": "If peach.video is blank, refresh once and open the same URL in a private window. If only the official website is unavailable, use the Vault GitHub repository for downloads and documentation. Save the URL and any browser error if it persists."
     }
   }
 }

@@ -81,7 +81,7 @@ describe('登录页的模式', () => {
 
 describe('错误页', () => {
   const cases = [
-    { status: '403', title: '无权访问此页', lede: '请在运行 Peach 的电脑上打开配置' },
+    { status: '403', title: '无权访问此页', lede: '请在运行 Vault 的电脑上打开配置' },
     { status: '404', title: '四〇四', lede: null },
     { status: '409', title: '现在不能这样做', lede: '请先完成首次设置' },
     { status: '500', title: '页面无法打开', lede: '服务出错' },
@@ -91,7 +91,7 @@ describe('错误页', () => {
       const detail = lede ?? '这个地址下没有页面。';
       const host = await mount(<ErrorPage data={{ status, detail }} />);
       expect(host.querySelector('h1')?.textContent).toBe(title);
-      expect(document.title).toBe(`Peach · ${title}`);
+      expect(document.title).toBe(`Vault · ${title}`);
       expect(host.textContent?.includes(detail)).toBe(lede !== null);
       const home = host.querySelector('a');
       expect(home?.getAttribute('href')).toBe('/');

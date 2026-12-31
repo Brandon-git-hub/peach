@@ -13,7 +13,7 @@ class SystemLanguageTests(unittest.TestCase):
         self.addCleanup(module.system_language.cache_clear)
 
     def test_language_tags_map_to_the_interface_languages_that_have_translations(self):
-        cases = {"zh_CN": "zh-CN", "zh-TW": "zh-CN", "zh-Hant-HK": "zh-CN", "en_US.UTF-8": "en", "EN": "en",
+        cases = {"zh_CN": "zh-CN", "zh-TW": "zh-Hant", "zh-Hant-HK": "zh-Hant", "zh-Hans-TW": "zh-Hant", "zh-SG": "zh-CN", "en_US.UTF-8": "en", "EN": "en",
                  "ja_JP": None, "": None, None: None}
         for tag, expected in cases.items():
             with self.subTest(tag=tag):
@@ -21,7 +21,7 @@ class SystemLanguageTests(unittest.TestCase):
 
     def test_the_first_supported_system_language_wins(self):
         with mock.patch.object(module, "_candidates", return_value=iter(["ja_JP", "zh_TW", "en_US"])):
-            self.assertEqual(module.system_language(), "zh-CN")
+            self.assertEqual(module.system_language(), "zh-Hant")
 
     def test_a_system_without_a_supported_language_reports_nothing(self):
         with mock.patch.object(module, "_candidates", return_value=iter(["ja_JP", "de_DE"])):
@@ -32,7 +32,7 @@ class SystemLanguageTests(unittest.TestCase):
         cases = [
             (["zh-Hans-CN", "en-US"], "en_US.UTF-8", "zh-CN"),
             (["en-US", "zh-Hans-CN"], "zh_CN.UTF-8", "en"),
-            (["de-DE", "zh-Hant-TW", "en-US"], "en_US.UTF-8", "zh-CN"),
+            (["de-DE", "zh-Hant-TW", "en-US"], "en_US.UTF-8", "zh-Hant"),
             (["de-DE"], "zh_CN.UTF-8", None),
         ]
         with mock.patch.object(module.sys, "platform", "darwin"), \
@@ -65,7 +65,7 @@ class RequestLanguageTests(unittest.TestCase):
         from peach.interface_text import request_language
         with mock.patch.object(module, "system_language", return_value="zh-CN"):
             self.assertEqual(request_language("ja-JP,en-US;q=0.9,zh-CN;q=0.8"), "en")
-            self.assertEqual(request_language("en;q=0.5, zh-TW;q=0.7"), "zh-CN")
+            self.assertEqual(request_language("en;q=0.5, zh-TW;q=0.7"), "zh-Hant")
             self.assertEqual(request_language("en;q=0, de"), "zh-CN")
             self.assertEqual(request_language(None), "zh-CN")
         with mock.patch.object(module, "system_language", return_value=None):

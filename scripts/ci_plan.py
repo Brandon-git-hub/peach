@@ -69,7 +69,7 @@ def runtime_paths(paths: list[str], contents: dict | None) -> list[str]:
 
 
 #: 前端静态导入、打进 `web/dist` 的语言；其余语言由服务端按需下发，浏览器用例不切换到它们。
-BUNDLED_LOCALES = frozenset({"zh-CN", "en"})
+BUNDLED_LOCALES = frozenset({"zh-CN", "zh-Hant", "en"})
 _LOCALE_PATH = re.compile(r"(?:resources|scripts)/locales/(?!glossary/)(?P<language>[^/]+)/.+"
                           r"|resources/locales/glossary/(?P<glossary>[^/]+)\.tbx")
 

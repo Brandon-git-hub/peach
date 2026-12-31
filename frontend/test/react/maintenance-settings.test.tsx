@@ -39,10 +39,10 @@ it('运行信息和数据与隐私分组，卸载在末尾，缺依赖时有下�
   };
   const host = await mountMaintenance(data);
   expect([...host.querySelectorAll('nav a')].map(node => node.textContent))
-    .toEqual(['自动修复', '运行与存储', '数据与隐私', '卸载 Peach']);
+    .toEqual(['自动修复', '运行与存储', '数据与隐私', '卸载 Vault']);
   expect(section(host, '运行信息')?.closest('#maintenance-runtime')).not.toBeNull();
   expect(host.querySelector('#maintenance-privacy')).not.toBeNull();
-  expect(host.querySelector('[data-toc-content]')?.lastElementChild?.getAttribute('aria-label')).toBe('卸载 Peach');
+  expect(host.querySelector('[data-toc-content]')?.lastElementChild?.getAttribute('aria-label')).toBe('卸载 Vault');
   const facts = section(host, '运行信息')!;
   expect([...facts.querySelectorAll('dt')].map((dt) => dt.textContent)).toEqual(['版本', 'FFmpeg']);
   const link = facts.querySelector('a[href="https://ffmpeg.org/download.html"]');
@@ -171,7 +171,7 @@ describe('检查更新', () => {
     expect(host.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('100');
     expect(modal).toHaveBeenCalledTimes(1);
     expect(modal.mock.calls[0]?.[0]).toMatchObject({
-      title: '更新已准备好', body: 'Peach 0.10.0 将在重启后安装。', confirmLabel: '立即重启', cancelLabel: '稍后',
+      title: '更新已准备好', body: 'Vault 0.10.0 将在重启后安装。', confirmLabel: '立即重启', cancelLabel: '稍后',
     });
     // 挂上时只读一次横幅那份更新快照。
     const sent = () => fetcher.mock.calls.map(([url]) => url).filter((url) => url !== '/api/client-updates');
@@ -249,13 +249,13 @@ describe('检查更新', () => {
       const host = await mount(<ReleaseUpdates initial={release} />);
       await settle();
       await advance(2_000 + 4_000 + 8_000 + 16_000 + 30_000 - 1);
-      expect(host.textContent).not.toContain('尚未连接到 Peach');
+      expect(host.textContent).not.toContain('尚未连接到 Vault');
       await advance(30_001);
       expect(fetcher).toHaveBeenCalledTimes(7);
-      expect(host.querySelector('[role="alert"]')?.textContent).toContain('尚未连接到 Peach');
+      expect(host.querySelector('[role="alert"]')?.textContent).toContain('尚未连接到 Vault');
       fetcher.mockImplementation(async () => ({ ok: true, status: 200, json: async () => snapshot({ state: 'idle', progress: 0 }) }));
       await advance(30_000);
-      expect(host.textContent).not.toContain('尚未连接到 Peach');
+      expect(host.textContent).not.toContain('尚未连接到 Vault');
     });
   });
 
@@ -297,7 +297,7 @@ describe('检查更新', () => {
       latest_version: '1.0.0', message: '有新版本可下载。', package_kind: 'installer', asset_url: dmg, asset_size: 300 * 1048576 }} />);
     const updates = section(host, '检查更新')!;
     expect(updates.textContent).toContain('macOS 安装镜像 · 300.0 MB');
-    expect(updates.textContent).toContain('把 Peach 拖入「应用程序」');
+    expect(updates.textContent).toContain('把 Vault 拖入「应用程序」');
     expect(buttonNamed('下载并安装', updates)).toBeNull();
     const link = [...updates.querySelectorAll('a')].find((a) => a.textContent === '下载新版本');
     expect(link?.getAttribute('href')).toBe(dmg);
@@ -313,7 +313,7 @@ describe('检查更新', () => {
 
 it('卸载默认保留数据，勾选完全卸载后确认文案点名要删的东西，受理后锁住', async () => {
   const modal = vi.spyOn(legacyUi, 'confirmModal');
-  const fetcher = fetchMock(200, { message: 'Peach 将在几秒后退出并卸载。' });
+  const fetcher = fetchMock(200, { message: 'Vault 将在几秒后退出并卸载。' });
   vi.stubGlobal('fetch', fetcher);
   const host = await mount(<UninstallSettings uninstall={uninstall} receipt={vi.fn()} />);
   const area = host.querySelector('#uninstallPeach')!;
@@ -323,16 +323,16 @@ it('卸载默认保留数据，勾选完全卸载后确认文案点名要删的�
   expect([...area.querySelectorAll('details p')].map(p => p.textContent)).toEqual(['fixture', 'fixture/cache']);
   // 每条路径自己带一颗打开键：要删的是哪几个目录，看一眼比照着路径再翻一遍快。
   expect([...area.querySelectorAll('details button[aria-label="查看文件位置"]')]).toHaveLength(2);
-  await click(buttonNamed('卸载 Peach', area));
-  expect(modal.mock.calls[0]?.[0]).toMatchObject({ title: '卸载 Peach', danger: true, confirmLabel: '卸载 Peach' });
+  await click(buttonNamed('卸载 Vault', area));
+  expect(modal.mock.calls[0]?.[0]).toMatchObject({ title: '卸载 Vault', danger: true, confirmLabel: '卸载 Vault' });
   expect(String(modal.mock.calls[0]?.[0].body)).toContain('设置、本地数据库、观看记录与缓存保留');
   expect(fetcher).not.toHaveBeenCalled();
   await click(full);
-  await click(buttonNamed('卸载 Peach', area));
+  await click(buttonNamed('卸载 Vault', area));
   const options = modal.mock.calls[1]![0];
   expect(String(options.body)).toContain('凭据和缓存');
   await act(async () => { await options.onConfirm?.(); });
   expect(sentBody(fetcher)).toEqual({ delete_data: true, confirmation: 'uninstall-peach' });
-  expect(area.querySelector('[role="status"]')?.textContent).toBe('Peach 将在几秒后退出并卸载。');
-  expect(buttonNamed('卸载 Peach', area)?.disabled).toBe(true);
+  expect(area.querySelector('[role="status"]')?.textContent).toBe('Vault 将在几秒后退出并卸载。');
+  expect(buttonNamed('卸载 Vault', area)?.disabled).toBe(true);
 });

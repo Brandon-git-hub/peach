@@ -1,1 +1,27 @@
-{}
+{
+  "catalogEmpty": {
+    "addMediaLink": "新增媒體",
+    "clearFilters": "清除篩選",
+    "clearToSeeAll": "清除篩選或搜尋條件後檢視全部內容。",
+    "entityHint": "新增影片並補全資料。",
+    "fillMetadata": "補全影片資料",
+    "javNoMetadata": "已掃描但尚未補充發行資料的影片可在全部內容中檢視。",
+    "noAgencies": "還沒有事務所",
+    "noCreators": "還沒有創作者",
+    "noJavMatches": "還沒有符合條件的 JAV 作品",
+    "noMatches": "沒有符合條件的內容",
+    "noMetadata": "還沒有資料",
+    "noPerformers": "還沒有藝人",
+    "noSellers": "還沒有賣家",
+    "noSeries": "還沒有系列",
+    "noStudios": "還沒有廠牌",
+    "noTags": "還沒有標籤",
+    "noVideos": "還沒有影片",
+    "onlineCreatorsHint": "關注來源並獲取內容以檢視創作者。",
+    "onlineHint": "關注來源並獲取內容以檢視資料。",
+    "onlineTagsHint": "關注來源並獲取內容以檢視標籤。",
+    "startCollection": "新增媒體目錄或關注來源，開始建立你的館藏。",
+    "studios": "廠牌",
+    "viewAll": "檢視全部內容"
+  }
+}

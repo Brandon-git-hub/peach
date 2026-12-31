@@ -62,7 +62,7 @@ class BackgroundIssueTests(unittest.TestCase):
         self.state.automatic_updates = SimpleNamespace(snapshot=lambda: {"error": "下载没有启动"})
         [network, updates] = self.collect()
         self.assertEqual((network["key"], network["href"], network["link_label"], network["retry"], network["since"]),
-                         ("network", "/settings/network#peachProxy", "打开 Peach 代理设置",
+                         ("network", "/settings/network#peachProxy", "打开 Vault 代理设置",
                           "/api/network-status/check", None))
         noticed = network["noticed_at"]
         self.clock.now += 600

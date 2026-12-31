@@ -33,7 +33,7 @@ LOCALES = ROOT / "resources" / "locales"
 class EnvelopeTests(unittest.TestCase):
     def test_coded_text_is_rendered_from_the_resources_beside_its_code(self):
         self.assertEqual(message_fields("release.message.imagePending", {"version": "1.0"}),
-                         {"message": "Peach 1.0 的镜像尚未发布，请稍后再检查。", "message_code": "release.message.imagePending",
+                         {"message": "Vault 1.0 的镜像尚未发布，请稍后再检查。", "message_code": "release.message.imagePending",
                           "message_params": {"version": "1.0"}})
 
     def test_user_facing_errors_keep_their_code_and_other_errors_keep_their_text(self):
@@ -320,12 +320,12 @@ class ResponseExitTests(unittest.IsolatedAsyncioTestCase):
     async def test_user_facing_errors_leave_through_one_exit(self):
         response = await self.client.get("/api/sample-refusal")
         self.assertEqual(response.status_code, 409)
-        self.assertEqual(response.json(), {"error": "Peach 1.0 的镜像尚未发布，请稍后再检查。",
+        self.assertEqual(response.json(), {"error": "Vault 1.0 的镜像尚未发布，请稍后再检查。",
                                            "message_code": "release.message.imagePending",
                                            "message_params": {"version": "1.0"}})
         page = await self.client.get("/sample-refusal", headers={"Accept": "text/html", "Accept-Language": "zh-CN"})
         self.assertEqual(page.status_code, 409)
-        self.assertIn('data-detail="Peach 1.0 的镜像尚未发布，请稍后再检查。"', page.text)
+        self.assertIn('data-detail="Vault 1.0 的镜像尚未发布，请稍后再检查。"', page.text)
         # 错误页的说明与 `<html lang>` 跟浏览器的语言走。
         english = await self.client.get("/sample-refusal", headers={"Accept": "text/html", "Accept-Language": "en-US"})
         detail = interface_text.text("server:release.message.imagePending", {"version": "1.0"}, "en")

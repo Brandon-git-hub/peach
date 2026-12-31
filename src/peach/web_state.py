@@ -87,7 +87,7 @@ class AvatarRootIndex(NamedTuple):
 
 
 
-FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0B0B0D"/><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A76"/><stop offset="1" stop-color="#F2557B"/></linearGradient></defs><path d="M16 28c-5.7 0-9.7-3.6-9.7-8.6 0-4.3 2.8-7.6 6.5-7.6 1.4 0 2.4.5 3.2 1.1.8-.6 1.8-1.1 3.2-1.1 3.7 0 6.5 3.3 6.5 7.6C25.7 24.4 21.7 28 16 28z" fill="url(#pg)"/><path d="M16 13.4V27" stroke="#0B0B0D" stroke-width="1.1" opacity=".3" stroke-linecap="round"/><path d="M17.1 11.7c.6-2.8 2.8-4.6 5.6-4.8-.2 2.8-2.2 4.7-5.6 4.8z" fill="#5FB95F"/><path d="M16 11.9c0-1.9.5-3.4 1.5-4.5" stroke="#8A5A3B" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>')
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="224" fill="#16181D"/><g transform="translate(-32 0)"><rect x="212" y="292" width="128" height="508" rx="20" fill="#4F8EF7"/><rect x="244" y="372" width="64" height="120" rx="10" fill="#16181D" opacity=".35"/><rect x="364" y="372" width="128" height="428" rx="20" fill="#F2B84B"/><rect x="396" y="444" width="64" height="104" rx="10" fill="#16181D" opacity=".35"/><rect x="516" y="244" width="128" height="556" rx="20" fill="#3FBF9F"/><rect x="548" y="324" width="64" height="132" rx="10" fill="#16181D" opacity=".35"/><g transform="rotate(-14 880 800)"><rect x="752" y="352" width="128" height="448" rx="20" fill="#E8657A"/><rect x="784" y="428" width="64" height="108" rx="10" fill="#16181D" opacity=".35"/></g><rect x="176" y="800" width="736" height="40" rx="20" fill="#9AA3B5"/></g></svg>')
 
 CACHE_TTL = 90
 
